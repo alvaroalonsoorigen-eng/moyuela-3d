@@ -55,10 +55,10 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
   });
   const parte = (l: P2[], paso: number) => { const o: { p: P2; u: P2; s: number }[] = []; let s = 0; for (let k = 0; k + 1 < l.length; k++) { const [a, b] = [l[k], l[k + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(d / paso)), u: P2 = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; for (let i = 0; i < n + (k + 2 === l.length ? 1 : 0); i++) o.push({ p: [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n], u, s: s + (d * i) / n }); s += d; } return o; };
   const cinta = (l: P2[], w: number, sobre: number, mat: number, c: string, paso = 1.5, v = 0.04) => m.con(mat, () => { const f = parte(l, paso).map(({ p, u }) => [-1, -0.5, 0, 0.5, 1].map((t): V3 => { const x = p[0] - u[1] * t * w * 0.5, z = p[1] + u[0] * t * w * 0.5; return [x, suelo(x, z) + sobre, z]; })); for (let k = 0; k + 1 < f.length; k++) for (let i = 0; i < 4; i++) m.quad(f[k][i], f[k][i + 1], f[k + 1][i + 1], f[k + 1][i], matiz(c, azar(k + l[0][0]), v), ARRIBA); });
-  const raya = (a: P2, b: P2, w: number) => cinta([a, b], w, PINTURA, MAT.enfoscado, '#d9d6cc', 0.8, 0.03);
+  const raya = (a: P2, b: P2, w: number, sobre = PINTURA) => cinta([a, b], w, sobre, MAT.enfoscado, '#d9d6cc', 0.8, 0.03);
   const trazos = (l: P2[], w: number, on: number, off: number) => { const q = parte(l, 0.25); let ini = -1; q.forEach((e, k) => { const den = e.s % (on + off) < on && k + 1 < q.length; if (den && ini < 0) ini = k; if (!den && ini >= 0) { raya(q[ini].p, e.p, w); ini = -1; } }); };
   /** Paso de cebra: cruza de a a b, con bandas de largo `lar`. */
-  const cebra = (a: P2, b: P2, lar: number) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; for (let s = 0.25; s + 0.5 < d; s += 1) { const c: P2 = [a[0] + u[0] * (s + 0.25), a[1] + u[1] * (s + 0.25)]; raya([c[0] - u[1] * lar * 0.5, c[1] + u[0] * lar * 0.5], [c[0] + u[1] * lar * 0.5, c[1] - u[0] * lar * 0.5], 0.5); } };
+  const cebra = (a: P2, b: P2, lar: number, sobre = PINTURA) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; for (let s = 0.25; s + 0.5 < d; s += 1) { const c: P2 = [a[0] + u[0] * (s + 0.25), a[1] + u[1] * (s + 0.25)]; raya([c[0] - u[1] * lar * 0.5, c[1] + u[0] * lar * 0.5], [c[0] + u[1] * lar * 0.5, c[1] - u[0] * lar * 0.5], 0.5, sobre); } };
   const ALTO = 0.13;
   /** Acera de losas u hormigón con bordillo por el lado de la calle. borde: línea exterior; muro: línea de fachada en el mismo sentido. */
   const acera = (borde: P2[], muro: P2[], c = '#8f8a80', mat: number = MAT.hormigon, cb = '#a9a294') => {
@@ -237,8 +237,19 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
     { const g = suelo(110.4, 99.9) + 0.2; m.con(MAT.madera, () => poste(m, 110.4, 99.9, g - 0.2, g + 0.95, 0.16, '#7d6a52')); roseta(110.4, g + 0.95, 99.9, 46, 0.75, 0.12, 0.03, ['#5d7340', '#6f8449', '#4f6438']); choca(110.4, 99.9, 0.15); }
     { const g = suelo(104.4, 94); m.con(MAT.tierra, () => m.quad([103.8, g + 0.2, 93.4], [105, g + 0.2, 93.4], [105, g + 0.2, 94.6], [103.8, g + 0.2, 94.6], '#6f5b49', ARRIBA)); m.con(MAT.madera, () => { for (let k = 0; k < 9; k++) poste(m, 104.4, 94, g - 0.1 + k * 0.3, g + 0.22 + k * 0.3, k % 2 ? 0.36 : 0.42, k % 2 ? '#6f5a45' : '#7d6750'); }); roseta(104.4, g + 2.6, 94, 40, 1.7, 0.4, 0.13, ['#4f6a35', '#5f7b3f', '#44592e']); choca(104.4, 94, 0.25); } }
 
+  // ==================== peldaños de Horno Bajo hacia el cerro (Street View, enero de 2025) ====================
+  // Cinco peldaños anchos y curvos, rampa lisa de hormigón y otros seis; a cada lado queda una franja lisa de medio metro.
+  { firme([[110.4, -43.95], [112.9, -43.95], [117.1, -43.85], [121.2, -43.55], [127.2, -43.45], [127.2, -40.95], [120.4, -40.95], [110.4, -41.05]], 0.15, MAT.hormigon, '#8f8a80', 1);
+    const tramo = (x0: number, x1: number, n: number, zn: number, zs: number, comba: number, cae = false) => m.con(MAT.hormigon, () => { const N = 6, zc = (zn + zs) / 2, B = Array.from({ length: N + 1 }, (_, i) => zn + ((zs - zn) * i) / N);
+      const en = (k: number, z: number) => x0 + ((x1 - x0) * k) / n - comba * (1 - ((z - zc) / ((zs - zn) / 2)) ** 2);
+      for (let k = 0; k < n; k++) { const yb = suelo(en(k + 1, zc), zc) + 0.17, y = cae ? suelo(en(k, zc), zc) + 0.32 : yb, c = matiz('#99948a', azar(k * 7 + x0), 0.06);
+        for (let i = 0; i < N; i++) { const [u, v] = [B[i], B[i + 1]], q = (z: number, f: number, h: number): V3 => [en(k + f, z), h, z], pie = (z: number) => Math.min(y - 0.02, suelo(en(k, z), z));
+          m.quad(q(u, 0, y), q(v, 0, y), q(v, 1, yb), q(u, 1, yb), c, ARRIBA); m.quad(q(u, 0, y), q(v, 0, y), q(v, 0, pie(v)), q(u, 0, pie(u)), '#7f7a71', [-1, 0, 0]); }
+        for (const [z, g] of [[zn, -1], [zs, 1]]) m.quad([en(k, z), y, z], [en(k + 1, z), yb, z], [en(k + 1, z), Math.min(yb - 0.01, suelo(en(k + 1, z), z)), z], [en(k, z), Math.min(y - 0.01, suelo(en(k, z), z)), z], '#7f7a71', [0, 0, g]); } });
+    tramo(110.7, 112.9, 5, -43.45, -41.5, 0.35); tramo(118.6, 127, 6, -43.05, -41.45, 0, true); } // las seis de arriba, de huella larga y tendida, con 16 cm de contrahuella
+
   // ==================== paso de peatones de la A-2306 ante el bar ====================
-  cebra([15.3, 88.9], [19.1, 84.3], 4);
+  cebra([15.3, 88.9], [19.1, 84.3], 4, 0.145); // pegada al asfalto (0,13), no 7 cm por encima
   void mata; void roca; void junco; void trazos; void direccion; void patas; void arbusto; return { hacia, texto, disco, poli, palo, cable, frente, caja, figura };
 }
 export type Piezas = ReturnType<typeof detalles>;

@@ -1,3 +1,4 @@
+import { insiste } from '../baja';
 import { DataArrayTexture, DoubleSide, LinearMipmapLinearFilter, MeshStandardMaterial, RGBAFormat, RepeatWrapping, SRGBColorSpace, Texture, UnsignedByteType, Vector4, type WebGLRenderer } from 'three';
 
 import ORTO from './orto.json';
@@ -440,13 +441,10 @@ export function materialMuros(mats: Materiales, capa = 0) {
 
 // En el archivo único, `data-de` apunta a la copia ligera ya incrustada para no repetirla.
 const incrustado = (id: string): string | undefined => { const e = document.getElementById(id); return e?.dataset.de ? incrustado(e.dataset.de) : e?.textContent || undefined; };
-const ruta = (n: string) => incrustado('mat-' + n.replace(/\W/g, '-')) || `${import.meta.env.BASE_URL}mat/${n}`;
+const ruta = (n: string) => incrustado('mat-' + n.replace(/\W/g, '-')) || `${import.meta.env.BASE_URL}mat/${n}${import.meta.env.MARCA}`;
 
 async function imagen(n: string): Promise<HTMLImageElement> {
-  const i = new Image();
-  i.src = ruta(n);
-  await i.decode();
-  return i;
+  return insiste(async () => { const i = new Image(); i.src = ruta(n); await i.decode(); return i; });
 }
 
 /** Descomprime y apila las fotos en otro hilo, para que la página no se quede parada. */
@@ -454,8 +452,9 @@ function pila(talla: number, letra: string, anis: number, capas = Array.from({ l
   return new Promise((ok, mal) => {
     const w = new Apila();
     w.onerror = (e) => { w.terminate(); mal(new Error(e.message)); };
-    w.onmessage = ({ data }: MessageEvent<ArrayBuffer>) => {
+    w.onmessage = ({ data }: MessageEvent<ArrayBuffer | string>) => {
       w.terminate();
+      if (typeof data === 'string') return mal(new Error(data));
       const t = new DataArrayTexture(new Uint8Array(data), talla, talla, capas.length);
       t.format = RGBAFormat; t.type = UnsignedByteType;
       t.wrapS = t.wrapT = RepeatWrapping;

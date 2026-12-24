@@ -174,9 +174,26 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
       <Matas lista={pueblo.matas} />
       <AltaDefinicion datos={datos} />
       <Calidad />
+      <Recupera />
       <Jugador datos={datos} paredes={paredes} libre={libre} sol={sol} />
     </>
   );
+}
+
+/** Si el móvil le quita la tarjeta gráfica a la página (al cambiar de aplicación), se recarga en el mismo sitio: las piezas ya no guardan copia en memoria. */
+function Recupera() {
+  const gl = useThree((s) => s.gl);
+  useEffect(() => {
+    const c = gl.domElement, vuelve = (e: Event) => {
+      e.stopImmediatePropagation();
+      const u = new URL(location.href);
+      if (getUi().dentro) { const g = (r: number) => ((r * 180) / Math.PI).toFixed(1); u.searchParams.set('pos', `${entrada.x.toFixed(2)},${entrada.z.toFixed(2)},0`); u.searchParams.set('yaw', g(entrada.yaw)); u.searchParams.set('pitch', g(entrada.pitch)); u.searchParams.set('go', '1'); }
+      location.replace(u);
+    };
+    c.addEventListener('webglcontextrestored', vuelve, true);
+    return () => c.removeEventListener('webglcontextrestored', vuelve, true);
+  }, [gl]);
+  return null;
 }
 
 /** Ajusta la nitidez a lo que dé el aparato: baja por pasos si no llega y sube hasta 2K en ordenador si le sobra. */

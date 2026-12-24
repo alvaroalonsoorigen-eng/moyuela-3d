@@ -22,13 +22,17 @@ const mats = readdirSync(new URL('public/mat/512/', raiz)).map((f) => {
 const cocido = readdirSync(new URL('public/cocido/', raiz)).filter((f) => f.endsWith('.letux')).map((f) => `<script type="text/plain" id="coc-${f.replace(/\W/g, '-')}">${lee('public/cocido/' + f).toString('base64')}</script>`).join('\n');
 let html = lee(new URL('index.html', T).href, 'utf8').replace(/<script type="module"[^>]*><\/script>/, '').replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${css}</style>`);
 html = html.replace(/<link rel="(manifest|icon|apple-touch-icon)"[^>]*>\s*/g, '').replace('</head>', () => `<link rel="icon" href="${b64('public/favicon-48.png', 'image/png')}" /></head>`);
+// La guía es otra página de la web: en un archivo suelto el enlace no llevaría a ningún sitio, así que se quita de los dos sitios donde sale.
+const guia = './que-ver-en-moyuela/', jsUnico = js.replaceAll(guia, '');
+html = html.replace(/\s*<p><a href="\.\/que-ver-en-moyuela\/">.*?<\/a><\/p>/, '');
+if ((jsUnico + html).includes(guia)) throw new Error('Queda un enlace a la guía en el archivo único');
 html = html.replace('</body>', () => `${mats}
 ${cocido}
 <script type="text/plain" id="escudo-letux">${b64('public/escudo.webp', 'image/webp')}</script>
 <script type="application/json" id="datos-pueblo">${datos}</script>
 <script type="text/plain" id="datos-terreno">${terreno}</script>
 <!-- Required Notice: Copyright (c) 2026 noentiendox (https://github.com/noentiendox/pueblo-3d), PolyForm Noncommercial 1.0.0 -->
-<script type="module">${js}</script>
+<script type="module">${jsUnico}</script>
 </body>`);
 writeFileSync(new URL('Moyuela 3D.html', raiz), html);
 console.log(`Moyuela 3D.html: ${(html.length / 1048576).toFixed(1)} MB`);

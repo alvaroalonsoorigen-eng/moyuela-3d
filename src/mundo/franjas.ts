@@ -2,7 +2,7 @@
 import { ShapeUtils, Vector2 } from 'three';
 import { alturaSuelo, azar, pares, type Datos } from '../datos';
 import { faldon } from './bordes';
-import { esAcera, estiloFirme } from './calles';
+import { estiloFirme, franjasAcera } from './calles';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 
 type P2 = [number, number];
@@ -11,8 +11,9 @@ const ARRIBA: V3 = [0, 1, 0], C = 2;
 export function mallaFranjas(m: Malla, d: Datos) {
   const suelo = (x: number, z: number) => alturaSuelo(d, x, z), calle = new Map(d.calles.map((c) => [c.id, c]));
   const corta = (q: P2[], eje: 0 | 1, v: number, mayor: boolean): P2[] => { const o: P2[] = [], f = (p: P2) => (mayor ? p[eje] - v : v - p[eje]); q.forEach((p, k) => { const n = q[(k + 1) % q.length], a = f(p), b = f(n); if (a >= 0) o.push(p); if (a * b < 0) { const t = a / (a - b); o.push([p[0] + (n[0] - p[0]) * t, p[1] + (n[1] - p[1]) * t]); } }); return o; };
-  for (const q of d.franjas ?? []) {
-    const c = calle.get(q.c); if (!c || !esAcera(c)) continue; // el resto forma parte del firme (calles.ts)
+  const aceras = franjasAcera(d);
+  for (const [nq, q] of (d.franjas ?? []).entries()) {
+    const c = calle.get(q.c); if (!c || !aceras.has(nq)) continue; // el resto forma parte del firme (calles.ts)
     const n = c.nombre ?? '', f = estiloFirme(c), r = pares(q.p), via = c.tipo === 'tertiary' || c.tipo === 'primary';
     // San Clemente lleva acera de baldosa con bordillo de unos 12 cm; la carretera, franja de hormigón claro; el resto, el mismo firme de la calle.
     const alta = /San Clemente/.test(n), sobre = alta ? 0.25 : Math.min(0.12, f.sobre - 0.01), mat = alta ? MAT.baldosa : via ? MAT.hormigon : f.mat, color = alta ? '#9f9383' : via ? '#94897b' : f.color;

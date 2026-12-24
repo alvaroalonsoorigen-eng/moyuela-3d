@@ -1552,6 +1552,71 @@
  },
  {
   "p": [
+   89.7,
+   81.1,
+   96.4,
+   87.5,
+   99.05,
+   86.88
+  ],
+  "tipo": "piedra",
+  "alto": 2.1,
+  "color": "#c4a07f",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Ferial 40: tapia de mampostería, remate roto, sin teja"
+ },
+ {
+  "p": [
+   99.05,
+   86.88,
+   100.73,
+   86.48
+  ],
+  "tipo": "encalada",
+  "alto": 2.4,
+  "color": "#c9a06c",
+  "remate": "nada",
+  "porton": "marron",
+  "porton_en": [
+   99.9,
+   86.68
+  ],
+  "porton_w": 1.2,
+  "porton_h": 2.0,
+  "cerco": "#c9a06c",
+  "n": "Ferial 40: portada enfoscada con puerta de chapa de dos hojas"
+ },
+ {
+  "p": [
+   100.73,
+   86.48,
+   101.5,
+   86.3
+  ],
+  "tipo": "piedra",
+  "alto": 2.1,
+  "color": "#c4a07f",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Ferial 40: resto de la tapia hasta la casa 38"
+ },
+ {
+  "p": [
+   84.6,
+   76.1,
+   89.3,
+   71.5
+  ],
+  "tipo": "piedra",
+  "alto": 2.0,
+  "color": "#c4a583",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Ferial 40: tapia del lado del callejón; material y alto estimados"
+ },
+ {
+  "p": [
    53.0,
    -95.6,
    50.6,
@@ -1703,25 +1768,6 @@
   ],
   "porton_w": 1.9,
   "n": "Horno Bajo: tapia encalada con portón verde de tablas bajo losa y, en el extremo oeste, puerta azul; detrás hay un patio con higuera y casas al fondo (4453507)"
- },
- {
-  "p": [
-   110.6,
-   -36.6,
-   108.3,
-   -33.3
-  ],
-  "tipo": "encalada",
-  "alto": 2.0,
-  "color": "#b8a48e",
-  "remate": "teja",
-  "porton": "granate",
-  "porton_en": [
-   110.6,
-   -35.4
-  ],
-  "porton_w": 2.1,
-  "n": "Horno Bajo: portón metálico granate con celosía junto a la caseta 4553901; la tapia sigue hacia el sur con teja"
  },
  {
   "p": [

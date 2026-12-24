@@ -70,7 +70,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
   else cRem.copy(cMuro).offsetHSL(0, -0.03, 0.06);
   let porton = -1;
   const pc = tt.porton && tt.porton !== 'no' ? PORTONES[tt.porton] : MADERA;
-  if (tt.porton && tt.porton !== 'no' && total > 2) {
+  if (tt.porton && tt.porton !== 'no' && total > (tt.porton_en ? 1.6 : 2)) {
     porton = total / 2;
     if (tt.porton_en) {
       let mejor = 1e9, acc = 0;
@@ -176,21 +176,18 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
       } else if (remate === 'piedras') {
         // Albardilla de piedras sueltas: tamaños desiguales, cada una con su tono, sin escalones entre una y otra.
         const cortes = [0]; while (cortes[cortes.length - 1] < L) { const u = cortes[cortes.length - 1] + 0.18 + azar(id + k + 'w' + cortes.length) * 0.3; cortes.push(u > L - 0.15 ? L : u); }
-        const alt = (i: number) => 0.05 + azar(id + k + 'r' + i) * 0.07, tono = new Color(), punto = (i: number): [number, number] => i === 0 ? p0 : i === cortes.length - 1 ? p1 : [ax + ux * cortes[i], az + uz * cortes[i]];
+        const alt = (i: number) => 0.04 + azar(id + k + 'r' + i) * 0.03, tono = new Color(), punto = (i: number): [number, number] => i === 0 ? p0 : i === cortes.length - 1 ? p1 : [ax + ux * cortes[i], az + uz * cortes[i]];
         m.con(MAT.piedra, () => {
           for (let i = 0; i + 1 < cortes.length; i++) {
-            matiz('#a08e72', azar(id + k + 'c' + i), 0.1, tono); tono.lerp(cMuro, 0.35);
-            const q0 = punto(i), q1 = punto(i + 1), y0 = ya + ((yb - ya) * cortes[i]) / L, y1 = ya + ((yb - ya) * cortes[i + 1]) / L, qm: [number, number] = [(q0[0] + q1[0]) / 2, (q0[1] + q1[1]) / 2], ym = (y0 + y1) / 2 + Math.max(alt(i), alt(i + 1)) + 0.05;
-            for (const s of [h, -h]) {
-              const N: V3 = [nx * Math.sign(s), 0.7, nz * Math.sign(s)];
-              m.quad(P(q0, s * 1.04, y0 - 0.02), P(qm, s * 1.08, (y0 + y1) / 2 - 0.02), P(qm, s * 0.6, ym), P(q0, s * 0.66, y0 + alt(i)), tono, N);
-              m.quad(P(qm, s * 1.08, (y0 + y1) / 2 - 0.02), P(q1, s * 1.04, y1 - 0.02), P(q1, s * 0.66, y1 + alt(i + 1)), P(qm, s * 0.6, ym), tono, N);
-            }
-            m.quad(P(q0, h * 0.66, y0 + alt(i)), P(q0, -h * 0.66, y0 + alt(i)), P(qm, -h * 0.6, ym), P(qm, h * 0.6, ym), tono, [0, 1, 0]);
-            m.quad(P(qm, h * 0.6, ym), P(qm, -h * 0.6, ym), P(q1, -h * 0.66, y1 + alt(i + 1)), P(q1, h * 0.66, y1 + alt(i + 1)), tono, [0, 1, 0]);
+            matiz('#a08e72', azar(id + k + 'c' + i), 0.1, tono); tono.lerp(cMuro, 0.55);
+            // Cada piedra es un canto de lomo plano: cae solo en las juntas. Con un pico en medio, la tapia parecía una sierra.
+            const c0 = cortes[i], w = cortes[i + 1] - c0, H = 0.075 + azar(id + k + 'h' + i) * 0.05, R: [[number, number], number, number][] = [0, 0.14, 0.86, 1].map((f, q) => { const v = c0 + w * f; return [q === 0 ? punto(i) : q === 3 ? punto(i + 1) : [ax + ux * v, az + uz * v], ya + ((yb - ya) * v) / L, q === 0 ? alt(i) : q === 3 ? alt(i + 1) : H + (azar(id + k + 'q' + i + q) - 0.5) * 0.02]; });
+            for (let q = 0; q < 3; q++) { const [a, y0, h0] = R[q], [b, y1, h1] = R[q + 1];
+              for (const s of [h, -h]) m.quad(P(a, s * 1.05, y0 - 0.02), P(b, s * 1.05, y1 - 0.02), P(b, s * 0.8, y1 + h1), P(a, s * 0.8, y0 + h0), tono, [nx * Math.sign(s), 0.5, nz * Math.sign(s)]);
+              m.quad(P(a, h * 0.8, y0 + h0), P(a, -h * 0.8, y0 + h0), P(b, -h * 0.8, y1 + h1), P(b, h * 0.8, y1 + h1), tono, [0, 1, 0]); }
           }
         });
-        const tapa = (p: [number, number], y: number, a: number, s: number) => m.quad(P(p, h, y - 0.02), P(p, -h, y - 0.02), P(p, -h * 0.66, y + a), P(p, h * 0.66, y + a), cRem, [ux * s, 0, uz * s]);
+        const tapa = (p: [number, number], y: number, a: number, s: number) => m.quad(P(p, h, y - 0.02), P(p, -h, y - 0.02), P(p, -h * 0.8, y + a), P(p, h * 0.8, y + a), cRem, [ux * s, 0, uz * s]);
         if (k === 0) tapa(p0, ya, alt(0), -1);
         if (k === pts.length - 2) tapa(p1, yb, alt(cortes.length - 1), 1);
       }

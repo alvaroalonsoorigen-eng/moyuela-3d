@@ -1,14 +1,17 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cargarDatos, type Datos } from './datos';
 import { LUGARES, type Lugar, SENS_RATON, TACTIL, URL_, abrirAyuda, abrirMenu, arrastrar, capturarRaton, entrada, getUi, girar, invertirGiro, irA, setUi, useUi, ventanaAbierta } from './entrada';
 import type { Pueblo } from './mundo/cocido';
 import type { Materiales } from './mundo/aparejo';
 import { Mapa } from './ui/Mapa';
 import { PUEBLO } from './pueblo';
+import { insiste } from './baja';
 import escudo from './escudo.webp?inline';
 
 // El motor 3D va en un archivo aparte: la portada se pinta sin esperar a que baje.
-const motor = import('./mundo/Escena'), Escena = lazy(() => motor.then((m) => ({ default: m.Escena })));
+type Motor = typeof import('./mundo/Escena');
+const motor: Promise<Motor> = insiste(() => import('./mundo/Escena'));
+let motorListo = false;
 
 // Va dentro del código: así no puede aparecer roto si falla una descarga.
 const ESCUDO = escudo;
@@ -16,28 +19,41 @@ if (URL_.has('foto')) document.documentElement.classList.add('foto');
 
 export default function App() {
   const [datos, setDatos] = useState<Datos | null>(null);
-  const [mats, setMats] = useState<Materiales | null>(null), [pueblo, setPueblo] = useState<Pueblo | null>(null);
+  const [mats, setMats] = useState<Materiales | null>(null), [pueblo, setPueblo] = useState<Pueblo | null>(null), [Escena, setEscena] = useState<Motor['Escena'] | null>(null);
+  const dentro = useUi((u) => u.dentro), error = useUi((u) => u.error), [intento, setIntento] = useState(0);
+  // Si lo que falló fue el motor, hay navegadores que recuerdan el fallo: ahí se recarga la página.
+  const reintentar = () => { if (!motorListo) { location.reload(); return; } setUi({ error: null }); setIntento((n) => n + 1); };
   useEffect(() => {
     const datosYa = cargarDatos();
-    motor.then(({ cargarPueblo, cargarMateriales }) => Promise.all([datosYa.then(async (d) => ({ d, p: await cargarPueblo(d) })), cargarMateriales(TACTIL)])).then(([{ d, p }, mt]) => { setMats(mt); setPueblo(p); setDatos(d); setUi({ cargado: true }); }, (e) => setUi({ error: String(e) }));
-  }, []);
+    motor.then(({ Escena: E, cargarPueblo, cargarMateriales }) => { motorListo = true; setEscena(() => E); return Promise.all([datosYa.then(async (d) => ({ d, p: await cargarPueblo(d) })), cargarMateriales(TACTIL)]); }).then(([{ d, p }, mt]) => { setMats(mt); setPueblo(p); setDatos(d); setUi({ cargado: true }); }, (e) => setUi({ error: String(e) }));
+  }, [intento]);
   return (
     <>
-      {datos && mats && pueblo && (
-        <Suspense><Escena datos={datos} mats={mats} pueblo={pueblo} /></Suspense>
-      )}
+      {datos && mats && pueblo && Escena && <Escena datos={datos} mats={mats} pueblo={pueblo} />}
+      {error && dentro && <Fallo reintentar={reintentar} />}
       {TACTIL ? <MandosTactiles /> : <RatonEscritorio />}
       <Rotulo />
       {datos && <Mapa datos={datos} />}
       {datos && <Creditos texto={datos.attribution.texto} />}
       <Menu />
       <ComoJugar />
-      <Entrada />
+      <Entrada reintentar={reintentar} />
     </>
   );
 }
 
-function Entrada() {
+/** Si se corta la descarga cuando ya se está dentro (enlace directo a un lugar): aviso y botón, en vez de una pantalla vacía. */
+function Fallo({ reintentar }: { reintentar: () => void }) {
+  return (
+    <div className="velo"><div className="panel" role="alertdialog" aria-modal="true" aria-label="No se ha podido cargar">
+      <h2>No se ha podido cargar el pueblo</h2>
+      <p>Parece que se ha cortado la conexión. Comprueba la cobertura y vuelve a intentarlo.</p>
+      <button className="principal" autoFocus onClick={reintentar}>Reintentar</button>
+    </div></div>
+  );
+}
+
+function Entrada({ reintentar }: { reintentar: () => void }) {
   const dentro = useUi((u) => u.dentro), cargado = useUi((u) => u.cargado), error = useUi((u) => u.error);
   const [yaEntro, setYaEntro] = useState(false);
   if (dentro) return null;
@@ -56,10 +72,10 @@ function Entrada() {
         <h1>{PUEBLO.nombre} 3D</h1>
         <p className="sub">{PUEBLO.sub}</p>
         <p className="intro">Pasea por las calles de {PUEBLO.nombre} desde el navegador, sin instalar nada.</p>
-        <button className="principal" disabled={!cargado} onClick={() => entrar()} aria-live="polite">
-          {error ? 'No se ha podido cargar' : !cargado ? 'Preparando el pueblo…' : yaEntro ? 'Seguir paseando' : 'Entrar en el pueblo'}
+        <button className="principal" disabled={!cargado && !error} onClick={() => (error ? reintentar() : entrar())} aria-live="polite">
+          {error ? 'Reintentar' : !cargado ? 'Preparando el pueblo…' : yaEntro ? 'Seguir paseando' : 'Entrar en el pueblo'}
         </button>
-        {error && <p className="fallo">Recarga la página. Si sigue igual, prueba con otro navegador actualizado.</p>}
+        {error && <p className="fallo">No se ha podido cargar el pueblo. Comprueba la cobertura y vuelve a intentarlo. Si sigue igual, prueba con otro navegador actualizado.</p>}
         {!error && <>
           <p className="empieza">o empieza en</p>
           <div className="lugares">{LUGARES.slice(1, 5).map((l) => <button key={l.nombre} disabled={!cargado} onClick={() => entrar(l)}>{l.nombre}</button>)}</div>

@@ -25,6 +25,8 @@ export function puestos(d: Datos): number[][] {
     const b = caja(e.p);
     for (let x = b.x0 - 1; x <= b.x1 + 1; x += 1) for (let z = b.z0 - 1; z <= b.z1 + 1; z += 1) if (dentro(x, z, e.p) || x < b.x0 || x > b.x1 || z < b.z0 || z > b.z1) marca(x, z);
   }
+  // Tampoco sobre las franjas pavimentadas.
+  for (const q of d.franjas ?? []) { const b = caja(q.p); for (let x = b.x0; x <= b.x1 + 0.5; x += 0.7) for (let z = b.z0; z <= b.z1 + 0.5; z += 0.7) if (dentro(x, z, q.p)) marca(x, z); }
   for (const t of d.tapias ?? []) for (let k = 0; k + 3 < t.length; k += 2) {
     const L = Math.hypot(t[k + 2] - t[k], t[k + 3] - t[k + 1]);
     for (let s = 0; s <= L; s += 1) marca(t[k] + ((t[k + 2] - t[k]) * s) / (L || 1), t[k + 1] + ((t[k + 3] - t[k + 1]) * s) / (L || 1));

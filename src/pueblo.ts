@@ -32,6 +32,6 @@ export const PUEBLO: {
   fino: { calles: /Capit[aá]n Godoy|^Barrio Verde$/, puntos: [[110, 20], [92, 20], [162, 58], [-185, -155], [-203, -200], [-200, -82], [-8, 176], [5, 25], [38, 54], [103, -110]] },
   firmes: [[/Capit[aá]n Godoy/, { color: '#867e74', mat: 'hormigon', sobre: 0.13 }], [/Ferial|Moneva|Apaolaza|Barrio Verde|Cementerio|Costeras|Malta|Rector|San Clemente/, { color: '#8f8579', mat: 'hormigon', sobre: 0.13 }]],
   // Aceras estrechas con bordillo bajo vistas en Street View (enero de 2025).
-  aceras: [[/^(Barrio Verde|Calle del Ferial|Calle Apaolaza|Calle Moneva)$/, { ancho: 0.7, alto: 0.09, color: '#b3a99c', mat: 'hormigon', firme: 0.13 }], [/Bajo Malta/, { ancho: 1.2, alto: 0.08, color: '#b8ad9f', mat: 'hormigon', firme: 0.13 }]],
+  aceras: [[/^Barrio Verde$/, { ancho: 0.5, alto: 0.09, color: '#b3a99c', mat: 'hormigon', firme: 0.13 }], [/^(Calle del Ferial|Calle Apaolaza|Calle Moneva)$/, { ancho: 0.7, alto: 0.09, color: '#b3a99c', mat: 'hormigon', firme: 0.13 }], [/Bajo Malta/, { ancho: 1.2, alto: 0.08, color: '#b8ad9f', mat: 'hormigon', firme: 0.13 }]],
   sinAcera: (x) => x > 183,
 };

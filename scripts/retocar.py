@@ -239,8 +239,20 @@ for i_, co in t.get('explana', {}).items():
             for i in range(CT['nx']):
                 q = (CT['x0'] + i * CT['paso'], CT['z0'] + j * CT['paso'])
                 if abs(q[0] - r[0][0]) < 60 and abs(q[1] - r[0][1]) < 60 and (dentro(*q, r) or min(ds(q, r[k - 1], r[k])[0] for k in range(len(r))) < 2): VT[j * CT['nx'] + i] = min(VT[j * CT['nx'] + i], round(co * 10))
+# Calles cuya cuesta no es la del modelo del terreno (malla de 5 m), que mete en la calzada la ladera que en realidad queda detrás de las casas.
+# scripts/retoques.json, "rasante": puntos [x, z, cota] del eje. El salto queda bajo las casas: de 6,5 a 11 m del eje si se rebaja, de 3,5 a 7 m si se sube.
+V0 = list(VT)
+TR = [(a, b) for l in t.get('rasante', {}).values() for a, b in zip(l, l[1:])]  # manda siempre el tramo más cercano, sea del eje que sea
+for j in range(CT['nz']):
+    for i in range(CT['nx']):
+        q = (CT['x0'] + i * CT['paso'], CT['z0'] + j * CT['paso']); m_ = (9e9, 0)
+        for a, b in TR:
+            if min(math.dist(q, a[:2]), math.dist(q, b[:2])) > 25: continue
+            k = max(0, min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / (math.dist(a[:2], b[:2]) ** 2 or 1))); m_ = min(m_, (math.dist(q, (a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1]))), a[2] + k * (b[2] - a[2])))
+        o_ = V0[j * CT['nx'] + i]; w_ = max(0, min(1, (11 - m_[0]) / 4.5 if m_[1] * 10 < o_ else (7 - m_[0]) / 3.5))
+        if w_: VT[j * CT['nx'] + i] = round(o_ * (1 - w_) + m_[1] * 10 * w_)
 struct.pack_into('<%dh' % len(VT), crudo, CT['offset'], *VT); open(BIN, 'wb').write(crudo)
-def terr(x, z):
+def terr(x, z, VT=VT):
     u, w = (x - CT['x0']) / CT['paso'], (z - CT['z0']) / CT['paso']
     if not (0 <= u < CT['nx'] - 1 and 0 <= w < CT['nz'] - 1): return None
     i, j = int(u), int(w); fx, fz = u - i, w - j; q = lambda i, j: VT[j * CT['nx'] + i] / 10
@@ -259,11 +271,12 @@ for e in sorted(eds, key=lambda e: 0 if (e.get('fachada') or {}).get('frente') a
     if e.get('fuente') == 'aerea': z_ = [terr(*q) for q in pts(e['p'])]; e['h0'], e['h1'] = min(z_), max(z_); continue
     H = e['hs'] = e.get('hs', e['h1']); e['h1'] = H; r = pts(e['p']); f = e.get('fachada') or {}; fr = f.get('frente')
     if e['id'] in t.get('explana', {}): e['h0'] = min(terr(*q) for q in r); H = max(terr(*q) for q in r)
+    if any(abs(terr(*q) - terr(*q, V0)) > .05 for q in r if terr(*q) is not None): e['h0'] = round(min(e['h0'], *(terr(*q) - .3 for q in r)), 2)  # la calle rebajada no deja la pared en el aire
     if H - e['h0'] < .8 or e.get('especial') or not e.get('plantas') or e['id'].startswith('osm:'): continue
     xs, zs = [q[0] for q in r], [q[1] for q in r]; P_ = [(min(xs) + .3 + a * .7, min(zs) + .3 + b * .7) for a in range(int((max(xs) - min(xs)) / .7) + 1) for b in range(int((max(zs) - min(zs)) / .7) + 1)]
     P_ = [q for q in P_ if dentro(*q, r) and terr(*q) is not None]
     if not P_ or (fr and (terr(*fr[:2]) is None or terr(*fr[2:]) is None)): continue
-    g = sorted(terr(*q) for q in P_); L = sorted(terr(*q) + LZ(*q) for q in P_ if 1.5 < LZ(*q) < 60); medio = min(min(max(xs) - min(xs), max(zs) - min(zs)) * (.1 if e.get('uso') in ('industrial', 'agricola') else .16), 3.2) * .5
+    g = sorted(terr(*q) for q in P_); L = sorted(terr(*q, V0) + LZ(*q) for q in P_ if 1.5 < LZ(*q) < 60); medio = min(min(max(xs) - min(xs), max(zs) - min(zs)) * (.1 if e.get('uso') in ('industrial', 'agricola') else .16), 3.2) * .5
     gf = max(terr(fr[0] + (fr[2] - fr[0]) * k / 4, fr[1] + (fr[3] - fr[1]) * k / 4) for k in range(5)) if fr else g[len(g) // 2]
     ve = fr and f.get('h', '_') != '_'; k = len(f['h'].split('/')) if ve else e['plantas']; ref = e['id'].split('_')[0]; bajo = 2.3 + (k - 1) * 2.5 if ve else 2.3  # sin huecos vistos manda el láser, no las plantas del Catastro (cuentan las enterradas)
     nave = e.get('uso') in ('industrial', 'agricola')

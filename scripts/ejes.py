@@ -69,7 +69,8 @@ for c in d['calles']:
     sal.append(len(s) - 1); ys = [c['p'][i + 1] for i in range(0, len(c['p']), 3)]
     c['p'] = [w for k in sal for w in (round(s[k][0], 2), ys[min(len(ys) - 1, round(k / max(1, len(s) - 1) * (len(ys) - 1)))], round(s[k][1], 2))]
 # Puntos corregidos a mano, medidos de fachada a fachada con el Catastro y la foto aérea: (calle, punto de partida, punto final).
-MANO = [(698734234, (77.41, 9.35), (79.4, 9.5)), (698734234, (77.08, 11.76), (79.0, 12.2)), (401154599, (195.76, 6.11), (195.3, 7.0))]
+MANO = [(698734234, (77.41, 9.35), (79.4, 9.5)), (698734234, (77.08, 11.76), (79.0, 12.2)), (401154599, (195.76, 6.11), (195.3, 7.0)),
+        (401151684, (2.41, 271.05), (1.7, 271.05)), (401151684, (0.17, 274.44), (-0.75, 274.2)), (401151684, (-0.82, 276.26), (-1.45, 276.26))]
 for i, a, b in MANO:
     for c in d['calles']:
         if c['id'] != i: continue

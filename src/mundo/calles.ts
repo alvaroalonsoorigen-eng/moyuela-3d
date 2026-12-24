@@ -18,6 +18,14 @@ const ARRIBA: V3 = [0, 1, 0], LEJOS = 1e3;
 const ASFALTO = 0, HORMIGON = 1, TIERRA = 2;
 const SOBRE = [0.13, 0.13, 0.05], COLOR = ['#6f6d6a', '#8c8377', '#bfa780'], ARCEN = ['#80766a', '#80766a'];
 export const esAcera = (c: Calle) => /San Clemente/.test(c.nombre ?? '');
+/** Franjas que son acera de verdad: grupos de trozos contiguos que en algún punto tocan una fachada. Lo suelto en medio de la plaza es firme corriente. */
+export function franjasAcera(d: Datos): Set<number> {
+  const calle = new Map(d.calles.map((c) => [c.id, c])), l = (d.franjas ?? []).map((q, i) => ({ q, i })).filter(({ q }) => { const c = calle.get(q.c); return c && esAcera(c); }), si = new Set<number>(), pila = l.filter(({ q }) => q.b.includes('0'));
+  const junto = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i += 2) for (let j = 0; j < b.length; j += 2) if (Math.hypot(a[i] - b[j], a[i + 1] - b[j + 1]) < 0.3) return true; return false; };
+  pila.forEach((v) => si.add(v.i));
+  while (pila.length) { const a = pila.pop()!; for (const v of l) if (!si.has(v.i) && junto(a.q.p, v.q.p)) { si.add(v.i); pila.push(v); } }
+  return si;
+}
 const grupoDe = (c: Calle) => { const f = estiloFirme(c).mat; return f === MAT.asfalto ? ASFALTO : f === MAT.tierra ? TIERRA : HORMIGON; };
 
 /** Distancia con signo al borde de cada firme (negativa dentro). Un solo campo por grupo: los encuentros se funden solos. */
@@ -26,17 +34,30 @@ function campos(d: Datos) {
   const mete = <T>(m: Map<string, T[]>, x0: number, z0: number, x1: number, z1: number, v: T) => { for (let i = Math.floor((x0 - ALC) / C); i <= Math.floor((x1 + ALC) / C); i++) for (let j = Math.floor((z0 - ALC) / C); j <= Math.floor((z1 + ALC) / C); j++) { const q = i + ',' + j; (m.get(q) ?? m.set(q, []).get(q)!).push(v); } };
   d.calles.forEach((c, n) => { const r = c.ancho / 2; for (let k = 0; k + 3 < c.p.length; k += 3) { const t = { c: n, ax: c.p[k], az: c.p[k + 2], bx: c.p[k + 3], bz: c.p[k + 5], r }; mete(rej, Math.min(t.ax, t.bx) - r, Math.min(t.az, t.bz) - r, Math.max(t.ax, t.bx) + r, Math.max(t.az, t.bz) + r, t); } });
   const porId = new Map(d.calles.map((c) => [c.id, c]));
-  for (const q of d.franjas ?? []) { const c = porId.get(q.c); if (!c || esAcera(c)) continue; const p = pares(q.p) as P2[], g = grupoDe(c) === TIERRA ? TIERRA : HORMIGON; mete(pol, Math.min(...p.map((v) => v[0])), Math.min(...p.map((v) => v[1])), Math.max(...p.map((v) => v[0])), Math.max(...p.map((v) => v[1])), { g, p }); }
+  const aceras = franjasAcera(d); for (const [nq, q] of (d.franjas ?? []).entries()) { const c = porId.get(q.c); if (!c || aceras.has(nq)) continue; const p = pares(q.p) as P2[], g = grupoDe(c) === TIERRA ? TIERRA : HORMIGON; mete(pol, Math.min(...p.map((v) => v[0])), Math.min(...p.map((v) => v[1])), Math.max(...p.map((v) => v[0])), Math.max(...p.map((v) => v[1])), { g, p }); }
   const seg = (x: number, z: number, ax: number, az: number, bx: number, bz: number) => { const ex = bx - ax, ez = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(ax + ex * t - x, az + ez * t - z); };
+  const muros = new Map<string, [number, number, number, number][]>();
+  for (const e of d.edificios) if (e.plantas) for (let k = 0, n = e.p.length; k < n; k += 2) { const w: [number, number, number, number] = [e.p[k], e.p[k + 1], e.p[(k + 2) % n], e.p[(k + 3) % n]]; mete(muros, Math.min(w[0], w[2]) + ALC - 2, Math.min(w[1], w[3]) + ALC - 2, Math.max(w[0], w[2]) - ALC + 2, Math.max(w[1], w[3]) - ALC + 2, w); }
+  /** Rendija de tierra que queda entre firme y fachada: por debajo de este ancho se pavimenta. */
+  const RENDIJA = 1.4;
   /** Borde de cada calle por separado. */
   const porCalle = (x: number, z: number) => { const m = new Map<number, number>(); for (const t of rej.get(Math.floor(x / C) + ',' + Math.floor(z / C)) ?? []) { const v = seg(x, z, t.ax, t.az, t.bx, t.bz) - t.r; if (v < (m.get(t.c) ?? LEJOS)) m.set(t.c, v); } return m; };
   const K = 1.1, funde = (a: number, b: number) => { const h = Math.max(K - Math.abs(a - b), 0) / K; return Math.min(a, b) - (h * h * K) / 4; };
   const onda = (x: number, z: number) => 0.1 * Math.sin(x * 0.62 + 1.4 * Math.sin(z * 0.31)) + 0.05 * Math.sin(z * 0.83 + x * 0.4);
-  const S = (x: number, z: number): [number, number, number] => {
+  const S0 = (x: number, z: number): [number, number, number] => {
     const s: [number, number, number] = [LEJOS, LEJOS, LEJOS];
     for (const [n, v] of porCalle(x, z)) s[grupos[n]] = funde(s[grupos[n]], v);
     // Las franjas se inflan un poco: así no queda rendija entre trozos vecinos.
     for (const q of pol.get(Math.floor(x / C) + ',' + Math.floor(z / C)) ?? []) { let D = LEJOS, den = false; for (let a = 0, b = q.p.length - 1; a < q.p.length; b = a++) { const [xa, za] = q.p[a], [xb, zb] = q.p[b]; D = Math.min(D, seg(x, z, xa, za, xb, zb)); if (za > z !== zb > z && x < ((xb - xa) * (z - za)) / (zb - za) + xa) den = !den; } s[q.g] = funde(s[q.g], (den ? -D : D) - 0.18); }
+    const b = Math.min(s[0], s[1]);
+    if (b > -0.3 && b < RENDIJA) { let D = 2; for (const w of muros.get(Math.floor(x / C) + ',' + Math.floor(z / C)) ?? []) D = Math.min(D, seg(x, z, ...w)); s[1] = Math.min(s[1], Math.max(b + D - RENDIJA, b - RENDIJA)); }
+    return s;
+  };
+  // Un agujero de menos de metro y medio rodeado de firme no es un alcorque: era una estrella de tierra suelta. Se rellena.
+  const OCHO = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => [Math.cos((k * Math.PI) / 4) * 0.9, Math.sin((k * Math.PI) / 4) * 0.9]);
+  const S = (x: number, z: number): [number, number, number] => {
+    const s = S0(x, z), b = Math.min(s[0], s[1]);
+    if (b > -0.1 && b < 0.9) { let q = -LEJOS; for (const [i, j] of OCHO) { const v = S0(x + i, z + j); q = Math.max(q, Math.min(v[0], v[1])); if (q > 0.3) break; } s[1] = Math.min(s[1], q); }
     const o = onda(x, z); s[1] += o; s[2] += o * 1.8;
     return s;
   };
@@ -58,8 +79,9 @@ export function mallaCalles(d: Datos): Malla {
   const alza = (p: P2, g: number, mas = 0): V3 => [p[0], y(p[0], p[1]) + SOBRE[g] + mas, p[1]];
   const normal = (p: P2, g: number): P2 => { const e = 0.15, gx = S(p[0] + e, p[1])[g] - S(p[0] - e, p[1])[g], gz = S(p[0], p[1] + e)[g] - S(p[0], p[1] - e)[g], l = Math.hypot(gx, gz) || 1; return [gx / l, gz / l]; };
   const arcen = (a: P2, b: P2, g: number) => {
-    const q = [a, b].map((p) => { const n = normal(p, g), w = 0.34 + 0.13 * Math.sin(p[0] * 1.9 + p[1] * 1.3), x = p[0] + n[0] * w, z = p[1] + n[1] * w; return { p: alza(p, g), pie: [x, y(x, z) - 0.03, z] as V3 }; });
-    m.con(MAT.tierra, () => m.quad(q[0].p, q[1].p, q[1].pie, q[0].pie, ARCEN[g], ARRIBA));
+    let caida = 0; // ladera abajo el arcén se tiende y toma el tono de la tierra: corto y oscuro parecía un escalón
+    const q = [a, b].map((p) => { const n = normal(p, g), cae = Math.min(0.8, Math.max(0, (y(p[0], p[1]) - y(p[0] + n[0] * 0.5, p[1] + n[1] * 0.5)) * 2)), w = 0.34 + 0.13 * Math.sin(p[0] * 1.9 + p[1] * 1.3) + cae * 1.1, x = p[0] + n[0] * w, z = p[1] + n[1] * w; caida += cae / 2; return { p: alza(p, g), pie: [x, y(x, z) - 0.03, z] as V3 }; });
+    m.con(MAT.tierra, () => m.quad(q[0].p, q[1].p, q[1].pie, q[0].pie, caida > 0.12 ? '#a3937c' : ARCEN[g], ARRIBA));
   };
   type Pt = { p: P2; s: [number, number, number] };
   /** Recorta un polígono por el campo `g`: `signo` 1 se queda dentro del firme y -1 fuera. */
@@ -92,8 +114,10 @@ export function mallaCalles(d: Datos): Malla {
   const muestra = (c: Calle, paso: number) => { const o: P2[] = []; for (let k = 0; k + 3 < c.p.length; k += 3) { const [ax, , az, bx, , bz] = c.p.slice(k, k + 6), n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / paso)); for (let t = 0; t < n; t++) o.push([ax + ((bx - ax) * t) / n, az + ((bz - az) * t) / n]); } const u = c.p.length; if (u >= 3) o.push([c.p[u - 3], c.p[u - 1]]); return o; };
   d.calles.forEach((c, n) => {
     const l = muestra(c, 4), g = grupos[n], w = c.ancho / 2;
-    const fila = l.map((p, k) => { const a = l[Math.max(0, k - 1)], b = l[Math.min(l.length - 1, k + 1)], q = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-1, 0, 1].map((f) => alza([p[0] - ((b[1] - a[1]) / q) * w * f, p[1] + ((b[0] - a[0]) / q) * w * f], g)); });
-    m.con(mats[g], () => { for (let k = 0; k + 1 < l.length; k++) if (lejania(...l[k]) > CERCA - 4 || lejania(...l[k + 1]) > CERCA - 4) for (const f of [0, 1]) m.quad(fila[k][f], fila[k][f + 1], fila[k + 1][f + 1], fila[k + 1][f], matiz(COLOR[g], 0.5, 0.02), ARRIBA); });
+    // Donde ya está la lámina del pueblo no se monta otra capa: la cinta sobresalía hasta 11 cm. En el tramo de empalme se mete por debajo.
+    const hay = l.map((p) => [[0, 0], [w, 0], [-w, 0], [0, w], [0, -w]].every(([a, b]) => celdas.has(Math.floor((p[0] + a) / PASO) + ',' + Math.floor((p[1] + b) / PASO))));
+    const fila = l.map((p, k) => { const a = l[Math.max(0, k - 1)], b = l[Math.min(l.length - 1, k + 1)], q = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-1, 0, 1].map((f) => alza([p[0] - ((b[1] - a[1]) / q) * w * f, p[1] + ((b[0] - a[0]) / q) * w * f], g, hay[k] ? -0.14 : 0)); });
+    m.con(mats[g], () => { for (let k = 0; k + 1 < l.length; k++) if (!(hay[k] && hay[k + 1]) && (lejania(...l[k]) > CERCA - 4 || lejania(...l[k + 1]) > CERCA - 4)) for (const f of [0, 1]) m.quad(fila[k][f], fila[k][f + 1], fila[k + 1][f + 1], fila[k + 1][f], matiz(COLOR[g], 0.5, 0.02), ARRIBA); });
   });
 
   // ---- Juntas y líneas: se parten por los triángulos del terreno para ir siempre pegadas al firme ----

@@ -2,6 +2,7 @@
 import { BufferGeometry, BufferAttribute, InterleavedBuffer, InterleavedBufferAttribute, Mesh, Sphere, Vector3, type Material } from 'three';
 import { registrarSuelo, type Datos } from '../datos';
 import { expande, type Tramo } from './codec';
+import { baja } from '../baja';
 import Trabajador from './celda.worker?worker&inline';
 
 type Ficha = { capa: string; i: number; j: number; o: number[]; esc: number; r: number; grande: number; medio: number; p: Tramo; n: Tramo; c: Tramo; m: Tramo | null; x: Tramo };
@@ -11,9 +12,8 @@ export type Pueblo = { mallas: Pieza[]; segs: Float32Array; cables: Float32Array
 
 async function lee(n: string): Promise<{ cab: Cabecera; b: Uint8Array }> {
   const id = 'coc-' + n.replace(/\W/g, '-'), dentro = document.getElementById(id)?.textContent;
-  const r = await fetch(dentro ? 'data:application/octet-stream;base64,' + dentro : `${import.meta.env.BASE_URL}cocido/${n}`);
-  if (!r.ok || !r.body) throw new Error('No se ha podido descargar ' + n);
-  const a = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), L = new DataView(a).getUint32(0, true);
+  const z = await baja(dentro ? 'data:application/octet-stream;base64,' + dentro : `${import.meta.env.BASE_URL}cocido/${n}${import.meta.env.MARCA}`);
+  const a = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), L = new DataView(a).getUint32(0, true);
   return { cab: JSON.parse(new TextDecoder().decode(new Uint8Array(a, 4, L))) as Cabecera, b: new Uint8Array(a, 4 + L) };
 }
 
@@ -45,17 +45,18 @@ export async function cargarPueblo(d: Datos): Promise<Pueblo> {
   return { mallas: cab.mallas.map((f) => pieza(f, b)), segs: f32(cab.segs), cables: f32(cab.cables), matas: f32(cab.matas), celdas: new Set(cab.celdas) };
 }
 
-let hilo: Worker | null = null;
+let hilo: Worker | null = null, sinHilo = false;
 const esperan = new Map<string, { ok: (p: Pieza) => void; mal: (e: Error) => void }>();
 export function cargarCelda(k: string): Promise<Pieza> {
-  const n = `c_${k.replace(',', '_')}.letux`;
-  // En el archivo de doble clic los trozos van dentro de la página y se leen aquí mismo.
-  if (document.getElementById('datos-pueblo')) return lee(n).then(({ cab, b }) => pieza(cab.mallas[0], b));
+  const n = `c_${k.replace(',', '_')}.letux`, aqui = () => lee(n).then(({ cab, b }) => pieza(cab.mallas[0], b));
+  // En el archivo de doble clic los trozos van dentro de la página y se leen aquí mismo; también si el navegador no deja abrir el hilo.
+  if (sinHilo || document.getElementById('datos-pueblo')) return aqui();
   if (!hilo) {
-    hilo = new Trabajador();
+    try { hilo = new Trabajador(); } catch { sinHilo = true; return aqui(); }
+    hilo.onerror = () => { sinHilo = true; for (const q of esperan.values()) q.mal(new Error('Sin hilo de carga')); esperan.clear(); };
     hilo.onmessage = ({ data }: MessageEvent<{ k: string; f: Ficha; l: Listas; error?: string }>) => { const q = esperan.get(data.k); esperan.delete(data.k); if (data.error) q?.mal(new Error(data.error)); else q?.ok(monta(data.f, data.l)); };
   }
-  return new Promise((ok, mal) => { esperan.set(k, { ok, mal }); hilo!.postMessage({ k, url: new URL(`${import.meta.env.BASE_URL}cocido/${n}`, location.href).href }); });
+  return new Promise((ok, mal) => { esperan.set(k, { ok, mal }); hilo!.postMessage({ k, url: new URL(`${import.meta.env.BASE_URL}cocido/${n}${import.meta.env.MARCA}`, location.href).href }); });
 }
 
 export function malla(p: Pieza, mat: Material, sombra: boolean): Mesh {
