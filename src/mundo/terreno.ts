@@ -1,5 +1,5 @@
 import { Color, SRGBColorSpace } from 'three';
-import { SALTO_ENTORNO, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
+import { SALTO_ENTORNO, alturaRejilla, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
 const SUELO: Record<string, string> = {
@@ -54,6 +54,17 @@ function pendiente(a: V3, b: V3, c: V3) {
 const ROCA = new Color('#a8957a');
 const tmp = new Color();
 
+const CAMPOS = ['#cfb47c', '#c4a873', '#d6bf8d', '#b9a070', '#c8b486', '#a99a6c'];
+const MONTE = new Color('#7f7d56');
+const colorCampo = (a: V3, b: V3, e: V3) => {
+  const x = (a[0] + b[0] + e[0]) / 3, z = (a[2] + b[2] + e[2]) / 3;
+  const parcela = azar(Math.floor(x / 210) * 977 + Math.floor(z / 190));
+  const out = matiz(CAMPOS[Math.floor(parcela * CAMPOS.length)], azar(x * 3 + z), 0.04, tmp);
+  const p = pendiente(a, b, e);
+  if (p > 0.05) out.lerp(MONTE, Math.min(0.85, (p - 0.05) * 5));
+  return out;
+};
+
 export function mallaCasco(d: Datos): Malla {
   const r = d.casco, m = new Malla(), idx = indiceZonas(d.zonas);
   m.mat = MAT.tierra;
@@ -97,11 +108,19 @@ export function mallaCasco(d: Datos): Malla {
   for (let j = 1; j < r.nz; j++) borde.push(v(r.nx - 1, j));
   for (let i = r.nx - 2; i >= 0; i--) borde.push(v(i, r.nz - 1));
   for (let j = r.nz - 2; j > 0; j--) borde.push(v(0, j));
-  const cx = r.x0 + ((r.nx - 1) * r.paso) / 2, cz = r.z0 + ((r.nz - 1) * r.paso) / 2;
+  // Falda que une el borde del casco con el terreno lejano, que ahí va hundido: sin ella quedaba un escalón a la vista en todo el contorno.
+  const xf = r.x0 + (r.nx - 1) * r.paso, zf = r.z0 + (r.nz - 1) * r.paso, ANILLOS = [0, 8, 20, 36, 58];
+  const anillo = (p: V3, o: number): V3 => {
+    if (!o) return p;
+    const x = p[0] + (p[0] <= r.x0 ? -o : p[0] >= xf ? o : 0), z = p[2] + (p[2] <= r.z0 ? -o : p[2] >= zf ? o : 0), lejos = alturaRejilla(d.entorno, x, z, SALTO_ENTORNO) ?? p[1], f = Math.min(1, o / 20);
+    return [x, p[1] + (lejos - p[1]) * f + (o === 58 ? -0.4 : 0.04), z];
+  };
   for (let k = 0; k < borde.length; k++) {
     const a = borde[k], b = borde[(k + 1) % borde.length];
-    const fuera: V3 = [(a[0] + b[0]) / 2 - cx, 0, (a[2] + b[2]) / 2 - cz];
-    m.quad(a, b, [b[0], b[1] - 12, b[2]], [a[0], a[1] - 12, a[2]], '#a08a68', fuera);
+    for (let q = 0; q + 1 < ANILLOS.length; q++) {
+      const [p0, p1, p2, p3] = [anillo(a, ANILLOS[q]), anillo(b, ANILLOS[q]), anillo(b, ANILLOS[q + 1]), anillo(a, ANILLOS[q + 1])];
+      m.tri(p0, p1, p2, colorCampo(p0, p1, p2), ARRIBA); m.tri(p0, p2, p3, colorCampo(p0, p2, p3), ARRIBA);
+    }
   }
   return m;
 }
@@ -116,23 +135,13 @@ export function mallaEntorno(d: Datos): Malla {
     if (enCasco(p)) p[1] -= 4;
     return p;
   };
-  const CAMPOS = ['#cfb47c', '#c4a873', '#d6bf8d', '#b9a070', '#c8b486', '#a99a6c'];
-  const MONTE = new Color('#7f7d56');
-  const color = (a: V3, b: V3, e: V3) => {
-    const x = (a[0] + b[0] + e[0]) / 3, z = (a[2] + b[2] + e[2]) / 3;
-    const parcela = azar(Math.floor(x / 210) * 977 + Math.floor(z / 190));
-    const out = matiz(CAMPOS[Math.floor(parcela * CAMPOS.length)], azar(x * 3 + z), 0.04, tmp);
-    const p = pendiente(a, b, e);
-    if (p > 0.05) out.lerp(MONTE, Math.min(0.85, (p - 0.05) * 5));
-    return out;
-  };
   const ni = Math.floor((r.nx - 1) / s), nj = Math.floor((r.nz - 1) / s);
   for (let j = 0; j < nj; j++) {
     for (let i = 0; i < ni; i++) {
       const a = v(i * s, j * s), b = v((i + 1) * s, j * s), e = v(i * s, (j + 1) * s), f = v((i + 1) * s, (j + 1) * s);
       if (enCasco(a) && enCasco(b) && enCasco(e) && enCasco(f)) continue;
-      m.tri(a, b, e, color(a, b, e), ARRIBA);
-      m.tri(b, f, e, color(b, f, e), ARRIBA);
+      m.tri(a, b, e, colorCampo(a, b, e), ARRIBA);
+      m.tri(b, f, e, colorCampo(b, f, e), ARRIBA);
     }
   }
   return m;

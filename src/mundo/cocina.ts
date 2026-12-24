@@ -2,6 +2,7 @@
 import type { BufferGeometry } from 'three';
 import { alturaSuelo, azar, suelosExtra, type Datos } from '../datos';
 import { mallaCalles } from './calles';
+import { montaAnexos, preparaAnexos } from './anexos';
 import { mallaEdificios } from './edificios';
 import { mallaMobiliario } from './mobiliario';
 import { mallaRio } from './rio';
@@ -58,7 +59,7 @@ function envasar(s: Saco, P: Paquete, suave: boolean) {
     if (tanda(k) < 1) grande = idx.length + 3; if (tanda(k) < 2) medio = idx.length + 3;
     for (let q = 0; q < 3; q++) {
       const v = k * 3 + q, e = [0, 1, 2].map((c) => red(Math.round((s.p[v * 3 + c] - o[c]) / esc), via && c !== 1 ? 3 : 1));
-      const nn = [0, 1, 2].map((c) => (via ? red(s.n[v * 3 + c], 4) : s.n[v * 3 + c])), cc = [0, 1, 2].map((c) => s.c[v * 3 + c]), mm = s.muro ? [0, 1, 2].map((c) => s.m[v * 3 + c]) : [];
+      const nn = [0, 1, 2].map((c) => (via ? Math.max(-124, Math.min(124, red(s.n[v * 3 + c], 4))) : s.n[v * 3 + c])), cc = [0, 1, 2].map((c) => s.c[v * 3 + c]), mm = s.muro ? [0, 1, 2].map((c) => s.m[v * 3 + c]) : [];
       const kk = `${e},${s.t[v]},${nn},${s.g[v]},${cc},${mm}`;
       let i = vistos.get(kk);
       if (i === undefined) { vistos.set(kk, i = pos.length / 4); pos.push(...e, s.t[v]); nor.push(...nn, s.g[v]); col.push(...cc, 255); if (s.muro) mu.push(...mm, 0); }
@@ -75,9 +76,10 @@ function envasar(s: Saco, P: Paquete, suave: boolean) {
 }
 
 export function cocer(d: Datos, aviso: (t: string) => void) {
-  suelosPropios(d);
+  suelosPropios(d); preparaAnexos(d);
   const suelo = (x: number, z: number) => alturaSuelo(d, x, z);
   const urb = mallaUrbano(d, suelo), ed = mallaEdificios(d.edificios, suelo, d, pisable([mallaCalles(d), urb.malla], suelo)), tap = mallaTapias(d, suelo), mob = mallaMobiliario(d, suelo);
+  const abre = montaAnexos(d, pisable([mallaCalles(d), urb.malla], suelo), mob);
   const troncos = (d.arboles ?? []).flatMap(([x, z]) => { const r = 0.25; return [x - r, z - r, x + r, z - r, x + r, z - r, x + r, z + r, x + r, z + r, x - r, z + r, x - r, z + r, x - r, z - r]; });
   const segs = new Float32Array([...[...ed.segmentos, ...tap.segmentos, ...urb.segmentos, ...mob.segmentos].flat(), ...troncos]);
   const sacos = new Map<string, Saco>(), finos = new Map<string, Saco>();
@@ -106,9 +108,9 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   };
   const g = (m: Malla, suave = false) => m.geometria(suave);
   echa(g(mallaCasco(d), true), 'suelo', 'todo', 160); echa(g(mallaEntorno(d), true), 'lejos', 'todo', 1600); echa(g(mallaRio(d)), 'rio', 'todo', 400);
-  echa(g(mallaCalles(d)), 'calle', 'reparte'); echa(g(ed.malla), 'muros', 'todo'); echa(g(tap.malla), 'muros', 'reparte');
+  echa(g(mallaCalles(d)), 'calle', 'reparte'); echa(abre(g(ed.malla)), 'muros', 'todo'); echa(g(tap.malla), 'muros', 'reparte');
   echa(g(urb.malla), 'urbano', 'reparte'); echa(g(mob.malla), 'urbano', 'reparte');
-  ed.detalles.forEach((q) => echa(g(q.malla), 'fino', 'fino'));
+  ed.detalles.forEach((q) => echa(abre(g(q.malla)), 'fino', 'fino'));
   const B = new Paquete(), mallas = [...sacos.values()].map((s) => envasar(s, B, s.capa === 'suelo' || s.capa === 'lejos'));
   // Los suelos especiales (plaza, aceras, vasos) se guardan como una rejilla de alturas de 12 cm.
   const suelos = suelosExtra(d).map((s) => {

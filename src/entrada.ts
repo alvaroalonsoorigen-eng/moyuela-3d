@@ -19,6 +19,10 @@ export const entrada = {
   joyX: 0, joyY: 0,
   aereo: false,
   rapido: false,
+  /** Momento del último giro o paso: las cargas pesadas esperan a que la persona esté quieta. */
+  movido: 0,
+  /** Nivel de detalle que aguanta el aparato: 1 completo; baja si no llega a una imagen fluida. */
+  nivel: 1,
   x: 0, z: 0,
   /** Sitio al que saltar en el próximo fotograma. */
   ir: null as Lugar | null,
@@ -92,6 +96,7 @@ addEventListener('blur', () => entrada.teclas.clear());
 
 export const SENS_RATON = 0.0022, SENS_DEDO = 0.0055;
 export function girar(dx: number, dy: number, sens: number) {
+  entrada.movido = performance.now();
   entrada.yaw -= dx * sens;
   entrada.pitch = Math.max(-1.35, Math.min(1.35, entrada.pitch - dy * sens));
 }

@@ -459,11 +459,14 @@ function pila(talla: number, letra: string, anis: number, capas = Array.from({ l
 
 let fina: Promise<void> | null = null;
 /** Santiago Mínguez y la plaza: revoco, piedra, hormigón y enfoscado a 2048 píxeles (1024 en el móvil). */
-export function cargarFina() {
+export function cargarFina(gl: WebGLRenderer, quieto: () => boolean) {
   if (fina || document.getElementById('datos-pueblo')) return;
   const talla = TACTIL ? 1024 : 2048;
+  // Subir estas fotos a la tarjeta gráfica cuesta un tirón: se hace de una en una y mientras la persona está parada (como mucho 20 s de espera).
+  const pausa = () => new Promise<void>((ok) => { const t0 = performance.now(); let n = 0; const mira = () => { n = quieto() ? n + 1 : 0; if (n >= 4 || performance.now() - t0 > 20000) ok(); else setTimeout(mira, 100); }; mira(); });
   fina = (async () => {
-    const a = await pila(talla, 'c', 8, [2, 3, 8, 0]), b = await pila(talla, 'n', 8, [2, 3, 8, 0]);
+    const a = await pila(talla, 'c', 8, [2, 3, 8, 0]); await pausa(); gl.initTexture(a);
+    const b = await pila(talla, 'n', 8, [2, 3, 8, 0]); await pausa(); gl.initTexture(b);
     comunes.tGrano2.value = a; comunes.tRelieve2.value = b; comunes.u2k.value = 1;
   })().catch(() => { /* sin alta definición se sigue con la normal */ });
 }

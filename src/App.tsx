@@ -123,8 +123,8 @@ function ComoJugar() {
       <div className="panel" role="dialog" aria-modal="true" aria-label="Cómo jugar" onClick={(e) => e.stopPropagation()}>
         <header><h2>Cómo jugar</h2><button className="cierra" aria-label="Cerrar" autoFocus onClick={() => abrirAyuda(false)}>×</button></header>
         <dl className="pasos">{pasos.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-        {TACTIL && <button className="alterna" aria-pressed={invertido} onClick={invertirGiro}>Invertir el giro: {invertido ? 'sí' : 'no'}</button>}
-        <button className="principal" onClick={() => abrirAyuda(false)}>Entendido</button>
+        <div className="pie">{TACTIL && <button className="alterna" aria-pressed={invertido} onClick={invertirGiro}>Invertir el giro: {invertido ? 'sí' : 'no'}</button>}
+        <button className="principal" onClick={() => abrirAyuda(false)}>Entendido</button></div>
       </div>
     </div>
   );

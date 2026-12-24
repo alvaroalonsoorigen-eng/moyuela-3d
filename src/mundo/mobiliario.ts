@@ -3,6 +3,7 @@ import { MAT, Malla, matiz } from './malla';
 import { Pared } from './pared';
 import { bola, arbusto, poste, prisma, type Suelo } from './piezas';
 import type { Segmento } from './edificios';
+import { clava, pies, PUESTOS } from './asiento';
 
 const FORJA = '#1f1d1b', MADERA = '#7a5a3c', TIERRA = '#b0603c', GRIS = '#8f969a';
 
@@ -35,11 +36,16 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
     m.con(MAT.hoja, () => { arbusto(m, x, y + r * 0.8, z, r, T); arbusto(m, x + r * 0.35, y + r * 1.2, z - r * 0.2, r * 0.6, T); });
   };
 
-  (d.mobiliario ?? []).forEach((p, i) => {
+  const P0 = pies(d);
+  (d.mobiliario ?? []).forEach((p0, i) => {
+    const q = P0.get(i), p = q ? { ...p0, x: q.x, z: q.z } : p0;
+    if (q) PUESTOS.set('m' + i, { t: p.t, x: p.x, z: p.z, de: [p0.x, p0.z], alto: p.t === 'farola_pie' ? 7 : 1, r: 0.14 });
     const r = p.r ?? haciaCalle(p.x, p.z), g = suelo(p.x, p.z);
     switch (p.t) {
       case 'farola_pared': {
-        const P = marco(p.x, p.z, r, 0), y = g + 3.7;
+        // Clavada en la fachada más próxima; sin pared a la que sujetarse no se dibuja.
+        const w = clava(d, p.x, p.z, 3.7); if (!w) { console.warn('farol sin pared', p.x, p.z); break; }
+        const P = new Pared(w.x, w.z, -w.n[1], w.n[0], 1), y = w.y; PUESTOS.set('m' + i, { t: p.t, x: w.x, z: w.z, y, de: [p.x, p.z], alto: 0, r: 0 });
         P.caja(m, -0.06, 0.06, y - 0.12, y + 0.12, 0, 0.05, FORJA);
         P.caja(m, -0.025, 0.025, y - 0.025, y + 0.025, 0, 0.62, FORJA, false);
         P.caja(m, -0.02, 0.02, y - 0.32, y, 0.02, 0.06, FORJA, false);

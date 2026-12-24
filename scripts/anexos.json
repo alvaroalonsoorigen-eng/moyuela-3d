@@ -1,0 +1,1357 @@
+[
+ {
+  "id": "001500800XL75E_part1",
+  "t": "porche_hundido",
+  "lado": [
+   -12,
+   260.2,
+   -13,
+   268.3
+  ],
+  "s0": 4.1,
+  "s1": 7.9,
+  "y": 2.55,
+  "fondo": 1.4,
+  "peldanos": 1,
+  "pilares": [
+   4.27,
+   7.73
+  ],
+  "barra": "#232122",
+  "baranda": 0.9,
+  "c": "#7d5a42",
+  "poste_c": "#8a6350",
+  "techo": "#8a5a34",
+  "losa": "#9a5b45",
+  "fondo_h": "P@6.1:1.1",
+  "h_nueva": "V@1.9:1.1",
+  "n": "foto Catastro 2015; fondo estimado"
+ },
+ {
+  "id": "001500600XL75E_part3",
+  "t": "tejadillo",
+  "lado": [
+   -18.9,
+   301.5,
+   -18.8,
+   295.3
+  ],
+  "s0": 4.2,
+  "s1": 5.7,
+  "y": 2.98,
+  "vuelo": 0.65,
+  "c": "#a8553f",
+  "mensula": "#5a3d2b",
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001503200XL75E_part1",
+  "t": "tejadillo",
+  "lado": [
+   52.7,
+   130.4,
+   47.3,
+   125.3
+  ],
+  "s0": 0.7,
+  "s1": 2.6,
+  "y": 2.98,
+  "vuelo": 0.7,
+  "c": "#4c4f53",
+  "pizarra": 1,
+  "mensula": "#7a4a24",
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4453303XL7545C_part1",
+  "t": "tejadillo",
+  "lado": [
+   -5.4,
+   -69,
+   -2.9,
+   -66.4
+  ],
+  "s0": 0,
+  "s1": 3.6,
+  "y": 3.05,
+  "vuelo": 0.4,
+  "c": "#b0493a",
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001503400XL75E_part2",
+  "t": "escalera",
+  "lado": [
+   -3.9,
+   353.3,
+   -3.8,
+   350.9
+  ],
+  "s0": 0,
+  "sentido": 1,
+  "meseta": 1.15,
+  "vuelo": 1.05,
+  "y": 2.5,
+  "c": "#cdbf9e",
+  "c2": "#b06a4c",
+  "barra": "#d8d8d4",
+  "n": "foto Catastro 2015; número de peldaños calculado con el terreno"
+ },
+ {
+  "id": "001503400XL75E_part2",
+  "t": "puerta",
+  "lado": [
+   -0.7,
+   353.4,
+   -3.9,
+   353.3
+  ],
+  "h_nueva": "P@2.6:0.8/_",
+  "s": 2.62,
+  "w": 0.75,
+  "alto": 1.9,
+  "y": 2.5,
+  "c": "#d4d6d4",
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4450903XL7545A_part2",
+  "t": "escalera",
+  "lado": [
+   61,
+   265.5,
+   58.3,
+   274.2
+  ],
+  "s0": 5.3,
+  "sentido": -1,
+  "meseta": 1.2,
+  "vuelo": 0.9,
+  "y": 2.3,
+  "c": "#b0a690",
+  "c2": "#a39a88",
+  "barra": "#6f8f74",
+  "n": "foto Catastro 2015; altura estimada"
+ },
+ {
+  "id": "4450903XL7545A_part2",
+  "t": "puerta",
+  "lado": [
+   61,
+   265.5,
+   58.3,
+   274.2
+  ],
+  "s": 4.7,
+  "w": 0.9,
+  "alto": 1.95,
+  "y": 2.3,
+  "c": "#86a07c",
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4453305XL7545C_part5",
+  "t": "balcon",
+  "lado": [
+   5.8,
+   -57.3,
+   11.4,
+   -51.4
+  ],
+  "s0": 0.2,
+  "s1": 7.9,
+  "y": 5.55,
+  "vuelo": 1.0,
+  "alto": 1.0,
+  "c": "#c2a28e",
+  "c2": "#5e4a44",
+  "n": "foto Catastro 2015; vuelo y altura estimados"
+ },
+ {
+  "id": "4453305XL7545C_part5",
+  "t": "balcon",
+  "lado": [
+   5.8,
+   -57.3,
+   11.4,
+   -51.4
+  ],
+  "s0": 0.2,
+  "s1": 7.9,
+  "y": 8.2,
+  "vuelo": 1.0,
+  "alto": 1.0,
+  "c": "#c2a28e",
+  "c2": "#5e4a44",
+  "n": "foto Catastro 2015; vuelo y altura estimados"
+ },
+ {
+  "id": "4453230XL7545C_part1",
+  "t": "terraza",
+  "lado": [
+   -12,
+   -9,
+   -8.7,
+   -5.6
+  ],
+  "at": 2.85,
+  "suelo": [
+   -10.5,
+   -10.8,
+   -12,
+   -9,
+   -8.7,
+   -5.6,
+   -7,
+   -7.8
+  ],
+  "pretil": 0.85,
+  "alto": 1.0,
+  "pilares": [
+   0,
+   2.35,
+   4.7
+  ],
+  "c": "#b07a58",
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4453230XL7545C_part1",
+  "t": "terraza",
+  "lado": [
+   -8.7,
+   -5.6,
+   -7,
+   -7.8
+  ],
+  "pretil": 0.85,
+  "alto": 1.0,
+  "pilares": [],
+  "c": "#b07a58",
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4453230XL7545C_part1",
+  "t": "puerta",
+  "lado": [
+   -10.5,
+   -10.8,
+   -7,
+   -7.8
+  ],
+  "s": 1.6,
+  "w": 0.85,
+  "alto": 1.3,
+  "y": 3.7,
+  "c": "#eceef0",
+  "vidrio": 1,
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4453230XL7545C_part1",
+  "t": "puerta",
+  "lado": [
+   -10.5,
+   -10.8,
+   -7,
+   -7.8
+  ],
+  "s": 3.2,
+  "w": 0.85,
+  "alto": 1.3,
+  "y": 3.7,
+  "c": "#eceef0",
+  "vidrio": 1,
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4453505XL7545C_part3",
+  "t": "terraza",
+  "lado": [
+   55,
+   -66.4,
+   56.9,
+   -62.2
+  ],
+  "at": 2.9,
+  "suelo": [
+   60,
+   -65.7,
+   57.5,
+   -68.4,
+   55,
+   -66.4,
+   56.9,
+   -62.2
+  ],
+  "pretil": 0.12,
+  "alto": 1.0,
+  "pilares": [],
+  "c": "#efece6",
+  "c2": "revoco",
+  "barra": "#5fa8c8",
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4453505XL7545C_part3",
+  "t": "terraza",
+  "lado": [
+   57.5,
+   -68.4,
+   55,
+   -66.4
+  ],
+  "pretil": 0.12,
+  "alto": 1.0,
+  "pilares": [],
+  "c": "#efece6",
+  "c2": "revoco",
+  "barra": "#5fa8c8",
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001500500XL75E_part2",
+  "t": "canalon",
+  "lado": [
+   -25.9,
+   328.5,
+   -25.6,
+   324.7
+  ],
+  "c": "#8f9698",
+  "bajantes": [
+   3.6
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001501000XL75E_part1",
+  "t": "canalon",
+  "lado": [
+   -18.3,
+   316.1,
+   -20,
+   320.8
+  ],
+  "c": "#8f9698",
+  "bajantes": [
+   4.75
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001501500XL75E_part1",
+  "t": "canalon",
+  "lado": [
+   -18.2,
+   239.4,
+   -17.2,
+   236.1
+  ],
+  "c": "#e6e6e2",
+  "bajantes": [
+   3.25
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001501700XL75E_part1",
+  "t": "canalon",
+  "lado": [
+   -7.1,
+   235,
+   -5.3,
+   232.1
+  ],
+  "c": "#e6e6e2",
+  "bajantes": [
+   0.12
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001501900XL75E_part1",
+  "t": "canalon",
+  "lado": [
+   -2.9,
+   228.4,
+   -1.8,
+   225.2
+  ],
+  "c": "#e6e6e2",
+  "bajantes": [
+   3.25
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001501900XL75E_part3",
+  "t": "canalon",
+  "lado": [
+   -1.8,
+   225.2,
+   -0.5,
+   220.8
+  ],
+  "c": "#e6e6e2",
+  "bajantes": [],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001502000XL75E_part1",
+  "t": "canalon",
+  "lado": [
+   -3.4,
+   207.3,
+   -0.3,
+   202.7
+  ],
+  "c": "#6a4438",
+  "bajantes": [
+   5.35
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001502000XL75E_part2",
+  "t": "canalon",
+  "lado": [
+   -2.7,
+   212.9,
+   0.4,
+   209.8
+  ],
+  "c": "#6a4438",
+  "bajantes": [],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "001503200XL75E_part1",
+  "t": "canalon",
+  "lado": [
+   52.7,
+   130.4,
+   47.3,
+   125.3
+  ],
+  "c": "#e6e6e2",
+  "bajantes": [
+   4.3
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4450303XL7545A_part1",
+  "t": "canalon",
+  "lado": [
+   7.9,
+   250.9,
+   10.8,
+   246.3
+  ],
+  "c": "#8f9698",
+  "bajantes": [
+   5.25
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4452713XL7545A_part1",
+  "t": "canalon",
+  "lado": [
+   19.5,
+   80.8,
+   33.5,
+   92.7
+  ],
+  "c": "#8f9698",
+  "bajantes": [
+   6.4,
+   12.3
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4452201XL7545A_part1",
+  "t": "canalon",
+  "lado": [
+   16.7,
+   90.4,
+   7.1,
+   82.3
+  ],
+  "c": "#b8b4a8",
+  "bajantes": [
+   5.2,
+   12.35
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4452102XL7545A_part1",
+  "t": "canalon",
+  "lado": [
+   1.3,
+   94.8,
+   -2.9,
+   93.6
+  ],
+  "c": "#2f3338",
+  "bajantes": [
+   4.2
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4452103XL7545A_part1",
+  "t": "canalon",
+  "lado": [
+   4.8,
+   95.8,
+   1.3,
+   94.8
+  ],
+  "c": "#2f3338",
+  "bajantes": [],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4451607XL7545A_part1",
+  "t": "canalon",
+  "lado": [
+   77.1,
+   178.8,
+   80.4,
+   175.6
+  ],
+  "c": "#c9ccc9",
+  "bajantes": [
+   4.35
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4451604XL7545A_part2",
+  "t": "canalon",
+  "lado": [
+   88.5,
+   165.1,
+   91.3,
+   161.7
+  ],
+  "c": "#8a4a34",
+  "bajantes": [
+   4.25
+  ],
+  "n": "foto Catastro 2015"
+ },
+ {
+  "id": "4452703XL7545A_part3",
+  "t": "galeria",
+  "lado": [
+   60.4,
+   75.4,
+   53.6,
+   69.7
+  ],
+  "s0": 0,
+  "s1": 8.8,
+  "y": 6.35,
+  "peto": 0.65,
+  "alto": 1.15,
+  "fondo": 2.5,
+  "vanos": [
+   [
+    0.65,
+    3.1
+   ],
+   [
+    3.4,
+    5.75
+   ],
+   [
+    6.05,
+    8.4
+   ]
+  ],
+  "c": "#cdb48c",
+  "barra": "#7a2430",
+  "baranda": 0.45,
+  "techo": "#4a4f55",
+  "n": "foto Catastro 2015; tres vanos, peto de ladrillo crema y baranda granate; fondo no visible, estimado",
+  "ladrillo": 1
+ },
+ {
+  "id": "4452703XL7545A_part3",
+  "t": "canalon",
+  "lado": [
+   60.4,
+   75.4,
+   53.6,
+   69.7
+  ],
+  "c": "#2e333a",
+  "bajantes": [
+   8.6
+  ],
+  "n": "foto Catastro 2015; canalon y bajante negros a la derecha"
+ },
+ {
+  "id": "4451602XL7545A_part4",
+  "t": "galeria",
+  "lado": [
+   94.3,
+   154.1,
+   95.9,
+   150
+  ],
+  "s0": 0.1,
+  "s1": 4.35,
+  "y": 5.15,
+  "peto": 0.8,
+  "alto": 0.65,
+  "fondo": 2.5,
+  "vanos": [
+   [
+    0.25,
+    4.3
+   ]
+  ],
+  "c": "#ecd9a4",
+  "techo": "#26262a",
+  "necesita_at": 6.7,
+  "n": "foto Catastro 2015; un solo vano a todo el ancho sin barandilla, cubierta de chapa negra; fondo no visible, estimado"
+ },
+ {
+  "id": "4451602XL7545A_part4",
+  "t": "canalon",
+  "lado": [
+   94.3,
+   154.1,
+   95.9,
+   150
+  ],
+  "y": 0,
+  "c": "#e4d9b4",
+  "bajantes": [
+   0.12
+  ],
+  "n": "foto Catastro 2015; solo la bajante crema de la izquierda"
+ },
+ {
+  "id": "4451602XL7545A_part7",
+  "t": "canalon",
+  "lado": [
+   98.9,
+   151,
+   99.3,
+   147.8
+  ],
+  "y": 0,
+  "c": "#e4d9b4",
+  "bajantes": [
+   3.1
+  ],
+  "n": "foto Catastro 2015; solo la bajante crema de la derecha"
+ },
+ {
+  "id": "4451601XL7545A_part1",
+  "t": "galeria",
+  "lado": [
+   92.3,
+   145.6,
+   95,
+   135.2
+  ],
+  "s0": 0,
+  "s1": 10.7,
+  "y": 3.1,
+  "peto": 1.1,
+  "alto": 1.45,
+  "fondo": 1.8,
+  "vanos": [
+   [
+    0.55,
+    3.2
+   ],
+   [
+    3.7,
+    10.0
+   ]
+  ],
+  "c": "#a86a4c",
+  "barra": "#a02c28",
+  "baranda": 0.25,
+  "techo": "#d9b878",
+  "necesita_at": 6.55,
+  "h_nueva": "G@1.9:2.55/_",
+  "n": "foto Catastro 2015; terraza de la primera planta, dos vanos entre pilares de ladrillo y baranda roja fina sobre el peto; fondo no visible, estimado",
+  "ladrillo": 1
+ },
+ {
+  "id": "4451601XL7545A_part1",
+  "t": "galeria",
+  "lado": [
+   92.3,
+   145.6,
+   95,
+   135.2
+  ],
+  "s0": 3.4,
+  "s1": 10.7,
+  "y": 0.35,
+  "peto": 0.75,
+  "alto": 1.9,
+  "fondo": 1.8,
+  "vanos": [
+   [
+    3.7,
+    10.0
+   ]
+  ],
+  "entrada": [
+   3.9,
+   5.5
+  ],
+  "c": "#a86a4c",
+  "zocalo": "#cfc0a0",
+  "barra": "#a02c28",
+  "baranda": 0.25,
+  "techo": "#d9b878",
+  "suelo_en": "terreno",
+  "fondo_h": "P@4.2:0.9 R@7.0:1.6",
+  "n": "foto Catastro 2015; porche de la planta baja: suelo 0,35 m sobre la acera, peto con zocalo de piedra clara y cancela roja; puerta y ventana quedan en la pared del fondo; fondo no visible, estimado",
+  "ladrillo": 1
+ },
+ {
+  "id": "4451601XL7545A_part1",
+  "t": "faldon",
+  "lado": [
+   92.3,
+   145.6,
+   95,
+   135.2
+  ],
+  "s0": 0,
+  "s1": 10.7,
+  "y": 5.7,
+  "alto": 0.85,
+  "vuelo": 0.25,
+  "c": "#6f7c88",
+  "pizarra": 1,
+  "n": "foto Catastro 2015; banda de pizarra gris azulada que remata la fachada"
+ },
+ {
+  "id": "4451601XL7545A_part1",
+  "t": "canalon",
+  "lado": [
+   92.3,
+   145.6,
+   95,
+   135.2
+  ],
+  "y": 0,
+  "c": "#3a3030",
+  "bajantes": [
+   0.08
+  ],
+  "n": "foto Catastro 2015; solo la bajante oscura de la izquierda"
+ },
+ {
+  "id": "4652107XL7545B_part1",
+  "t": "galeria",
+  "lado": [
+   204.1,
+   63.6,
+   200,
+   63.9
+  ],
+  "s0": 0,
+  "s1": 4.1,
+  "y": 6.4,
+  "peto": 0.8,
+  "alto": 0.95,
+  "fondo": 2.5,
+  "vanos": [
+   [
+    0.2,
+    3.7
+   ]
+  ],
+  "postes": [
+   2.86
+  ],
+  "poste_c": "#f0f0ec",
+  "c": "#cfc8bc",
+  "barra": "#a9adb0",
+  "baranda": 0.12,
+  "techo": "#b8b2a6",
+  "n": "foto Catastro 2015; un vano con poste blanco y barra fina; fondo no visible, estimado"
+ },
+ {
+  "id": "4652102XL7545B_part3",
+  "t": "galeria",
+  "lado": [
+   200,
+   63.9,
+   195.7,
+   64.2
+  ],
+  "s0": 0,
+  "s1": 4.3,
+  "y": 6.3,
+  "peto": 0.8,
+  "alto": 1.05,
+  "fondo": 2.5,
+  "vanos": [
+   [
+    0.6,
+    3.7
+   ]
+  ],
+  "c": "#cdb27e",
+  "barra": "#8a8c8c",
+  "baranda": 0.12,
+  "techo": "#7d756a",
+  "h_nueva": "R@1.9:1.4/B@2.1:1.1/_",
+  "n": "foto Catastro 2015; un vano con peto y pilares de ladrillo crema y barra fina; fondo no visible, estimado",
+  "ladrillo": 1
+ },
+ {
+  "id": "4451606XL7545A_part1",
+  "t": "terraza",
+  "lado": [
+   80.4,
+   175.6,
+   83,
+   172.1
+  ],
+  "at": 6.0,
+  "suelo": [
+   74,
+   166.9,
+   72.1,
+   169.4,
+   80.4,
+   175.6,
+   83,
+   172.1
+  ],
+  "pretil": 0.05,
+  "alto": 0.95,
+  "pilares": [
+   0.4,
+   3.75
+  ],
+  "s0": 0.3,
+  "s1": 3.85,
+  "balaustre": 12,
+  "c": "#f4f4f2",
+  "c2": "revoco",
+  "n": "foto Catastro 2015; azotea con balaustrada blanca de unos 12 balaustres entre dos pilares rematados en punta; a la derecha empieza el tejado vecino"
+ },
+ {
+  "id": "4451606XL7545A_part3",
+  "t": "canalon",
+  "lado": [
+   83,
+   172.1,
+   84.1,
+   170.8
+  ],
+  "c": "#a9adae",
+  "bajantes": [],
+  "n": "foto Catastro 2015; canalon gris, sin bajante a la vista"
+ },
+ {
+  "id": "4652111XL7545B_part1",
+  "t": "tejadillo",
+  "lado": [
+   220.1,
+   90.8,
+   211.8,
+   101.3
+  ],
+  "s0": 3.7,
+  "s1": 5.3,
+  "y": 2.65,
+  "vuelo": 0.65,
+  "c": "#4b4340",
+  "pizarra": 1,
+  "mensula": "#a06a3c",
+  "n": "foto Catastro 2015; pizarra oscura sobre la puerta, con dos jabalcones"
+ },
+ {
+  "id": "4652110XL7545B_part1",
+  "t": "canalon",
+  "lado": [
+   222.8,
+   87.5,
+   220.1,
+   90.8
+  ],
+  "y": 0,
+  "c": "#c9cdd0",
+  "bajantes": [
+   0.12
+  ],
+  "n": "foto Catastro 2015; solo la bajante gris de la izquierda"
+ },
+ {
+  "id": "4552703XL7545B_part4",
+  "t": "galeria",
+  "lado": [
+   175.8,
+   69.9,
+   173.1,
+   66
+  ],
+  "y": 4.0,
+  "peto": 0,
+  "alto": 1.4,
+  "c": "#d3be9d",
+  "s0": 0.7,
+  "s1": 3.05,
+  "fondo": 1.6,
+  "vanos": [
+   [
+    0.8,
+    2.95
+   ]
+  ],
+  "postes": [
+   1.2,
+   2.35
+  ],
+  "poste_c": "#8a3b38",
+  "losa": "#a9a8a4",
+  "h_nueva": "P@1.8:1.1/_/_",
+  "n": "foto Catastro 2015; galeria baja, hueco entero sin peto; fondo no visible, estimado"
+ },
+ {
+  "id": "4552703XL7545B_part4",
+  "t": "galeria",
+  "lado": [
+   175.8,
+   69.9,
+   173.1,
+   66
+  ],
+  "y": 5.45,
+  "peto": 1.45,
+  "alto": 1.0,
+  "c": "#3a3c40",
+  "s0": 0.7,
+  "s1": 3.05,
+  "fondo": 1.6,
+  "vanos": [
+   [
+    0.8,
+    2.95
+   ]
+  ],
+  "postes": [
+   1.2,
+   2.35
+  ],
+  "poste_c": "#8a3b38",
+  "losa": "#a9a8a4",
+  "n": "foto Catastro 2015; galeria alta con peto de placa gris oscura; fondo no visible, estimado"
+ },
+ {
+  "id": "4552703XL7545B_part4",
+  "t": "marquesina",
+  "lado": [
+   175.8,
+   69.9,
+   173.1,
+   66
+  ],
+  "s0": 0.4,
+  "s1": 2.95,
+  "y": 3.05,
+  "vuelo": 0.8,
+  "alto": 0.12,
+  "cartelas": [
+   1.2,
+   2.35
+  ],
+  "c": "#a9a8a4",
+  "n": "foto Catastro 2015; losa volada de hormigon con dos cartelas encima; vuelo estimado"
+ },
+ {
+  "id": "4552829XL7545B_part1",
+  "t": "porche_hundido",
+  "lado": [
+   156.3,
+   90.4,
+   154.1,
+   86.4
+  ],
+  "s0": 2.8,
+  "s1": 4.2,
+  "y": 2.7,
+  "fondo": 1.4,
+  "peldanos": 3,
+  "c": "#cdb273",
+  "techo": "#e6e1d6",
+  "c2": "#7d7768",
+  "h_nueva": "R@1.4:1.7/V@2.8:1.2",
+  "fondo_h": "P@3.6:0.9",
+  "n": "foto Catastro 2015; la puerta queda al fondo a la derecha, con dos o tres peldanos dentro del hueco, sin salir a la calle; fondo estimado"
+ },
+ {
+  "id": "4552811XL7545B_part2",
+  "t": "canalon",
+  "lado": [
+   124.9,
+   131.6,
+   128.1,
+   134.8
+  ],
+  "c": "#d8dadb",
+  "bajantes": [
+   0.1
+  ],
+  "n": "foto Catastro 2015; canalon y bajante blancos"
+ },
+ {
+  "id": "4552804XL7545B_part2",
+  "t": "canalon",
+  "lado": [
+   163.6,
+   138.7,
+   167,
+   136.7
+  ],
+  "c": "#ded3b6",
+  "bajantes": [
+   0.1
+  ],
+  "corta": 3.3,
+  "n": "foto Catastro 2015; canalon y bajante crema; la bajante acaba en un codo a media fachada"
+ },
+ {
+  "id": "4552817XL7545B_part1",
+  "t": "canalon",
+  "lado": [
+   118.7,
+   106.6,
+   120.7,
+   113.2
+  ],
+  "c": "#26262a",
+  "bajantes": [
+   6.75
+  ],
+  "n": "foto Catastro 2015; canalon negro corrido y bajante negra en la junta derecha"
+ },
+ {
+  "id": "4550309XL7545B_part1",
+  "t": "canalon",
+  "lado": [
+   114.4,
+   216,
+   102.8,
+   205
+  ],
+  "y": 0,
+  "c": "#e6e8ea",
+  "bajantes": [
+   0.12
+  ],
+  "n": "foto Catastro 2015; solo la bajante blanca de la esquina, junto al porton rojo"
+ },
+ {
+  "id": "4550321XL7545B_part2",
+  "t": "canalon",
+  "lado": [
+   107,
+   186.9,
+   103.3,
+   193.2
+  ],
+  "c": "#2a2b2f",
+  "bajantes": [
+   7.1
+  ],
+  "n": "foto Catastro 2015; canalon y bajante negros"
+ },
+ {
+  "id": "4550320XL7545B_part1",
+  "t": "canalon",
+  "lado": [
+   103.3,
+   193.2,
+   98.7,
+   201.1
+  ],
+  "y": 0,
+  "c": "#cdd1d5",
+  "bajantes": [
+   0.4
+  ],
+  "n": "foto Catastro 2015; solo la bajante gris clara junto a la casa 15"
+ },
+ {
+  "id": "4551911XL7545B_part1",
+  "t": "contrafuerte",
+  "lado": [
+   186.7,
+   122.8,
+   170.6,
+   141.4
+  ],
+  "s0": 5.5,
+  "s1": 6.1,
+  "y": 6.0,
+  "vuelo": 0.8,
+  "vuelo_alto": 0.05,
+  "c": "#c9c0b2",
+  "pie_c": "#8a7f74",
+  "pie_h": 1.5,
+  "n": "foto Catastro 2015; contrafuerte 1 de 5 (son cinco, no cuatro); sitio por perspectiva, vuelo del pie y grueso estimados"
+ },
+ {
+  "id": "4551911XL7545B_part1",
+  "t": "contrafuerte",
+  "lado": [
+   186.7,
+   122.8,
+   170.6,
+   141.4
+  ],
+  "s0": 9.5,
+  "s1": 10.1,
+  "y": 6.0,
+  "vuelo": 0.8,
+  "vuelo_alto": 0.05,
+  "c": "#c9c0b2",
+  "pie_c": "#8a7f74",
+  "pie_h": 1.5,
+  "n": "foto Catastro 2015; contrafuerte 2 de 5 (son cinco, no cuatro); sitio por perspectiva, vuelo del pie y grueso estimados"
+ },
+ {
+  "id": "4551911XL7545B_part1",
+  "t": "contrafuerte",
+  "lado": [
+   186.7,
+   122.8,
+   170.6,
+   141.4
+  ],
+  "s0": 13.9,
+  "s1": 14.5,
+  "y": 6.0,
+  "vuelo": 0.8,
+  "vuelo_alto": 0.05,
+  "c": "#c9c0b2",
+  "pie_c": "#8a7f74",
+  "pie_h": 1.5,
+  "n": "foto Catastro 2015; contrafuerte 3 de 5 (son cinco, no cuatro); sitio por perspectiva, vuelo del pie y grueso estimados"
+ },
+ {
+  "id": "4551911XL7545B_part1",
+  "t": "contrafuerte",
+  "lado": [
+   186.7,
+   122.8,
+   170.6,
+   141.4
+  ],
+  "s0": 17.8,
+  "s1": 18.4,
+  "y": 6.0,
+  "vuelo": 0.8,
+  "vuelo_alto": 0.05,
+  "c": "#c9c0b2",
+  "pie_c": "#8a7f74",
+  "pie_h": 1.5,
+  "n": "foto Catastro 2015; contrafuerte 4 de 5 (son cinco, no cuatro); sitio por perspectiva, vuelo del pie y grueso estimados"
+ },
+ {
+  "id": "4551911XL7545B_part1",
+  "t": "contrafuerte",
+  "lado": [
+   186.7,
+   122.8,
+   170.6,
+   141.4
+  ],
+  "s0": 20.7,
+  "s1": 21.3,
+  "y": 6.0,
+  "vuelo": 0.8,
+  "vuelo_alto": 0.05,
+  "c": "#c9c0b2",
+  "pie_c": "#8a7f74",
+  "pie_h": 1.5,
+  "n": "foto Catastro 2015; contrafuerte 5 de 5 (son cinco, no cuatro); sitio por perspectiva, vuelo del pie y grueso estimados"
+ },
+ {
+  "id": "4551908XL7545B_part3",
+  "t": "contrafuerte",
+  "lado": [
+   155.9,
+   150.4,
+   152.5,
+   152.9
+  ],
+  "s0": 3.45,
+  "s1": 4.15,
+  "y": 7.1,
+  "vuelo": 0.45,
+  "vuelo_alto": 0.1,
+  "ladrillo": 1,
+  "c": "#a9663f",
+  "pie_c": "#8f8678",
+  "pie_h": 1.9,
+  "n": "foto Catastro 2015; ladrillo arriba y pie enfoscado, en la junta con la casa del arco; vuelo estimado"
+ },
+ {
+  "id": "4551906XL7545B_part7",
+  "t": "jaula",
+  "lado": [
+   146.4,
+   157.7,
+   140.6,
+   162.8
+  ],
+  "s0": 0.65,
+  "s1": 2.35,
+  "y": 3.0,
+  "alto": 2.15,
+  "vuelo": 0.45,
+  "barra": "#232122",
+  "c2": "#5a2c2a",
+  "c": "#4a3f3a",
+  "h_nueva": "P@0.8:1.2/V@1.5:1.2 R@4.8:1.5/v@2.9:0.7",
+  "n": "foto Catastro 2015; balcon cerrado con reja negra hasta arriba, losa granate y tejadillo de teja oscura; sustituye al balcon de la ficha"
+ },
+ {
+  "id": "4652106XL7545B_part1",
+  "t": "rotulo",
+  "lado": [
+   203.9,
+   92.5,
+   207.5,
+   96.1
+  ],
+  "inclina": 0.2,
+  "texto": "PEÑA",
+  "s": 4.1,
+  "w": 1.4,
+  "alto": 0.42,
+  "y": 2.75,
+  "c": "#98a2a4",
+  "relieve": 0.04,
+  "n": "foto Catastro 2015; letras en relieve"
+ },
+ {
+  "id": "4652106XL7545B_part1",
+  "t": "rotulo",
+  "lado": [
+   203.9,
+   92.5,
+   207.5,
+   96.1
+  ],
+  "inclina": 0.2,
+  "texto": "69",
+  "s": 3.95,
+  "w": 0.7,
+  "alto": 0.33,
+  "y": 2.3,
+  "c": "#98a2a4",
+  "relieve": 0.04,
+  "n": "foto Catastro 2015; letras en relieve"
+ },
+ {
+  "id": "4652106XL7545B_part1",
+  "t": "aire",
+  "lado": [
+   203.9,
+   92.5,
+   207.5,
+   96.1
+  ],
+  "s": 0.6,
+  "w": 0.85,
+  "alto": 0.65,
+  "vuelo": 0.4,
+  "y": 2.75,
+  "c": "#e8e9e6",
+  "n": "foto Catastro 2015; aparato de aire en repisa"
+ },
+ {
+  "id": "4652106XL7545B_part1",
+  "t": "aire",
+  "lado": [
+   203.9,
+   92.5,
+   207.5,
+   96.1
+  ],
+  "s": 1.65,
+  "w": 0.85,
+  "alto": 0.65,
+  "vuelo": 0.4,
+  "y": 2.75,
+  "c": "#e8e9e6",
+  "n": "foto Catastro 2015; aparato de aire en repisa"
+ },
+ {
+  "id": "4551913XL7545B_part1",
+  "t": "rotulo",
+  "lado": [
+   166.9,
+   211.8,
+   171.1,
+   214.7
+  ],
+  "texto": "PEÑA EL TORICO",
+  "s": 1.4,
+  "w": 1.0,
+  "alto": 0.17,
+  "y": 2.58,
+  "c": "#2b3a67",
+  "placa": "#eef0f0",
+  "n": "foto Catastro 2015; placa blanca con letra azul sobre la puerta"
+ },
+ {
+  "id": "4550305XL7545B_part1",
+  "t": "rotulo",
+  "lado": [
+   116.7,
+   176.1,
+   111.9,
+   173.1
+  ],
+  "texto": "PEÑA EL BARRO",
+  "s": 1.02,
+  "w": 0.85,
+  "alto": 0.2,
+  "y": 2.3,
+  "c": "#2f3550",
+  "placa": "#e8e6e2",
+  "n": "foto Catastro 2015; azulejo blanco con letra oscura y cenefa"
+ },
+ {
+  "id": "4550305XL7545B_part1",
+  "t": "aire",
+  "lado": [
+   116.7,
+   176.1,
+   111.9,
+   173.1
+  ],
+  "rejilla": 1,
+  "s": 4.4,
+  "w": 0.65,
+  "alto": 0.42,
+  "vuelo": 0.25,
+  "y": 2.4,
+  "c": "#c9c6bc",
+  "n": "foto Catastro 2015; aparato de aire empotrado que asoma"
+ }
+]

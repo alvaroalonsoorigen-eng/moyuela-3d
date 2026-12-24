@@ -5,12 +5,15 @@ import type { Piezas, P2 } from './detalles';
 import { alero, type Segmento } from './edificios';
 import { MAT, type Malla, type V3 } from './malla';
 import { Pared } from './pared';
+import { asienta, pies, PUESTOS } from './asiento';
 
 type Suelo = (x: number, z: number) => number;
 const NEGRO = '#22252a', ROJO = '#c2262d', BLANCO = '#f2f1ec', AZUL = '#1f56a8', DORSO = '#a5a9ab', GRIS = '#9aa0a4';
 
 export function mallaViario(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[], K: Piezas) {
   const V = d.viario; if (!V) return;
+  // Las farolas van primero: las señales que cuelgan de ellas las siguen.
+  const farolas = [...pies(d)].filter(([i]) => d.mobiliario![i].t === 'farola_pie').map(([, q]) => q);
   const { hacia, texto, disco, poli, palo, cable, frente, caja } = K;
   const cerca = (x: number, z: number, a: P2, b: P2): P2 => { const ex = b[0] - a[0], ez = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / (ex * ex + ez * ez || 1))); return [a[0] + ex * t, a[1] + ez * t]; };
   /** Punto más próximo del eje de una calle y sentido de la marcha que deja la señal a la derecha. */
@@ -25,7 +28,9 @@ export function mallaViario(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[], 
 
   // ---- postes ----
   const puntas: { x: number; z: number; ox: number; oz: number; g: number; alto: number }[] = [];
-  for (const p of V.postes) {
+  for (const p0 of V.postes) {
+    // El sitio se busca desde la lectura original, no desde un arreglo anterior.
+    const q0 = (p0 as { fijo?: number }).fijo ? p0 : asienta(d, p0.ox, p0.oz, p0.alto, 0.14), p = { ...p0, x: q0.x, z: q0.z }; PUESTOS.set(p.id, { t: 'poste', x: p.x, z: p.z, de: [p.ox, p.oz], alto: p.alto, r: 0.14 });
     const g = suelo(p.x, p.z), P = hacia(p.x, p.z, marcha(p.x, p.z).p), madera = p.material === 'madera', redondo = p.material.startsWith('metal'), c = madera ? '#6d5643' : redondo ? '#b9bcb9' : p.material === 'hormigon' ? '#a39d92' : '#55524e';
     m.con(madera ? MAT.madera : redondo ? MAT.metal : MAT.hormigon, () => { const T: P2[] = [[-0.5, madera || redondo ? 0.12 : 0.17], [p.alto * 0.5, madera || redondo ? 0.1 : 0.13], [p.alto, madera || redondo ? 0.075 : 0.09]], n = madera || redondo ? 8 : 4;
       const f = (q: number, r: number, y: number) => { const a = ((q + 0.5) / n) * Math.PI * 2, R = n === 4 ? r * 1.414 : r; return P.en(Math.cos(a) * R, g + y, Math.sin(a) * R); };
@@ -51,7 +56,8 @@ export function mallaViario(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[], 
   // ---- señales ----
   const reves = (P: Pared) => { const q = new Pared(P.x, P.z, P.ux, P.uz, 1); q.nx = -P.nx; q.nz = -P.nz; return q; };
   const redondo = (P: Pared, y: number, r: number, v: number, borde: string, fondo: string, dorso = true) => { m.con(MAT.plastico, () => { disco(P, 0, y, r, v, borde, 32); disco(P, 0, y, r * 0.8, v + 0.004, fondo, 32); }); if (dorso) m.con(MAT.metal, () => disco(reves(P), 0, y, r, -v + 0.006, DORSO, 32)); };
-  for (const s of V.senales) {
+  for (const s0 of V.senales) {
+    let s = s0; if (s.soporte?.includes('poste')) { const q = (s as { fijo?: number }).fijo ? s : asienta(d, s.x, s.z, (s.alto ?? 2.6) + 0.05, 0.32, 2); s = { ...s, x: q.x, z: q.z }; PUESTOS.set('s' + s0.x, { t: s.tipo, x: s.x, z: s.z, de: [s0.x, s0.z], alto: (s.alto ?? 2.6) + 0.05, r: 0.3 }); }
     const g = suelo(s.x, s.z), e = marcha(s.x, s.z), cam: P2 = s.mira ? [s.x + s.mira[0], s.z + s.mira[1]] : [s.x - e.u[0], s.z - e.u[1]];
     if (s.tipo === 'R-308') {
       // Pegada a la pared o al portón que tiene detrás.
@@ -60,7 +66,7 @@ export function mallaViario(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[], 
     }
     let P: Pared, v = 0.05;
     if (s.tipo === 'panel turístico') { const h = s.alto ?? 2.6, y = g + h - 0.7; palo(s.x, s.z, h); P = hacia(s.x, s.z, cam); caja(P, -0.45, 0.45, y, y + 0.65, 0.03, 0.05, '#a9adac', MAT.metal); m.con(MAT.plastico, () => P.plano(m, -0.41, 0.41, y + 0.2, y + 0.61, 0.054, '#d9dad6')); texto(P, s.texto ?? '', 0, y + 0.05, 0.1, 0.054, NEGRO); continue; }
-    if (s.soporte === 'farola') { const f = (d.mobiliario ?? []).filter((q) => q.t === 'farola_pie').sort((a, b) => Math.hypot(a.x - s.x, a.z - s.z) - Math.hypot(b.x - s.x, b.z - s.z))[0]; P = hacia(f.x, f.z, [f.x + cam[0] - s.x, f.z + cam[1] - s.z]); v = 0.115; m.con(MAT.metal, () => { const y = suelo(f.x, f.z) + (s.alto ?? 2.6) - 0.3; caja(P, -0.09, 0.09, y - 0.02, y + 0.02, -0.08, 0.104, GRIS, MAT.metal); }); }
+    if (s.soporte === 'farola') { const f = [...farolas].sort((a, b) => Math.hypot(a.x - s.x, a.z - s.z) - Math.hypot(b.x - s.x, b.z - s.z))[0]; P = hacia(f.x, f.z, [f.x + cam[0] - s.x, f.z + cam[1] - s.z]); v = 0.115; m.con(MAT.metal, () => { const y = suelo(f.x, f.z) + (s.alto ?? 2.6) - 0.3; caja(P, -0.09, 0.09, y - 0.02, y + 0.02, -0.08, 0.104, GRIS, MAT.metal); }); }
     else { palo(s.x, s.z, (s.alto ?? 2.4) + 0.02); P = hacia(s.x, s.z, cam); }
     const gy = suelo(P.x, P.z), y = gy + (s.alto ?? 2.6) - 0.32; void g;
     if (s.tipo === 'S-13') K.figura(P, y, v);

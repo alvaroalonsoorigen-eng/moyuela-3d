@@ -117,12 +117,12 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         const hueco = porton >= acum && porton < acum + L - Math.min(1.4, tt.porton_w ?? 9), tr = hueco ? [[0, s0 - 0.13], [s0 + w + 0.13, L]] : [[0, L]];
         for (const [a, b] of tr) {
           if (b - a < 0.05) continue;
-          const A: [number, number] = a === 0 ? p0 : [ax + ux * a, az + uz * a], B: [number, number] = b === L ? p1 : [ax + ux * b, az + uz * b], gA = g0 + ((g1 - g0) * a) / L, gB = g0 + ((g1 - g0) * b) / L, z = tt.zoc;
+          const A: [number, number] = a === 0 ? p0 : [ax + ux * a, az + uz * a], B: [number, number] = b === L ? p1 : [ax + ux * b, az + uz * b], gA = g0 + ((g1 - g0) * a) / L, gB = g0 + ((g1 - g0) * b) / L, z0 = tt.zoc + (((tt.zoc1 ?? tt.zoc) - tt.zoc) * (acum + a)) / total, z1 = tt.zoc + (((tt.zoc1 ?? tt.zoc) - tt.zoc) * (acum + b)) / total;
           for (const s of [c, -c]) {
             m.marco = { ox: ax, oz: az, ux, uz, tipo: tt.zoc_marco ?? 2, L, g: g0 + 0.05, g1: g1 + 0.05 };
-            m.quad(P(A, s, gA - 0.6), P(B, s, gB - 0.6), P(B, s, gB + z), P(A, s, gA + z), cz, [nx * s, 0, nz * s]);
+            m.quad(P(A, s, gA - 0.6), P(B, s, gB - 0.6), P(B, s, gB + z1), P(A, s, gA + z0), cz, [nx * s, 0, nz * s]);
             m.marco = null;
-            m.quad(P(A, s, gA + z), P(B, s, gB + z), P(B, 0, gB + z + 0.05), P(A, 0, gA + z + 0.05), cz, [0, 1, 0]);
+            m.quad(P(A, s, gA + z0), P(B, s, gB + z1), P(B, 0, gB + z1 + 0.05), P(A, 0, gA + z0 + 0.05), cz, [0, 1, 0]);
           }
         }
       }
@@ -195,6 +195,20 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         if (k === pts.length - 2) tapa(p1, yb, alt(cortes.length - 1), 1);
       }
     }
+    if (tt.obra) {
+      // Obra sin terminar: pilares y zuncho de hormigón a la vista, con las armaduras saliendo por arriba.
+      const nP = Math.max(1, Math.round(L / 6.5)), y0 = Math.max(g0, g1) + tt.obra;
+      m.con(MAT.hormigon, () => {
+        prisma(m, (ax + bx) / 2, (az + bz) / 2, ux, uz, L, grueso + 0.05, y0, y0 + 0.28, '#9c9990');
+        for (let i = 0; i <= nP; i++) { const f = Math.min(1 - 0.16 / L, Math.max(0.16 / L, i / nP)), x = ax + ux * L * f, z = az + uz * L * f; prisma(m, x, z, ux, uz, 0.32, grueso + 0.07, ya + (yb - ya) * f - (alto - tt.obra!) , ya + (yb - ya) * f + 0.12, '#a3a097'); }
+      });
+      for (let i = 0; i <= nP; i++) for (const [a, b] of [[-0.1, -0.12], [0.1, -0.12], [-0.1, 0.12], [0.1, 0.12]]) { const f = Math.min(1 - 0.16 / L, Math.max(0.16 / L, i / nP)), x = ax + ux * (L * f + a) + nx * b, z = az + uz * (L * f + a) + nz * b, y = ya + (yb - ya) * f; prisma(m, x, z, ux, uz, 0.016, 0.016, y, y + 0.85 + 0.3 * azar(id + i + a + b), '#6b4a3a'); }
+    }
+    if (tt.onda) {
+      // Chapa ondulada puesta encima de la tapia.
+      const nO = Math.max(2, Math.round(L / 0.09)), en = (i: number, y: number): V3 => { const f = i / nO, o = i % 2 ? 0.02 : -0.02; return [ax + ux * L * f + nx * o, ya + (yb - ya) * f + y, az + uz * L * f + nz * o]; };
+      m.con(MAT.metal, () => { for (let i = 0; i < nO; i++) for (const s of [1, -1]) m.quad(en(i, -0.02), en(i + 1, -0.02), en(i + 1, tt.onda!), en(i, tt.onda!), i % 2 ? '#a9adae' : '#9a9fa1', [nx * s, 0, nz * s]); });
+    }
     if (reja) {
       const base0 = ya + (remate === 'losa' ? 0.08 : 0), base1 = yb + (remate === 'losa' ? 0.08 : 0), H = reja.h;
       const nPost = Math.max(1, Math.ceil(L / (reja.malla ? 2.5 : 2)));
@@ -210,7 +224,21 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
       } else if (reja.malla) {
         prisma(m, mx, mz, ux, uz, L, 0.05, ym + H + 0.15, ym + H + 0.2, GRIS);
         if (tt.opaca) prisma(m, mx, mz, ux, uz, L, 0.02, ym + 0.05, ym + H + 0.1, '#2f5a3c');
-        else for (const hh of [0.35, 0.75, 1.15]) prisma(m, mx, mz, ux, uz, L, 0.015, ym + hh, ym + hh + 0.015, '#9ea5a9');
+        else {
+          // Malla de simple torsión: hilos en diagonal en los dos sentidos, y los tres alambres tensores.
+          for (const hh of [0.1, 0.75, 1.4]) prisma(m, mx, mz, ux, uz, L, 0.012, ym + hh, ym + hh + 0.012, '#9ea5a9');
+          const Hm = H + 0.12, en = (s: number, h: number): V3 => [ax + ux * s, base0 + ((base1 - base0) * s) / L + 0.05 + h, az + uz * s], g = 0.008;
+          for (let s = -Hm; s < L; s += 0.13) for (const v of [1, -1]) {
+            const s0 = Math.max(0, s), s1 = Math.min(L, s + Hm); if (s1 - s0 < 0.02) continue;
+            const y = (q: number) => (v > 0 ? q - s : Hm - (q - s));
+            for (const w of [1, -1]) m.quad(en(s0, y(s0)), en(s1, y(s1)), en(s1, y(s1) + g), en(s0, y(s0) + g), '#a4aaad', [nx * w, 0, nz * w]);
+          }
+        }
+        // Palets de madera atados al pie de la valla.
+        for (let i = 0; i < (tt.palets ?? 0); i++) {
+          const w = 1.2, s = 0.75 + ((L - 1.5) * i) / Math.max(1, (tt.palets ?? 0) - 1), x = ax + ux * s - nx * 0.1, z = az + uz * s - nz * 0.1, y = suelo(x, z);
+          m.con(MAT.madera, () => { for (const e of [-0.52, 0, 0.52]) prisma(m, x + ux * e, z + uz * e, ux, uz, 0.1, 0.09, y - 0.03, y + 0.98, '#8d7454'); for (let h = 0; h < 6; h++) prisma(m, x + nx * 0.055, z + nz * 0.055, ux, uz, w, 0.02, y + 0.02 + h * 0.17, y + 0.12 + h * 0.17, h % 2 ? '#a58a66' : '#977c5a'); });
+        }
       } else {
         prisma(m, mx, mz, ux, uz, L + 0.04, 0.05, ym + H - 0.05, ym + H, reja.color);
         prisma(m, mx, mz, ux, uz, L, 0.03, ym + 0.08, ym + 0.11, reja.color);

@@ -68,6 +68,13 @@ for c in d['calles']:
         if any(abs((b[0] - a[0]) * (s[i][1] - a[1]) - (b[1] - a[1]) * (s[i][0] - a[0])) / L > .08 for i in range(sal[-1] + 1, k + 1)): sal.append(k)
     sal.append(len(s) - 1); ys = [c['p'][i + 1] for i in range(0, len(c['p']), 3)]
     c['p'] = [w for k in sal for w in (round(s[k][0], 2), ys[min(len(ys) - 1, round(k / max(1, len(s) - 1) * (len(ys) - 1)))], round(s[k][1], 2))]
+# Puntos corregidos a mano, medidos de fachada a fachada con el Catastro y la foto aérea: (calle, punto de partida, punto final).
+MANO = [(698734234, (77.41, 9.35), (79.4, 9.5)), (698734234, (77.08, 11.76), (79.0, 12.2)), (401154599, (195.76, 6.11), (195.3, 7.0))]
+for i, a, b in MANO:
+    for c in d['calles']:
+        if c['id'] != i: continue
+        k = min(range(0, len(c['p']), 3), key=lambda k: math.dist((c['p'][k], c['p'][k + 2]), a))
+        if math.dist((c['p'][k], c['p'][k + 2]), a) < 1.2: c['p'][k], c['p'][k + 2] = b
 # Señales de poste y farolas de pie: separadas del muro lo justo para que no les corte el disco ni el panel.
 def separa(q, m):
     for _ in range(4):

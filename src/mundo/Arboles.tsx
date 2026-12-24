@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { type BufferGeometry, Color, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
 import { azar, type Datos } from '../datos';
-import { TACTIL } from '../entrada';
+import { TACTIL, entrada } from '../entrada';
 import { arbol, type Especie, materialFollaje, podado, viento } from './follaje';
 
 const E: (Especie & { escala: number })[] = [
@@ -46,8 +46,8 @@ function Tipo({ cerca, lejos, e, lista, suelo }: { cerca: BufferGeometry; lejos:
     const { x, z } = camera.position; let na = 0, nb = 0;
     for (let i = 0; i < lista.length; i++) {
       const d = Math.hypot(lista[i][0] - x, lista[i][1] - z);
-      if (d > FIN) continue;
-      const cer = d < R && na < MAX, im = cer ? A : B, k = cer ? na++ : nb++;
+      if (d > FIN * entrada.nivel) continue;
+      const cer = d < R * entrada.nivel && na < MAX, im = cer ? A : B, k = cer ? na++ : nb++;
       im.instanceMatrix.array.set(m.subarray(i * 16, i * 16 + 16), k * 16); im.instanceColor!.array.set(c.subarray(i * 3, i * 3 + 3), k * 3);
     }
     A.count = na; B.count = nb;

@@ -51,16 +51,16 @@ export function Mapa({ datos }: { datos: Datos }) {
       const w = cv.clientWidth, h = cv.clientHeight;
       // Sin movimiento no se repinta, y el lienzo solo se rehace si cambia de tamaño de verdad.
       const W = Math.round(w * dpr), H = Math.round(h * dpr), v = `${W},${H},${entrada.x.toFixed(1)},${entrada.z.toFixed(1)},${entrada.yaw.toFixed(2)}`;
-      if (v === visto) return;
+      if (v === visto && cv.width === W) return;
       visto = v;
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
       const px = entrada.x - c.x0, pz = entrada.z - c.z0;
-      let esc: number, ox: number, oz: number;
+      let esc: number, ox: number, oz: number, fuera = new Set<{ x: number; z: number }>();
       if (grande) {
         const e = encuadre(pois, yo, w, h);
-        esc = e.esc; ox = w / 2 - (e.cx - c.x0) * esc; oz = h / 2 - (e.cz - c.z0) * esc;
+        esc = e.esc; fuera = e.fuera; ox = w / 2 - (e.cx - c.x0) * esc; oz = h / 2 - (e.cz - c.z0) * esc;
       } else {
         esc = w / 220;
         ox = w / 2 - px * esc; oz = h / 2 - pz * esc;
@@ -69,10 +69,19 @@ export function Mapa({ datos }: { datos: Datos }) {
       g.drawImage(plano, ox, oz, plano.width * esc, plano.height * esc);
       if (grande) {
         g.font = '600 12.5px system-ui, sans-serif';
-        const en = (x: number, z: number): [number, number] => [ox + (x - c.x0) * esc, oz + (z - c.z0) * esc], k = `${w},${h}`;
-        if (k !== clave) { clave = k; rotulos = colocar(pois, en, (t) => g.measureText(t).width, w, h, [[w - 170, 0, w, 54], [ox + px * esc - 10, oz + pz * esc - 11, ox + px * esc + 10, oz + pz * esc + 11]]); }
+        const en = (x: number, z: number): [number, number] => {
+          const a = ox + (x - c.x0) * esc, b = oz + (z - c.z0) * esc;
+          for (const p of fuera) if (p.x === x && p.z === z) return [Math.max(24, Math.min(w - 24, a)), Math.max(24, Math.min(h - 24, b))];
+          return [a, b];
+        }, k = `${w},${h}`;
+        if (k !== clave) { clave = k; rotulos = colocar(pois, en, (t) => g.measureText(t).width, w, h, [[w - 170, 0, w, 54], [0, h - 26, 170, h], [ox + px * esc - 10, oz + pz * esc - 11, ox + px * esc + 10, oz + pz * esc + 11]]); }
         g.fillStyle = '#2e261d';
-        for (const p of pois) { const [x, y] = en(p.x, p.z); g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fill(); }
+        for (const p of pois) { 
+          const [x, y] = en(p.x, p.z); g.beginPath();
+          if (fuera.has(p)) { const a = Math.atan2(oz + (p.z - c.z0) * esc - y, ox + (p.x - c.x0) * esc - x), q = (r: number, t: number) => [x + r * Math.cos(a + t), y + r * Math.sin(a + t)] as const; g.moveTo(...q(9, 0)); g.lineTo(...q(8, 2.5)); g.lineTo(...q(8, -2.5)); g.closePath(); }
+          else g.arc(x, y, 3.5, 0, 7);
+          g.fill();
+        }
         pintarRotulos(g, rotulos);
       }
       const x = ox + px * esc, y = oz + pz * esc;

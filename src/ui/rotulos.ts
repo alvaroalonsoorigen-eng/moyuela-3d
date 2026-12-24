@@ -3,11 +3,20 @@ export type Punto = { x: number; z: number; nombre: string };
 export type Rotulo = { x: number; y: number; px: number; py: number; lineas: string[]; w: number; guia: boolean };
 type Caja = [number, number, number, number];
 
-/** Encuadre del mapa: los lugares con nombre y donde está la persona, con aire alrededor. */
+/** Encuadre del mapa: los lugares con nombre y donde está la persona, con aire alrededor. Si un lugar muy apartado obliga a
+ *  encoger todo lo demás, se queda fuera y el mapa lo señala con una flecha en el borde. */
 export function encuadre(puntos: Punto[], yo: [number, number], w: number, h: number) {
-  const xs = [...puntos.map((p) => p.x), yo[0]], zs = [...puntos.map((p) => p.z), yo[1]], x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
-  const esc = Math.min((w - 90) / Math.max(120, x1 - x0), (h - 130) / Math.max(120, z1 - z0));
-  return { esc, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
+  const mide = (ps: Punto[]) => {
+    const xs = [...ps.map((p) => p.x), yo[0]], zs = [...ps.map((p) => p.z), yo[1]], x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+    return { esc: Math.min((w - 90) / Math.max(120, x1 - x0), (h - (h < 480 ? 70 : 130)) / Math.max(120, z1 - z0)), cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
+  };
+  let dentro = puntos, e = mide(puntos);
+  for (let n = 0; n < 2; n++) {
+    const [m, ps] = dentro.map((p) => { const r = dentro.filter((q) => q !== p); return [mide(r), r] as const; }).reduce((a, b) => (b[0].esc > a[0].esc ? b : a), [e, dentro] as const);
+    if (m.esc < e.esc * 1.35) break;
+    e = m; dentro = ps;
+  }
+  return { ...e, fuera: new Set(puntos.filter((p) => !dentro.includes(p))) };
 }
 
 export function colocar(puntos: Punto[], a: (x: number, z: number) => [number, number], medir: (t: string) => number, w: number, h: number, vetadas: Caja[] = []): Rotulo[] {

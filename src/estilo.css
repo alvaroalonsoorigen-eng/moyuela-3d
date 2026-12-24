@@ -43,7 +43,10 @@ kbd { font: 600 12px/1 ui-monospace, Menlo, monospace; display: inline-block; pa
 .mandos button[aria-pressed='true'] kbd { color: var(--tinta); }
 
 .velo { position: fixed; inset: 0; z-index: 34; display: grid; place-items: center; padding: var(--arr) var(--der) var(--aba) var(--izq); background: rgba(28, 22, 18, 0.45); }
-.panel { width: min(440px, 100%); max-height: 100%; overflow-y: auto; background: var(--cal); border-top: 6px solid var(--gules); border-radius: 4px 4px 14px 14px; padding: 14px 18px 18px; }
+.panel { width: min(440px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden; background: var(--cal); border-top: 6px solid var(--gules); border-radius: 4px 4px 14px 14px; padding: 14px 18px 18px; }
+/* Título y botones siempre a la vista: si no cabe, solo se desplaza la lista. */
+.panel header, .panel footer, .panel .pie { flex: none; }
+.panel ul, .panel .pasos { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .panel header { display: flex; align-items: center; justify-content: space-between; }
 .panel h2 { margin: 0; font-size: 21px; letter-spacing: -0.3px; }
 .cierra { width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; font-size: 28px; line-height: 1; }
@@ -89,7 +92,11 @@ kbd { font: 600 12px/1 ui-monospace, Menlo, monospace; display: inline-block; pa
   .tarjeta { width: min(640px, 100%); padding: 10px 20px; } .escudo { width: 32px; height: auto; margin-bottom: 0; }
   .tarjeta h1 { font-size: 24px; } .tarjeta .sub { margin: 0 0 4px; font-size: 13.5px; } .tarjeta .intro { margin: 0 0 6px; font-size: 14px; } .principal { min-height: 44px; }
   .empieza { margin: 6px 0 4px; } .lugares { grid-template-columns: repeat(4, 1fr); } .como { margin-top: 4px; padding: 6px 14px; } .tarjeta .nota { margin-top: 2px; }
-  .panel ul, .pasos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; } .panel li button { min-height: 46px; }
+  .velo { padding-top: 6px; padding-bottom: 6px; } .panel { width: min(780px, 100%); padding: 4px 16px 10px; }
+  .panel ul, .panel .pasos { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 16px; margin: 0 0 8px; }
+  .panel li button { min-height: 44px; height: 100%; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 5px 2px; font-size: 14.5px; line-height: 1.2; }
+  .panel li span { font-size: 12.5px; text-align: left; } .pasos > div { padding: 6px 0; } .pasos dt { font-size: 14.5px; } .pasos dd { font-size: 13px; line-height: 1.3; }
+  .panel .pie { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .alterna { margin: 0; } .panel .principal { min-height: 44px; font-size: 16px; }
   .joy { bottom: calc(var(--aba) + 16px); } .ayuda { bottom: calc(var(--aba) + 136px); }
 }
 /* Cualquier móvil: rótulos y botones pequeños, y créditos mínimos lejos del mando de andar */
@@ -97,6 +104,7 @@ kbd { font: 600 12px/1 ui-monospace, Menlo, monospace; display: inline-block; pa
   .mandos button { min-height: 32px; justify-content: center; padding: 2px 4px; font-size: 12px; border-radius: 7px; }
   .rotulo { padding: 5px 10px 5px 8px; border-left-width: 4px; font-size: 13px; }
   .creditos { right: auto; left: var(--izq); bottom: max(3px, env(safe-area-inset-bottom)); align-items: flex-start; font-size: 12.5px; }
+  .entrada { padding-bottom: max(26px, env(safe-area-inset-bottom)); }
   .creditos > button { padding: 2px 5px; font-size: 8px; line-height: 1.3; background: rgba(251, 248, 241, 0.6); }
   .creditos.abierto > button { padding: 6px 10px; font-size: 12px; background: var(--cal); }
 }

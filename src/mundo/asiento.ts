@@ -1,0 +1,110 @@
+/** Sitio de lo que va encima de la calle. Las lecturas de Street View tienen 1 o 2 m de error: aquí cada pieza busca, lo más cerca
+ *  posible de donde se leyó, un punto fuera de la calzada, de las casas, de las tapias y de los aleros; los faroles de brazo se clavan en su fachada.
+ *  Se calcula al cocer con las calles y las casas de ese momento. `scripts/asientos.mjs` lo comprueba. */
+import { alturaSuelo, dentro, type Datos } from '../datos';
+import { alero } from './edificios';
+import { HUECOS } from './bordes';
+
+type P2 = [number, number];
+type Lado = { a: P2; b: P2; n: P2; L: number; ale: number; vuelo: number };
+export type Muro = { p: P2; n: P2; D: number; ale: number; s: number; L: number; u: P2 };
+
+/** Aceras de Capitán Godoy (las mismas líneas que dibuja detalles.ts): están dentro del ancho de la calle, pero no son calzada. */
+const EJE: P2[] = [[-54.5, -58.6], [-2.3, 11], [44.6, 46.4], [96.8, 91.7]];
+const E = (k: number, s: number, o: number): P2 => { const [a, b] = [EJE[k], EJE[k + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return [a[0] + u[0] * s + u[1] * o, a[1] + u[1] * s - u[0] * o]; };
+const ACERAS: { borde: P2[]; muro: P2[] }[] = [
+  { borde: [E(0, 32, 2.8), E(0, 86, 2.8), E(1, 2, 2.8), E(1, 50, 1.5)], muro: [E(0, 32, 7.5), E(0, 88, 7.5), E(1, 0, 7.5), E(1, 50, 9)] },
+  { borde: [E(2, 7, 1.4), E(2, 35, 1.4), E(2, 57, 2.4)], muro: [E(2, 7, 10), E(2, 57, 8)] },
+  { borde: [E(1, 8.7, -6.5), E(1, 50, -7.6)], muro: [E(1, 8.7, -15), E(1, 50, -14)] },
+  { borde: [[58.9, 67.05], [69.85, 77.5], [78.3, 86.5], [85.3, 93.5], [90.9, 98], [98, 106.5], [100.6, 113], [103.8, 122], [104.5, 129.5]], muro: [[55, 72], [66, 84], [74, 93], [82, 101], [88, 108], [92, 114], [93, 118], [94, 123], [94, 130]] },
+];
+const cerca = (x: number, z: number, a: P2, b: P2): P2 => { const ex = b[0] - a[0], ez = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / (ex * ex + ez * ez || 1))); return [a[0] + ex * t, a[1] + ez * t]; };
+const dist = (x: number, z: number, a: P2, b: P2) => { const p = cerca(x, z, a, b); return Math.hypot(p[0] - x, p[1] - z); };
+
+export function terreno(d: Datos) {
+  const calz: { a: P2; b: P2; r: number; n: string }[] = [], lados: Lado[] = [], tap: [P2, P2][] = [];
+  for (const c of d.calles) {
+    if (['track', 'path', 'footway', 'steps'].includes(c.tipo)) continue;
+    for (let k = 0; k + 3 < c.p.length; k += 3) {
+      // Capitán Godoy: la calzada real mide 9 m y va corrida al sur del eje del mapa (lo mismo que en unir.py).
+      const a: P2 = [c.p[k], c.p[k + 2]], b: P2 = [c.p[k + 3], c.p[k + 5]], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, g = /Godoy/.test(c.nombre ?? '') && a[0] <= 95, o = g ? (a[0] < -5 ? -1.8 : a[0] < 40 ? -2.4 : -3.2) : 0, nx = ((b[1] - a[1]) / l) * o, nz = (-(b[0] - a[0]) / l) * o;
+      // Fuera de sus aceras, el firme dibujado ocupa además todo el ancho de la calle.
+      if (g) calz.push({ a, b, r: c.ancho / 2, n: c.nombre ?? '' });
+      calz.push({ a: [a[0] + nx, a[1] + nz], b: [b[0] + nx, b[1] + nz], r: (g ? 9.2 : c.ancho) / 2, n: c.nombre ?? String(c.id) });
+    }
+  }
+  for (const e of d.edificios) {
+    if (!e.plantas) continue;
+    const n = e.p.length / 2; let s = 0; for (let k = 0; k < n; k++) s += e.p[k * 2] * e.p[((k + 1) % n) * 2 + 1] - e.p[((k + 1) % n) * 2] * e.p[k * 2 + 1];
+    for (let k = 0; k < n; k++) { const a: P2 = [e.p[k * 2], e.p[k * 2 + 1]], b: P2 = [e.p[((k + 1) % n) * 2], e.p[((k + 1) % n) * 2 + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), g = s > 0 ? 1 : -1; if (L > 0.05) lados.push({ a, b, L, n: [((b[1] - a[1]) / L) * g, (-(b[0] - a[0]) / L) * g], ale: (e.h1 ?? 0) + alero(e), vuelo: e.fachada?.vu ?? 0.62 }); }
+  }
+  for (const p of d.tapias ?? []) for (let k = 0; k + 3 < p.length; k += 2) tap.push([[p[k], p[k + 1]], [p[k + 2], p[k + 3]]]);
+  const enAcera = (x: number, z: number, m = 0.15) => ACERAS.some(({ borde, muro }) => dentro(x, z, [...borde, ...[...muro].reverse()].flat()) && borde.every((a, k) => !k || dist(x, z, borde[k - 1], a) > m));
+  /** Metros dentro de la calzada; negativo, fuera. */
+  const calzada = (x: number, z: number) => { let m = -9, n = ''; for (const c of calz) { const q = c.r - dist(x, z, c.a, c.b); if (q > m) { m = q; n = c.n; } } return { m: enAcera(x, z) ? -1 : m, n }; };
+  const enCasa = (x: number, z: number) => d.edificios.some((e) => !!e.plantas && Math.abs(e.p[0] - x) < 60 && dentro(x, z, e.p));
+  const dTapia = (x: number, z: number) => tap.reduce((m, [a, b]) => Math.min(m, dist(x, z, a, b)), 9);
+  const dMuro = (x: number, z: number) => lados.reduce((m, l) => Math.min(m, dist(x, z, l.a, l.b)), 9);
+  /** Alero más bajo que cubre el punto. */
+  const techo = (x: number, z: number, r = 0.1) => lados.reduce((m, l) => (dist(x, z, l.a, l.b) < l.vuelo + r ? Math.min(m, l.ale - 0.35) : m), Infinity);
+  const puerta = (x: number, z: number, r = 0.15) => HUECOS.some((h) => { if (!h.puerta) return false; const s = (x - h.x) * h.ux + (z - h.z) * h.uz, v = (x - h.x) * h.nx + (z - h.z) * h.nz; return Math.abs(s) < h.w / 2 + r && v > -0.2 && v < 1.6; });
+  /** Fachada libre (no medianera) más próxima. */
+  const fachada = (x: number, z: number): Muro | null => {
+    let r: Muro | null = null;
+    for (const l of lados) { const p = cerca(x, z, l.a, l.b), D = Math.hypot(p[0] - x, p[1] - z); if (r && D >= r.D) continue; if (l.L < 0.5 || enCasa(p[0] + l.n[0] * 0.4, p[1] + l.n[1] * 0.4)) continue; r = { p, n: l.n, D, ale: l.ale, L: l.L, u: [(l.b[0] - l.a[0]) / l.L, (l.b[1] - l.a[1]) / l.L], s: Math.hypot(p[0] - l.a[0], p[1] - l.a[1]) }; }
+    return r;
+  };
+  return { calzada, enCasa, dTapia, dMuro, techo, puerta, fachada, enAcera };
+}
+
+export type Sitio = { x: number; z: number; ok: boolean };
+const T = new WeakMap<Datos, ReturnType<typeof terreno>>(), OCUPA = new WeakMap<Datos, P2[]>();
+export const sitioDe = (d: Datos) => { let t = T.get(d); if (!t) T.set(d, t = terreno(d)); return t; };
+
+/** Pie de un poste, farola o señal de `alto` metros con radio `r`, buscado alrededor de la lectura. */
+export function asienta(d: Datos, x: number, z: number, alto: number, r = 0.15, radio = 3): Sitio {
+  const t = sitioDe(d), o = OCUPA.get(d) ?? []; OCUPA.set(d, o);
+  let b: Sitio & { c: number } = { x, z, ok: false, c: Infinity };
+  for (let i = 0; i <= Math.round(radio / 0.15); i++) {
+    const R = i * 0.15; if (R > b.c) break;
+    for (let k = 0, n = i ? Math.max(12, i * 5) : 1; k < n; k++) {
+      const a = (k / n) * Math.PI * 2, u = x + Math.cos(a) * R, v = z + Math.sin(a) * R, q = t.calzada(u, v).m;
+      let c = R + Math.max(0, q + 0.1) * 4; if (c >= b.c) continue;
+      const w = Math.min(t.dMuro(u, v), t.dTapia(u, v));
+      if (w < r + 0.08 || t.enCasa(u, v) || alturaSuelo(d, u, v) + alto > t.techo(u, v, r) || o.some((p) => Math.hypot(p[0] - u, p[1] - v) < 0.5)) continue;
+      // Donde no hay acera, el pie se arrima a la pared en vez de quedar suelto en el pavimento.
+      if (!t.enAcera(u, v) && q > -2.5 && w < 3) c += Math.max(0, w - 0.7) * 1.5;
+      if (c < b.c) b = { x: u, z: v, ok: q < 0.05 || w < 0.7, c };
+    }
+  }
+  if (b.c < Infinity) o.push([b.x, b.z]);
+  return b;
+}
+
+/** Farol de brazo: punto de la fachada, su normal y la altura, por debajo del alero y sin pisar ventanas ni puertas. */
+export function clava(d: Datos, x: number, z: number, alto: number): { x: number; z: number; n: P2; y: number } | null {
+  const t = sitioDe(d), w = t.fachada(x, z); if (!w || w.D > 3) return null;
+  let b: { x: number; z: number; n: P2; y: number } | null = null, C = Infinity;
+  for (let s = 0.25; s <= Math.max(0.25, w.L - 0.25); s += 0.1) {
+    const px = w.p[0] + w.u[0] * (s - w.s), pz = w.p[1] + w.u[1] * (s - w.s); if (Math.abs(s - w.s) > 2.5) continue;
+    const g = alturaSuelo(d, px + w.n[0] * 0.4, pz + w.n[1] * 0.4), y = Math.min(g + alto, w.ale - 0.45);
+    if (y - g < 1.9 || t.enCasa(px + w.n[0] * 0.5, pz + w.n[1] * 0.5)) continue;
+    const pisa = HUECOS.some((h) => Math.abs((px - h.x) * h.nx + (pz - h.z) * h.nz) < 0.3 && Math.abs((px - h.x) * h.ux + (pz - h.z) * h.uz) < h.w / 2 + 0.2 && y + 0.15 > h.y0 && y - 0.55 < h.y1);
+    const c = Math.abs(s - w.s) + (pisa ? 5 : 0); if (c < C) { C = c; b = { x: px, z: pz, n: w.n, y }; }
+  }
+  return b;
+}
+
+/** Alto y radio de las piezas de `mobiliario` que van de pie en la calle. */
+const PIES: Record<string, [number, number]> = { farola_pie: [7, 0.15], farola_pie_muro: [6, 0.15], papelera: [1, 0.25], bolardo: [0.9, 0.12] };
+const HECHO = new WeakMap<Datos, Map<number, Sitio>>();
+/** Pie corregido de cada pieza de la calle, por su orden en `mobiliario`. Lo piden mobiliario.ts y viario.ts, y los dos reciben lo mismo. */
+export function pies(d: Datos) {
+  let m = HECHO.get(d); if (m) return m;
+  HECHO.set(d, m = new Map());
+  // La farola de fundición y los bolardos están en plazas compartidas: se quedan donde se leyeron.
+  (d.mobiliario ?? []).forEach((p, i) => { const a = PIES[p.t]; if (a) m!.set(i, (p as { fijo?: number }).fijo || p.t === 'bolardo' || p.c === '#26272a' ? { x: p.x, z: p.z, ok: true } : asienta(d, p.x, p.z, ...a)); });
+  return m;
+}
+/** Todo lo colocado, para la comprobación. */
+export const PUESTOS = new Map<string, { t: string; x: number; z: number; y?: number; de: P2; alto: number; r: number }>();

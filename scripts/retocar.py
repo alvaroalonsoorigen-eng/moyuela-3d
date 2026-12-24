@@ -214,13 +214,15 @@ except OSError: alt = {}
 for e in eds:
     v, f = alt.get(e['id']), e.get('fachada')
     ar_ = abs(sum(e['p'][i - 2] * e['p'][i + 1] - e['p'][i] * e['p'][i - 1] for i in range(0, len(e['p']), 2))) / 2; ciega = not (f and f.get('frente') and f.get('h', '_').replace('/', '').strip(' _'))
-    if not v or v[2] < (max(20, .4 * ar_ / .49) if ciega else 40) or not e.get('plantas') or e.get('especial'): continue
+    if not v or v[2] < (max(8, .4 * ar_ / .49) if ciega else min(40, max(8, .4 * ar_ / .49))) or not e.get('plantas') or e.get('especial'): continue
     fijo = (sv.get(e['id']) or {}).get('at') or (sv.get(e['id'][:7]) or {}).get('at') or (t.get(e['id'][:7]) or {}).get('at')
     if fijo: continue
     r = pts(e['p']); fondo = min(max(x for x, _ in r) - min(x for x, _ in r), max(z for _, z in r) - min(z for _, z in r))
     k = e['plantas']; base = 3 + (k - 1) * 2.65
     nv = e.get('uso') in ('industrial', 'agricola'); a = v[0] - min(fondo * .5 * (.2 if nv else .32), 2.5 if nv else 3.2) * .5
     a = max(2.3 if ciega else 2.3 + (k - 1) * 2.2, min(8 if nv else base + 1.8, a))
+    # Con pocos puntos de láser la medida puede ser del vecino: solo sirve para bajar un cuerpo demasiado alto, nunca para subirlo.
+    if v[2] < (max(20, .4 * ar_ / .49) if ciega else 40) and a > base - 1: e.pop('at', None); continue
     if abs(a - base) > .45: e['at'] = round(a, 2); med += 1
     else: e.pop('at', None)
 # Casas en ladera: la cornisa se cuenta desde el suelo de la fachada, no desde el punto más alto del solar (hs), y se contrasta con el láser.
@@ -268,6 +270,7 @@ for e in sorted(eds, key=lambda e: 0 if (e.get('fachada') or {}).get('frente') a
     fijo = f.get('at') or (sv.get(e['id']) or {}).get('at') or (sv.get(e['id'][:7]) or {}).get('at')
     a = fijo or (max(bajo, min(8 if nave else 4.8 + (k - 1) * 2.65, L[len(L) // 2] - medio - gf)) if len(L) >= 20 else 3 + (k - 1) * 2.65)
     if not fijo and not ve and len(L) < 20 and ref in cor: a = max(2.3, min(a, cor[ref] - gf))
+    if not fijo and len(L) < 20 and len(L) >= max(8, .4 * len(P_)): a = min(a, max(bajo, L[len(L) // 2] - medio - gf))  # pocos puntos: solo para bajar
     if not fijo: a = max(a, H + .45 - gf)  # que el terreno de atrás no asome por el tejado
     # Lado alto que da a una calle: el alero queda como mínimo a esa altura sobre ella (láser del borde; 1,2 m si no hay dato). "sobreCalle": id -> [x, z, metros].
     if e['id'] in t.get('sobreCalle', {}): x_, z_, m_ = t['sobreCalle'][e['id']]; a = max(a, terr(x_, z_) + m_ - gf)
@@ -282,7 +285,19 @@ if not os.path.exists(R + '/data/raw/tapias-auto.json') or not d.get('soloVistos
 M = json.load(open(R + '/scripts/muros.json')) if os.path.exists(R + '/scripts/muros.json') else []
 d['tapias'], d['tapiaTipos'] = [m['p'] for m in M], [dict({'porton': 'no'}, **{k: v for k, v in m.items() if k not in ('p', 'n', 'id')}) for m in M]
 d['soloVistos'] = 1
-for q in PC.get('arboles', []):
+def sinCalzada(q):
+    """Ningún tronco en la calzada: el que invade el borde se corre hacia fuera (la copa vista desde el aire no da el pie exacto)."""
+    if abs(q[0]) > 400 or abs(q[1]) > 400: return q
+    m = (.1, 0, 0)
+    for c in d['calles']:
+        if c['tipo'] in ('track', 'path', 'footway', 'steps'): continue
+        for k in range(0, len(c['p']) - 3, 3):
+            a, b, u, v = c['p'][k], c['p'][k + 2], c['p'][k + 3], c['p'][k + 5]; w = max(0, min(1, ((q[0] - a) * (u - a) + (q[1] - b) * (v - b)) / ((u - a) ** 2 + (v - b) ** 2 or 1))); x, z = a + w * (u - a), b + w * (v - b)
+            m = max(m, (c['ancho'] / 2 + .7 - math.dist(q[:2], (x, z)), x, z))
+    if .1 < m[0] < 2.2: l = math.dist(q[:2], m[1:]) or 1; return [round(q[0] + (q[0] - m[1]) / l * m[0], 1), round(q[1] + (q[1] - m[2]) / l * m[0], 1), *q[2:]]
+    return q
+d['arboles'] = [sinCalzada(q) for q in d['arboles']]
+for q in map(sinCalzada, PC.get('arboles', [])):
     if all(math.dist(q[:2], w[:2]) > .5 for w in d['arboles']): d['arboles'].append(q)
 d['mobiliario'] = PC.get('mobiliario', []); d['viario'] = PC.get('viario', {'postes': [], 'cables': [], 'senales': []})
 for q in d['pois']: q['nombre'] = PC.get('nombres', {}).get(q['osm'], q['nombre'])

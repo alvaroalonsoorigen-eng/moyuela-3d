@@ -158,16 +158,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
   for (const [x, z] of [[9.5, 29], [13, 32], [17, 35.5], [21.5, 39], [25, 42], [28.5, 45.5], [31.5, 48.3], [35, 51.3], [57.6, 68.5], [61.1, 72], [65.1, 76], [68.6, 79], [72.6, 83], [77.1, 88], [80.6, 91.5], [84.1, 95], [89.1, 99.2], [95.3, 105.8], [97.5, 109.5], [100.1, 114], [102.4, 121], [102.9, 125.5]]) podado(x, z);
   for (const [x, z, r] of [[54, 48.5, 0.75], [58.5, 52.5, 0.6]]) m.con(MAT.hoja, () => arbusto(m, x, suelo(x, z) + 0.2 + r * 0.7, z, r, ['#4a5f34', '#5d7340', '#6f8449']));
 
-  // ==================== el Gallo, en el mirador de Santa Bárbara ====================
-  { const x = 102.5, z = -112.3, y = suelo(x, z), A = '#5a4a40', capa = (q: P2[], c: string, g = 0.12) => m.con(MAT.metal, () => { for (const P of [hacia(x, z, [x - 60, z + 100]), hacia(x, z, [x + 60, z - 100])]) { const e = P.en(1, 0, 0)[0] > x ? 1 : -1; poli(P, q.map(([a, b]): P2 => [a * e, b + y]), g, c); }
-      const P = hacia(x, z, [x - 60, z + 100]); q.forEach((a, k) => { const b = q[(k + 1) % q.length], nx = b[1] - a[1], ny = a[0] - b[0]; for (const s of [1, -1]) m.quad(P.en(a[0], a[1] + y, g), P.en(b[0], b[1] + y, g), P.en(b[0], b[1] + y, -g), P.en(a[0], a[1] + y, -g), c, [P.ux * nx * s, ny * s, P.uz * nx * s]); }); });
-    capa([[-0.95, -0.4], [1.15, -0.4], [1.3, 0.9], [0.95, 2.1], [0.55, 3.6], [0.45, 5.6], [0.6, 7.4], [0.45, 8.5], [-0.35, 8.6], [-0.55, 7], [-0.75, 4.8], [-0.95, 2.6], [-1.05, 1]], A);
-    capa([[-1.05, 8.55], [-0.3, 8.2], [0.55, 8.4], [0.7, 9.3], [0.2, 9.9], [-0.55, 9.6], [-0.7, 9]], '#6d5a4c', 0.14); capa([[-0.45, 5.9], [-0.95, 6.1], [-1, 7.6], [-0.6, 8.5], [-0.3, 8.4]], '#8c3a30', 0.16);
-    for (const [a, b] of [[-0.5, 10.5], [0.1, 11.1], [0.9, 10.9], [1.7, 10.4], [2.1, 9.7]]) capa([[-0.1, 9.4], [0.45, 9.1], [a + 0.28, b - 0.12], [a, b]], '#7a6048', 0.13);
-    for (const [a, b] of [[1.9, 3.6], [2.4, 3], [2.5, 2.2]]) capa([[0.8, 1.2], [1, 1.9], [a - 0.35, b - 0.25], [a, b], [a + 0.1, b - 0.35], [1.3, 1.1]], A, 0.1);
-    choca(x, z, 1.1);
-    // valla de madera del borde
-    const l: P2[] = [[99.5, -118], [100.2, -115], [102.4, -110.2], [105.5, -106.4]]; for (let k = 0; k + 1 < l.length; k++) { const P = frente(l[k], l[k + 1]), n = Math.max(1, Math.round(P.L / 1.8)); segs.push([...l[k], ...l[k + 1]]); m.con(MAT.madera, () => { for (let i = 0; i <= n; i++) { const [a, , b] = P.en((P.L * i) / n, 0, 0); poste(m, a, b, suelo(a, b) - 0.2, suelo(a, b) + 1.1, 0.11, '#8b6f50'); if (i < n) { const [c, , e] = P.en((P.L * (i + 1)) / n, 0, 0); for (const h of [0.5, 0.95]) for (const g of [1, -1]) m.quad([a, suelo(a, b) + h, b], [c, suelo(c, e) + h, e], [c, suelo(c, e) + h + 0.09, e], [a, suelo(a, b) + h + 0.09, b], '#977a58', [P.nx * g, 0, P.nz * g]); } } }); } }
+  // El Gallo del mirador, en gallo.ts, y el lavadero, en lavadero.ts: los levanta monumentos.ts
   // ==================== cauce del río Moyuela: grava rojiza y cantos ====================
   { const l: P2[] = [[-132, 40], [-129, 24], [-111, -10], [-104, -22], [-95, -37], [-79, -58], [-15, -129], [-6, -137], [4, -154]], ANCHO = 8.6; const f = parte(l, 1.5), tono = ['#b08d75', '#a88670', '#b99a83'];
     // cinco franjas que bajan al nivel del terreno en los bordes, para que no se vea el canto
@@ -225,31 +216,6 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
     for (let k = 0; k < 6; k++) { const x = -61.5 + k * 4.3, z = -90 - k * 5.35; cipres(x, z, 6.4 + azar(k) * 1); cipres(x + 1.1, z - 1.4, 6.1 + azar(k + 9)); }
     abeto(-37.5, -119.5, 9, 2.4); }
   void caja3; void raya;  void tapa; void barandilla; void farola; void fernandina; void cerca; void grande;
-  // ==================== lavadero viejo: pórtico de pilares de ladrillo ====================
-  { const A: P2 = [-23.1, -1.6], B: P2 = [-38.1, -21.5], P = frente(A, B), LAD = '#bb6c52', GR = '#7d4c42', CAL = '#ddd8cc', AM = '#cfae68', F = 5.5, g = (s: number, d = 0) => { const [x, , z] = P.en(s, 0, d); return suelo(x, z); };
-    let ym = -99; for (let s = 0; s <= P.L; s += 1) ym = Math.max(ym, g(s)); const alero = ym + 2.7, cumbre = alero + 1.1, S = frente(B, A), dentro = (s0: number, s1: number, y0: number, y1: number, d: number, c: string, mat: number) => caja(P, s0, s1, y0, y1, d, d + 0.06, c, mat);
-    // solera, pared interior amarilla con zócalo granate y testeros
-    firme([A, B, [-42.2, -17.8], [-28, 1.4]], 0.16, MAT.hormigon, '#9c9287', 2);
-    dentro(0, P.L, ym - 1.6, alero - 0.1, -F, AM, MAT.enfoscado); dentro(0, P.L, ym - 1.6, ym + 0.95, -F + 0.05, GR, MAT.enfoscado);
-    m.con(MAT.enfoscado, () => { S.x = P.en(P.L, 0, -F)[0]; S.z = P.en(P.L, 0, -F)[2]; S.plano(m, 0, P.L, ym - 1.6, alero, 0.02, '#cbb596'); });
-    for (const [s, f] of [[0, 1], [P.L, -1]]) { const e = (d: number, y: number, o: number): V3 => P.en(s + o * f, y, d); m.con(MAT.piedra, () => { for (const [o, v] of [[0, -1], [0.3, 1]]) { const N: V3 = [P.ux * v * f, 0, P.uz * v * f]; m.quad(e(0, ym - 1.6, o), e(-F, ym - 1.6, o), e(-F, alero, o), e(0, alero, o), v < 0 ? '#c4ad8c' : AM, N); m.tri(e(0, alero, o), e(-F, alero, o), e(-F / 2, cumbre - 0.06, o), v < 0 ? '#c4ad8c' : AM, N); } }); }
-    // paneles informativos, sin texto: no se leía en la imagen
-    for (const s of [6, 11, 16]) caja(P, s, s + 1.2, ym + 1.05, ym + 1.85, -F + 0.05, -F + 0.1, '#e9e6dd', MAT.plastico);
-    // pilares, viga de madera y antepecho corrido con un paso en cada extremo
-    const cortes = [0, 3.1, 7.2, 11.3, 15.4, 19.5, 22, P.L]; 
-    cortes.forEach((s, k) => { const a = Math.min(P.L - 0.42, Math.max(0, s - 0.21)); { const y0 = g(a) - 0.5, y1 = alero - 0.2, b = a + 0.42; // cada cara con su aparejo: con un solo marco el ladrillo de los costados salía estirado
-      for (const [d0, v] of [[0, 1], [-0.42, -1]]) { m.marco = { ox: P.x, oz: P.z, ux: P.ux, uz: P.uz, tipo: 4, L: P.L }; m.quad(P.en(a, y0, d0), P.en(b, y0, d0), P.en(b, y1, d0), P.en(a, y1, d0), LAD, [P.nx * v, 0, P.nz * v]); }
-      for (const [s0, v] of [[a, -1], [b, 1]]) { const o = P.en(s0, 0, -0.42); m.marco = { ox: o[0], oz: o[2], ux: P.nx, uz: P.nz, tipo: 4, L: 0.42 }; m.quad(P.en(s0, y0, -0.42), P.en(s0, y0, 0), P.en(s0, y1, 0), P.en(s0, y1, -0.42), LAD, [P.ux * v, 0, P.uz * v]); }
-      m.marco = null; } const [x, , z] = P.en(a + 0.2, 0, -0.2); choca(x, z, 0.22);
-      if (k > 0 && k < cortes.length - 2) { const b = cortes[k + 1] - 0.21, y = Math.max(g(s), g(b)) + 0.9; caja(P, s + 0.21, b, y - 1.7, y, -0.32, -0.08, GR, MAT.enfoscado); caja(P, s + 0.21, b, y, y + 0.07, -0.36, -0.04, CAL, MAT.enfoscado); segs.push([P.en(s, 0, -0.2)[0], P.en(s, 0, -0.2)[2], P.en(b, 0, -0.2)[0], P.en(b, 0, -0.2)[2]]); } });
-    // dintel encalado y cerchas de madera, como en la foto del Catastro (2015)
-    caja(P, 0, P.L, alero - 0.24, alero - 0.02, -0.36, -0.05, CAL, MAT.enfoscado);
-    for (const s of [3.1, 7.2, 11.3, 15.4, 19.5]) { const T = frente(((q) => [q[0], q[2]] as P2)(P.en(s, 0, 0)), ((q) => [q[0], q[2]] as P2)(P.en(s, 0, -F))); caja(T, 0.1, F - 0.05, alero - 0.12, alero + 0.06, -0.08, 0.08, '#4d3a2c', MAT.madera); caja(T, F / 2 - 0.08, F / 2 + 0.08, alero + 0.06, cumbre - 0.1, -0.07, 0.07, '#4d3a2c', MAT.madera); m.con(MAT.madera, () => { for (const [a, b] of [[0.2, F / 2], [F - 0.2, F / 2]]) for (const g of [1, -1]) m.quad(T.en(a, alero + 0.04, g * 0.07), T.en(b, cumbre - 0.26, g * 0.07), T.en(b, cumbre - 0.1, g * 0.07), T.en(a, alero + 0.18, g * 0.07), '#4d3a2c', [T.nx * g, 0, T.nz * g]); }); }
-    // cubierta de teja a dos aguas, con su cara interior de madera
-    const t = (s: number, d: number, y: number) => P.en(s, y, d); m.con(MAT.teja, () => { m.quad(t(-0.2, 0.4, alero - 0.1), t(P.L + 0.2, 0.4, alero - 0.1), t(P.L + 0.2, -F / 2, cumbre), t(-0.2, -F / 2, cumbre), '#a58371', ARRIBA); m.quad(t(-0.2, -F - 0.4, alero - 0.1), t(P.L + 0.2, -F - 0.4, alero - 0.1), t(P.L + 0.2, -F / 2, cumbre), t(-0.2, -F / 2, cumbre), '#a58371', ARRIBA); });
-    m.con(MAT.madera, () => { for (const d of [0.4, -F - 0.4]) m.quad(t(-0.2, d, alero - 0.18), t(P.L + 0.2, d, alero - 0.18), t(P.L + 0.2, -F / 2, cumbre - 0.08), t(-0.2, -F / 2, cumbre - 0.08), '#8a6a4f', [0, -1, 0]); }); for (const [Q, d] of [[P, 0.4]] as [Pared, number][]) caja(Q, -0.2, P.L + 0.2, alero - 0.18, alero - 0.09, d - 0.03, d, '#8b6a58', MAT.barro);
-    const q = [P.en(0, 0, -F), P.en(P.L, 0, -F)]; segs.push([q[0][0], q[0][2], q[1][0], q[1][2]], [...A, q[0][0], q[0][2]], [...B, q[1][0], q[1][2]]); }
-
   // ==================== jardinera triangular con el letrero del pueblo y sus dos parterres ====================
   { firme([[106.4, 97.4], [109, 95.6], [114.6, 101.2], [118.3, 108.4], [120.6, 117], [116, 118.6], [113.4, 113.4], [110, 107.2]], 0.14, MAT.hormigon, '#8f8579', 2);
     // parterres de tierra con encintado, vistos en la foto aérea

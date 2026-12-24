@@ -116,7 +116,8 @@
   "alto": 1.6,
   "color": "#9aa0a3",
   "remate": "nada",
-  "n": "solar de Ferial 40: vallado con malla y palets, no hay fachada"
+  "n": "solar de Ferial 40: vallado con malla y palets, no hay fachada",
+  "palets": 4
  },
  {
   "p": [
@@ -182,29 +183,15 @@
    265.3
   ],
   "tipo": "ladrillo",
-  "alto": 4.0,
-  "color": "#b4704e",
+  "alto": 6.2,
+  "color": "#c08060",
   "remate": "nada",
   "n": "mampostería abajo (2,2 m) y ladrillo sin revocar encima, obra parada",
-  "zoc": 2.2,
-  "zoc_color": "#b98a66",
-  "zoc_marco": 2
- },
- {
-  "p": [
-   47.0,
-   221.0,
-   47.3,
-   217.4
-  ],
-  "tipo": "verja",
-  "alto": 1.8,
-  "color": "#3a4540",
-  "remate": "nada",
-  "murete": 0,
-  "reja_h": 1.8,
-  "reja_color": "#2f3a36",
-  "n": "verja de paso de dos hojas"
+  "zoc": 4.3,
+  "zoc_color": "#a5866c",
+  "zoc_marco": 7,
+  "zoc1": 3.0,
+  "obra": 4.5
  },
  {
   "p": [
@@ -287,19 +274,6 @@
  },
  {
   "p": [
-   21.5,
-   101.7,
-   24.0,
-   101.2
-  ],
-  "tipo": "barandilla",
-  "alto": 1.0,
-  "color": "#2b2b2e",
-  "remate": "nada",
-  "n": "barandilla negra entre la calle Castillo y la carretera"
- },
- {
-  "p": [
    188.4,
    79.6,
    196,
@@ -315,7 +289,8 @@
   "porton_en": [
    195.44,
    85.8
-  ]
+  ],
+  "onda": 0.5
  },
  {
   "p": [
@@ -623,7 +598,7 @@
   "alto": 2.3,
   "color": "#b4573a",
   "remate": "nada",
-  "porton": "gris",
+  "porton": "azul",
   "porton_en": [
    -141.2,
    -162.3
@@ -1017,28 +992,6 @@
  },
  {
   "p": [
-   -92.4,
-   -158,
-   -95.6,
-   -151
-  ],
-  "tipo": "encalada",
-  "alto": 2.4,
-  "color": "#c9bfae",
-  "remate": "nada",
-  "porton": "gris",
-  "n": "tapia revocada con zócalo y portón metálico",
-  "porton_en": [
-   -93.3,
-   -156
-  ],
-  "porton_w": 2.8,
-  "zoc": 0.6,
-  "zoc_color": "#9a9285",
-  "zoc_marco": 3
- },
- {
-  "p": [
    -258.7,
    -96.2,
    -260.2,
@@ -1166,10 +1119,14 @@
  },
  {
   "p": [
-   7.5,
-   209.4,
-   5.2,
-   216.1
+   10.9,
+   207.6,
+   8.7,
+   207.2,
+   5.7,
+   216,
+   3.5,
+   223.7
   ],
   "tipo": "piedra",
   "alto": 1.9,
@@ -1212,12 +1169,12 @@
  },
  {
   "p": [
-   244.2,
-   114.6,
-   239.4,
-   122.1,
-   235.6,
-   121
+   245.2,
+   112.2,
+   240.9,
+   119.6,
+   237.3,
+   118.9
   ],
   "tipo": "piedra",
   "alto": 2.1,
@@ -1584,7 +1541,7 @@
   "alto": 2.6,
   "color": "#d8ccb8",
   "remate": "teja",
-  "porton": "gris",
+  "porton": "azul",
   "porton_en": [
    115.6,
    208.9
@@ -1637,10 +1594,14 @@
   ],
   "tipo": "encalada",
   "alto": 2.2,
-  "color": "#a99c8c",
+  "color": "#a19d94",
   "remate": "nada",
   "porton": "no",
-  "n": "Malta: tapia de tierra abajo y bloque gris encima; en su extremo sur, un hueco bajo con puerta de madera, junto a la casa 4350703"
+  "n": "Malta: tapia de tierra abajo y bloque gris encima; en su extremo sur, un hueco bajo con puerta de madera, junto a la casa 4350703",
+  "marco": 9,
+  "zoc": 1.1,
+  "zoc_color": "#a99c8c",
+  "zoc_marco": 3
  },
  {
   "p": [
@@ -1688,9 +1649,9 @@
    112.6,
    226.3
   ],
-  "tipo": "piedra",
+  "tipo": "encalada",
   "alto": 1.9,
-  "color": "#a89a88",
+  "color": "#a19d94",
   "remate": "nada",
   "porton": "gris",
   "porton_en": [
@@ -1698,7 +1659,8 @@
    214
   ],
   "porton_w": 5.6,
-  "n": "Toril 12: tapia de bloque gris con portón de chapa ondulada de dos hojas, 2,6 m de alto; cierra el solar que hay delante de 4550322; el último tramo, aproximado"
+  "n": "Toril 12: tapia de bloque gris con portón de chapa ondulada de dos hojas, 2,6 m de alto; cierra el solar que hay delante de 4550322; el último tramo, aproximado",
+  "marco": 9
  },
  {
   "p": [
@@ -1711,7 +1673,7 @@
    149.6,
    215.4
   ],
-  "tipo": "encalada",
+  "tipo": "ladrillo",
   "alto": 2.0,
   "color": "#c9764e",
   "remate": "nada",
@@ -1753,7 +1715,7 @@
   "alto": 2.0,
   "color": "#b8a48e",
   "remate": "teja",
-  "porton": "madera",
+  "porton": "granate",
   "porton_en": [
    110.6,
    -35.4
@@ -1768,7 +1730,7 @@
    54.2,
    -72.1
   ],
-  "tipo": "encalada",
+  "tipo": "ladrillo",
   "alto": 2.1,
   "color": "#d0805a",
   "remate": "nada",
@@ -1786,7 +1748,7 @@
   "alto": 2.3,
   "color": "#c9ae96",
   "remate": "losa",
-  "porton": "madera",
+  "porton": "verde",
   "porton_en": [
    51.0,
    -71.4
@@ -1801,7 +1763,7 @@
    49.5,
    -125.3
   ],
-  "tipo": "encalada",
+  "tipo": "ladrillo",
   "alto": 1.7,
   "color": "#d0805a",
   "remate": "losa",
@@ -1861,5 +1823,89 @@
   ],
   "porton_w": 2.3,
   "n": "Ferial: la cancela sigue en 2025; es un portón de tablas pardo rojizo muy gastado, entre el 16 y la cochera de chapa gris; trazado aproximado"
+ },
+ {
+  "p": [
+   -103.4,
+   -135.5,
+   -109.9,
+   -122.8
+  ],
+  "tipo": "encalada",
+  "alto": 3.1,
+  "color": "#c98a28",
+  "remate": "teja",
+  "porton": "madera",
+  "porton_en": [
+   -108.2,
+   -126.2
+  ],
+  "porton_w": 1.1,
+  "n": "San Clemente, entre el 4 y el 6: cuerpo bajo ocre anaranjado con alero de teja; ventana de ladrillo de vidrio cerca del 6 y puerta de madera oscura hacia el 4. Si ya hay tapia o edificio ahí, solo cambiar color y huecos"
+ },
+ {
+  "p": [
+   -92.4,
+   -159.1,
+   -95.3,
+   -150.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.2,
+  "color": "#8f8778",
+  "remate": "losa",
+  "porton": "gris",
+  "porton_en": [
+   -92.9,
+   -157.2
+  ],
+  "porton_w": 2.1,
+  "n": "San Clemente 10: tapia de revoco gris con portón metálico negro bajo losa, pegado a la casa del fondo; trazado aproximado"
+ },
+ {
+  "p": [
+   21.0,
+   101.4,
+   26.6,
+   102.3
+  ],
+  "tipo": "verja",
+  "alto": 0.9,
+  "color": "#1e1e20",
+  "remate": "nada",
+  "porton": "no",
+  "n": "calle Castillo, borde sobre la carretera; barrotes verticales negros. Detrás hay otro tramo corto y más bajo, sin medir",
+  "murete": 0,
+  "reja_h": 0.9,
+  "reja_color": "#2b2b2e"
+ },
+ {
+  "p": [
+   47.4,
+   220.7,
+   47.6,
+   217.05
+  ],
+  "tipo": "verja",
+  "alto": 2.2,
+  "color": "#1e1e20",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Camino del Cementerio: verja negra de dos hojas, entre un pilar de bloque pegado a la casa roja y la pared de la cochera; ocupa todo el paso",
+  "reja_h": 2.2
+ },
+ {
+  "p": [
+   65.6,
+   242.6,
+   60.2,
+   265.3
+  ],
+  "tipo": "piedra",
+  "alto": 6.2,
+  "color": "#8a5f45",
+  "remate": "nada",
+  "porton": "no",
+  "n": "obra sin terminar: mampostería con barro hasta unos 4,3 m al norte y 3 m al sur; encima, ladrillo hueco naranja #c4603f con pilares de hormigón cada 6 a 7 m, sin remate y con varillas a la vista"
  }
 ]

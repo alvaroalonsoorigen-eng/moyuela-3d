@@ -49,6 +49,10 @@ export type TipoTapia = {
  reja_color?: string; reja_h?: number;
   /** Zócalo saliente (alto, color y aparejo), celosía calada encima (alto), color del cerco de la puerta y chapa ciega al pie de la verja (alto). */
   zoc?: number; zoc_color?: string; zoc_marco?: number; celosia?: number; cerco?: string; chapa?: number;
+  /** Alto de la chapa ondulada sobre la tapia y número de palets al pie de la valla de malla. */
+  onda?: number; palets?: number;
+  /** Alto del zócalo en el otro extremo, y cota del zuncho de hormigón de un muro de obra sin terminar. */
+  zoc1?: number; obra?: number;
   /** Aparejo (el mismo número que en las fachadas) y remate, cuando se han visto en la calle. */
   marco?: number; remate?: 'teja' | 'losa' | 'piedras' | 'nada';
 };
