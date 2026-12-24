@@ -3,7 +3,7 @@ import { PUEBLO } from '../pueblo';
 import { faldon } from './bordes';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
-function firme(c: Calle): { color: string; sobre: number; mat: number } {
+export function estiloFirme(c: Calle): { color: string; sobre: number; mat: number } {
   const n = c.nombre ?? '', f = PUEBLO.firmes.find(([r]) => r.test(n));
   if (f) return { ...f[1], mat: MAT[f[1].mat] };
   if (c.firme === 'asphalt' || c.tipo === 'primary' || c.tipo === 'tertiary') return { color: '#6f6d6a', sobre: 0.15, mat: MAT.asfalto };
@@ -40,7 +40,7 @@ export function mallaCalles(d: Datos): Malla {
     }
     muestras.push(pts[pts.length - 1]);
     if (muestras.length < 2) continue;
-    const { color, sobre: base, mat } = firme(c);
+    const { color, sobre: base, mat } = estiloFirme(c);
     m.mat = losas ? MAT.adoquin : mat;
     // Unos milímetros por calle: donde se cruzan dos firmes no parpadean ni hacen escalón.
     const sobre = base + (losas ? 0.03 : 0) + (orden++ % 5) * 0.0025;

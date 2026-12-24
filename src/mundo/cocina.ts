@@ -8,6 +8,7 @@ import { mallaRio } from './rio';
 import { suelosPropios } from './propio';
 import { mallaTapias } from './tapias';
 import { mallaCasco, mallaEntorno } from './terreno';
+import { pisable } from './pisos';
 import { mallaUrbano } from './urbano';
 import { puestos } from './Matas';
 import type { Malla } from './malla';
@@ -74,7 +75,7 @@ function envasar(s: Saco, P: Paquete, suave: boolean) {
 export function cocer(d: Datos, aviso: (t: string) => void) {
   suelosPropios(d);
   const suelo = (x: number, z: number) => alturaSuelo(d, x, z);
-  const ed = mallaEdificios(d.edificios, suelo, d), tap = mallaTapias(d, suelo), urb = mallaUrbano(d, suelo), mob = mallaMobiliario(d, suelo);
+  const urb = mallaUrbano(d, suelo), ed = mallaEdificios(d.edificios, suelo, d, pisable([mallaCalles(d), urb.malla], suelo)), tap = mallaTapias(d, suelo), mob = mallaMobiliario(d, suelo);
   const troncos = (d.arboles ?? []).flatMap(([x, z]) => { const r = 0.25; return [x - r, z - r, x + r, z - r, x + r, z - r, x + r, z + r, x + r, z + r, x - r, z + r, x - r, z + r, x - r, z - r]; });
   const segs = new Float32Array([...[...ed.segmentos, ...tap.segmentos, ...urb.segmentos, ...mob.segmentos].flat(), ...troncos]);
   const sacos = new Map<string, Saco>(), finos = new Map<string, Saco>();

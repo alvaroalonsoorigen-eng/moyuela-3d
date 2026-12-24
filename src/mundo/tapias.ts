@@ -34,19 +34,20 @@ function simplificar(pts: [number, number][], tol: number): [number, number][] {
   return [...simplificar(pts.slice(0, k + 1), tol).slice(0, -1), ...simplificar(pts.slice(k), tol)];
 }
 const SILLAR = '#c2aa7c', HIERRO = '#2b2b2b', VERDE_TUBO = '#3f6b45', GRIS = '#8a8d8f';
-const PORTONES = { madera: MADERA, verde: '#3f6e3e', gris: '#8f9497', arco: '#5a3a26' } as const;
+const PORTONES = { madera: MADERA, verde: '#3f6e3e', granate: '#7a2f36', gris: '#8f9497', arco: '#5a3a26' } as const;
 
 function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, number][], tt: TipoTapia, id: string, segs: Seg[]) {
   const tipo = tt.tipo ?? (azar(id) < 0.25 ? 'encalada' : 'piedra');
   const largos = pts.slice(1).map((p, k) => Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]));
   const total = largos.reduce((a, b) => a + b, 0);
   const cMuro = new Color(), cRem = new Color();
-  const muroAlto = ['piedra', 'encalada', 'sillar', 'tapial', 'terraza'].includes(tipo);
+  const muroAlto = ['piedra', 'encalada', 'ladrillo', 'sillar', 'tapial', 'terraza'].includes(tipo);
   let alto = tt.alto ?? (muroAlto ? 1.9 + azar(id + 'h') * 0.5 : 0), grueso = GRUESO, marco = 2;
   let remate: 'teja' | 'losa' | 'piedras' | 'nada' = 'teja';
   let reja: null | { h: number; color: string; paso: number; tablas?: boolean; malla?: boolean } = null;
   switch (tipo) {
     case 'encalada': matiz(tt.color ?? ENCALADO, azar(id + 'c'), 0.03, cMuro); marco = 3; break;
+    case 'ladrillo': matiz(tt.color ?? '#b4573a', azar(id + 'c'), 0.03, cMuro); cMuro.lerp(new Color('#97786a'), 0.65); marco = 4; remate = 'losa'; break;
     case 'sillar': matiz(tt.color ?? SILLAR, azar(id + 'c'), 0.03, cMuro); marco = 1; remate = 'losa'; break;
     case 'tapial': matiz(tt.color ?? '#b39b76', azar(id + 'c'), 0.03, cMuro); marco = 3; remate = 'piedras'; break;
     case 'terraza': matiz(tt.color ?? '#a8977c', azar(id + 'c'), 0.04, cMuro); remate = 'losa'; reja = { h: 1.0, color: HIERRO, paso: 0.14 }; break;

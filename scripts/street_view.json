@@ -2559,15 +2559,17 @@
    24.9,
    105.8
   ],
+  "h": "R@2.6:0.8 P@3.9:0.7/V@1.1:0.5 V@3.6:0.6",
   "m": "r",
-  "c": "#bb9b7e",
-  "zc": "#6b635e",
-  "zh": 1.1,
-  "pt": 3,
-  "kc": "#b7aeab",
+  "c": "#c7a687",
+  "zc": "#6f6660",
+  "zh": 0.7,
+  "k": "#c9b6a4",
+  "kp": "#eceae6",
+  "rj": 1,
+  "al": "ladrillo",
   "no": 14,
-  "kp": "#efede8",
-  "h": "_"
+  "n": "Castillo 14; el hueco de la izquierda lleva reja hasta casi el suelo; anchos algo cortos porque la pared se ve mayor que el frente. Mejora la ficha ciega que había"
  },
  "4553805XL7545D_part5": {
   "frente": [
@@ -5444,26 +5446,18 @@
  },
  "4552502XL7545D_part4": {
   "frente": [
-   194,
-   10.8,
-   191.5,
-   7.7
+   185,
+   11.5,
+   187.7,
+   15
   ],
-  "h": "_",
+  "h": "P@3.2:1.0/V@2.9:0.8/v@2.4:0.4",
   "m": "r",
-  "c": "#ab9175",
+  "c": "#cbbda6",
+  "k": "#86a5bd",
+  "pt": 0,
   "e": "mal",
-  "otras": [
-   {
-    "h": "_",
-    "frente": [
-     191.5,
-     7.7,
-     185,
-     11.5
-    ]
-   }
-  ]
+  "n": "casa alta y estrecha con puerta azul claro; mejora la ficha ciega que había de otra vista"
  },
  "4653108XL7545D_part1": {
   "frente": [
@@ -6370,16 +6364,16 @@
    171.1,
    214.7
   ],
-  "h": "P@1.2:1.1 R@3.3:1.4 / v@3.8:0.7",
+  "h": "P@1.4:1.0 R@3.2:1.5/_ v@3.6:0.8",
   "m": "r",
-  "c": "#e0b8a4",
-  "zc": "#7a4f38",
-  "zh": 1.1,
-  "rc": "#a5643c",
-  "kp": "#5a3828",
-  "k": "#a8a8a8",
+  "c": "#d9c2b8",
+  "zc": "#b5683f",
+  "zh": 0.9,
+  "rc": "#b0583c",
+  "k": "#b5623e",
+  "pt": 3,
   "rj": 1,
-  "pt": 2
+  "n": "Peña El Torico (rótulo sobre la puerta), recercos y esquinas de ladrillo; sustituye la ficha de sv-3 hecha solo con foto del Catastro"
  },
  "4551916XL7545B_part1": {
   "frente": [
@@ -6388,13 +6382,15 @@
    166.9,
    211.8
   ],
-  "h": "G@2.8:4.3",
+  "h": "G@3.1:4.2",
   "m": "r",
-  "c": "#a08b72",
+  "c": "#b79b83",
+  "k": "#8f9ba6",
   "po": "metal",
-  "gw": 4.3,
-  "gh": 3.8,
-  "k": "#a0aab8"
+  "gw": 4.2,
+  "gh": 3.4,
+  "rc": "#b0583c",
+  "n": "portón de chapa gris de cuatro hojas; sustituye la ficha de sv-3 hecha solo con foto del Catastro"
  },
  "4553902XL7545D_part1": {
   "frente": [
@@ -6539,5 +6535,888 @@
   "m": "r",
   "c": "#a08e6f",
   "h": "_"
+ },
+ "4453310XL7545C_part1": {
+  "frente": [
+   35.7,
+   -34.6,
+   40.2,
+   -37.9
+  ],
+  "h": "P@1.8:1.2/B@2.0:1.1/v@2.0:0.6",
+  "m": "l",
+  "c": "#b58775",
+  "k": "#d8d3c8",
+  "zc": "piedra",
+  "zh": 0.6,
+  "no": 22,
+  "n": "ladrillo cara vista rojizo con frisos de ladrillo a sardinel; puerta con cortina de rayas"
+ },
+ "4453310XL7545C_part3": {
+  "frente": [
+   40.2,
+   -37.9,
+   44.3,
+   -41.2
+  ],
+  "h": "R@1.6:1.0/B@2.4:1.0/v@2.0:0.6",
+  "m": "l",
+  "c": "#b58775",
+  "k": "#3a2c26",
+  "zc": "piedra",
+  "zh": 0.6,
+  "rj": 1,
+  "al": "madera",
+  "n": "rejas y barandilla abombadas de forja negra"
+ },
+ "4453310XL7545C_part2": {
+  "frente": [
+   42.1,
+   -51.6,
+   38.5,
+   -56.3
+  ],
+  "h": "G@2.9:2.4",
+  "m": "r",
+  "c": "#e4e0d8",
+  "zc": "piedra",
+  "zh": 0.9,
+  "k": "#7f7d74",
+  "po": "metal",
+  "gw": 2.4,
+  "gh": 3.0,
+  "n": "cochera encalada con portón de chapa gris de dos hojas y canalón"
+ },
+ "4453602XL7545C_part2": {
+  "frente": [
+   62.3,
+   -31.9,
+   67.3,
+   -29.2
+  ],
+  "h": "G@1.8:3.4",
+  "m": "r",
+  "c": "#e6cfa1",
+  "zc": "piedra",
+  "zh": 0.5,
+  "k": "#b9b8b5",
+  "po": "metal",
+  "gw": 3.4,
+  "gh": 2.6,
+  "n": "portón de chapa clara con marcos verdes y puerta peatonal; buzón verde"
+ },
+ "4453609XL7545C_part1": {
+  "frente": [
+   67.3,
+   -29.2,
+   69.4,
+   -27
+  ],
+  "h": "G@1.2:1.9/V@1.5:1.2/v@1.4:0.5",
+  "m": "r",
+  "c": "#e3dacd",
+  "zc": "#7a7076",
+  "zh": 0.9,
+  "k": "#5a4034",
+  "kp": "#c9c7c4",
+  "po": "metal",
+  "gw": 1.9,
+  "gh": 2.2,
+  "rc": "#7a6258"
+ },
+ "4453602XL7545C_part4": {
+  "frente": [
+   55.5,
+   -38,
+   59.4,
+   -34.3
+  ],
+  "h": "P@1.3:0.9 R@3.2:1.1/B@3.2:1.2",
+  "m": "r",
+  "c": "#dfb991",
+  "zc": "piedra",
+  "zh": 0.4,
+  "rc": "#7d3a26",
+  "k": "#5a3020",
+  "kp": "#4a2c20",
+  "rj": 1,
+  "no": 8,
+  "n": "barandilla roja de forja; no se vio la planta tercera"
+ },
+ "4553901XL7545D_part1": {
+  "frente": [
+   111.7,
+   -31.8,
+   112.6,
+   -24.5
+  ],
+  "h": "R@4.3:0.9 P@6.0:0.9",
+  "m": "r",
+  "c": "#b3aaa0",
+  "k": "#8d99a3",
+  "kc": "#5a3a30",
+  "pt": 2,
+  "rj": 1,
+  "n": "casa baja de revoco rugoso gris con alero de teja; extremo norte visto de lado"
+ },
+ "4453503XL7545C_part2": {
+  "frente": [
+   52.1,
+   -84.7,
+   52.7,
+   -77.4
+  ],
+  "h": "P@1.9:1.0 P@4.3:0.7",
+  "m": "m",
+  "c": "#c09c7e",
+  "k": "#6b4c36",
+  "pt": 1,
+  "e": "ruina",
+  "at": 2.4,
+  "n": "solo queda la fachada baja de mampostería con dinteles de madera, solar interior sin tejado"
+ },
+ "4453501XL7545C_part2": {
+  "frente": [
+   52.4,
+   -114.5,
+   50.6,
+   -107.8
+  ],
+  "h": "_",
+  "m": "m",
+  "c": "#a98d77",
+  "e": "mal",
+  "otras": [
+   {
+    "h": "_/V@2.9:0.8",
+    "frente": [
+     50.6,
+     -107.8,
+     60.7,
+     -107.2
+    ]
+   }
+  ],
+  "n": "cuerpo de mampostería; el hueco del lateral sur no tiene carpintería"
+ },
+ "4454813XL7545C_part1": {
+  "frente": [
+   45.8,
+   -102.7,
+   46.3,
+   -104.8
+  ],
+  "h": "G@1.2:1.8",
+  "m": "r",
+  "c": "#cbb493",
+  "zc": "#8d5a5e",
+  "zh": 1.4,
+  "k": "#a9aaab",
+  "po": "persiana",
+  "gw": 1.8,
+  "gh": 2.3,
+  "n": "persiana metálica gris; en la calle el hueco se prolonga hacia part3"
+ },
+ "4454803XL7545C_part1": {
+  "frente": [
+   49.5,
+   -118.3,
+   49,
+   -120.5
+  ],
+  "h": "_",
+  "m": "r",
+  "c": "#cbb493",
+  "n": "paño ciego con contadores y cableado grapado"
+ },
+ "002500100XL75E_part2": {
+  "frente": [
+   47.8,
+   -141.5,
+   47.6,
+   -146.2
+  ],
+  "h": "_",
+  "m": "r",
+  "c": "#b59b80",
+  "n": "desde la calle solo asoma el paramento ciego, 1,5 m por encima de la calzada; el resto queda por debajo"
+ },
+ "4453301XL7545C_part1": {
+  "frente": [
+   -27.9,
+   -95.5,
+   -18.7,
+   -82.7
+  ],
+  "h": "H@7.9:14.5",
+  "m": "b",
+  "c": "#9fb0b4",
+  "k": "#7f8440",
+  "at": 5.0,
+  "n": "pabellón abierto: cubierta y faldón alto de chapa gris, pilares metálicos verde oliva, pista roja con líneas blancas; faldón de 5 m a 10 m de altura (estimado); el lado corto hacia Apaolaza tiene los 3,3 m primeros abiertos y luego muro de bloque gris de 2,8 m con dos ventanucos y chapa ondulada encima, visto de cerca",
+  "otras": [
+   {
+    "h": "H@1.7:3.2 v@6.2:0.5 v@9.6:0.5",
+    "frente": [
+     -18.7,
+     -82.7,
+     -10.8,
+     -74.2
+    ]
+   }
+  ]
+ },
+ "4552702XL7545B_part3": {
+  "frente": [
+   170.1,
+   61.9,
+   159.3,
+   64.5
+  ],
+  "h": "R@2.3:0.8 P@6.3:1.1 R@9.6:0.8/V@2.3:0.8 B@5.5:1.1 V@9.6:0.8/V@2.3:0.8 V@5.6:0.8 V@9.6:0.8",
+  "m": "l",
+  "c": "#a87366",
+  "zc": "piedra",
+  "zh": 1.2,
+  "k": "#9a5a2c",
+  "kp": "#e2ddd4",
+  "pt": 3,
+  "rj": 1,
+  "q": 1,
+  "n": "Ayuntamiento: azulejo AYUNTAMIENTO MOYUELA con escudo sobre la planta baja y cuatro mástiles con banderas en el balcón"
+ },
+ "4552702XL7545B_part1": {
+  "frente": [
+   159.3,
+   64.5,
+   156.7,
+   65.2
+  ],
+  "h": "v@1.6:1.0/V@1.6:1.0/V@1.6:1.0",
+  "m": "l",
+  "c": "#a87366",
+  "zc": "piedra",
+  "zh": 1.2,
+  "k": "#e2ddd4",
+  "n": "Ayuntamiento, prolongación de la misma fachada de ladrillo"
+ },
+ "4552702XL7545B_part2": {
+  "frente": [
+   153.7,
+   66.4,
+   155.6,
+   72.9
+  ],
+  "h": "R@2.7:1.1 R@5.6:1.1/V@2.7:1.1 V@5.6:1.1/V@2.7:1.1 V@5.6:1.1",
+  "m": "l",
+  "c": "#a87366",
+  "zc": "piedra",
+  "zh": 1.4,
+  "k": "#e2ddd4",
+  "kp": "#e2ddd4",
+  "rj": 1,
+  "n": "costado oeste del Ayuntamiento, con placa de escudo; el tramo de 3,2 m hacia Ferial no se vio de frente"
+ },
+ "4551915XL7545B_part3": {
+  "frente": [
+   143.3,
+   198.6,
+   148.5,
+   204.6
+  ],
+  "h": "_/R@1.5:0.9 R@3.8:0.9/V@1.5:0.9 V@3.8:0.9",
+  "m": "r",
+  "c": "#e6e2dc",
+  "rc": "#b4793f",
+  "zc": "#8a7561",
+  "zh": 0.4,
+  "k": "#c79d5a",
+  "kp": "#c79d5a",
+  "rj": 1,
+  "al": "madera",
+  "no": 11,
+  "n": "planta de rejas elevada sobre un semisótano ciego; el Catastro da 2 plantas"
+ },
+ "4551915XL7545B_part2": {
+  "frente": [
+   140.9,
+   195.8,
+   143.3,
+   198.6
+  ],
+  "h": "P@2.7:0.9/R@0.5:0.9 R@2.9:0.9/V@0.5:0.9 V@2.9:0.9",
+  "m": "r",
+  "c": "#e6e2dc",
+  "rc": "#b4793f",
+  "zc": "#8a7561",
+  "zh": 0.4,
+  "k": "#8fa0a8",
+  "kp": "#c79d5a",
+  "pt": 2,
+  "rj": 1,
+  "al": "madera",
+  "no": 11
+ },
+ "4450202XL7545A_part2": {
+  "frente": [
+   29.9,
+   255.1,
+   31.2,
+   263.9
+  ],
+  "h": "G@2.7:2.1",
+  "m": "m",
+  "c": "#b9987c",
+  "k": "#6e5743",
+  "po": "madera",
+  "gw": 2.1,
+  "gh": 2.0,
+  "n": "almacén de mampostería con alero de teja y portón de tablas de dos hojas"
+ },
+ "4350704XL7545A_part1": {
+  "frente": [
+   25.4,
+   318.6,
+   24.4,
+   311.1
+  ],
+  "h": "_",
+  "m": "r",
+  "c": "#a68f7b",
+  "n": "muro ciego alto hacia la carretera, rematado por celosía cerámica de una terraza"
+ },
+ "4354402XL7545C_part1": {
+  "frente": [
+   -140.7,
+   -150.7,
+   -140.7,
+   -139.9
+  ],
+  "h": "R@6.1:1.9/B@6.0:1.2 V@9.2:1.2/v@6.2:0.7",
+  "m": "r",
+  "c": "#e6d7b4",
+  "zc": "#cdbf92",
+  "zh": 1.2,
+  "k": "#6b5a48",
+  "rj": 1,
+  "n": "hastial hacia la carretera, recercos lisos"
+ },
+ "4354402XL7545C_part2": {
+  "frente": [
+   -140.8,
+   -136.2,
+   -136.3,
+   -132.6
+  ],
+  "h": "P@2.3:1.2/B@2.3:1.2/v@2.3:0.6",
+  "m": "r",
+  "c": "#efe0b0",
+  "zc": "#cdbf92",
+  "zh": 1.4,
+  "k": "#4a3a30",
+  "pt": 2,
+  "otras": [
+   {
+    "h": "_",
+    "frente": [
+     -140.7,
+     -139.9,
+     -140.8,
+     -136.2
+    ]
+   }
+  ]
+ },
+ "4154506XL7545C_part1": {
+  "frente": [
+   -227,
+   -125.2,
+   -222.7,
+   -130.4
+  ],
+  "h": "G@3.9:3.1",
+  "m": "r",
+  "c": "#c2aa8b",
+  "k": "#8b929a",
+  "po": "metal",
+  "gw": 3.1,
+  "gh": 2.7,
+  "n": "cochera de revoco tosco con teja vieja"
+ },
+ "4454807XL7545C_part4": {
+  "frente": [
+   41.8,
+   -63.3,
+   49.9,
+   -67.9
+  ],
+  "h": "R@2.2:1.5 P@5.5:1.4/V@2.2:1.5 V@5.4:1.2/v@2.2:0.8 v@5.4:0.7",
+  "m": "r",
+  "c": "#f0baa9",
+  "rc": "#e9e6e0",
+  "zc": "#e9e6e0",
+  "zh": 1.2,
+  "k": "#e6e4df",
+  "kc": "#e9e6e0",
+  "pt": 2,
+  "rj": 1,
+  "no": 10,
+  "n": "casa rosa con fajas blancas entre plantas y cortina de rayas en la puerta; el extremo derecho del frente queda fuera de la vista y puede tener una tercera columna de ventanas"
+ },
+ "4454807XL7545C_part1": {
+  "frente": [
+   38.6,
+   -61.5,
+   41.8,
+   -63.3
+  ],
+  "h": "G@2.2:2.4",
+  "m": "r",
+  "c": "#e6e4e0",
+  "k": "#3f7d4c",
+  "po": "metal",
+  "gw": 2.4,
+  "gh": 3.0,
+  "n": "cochera blanca con portón verde de dos hojas y terraza con celosía encima"
+ },
+ "4248701XL7544G_part2": {
+  "frente": [
+   -23.7,
+   272,
+   -24,
+   268.8
+  ],
+  "h": "P@1.6:0.7",
+  "m": "r",
+  "c": "#eceae6",
+  "zc": "#2f56c0",
+  "zh": 1.0,
+  "k": "#2c3a4a",
+  "pt": 2,
+  "n": "casa cueva: fachada blanca pequeña con zócalo azul, alerito de teja roja y ladera por encima; colgados en la pared, un arado viejo y una placa"
+ },
+ "001500700XL75E_part1": {
+  "frente": [
+   -16.9,
+   265.8,
+   -16.2,
+   261.1
+  ],
+  "h": "_/V@2.3:0.8",
+  "m": "r",
+  "c": "#d9d6d0",
+  "k": "#cfcfcc",
+  "n": "casa blanca de esquina con contrafuertes en la base y alero de teja; mazos de cable grapados bajo el alero"
+ },
+ "001503300XL75E_part1": {
+  "frente": [
+   -2.4,
+   325.5,
+   -1.2,
+   320.4
+  ],
+  "h": "G@2.8:4.2",
+  "m": "b",
+  "c": "#a79c90",
+  "k": "#b8ad2c",
+  "po": "metal",
+  "gw": 4.2,
+  "gh": 2.8,
+  "n": "cochera de bloque con dintel de hormigón, cubierta ondulada de fibrocemento y portón de chapa amarilla desgastada con puerta peatonal"
+ },
+ "50180A02100269_part1": {
+  "frente": [
+   -81.9,
+   81.2,
+   -66.5,
+   79.6
+  ],
+  "h": "G@9.1:6.1/v@7.8:1.3",
+  "m": "r",
+  "c": "#d3cbbd",
+  "k": "#a9b4b8",
+  "po": "metal",
+  "gw": 6.1,
+  "gh": 4.6,
+  "at": 8.0,
+  "n": "nave agrícola a dos aguas con el hastial a la calle Castillo, portón de chapa gris de tres hojas y ventana de madera encima; alero a unos 4,7 m y cumbrera a 8 m (estimado)"
+ },
+ "50180A02100269_part2": {
+  "frente": [
+   -66.5,
+   79.6,
+   -61.6,
+   79.2
+  ],
+  "h": "G@2.4:3.7",
+  "m": "r",
+  "c": "#e6e4de",
+  "k": "#eceae4",
+  "po": "metal",
+  "gw": 3.7,
+  "gh": 3.6,
+  "n": "cochera baja pegada a la nave, portón blanco con puerta peatonal"
+ },
+ "4453906XL7545C_part1": {
+  "frente": [
+   67.4,
+   -4.1,
+   72.5,
+   -0.7
+  ],
+  "h": "V@0.9:0.7 P@2.1:0.8 V@3.6:1.1/V@0.9:0.6 V@1.9:0.5 V@4.6:1.0/V@0.9:0.8 V@4.5:2.0",
+  "m": "r",
+  "c": "#a89a8a",
+  "k": "#6b4c36",
+  "pt": 1,
+  "e": "mal",
+  "n": "casa a medio rehabilitar: revoco tosco con mampostería y ladrillo hueco a la vista, huecos altos sin carpintería y bajos cerrados con chapa ondulada; el hueco grande de arriba está abierto"
+ },
+ "4453907XL7545C_part1": {
+  "frente": [
+   75.2,
+   -4,
+   77.6,
+   -6.8
+  ],
+  "h": "P@2.7:1.1/V@1.5:1.3",
+  "m": "r",
+  "c": "#f0cdb8",
+  "zc": "#7d625a",
+  "zh": 1.2,
+  "k": "#3a3a30",
+  "kp": "#3f8f45",
+  "rc": "#2a3f9a",
+  "al": "madera",
+  "no": 10,
+  "n": "misma fachada que 4453908 part3; persianas verdes, recercos azules y barandilla de forja; la planta tercera no se vio en esta parte"
+ },
+ "4453908XL7545C_part3": {
+  "frente": [
+   77.6,
+   -6.8,
+   79.9,
+   -9.7
+  ],
+  "h": "R@2.6:1.2/V@1.2:0.9/V@1.3:1.0",
+  "m": "r",
+  "c": "#f0cdb8",
+  "zc": "#7d625a",
+  "zh": 1.2,
+  "k": "#3f8f45",
+  "kp": "#3f8f45",
+  "rc": "#2a3f9a",
+  "rj": 1,
+  "al": "madera",
+  "n": "continúa la casa del número 10; ventanas con persiana verde y barandilla baja"
+ },
+ "4452708XL7545A_part4": {
+  "frente": [
+   69.4,
+   124.8,
+   73.5,
+   130.2
+  ],
+  "h": "_",
+  "m": "m",
+  "c": "#c6a789",
+  "n": "hastial ciego de mampostería hacia la carretera, con remate revocado bajo la teja; el otro lado, hacia Barranco, también es ciego y se ve muy de lado"
+ },
+ "4452710XL7545A_part5": {
+  "frente": [
+   80.7,
+   128.7,
+   83.6,
+   131.3
+  ],
+  "h": "G@2.0:1.6",
+  "m": "r",
+  "c": "#b09179",
+  "k": "#77853f",
+  "po": "madera",
+  "gw": 1.6,
+  "n": "portón viejo de tablas pintado de verde amarillento bajo alero de teja"
+ },
+ "001500800XL75E_part1": {
+  "frente": [
+   -4.5,
+   269.3,
+   -3.4,
+   261.1
+  ],
+  "h": "R@1.0:1.5/V@1.0:1.4 V@3.4:1.0 V@5.7:1.5",
+  "m": "b",
+  "c": "#cbb5a8",
+  "m2": "l",
+  "c2": "#6b564b",
+  "zc": "#8d8478",
+  "zh": 1.3,
+  "k": "#a8692f",
+  "rc": "#e4ddd2",
+  "rj": 1,
+  "otras": [
+   {
+    "h": "v@5.4:0.7",
+    "frente": [
+     -13,
+     268.3,
+     -4.5,
+     269.3
+    ]
+   }
+  ],
+  "n": "lado de Malta: planta baja de bloque rosado, alta de ladrillo pardo y faja blanca; el lateral a San Jorge es revoco claro con un ventanuco de posición aproximada, y el lado de la calle San Jorge no se vio"
+ },
+ "001501300XL75E_part3": {
+  "frente": [
+   -16,
+   249.7,
+   -16.3,
+   247
+  ],
+  "h": "P@0.52:0.80 R@1.80:0.80",
+  "m": "r",
+  "c": "#c99d7e",
+  "zc": "piedra",
+  "zh": 0.6,
+  "k": "#6b5040",
+  "kp": "#dfe2e6",
+  "rj": 1,
+  "al": "madera",
+  "no": 13,
+  "n": "la pared real parece más ancha que este frente, huecos encajados en proporción; puerta con cortina marrón y dos peldaños de azulejo, ventana con marco azul"
+ },
+ "001501300XL75E_part4": {
+  "frente": [
+   -15,
+   258.4,
+   -13.7,
+   252.4
+  ],
+  "h": "R@2.4:1.4",
+  "m": "r",
+  "c": "#cfa283",
+  "zc": "piedra",
+  "zh": 0.7,
+  "kp": "#dfe2e6",
+  "rj": 1,
+  "al": "madera",
+  "n": "cuerpo saliente con reja de forja y ventana de marco azul; el extremo izquierdo queda fuera de la vista"
+ },
+ "001501400XL75E_part2": {
+  "frente": [
+   -16.3,
+   247,
+   -15.1,
+   242.8
+  ],
+  "h": "P@0.7:0.9 R@3.1:1.2/V@1.8:1.1",
+  "m": "r",
+  "c": "#e8c3a7",
+  "zc": "piedra",
+  "zh": 1.0,
+  "kp": "#e8e8e4",
+  "rj": 1,
+  "no": 14,
+  "n": "puerta con cortina de rayas azules y blancas"
+ },
+ "001501400XL75E_part3": {
+  "frente": [
+   -15.1,
+   242.8,
+   -14.4,
+   240.7
+  ],
+  "h": "R@0.62:1.00/V@0.62:1.00",
+  "m": "r",
+  "c": "#e8c3a7",
+  "zc": "piedra",
+  "zh": 1.0,
+  "kp": "#e8e8e4",
+  "rj": 1,
+  "n": "misma fachada que part2"
+ },
+ "001502500XL75E_part1": {
+  "frente": [
+   8.4,
+   184.9,
+   12.7,
+   179.9
+  ],
+  "h": "R@0.8:1.2 v@2.0:0.5 P@4.3:1.1",
+  "m": "r",
+  "c": "#efece6",
+  "k": "#efece6",
+  "rj": 1,
+  "no": 25,
+  "n": "casa cueva encalada con alero de teja"
+ },
+ "001502600XL75E_part1": {
+  "frente": [
+   12.7,
+   179.9,
+   14.9,
+   176.9
+  ],
+  "h": "P@1.7:0.9",
+  "m": "r",
+  "c": "#f0e8da",
+  "zc": "piedra",
+  "zh": 0.8,
+  "k": "#1f66b8",
+  "pt": 2,
+  "no": 26,
+  "n": "casa cueva encalada, puerta azul con cristales y un peldaño"
+ },
+ "001502700XL75E_part1": {
+  "frente": [
+   14.9,
+   176.9,
+   20.1,
+   167.8
+  ],
+  "h": "R@2.9:1.0 P@4.4:1.0",
+  "m": "r",
+  "c": "#f0e8da",
+  "zc": "piedra",
+  "zh": 0.8,
+  "k": "#5a3a2a",
+  "rj": 1,
+  "no": 27,
+  "n": "la puerta está en un rincón remetido; más a la derecha, tapia salmón delante de la casa, y una ventana alta en el cuerpo blanco del fondo, sin medir"
+ },
+ "001502800XL75E_part2": {
+  "frente": [
+   29.4,
+   170.6,
+   35.7,
+   164.1
+  ],
+  "h": "P@4.7:1.3 v@6.5:0.8/V@6.3:1.5",
+  "m": "r",
+  "c": "#f0b3ab",
+  "m2": "l",
+  "c2": "#d9af91",
+  "k": "#5a4030",
+  "kp": "#e8e8e4",
+  "no": 28,
+  "n": "planta baja rosa y alta de ladrillo; placa de azulejo CALLE SAN JORGE; el tercio izquierdo no se vio"
+ },
+ "001502900XL75E_part1": {
+  "frente": [
+   35.7,
+   164.1,
+   39,
+   160.7
+  ],
+  "h": "G@2.7:3.3",
+  "m": "r",
+  "c": "#cbb59a",
+  "k": "#9c3530",
+  "po": "madera",
+  "gw": 3.3,
+  "n": "cochera de portón rojo viejo bajo faldón ondulado; el borde derecho del portón queda fuera de la vista"
+ },
+ "001503000XL75E_part2": {
+  "frente": [
+   39,
+   160.7,
+   43.7,
+   156.1
+  ],
+  "h": "R@1.8:1.6 P@4.4:1.1 R@5.6:0.8/V@1.9:1.6 V@4.6:1.6",
+  "m": "l",
+  "c": "#a07e6c",
+  "zc": "#ece8de",
+  "zh": 0.5,
+  "k": "#4a3830",
+  "kp": "#6a3a2c",
+  "rc": "#ece8de",
+  "pt": 3,
+  "rj": 1,
+  "no": 30,
+  "n": "dinteles y faja blancos, tres peldaños en la puerta y terraza con barandilla azul arriba"
+ },
+ "001503100XL75E_part2": {
+  "frente": [
+   43.7,
+   156.1,
+   48.4,
+   149
+  ],
+  "h": "v@0.9:0.6 P@2.5:1.0 R@4.3:0.9 R@6.3:0.9/V@3.0:1.3 V@5.8:1.2",
+  "m": "l",
+  "c": "#cfa791",
+  "zc": "piedra",
+  "zh": 1.0,
+  "kp": "#e8e8e4",
+  "rj": 1,
+  "no": 40,
+  "n": "lleva el número 40, de Malta; puerta con cortina de rayas verdes y blancas; farola de forja en la pared"
+ },
+ "4552523XL7545D_part1": {
+  "frente": [
+   186.2,
+   20.4,
+   180.8,
+   22.8
+  ],
+  "h": "G@1.6:2.7 R@4.8:0.7",
+  "m": "r",
+  "c": "#dcc39e",
+  "zc": "#8a7b6c",
+  "zh": 0.9,
+  "k": "#7b8086",
+  "po": "metal",
+  "gw": 2.7,
+  "rj": 1,
+  "n": "cochera baja con portón gris de tres hojas y cubierta de chapa"
+ },
+ "4552525XL7545D_part1": {
+  "frente": [
+   191.9,
+   17.9,
+   186.2,
+   20.4
+  ],
+  "h": "G@2.4:2.7 P@5.2:0.8",
+  "m": "r",
+  "c": "#d9bb97",
+  "k": "#e4e2dc",
+  "po": "metal",
+  "gw": 2.7,
+  "pt": 2,
+  "n": "cochera de portón blanco en el nivel alto y, a la derecha, cuerpo bajo con puerta metálica gris"
+ },
+ "4553821XL7545D_part1": {
+  "frente": [
+   181.1,
+   18.8,
+   180,
+   16
+  ],
+  "h": "G@1.42:2.60",
+  "m": "r",
+  "c": "#e3d6c4",
+  "zc": "#77767a",
+  "zh": 0.4,
+  "k": "#cdb987",
+  "po": "metal",
+  "gw": 2.6,
+  "n": "cochera de portón crema con puerta peatonal y cubierta a un agua"
+ },
+ "4553822XL7545D_part2": {
+  "frente": [
+   175.2,
+   5.7,
+   173.4,
+   2.6
+  ],
+  "h": "P@2.6:0.9/O@1.5:0.4",
+  "m": "r",
+  "c": "#a89177",
+  "k": "#5a4636",
+  "e": "mal",
+  "n": "revoco tosco con paños ocres; el costado sur es ciego salvo dos ventanucos y lleva dos vigas metálicas rojas de refuerzo"
  }
 }

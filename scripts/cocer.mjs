@@ -10,7 +10,7 @@ const d = await cargarDatos(), { base, celdas } = cocer(d, console.log);
 mkdirSync(S, { recursive: true }); for (const f of readdirSync(S)) unlinkSync(S + f);
 let total = 0; const guarda = (n, b) => { const z = gzipSync(b, { level: 9 }); total += z.length; writeFileSync(S + n, z); return z.length; };
 console.log('base', (guarda('base.letux', base) / 1048576).toFixed(2), 'MB'); let mayor = 0; for (const c of celdas) mayor = Math.max(mayor, guarda(c.nombre, c.datos));
-const { casco, entorno, colorCasco, tapias, tapiaTipos, solares, mobiliario, ...web } = d;
+const { casco, entorno, colorCasco, tapias, tapiaTipos, franjas, viario, solares, mobiliario, ...web } = d;
 web.edificios = d.edificios.map(({ id, p, plantas, uso, especial }) => ({ id, p, plantas, uso, especial, h0: 0, h1: 0, color: null }));
 writeFileSync(S + 'pueblo.json', JSON.stringify(web));
 console.log(`total ${(total / 1048576).toFixed(1)} MB en ${celdas.length + 1} archivos (el mayor, ${(mayor / 1024).toFixed(0)} KB), ${((Date.now() - t0) / 1000).toFixed(0)} s`);

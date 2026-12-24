@@ -183,7 +183,7 @@ if not os.path.exists(R + '/data/raw/tapias-auto.json') or not d.get('soloVistos
 M = json.load(open(R + '/scripts/muros.json')) if os.path.exists(R + '/scripts/muros.json') else []
 d['tapias'], d['tapiaTipos'] = [m['p'] for m in M], [dict({'porton': 'no'}, **{k: v for k, v in m.items() if k not in ('p', 'n', 'id')}) for m in M]
 d['soloVistos'] = 1
-d['mobiliario'] = PC.get('mobiliario', [])
+d['mobiliario'] = PC.get('mobiliario', []); d['viario'] = PC.get('viario', {'postes': [], 'cables': [], 'senales': []})
 for q in d['pois']: q['nombre'] = PC.get('nombres', {}).get(q['osm'], q['nombre'])
 d['pois'] = [q for q in d['pois'] if not q['osm'].startswith('propio/')] + [{'nombre': n_, 'tipo': 'propio', 'x': x_, 'y': 0, 'z': z_, 'osm': f'propio/{i_}'} for i_, (n_, x_, z_) in enumerate(PC.get('nuevos', []))]
 print(f'tapias: {antes} antes, {len(M)} ahora')

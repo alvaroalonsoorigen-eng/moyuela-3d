@@ -182,14 +182,6 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
         choca(P, -W / 2, W / 2, 0, F);
         break;
       }
-      case 'senal': {
-        const P = marco(p.x, p.z, r, 0);
-        poste(m, p.x, p.z, g, g + 2.5, 0.07, '#9aa0a4');
-        P.caja(m, -0.05, 0.9, g + 2.05, g + 2.3, -0.04, 0.0, '#e0901e');
-        P.caja(m, -0.05, 0.9, g + 1.75, g + 2.0, -0.04, 0.0, '#c8303a');
-        segmentos.push([p.x - 0.06, p.z, p.x + 0.06, p.z]);
-        break;
-      }
     }
   });
   return { malla: m, segmentos };

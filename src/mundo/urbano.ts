@@ -1,4 +1,5 @@
 import { PUEBLO } from '../pueblo';
+import { mallaFranjas } from './franjas';
 import { mallaPropia } from './propio';
 import { azar, caja, dentro, pares, type Calle, type Datos } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
@@ -92,6 +93,7 @@ export function mallaUrbano(d: Datos, suelo: (x: number, z: number) => number) {
   }
   // Aceras: solo donde existen en la calle real (Street View, enero de 2025). En las calles estrechas no hay bordillo,
   // sino una franja de ladrillo a ras del hormigón; en muchas otras el firme llega liso hasta la pared.
+  const puntas: { x: number; z: number; n: [number, number]; sale: [number, number]; ac: Acera }[] = [];
   for (const w of muros) {
     if (w.plaza && (!w.calle || ENLOSADAS.test(w.calle.nombre ?? ''))) continue;
     const ac = aceraDe(w.calle);
@@ -112,8 +114,16 @@ export function mallaUrbano(d: Datos, suelo: (x: number, z: number) => number) {
     // Testeros: la acera es un cuerpo macizo también en los extremos.
     if (alto > 0.03) m.con(MAT.hormigon, () => { for (const [s, g] of [[0, -1], [P.L, 1]]) { const q = (dd: number, h: number): V3 => { const [x, , z] = P.en(s, 0, dd); return [x, suelo(x, z) + (h ? ac.firme + alto : -0.1), z]; }; m.quad(q(0, 0), q(ancho + 0.13, 0), q(ancho + 0.13, 1), q(0, 1), '#a49d90', [P.ux * g, 0, P.uz * g]); } });
     m.mat = MAT.liso;
+    for (const [s, g] of [[0, -1], [P.L, 1]]) { const [x, , z] = P.en(s, 0, 0); puntas.push({ x, z, n: [P.nx, P.nz], sale: [P.ux * g, P.uz * g], ac }); }
   }
+  // Esquinas: donde la fachada dobla hacia fuera, la cuña que faltaba entre dos aceras, con su bordillo.
+  puntas.forEach((a, i) => puntas.slice(i + 1).forEach((b) => {
+    if (Math.hypot(a.x - b.x, a.z - b.z) > 0.06 || a.n[0] * b.n[0] + a.n[1] * b.n[1] < 0.2 || a.sale[0] * b.n[0] + a.sale[1] * b.n[1] < 0.02) return;
+    const { ac } = a, c = (n: [number, number], dd: number, baja = 0): V3 => { const x = a.x + n[0] * dd, z = a.z + n[1] * dd; return [x, suelo(x, z) + ac.firme + ac.alto + 0.003 - baja, z]; }, l = Math.hypot(a.n[0] + b.n[0], a.n[1] + b.n[1]), me: [number, number] = [(a.n[0] + b.n[0]) / l, (a.n[1] + b.n[1]) / l], N = [a.n, me, b.n] as [number, number][];
+    for (let k = 0; k < 2; k++) { m.con(ac.mat, () => m.tri(c(N[k], 0), c(N[k], ac.ancho), c(N[k + 1], ac.ancho), matiz(ac.color, 0.5, 0.05), ARRIBA)); if (ac.alto > 0.03) m.con(MAT.hormigon, () => { m.quad(c(N[k], ac.ancho), c(N[k + 1], ac.ancho), c(N[k + 1], ac.ancho + 0.13), c(N[k], ac.ancho + 0.13), '#b9b3a7', ARRIBA); m.quad(c(N[k], ac.ancho + 0.13), c(N[k + 1], ac.ancho + 0.13), c(N[k + 1], ac.ancho + 0.13, ac.alto + 0.24), c(N[k], ac.ancho + 0.13, ac.alto + 0.24), '#a49d90', [me[0], 0, me[1]]); }); }
+  }));
 
+  mallaFranjas(m, d);
   mallaPropia(d, suelo, m, segmentos);
 
   return { malla: m, segmentos, cables };

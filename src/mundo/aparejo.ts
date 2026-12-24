@@ -69,9 +69,77 @@ vec3 granoVario(vec2 uv, float capa, float fuerza) {
   float k = smoothstep(0.35, 0.65, ruido(uv * 0.63 + 3.));
   return mix(grano(uv, capa, fuerza), grano(uv.yx * vec2(0.83, -0.83) + 0.37, capa, fuerza), k);
 }
+// Materiales de la iglesia de la Piedad (tipos 41 a 45): solo los usa src/mundo/iglesia.ts. a.w es la cota de la calle.
+Sup iglesia(vec3 c, vec4 a, vec3 w, vec3 n, float tipo) {
+  Sup s; s.rel = vec3(0.5, 0.5, 0.9); s.fuerza = 0.; s.rug = 0.93; s.met = 0.; s.uv = a.xy;
+  float u = a.x, v = a.y, fb = max(fwidth(u), fwidth(v)) * 0.7; vec2 q = a.xy;
+  if (tipo < 41.5) {
+    // Sillería de arenisca: dos hiladas por cada 92 cm, llagas desiguales y cada bloque con su propio encuadre del grano.
+    float par = floor(v / 0.92), alt = 0.4 + 0.12 * h21(vec2(par, 5.)), vv = v - par * 0.92, arriba = step(alt, vv);
+    float fila = par * 2. + arriba, hf = arriba > 0.5 ? 0.92 - alt : alt, y = arriba > 0.5 ? vv - alt : vv;
+    float an = 0.68 + 0.32 * h21(vec2(fila, 3.)), uu = u / an + 7. * h21(vec2(fila, 7.)), k = floor(uu);
+    float j0 = k + 0.5 * (h21(vec2(k, fila)) - 0.5), j1 = k + 1. + 0.5 * (h21(vec2(k + 1., fila)) - 0.5);
+    if (uu < j0) { k -= 1.; j1 = j0; j0 = k + 0.5 * (h21(vec2(k, fila)) - 0.5); }
+    else if (uu > j1) { k += 1.; j0 = j1; j1 = k + 1. + 0.5 * (h21(vec2(k + 1., fila)) - 0.5); }
+    vec2 id = vec2(k, fila), xy = vec2((uu - j0) * an, y), tam = vec2((j1 - j0) * an, hf), bo = min(xy, tam - xy);
+    float r1 = h21(id + 1.7), r2 = h21(id + 9.3), r3 = h21(id + 4.1), nit = smoothstep(0.14, 0.02, fb);
+    float abre = 0.004 + 0.007 * smoothstep(0.62, 0.8, ruido(q * 1.1 + 5.)), dj = min(bo.x, bo.y) + 0.012 * (ruido(q * 9.) - 0.5) * smoothstep(0.03, 0., min(bo.x, bo.y)) - 0.012 * smoothstep(0.7, 0.86, ruido(q * 3.7 + 2.)) * smoothstep(0.05, 0., min(bo.x, bo.y));
+    float pz = smoothstep(abre - fb, abre + 0.008 + fb, dj);
+    vec3 to = mix(vec3(0.88, 0.84, 0.8), vec3(1.1, 1.08, 1.04), r1);
+    to = mix(to, to * vec3(1.03, 0.94, 0.88), step(0.78, r2)); to = mix(to, to * vec3(1.05, 1.06, 1.05), step(r2, 0.16));
+    vec2 gq = (r3 > 0.5 ? xy : -xy) + vec2(r1, r2) * 23.;
+    float veta = ruido(vec2(gq.x * 1.3, gq.y * 13.)), mancha = nubes(gq * 2.3), poro = smoothstep(0.7, 0.88, ruido(gq * 34.)) * smoothstep(0.02, 0.004, fb);
+    vec3 cl = c * mix(vec3(1.), to, 0.35 + 0.65 * nit) * (0.86 + 0.2 * mancha + 0.09 * veta) * mix(vec3(1.), grano(gq / 1.3, 8., 0.55), nit);
+    cl *= 1. - 0.13 * poro; cl *= 0.93 + 0.12 * nubes(q * 0.28 + 3.);
+    s.c = mix(cl * 0.96, mix(c * vec3(0.5, 0.46, 0.42), cl, pz), nit);
+    vec2 g = vec2(xy.x < tam.x * 0.5 ? -1. : 1., y < hf * 0.5 ? -1. : 1.) * step(bo, vec2(0.02)) * nit;
+    s.rel = vec3(0.5 + 0.34 * g + 0.16 * vec2(ruido(gq * 21.) - 0.5, ruido(gq * 21. + 9.) - 0.5) * smoothstep(0.03, 0.006, fb), 0.9); s.fuerza = 0.9;
+    float h = v - a.w, pieS = smoothstep(1.3, 0.1, h - 0.7 * nubes(vec2(u * 0.8, v * 0.7)));
+    float pat = smoothstep(0.52, 0.74, nubes(q * 0.55 + 11.)) * (0.35 + 0.65 * ruido(q * 6.)); s.c *= mix(vec3(1.), vec3(0.8, 0.77, 0.75), pat * 0.7); s.c *= mix(vec3(1.), vec3(0.68, 0.64, 0.61), pieS * (0.55 + 0.5 * ruido(q * vec2(2.3, 3.1)))); s.c *= mix(0.78, 1., smoothstep(-0.02, 0.16, h));
+    return s;
+  }
+  if (tipo < 42.5) {
+    // Ladrillo aragonés: 30 x 4,2 cm con tendel claro de yeso.
+    float hil = 0.056, fila = floor(v / hil), uu = u + mod(fila, 2.) * 0.15 + 0.03 * h21(vec2(fila, 2.));
+    vec2 id = vec2(floor(uu / 0.31), fila), f2 = vec2(fract(uu / 0.31) * 0.31, fract(v / hil) * hil), bo = min(f2, vec2(0.31, hil) - f2);
+    float nit = smoothstep(0.022, 0.005, fb), lad = smoothstep(0.0035 - fb, 0.008 + fb, min(bo.x, bo.y) + 0.003 * (ruido(q * 30.) - 0.5)), r1 = h21(id + 3.);
+    vec3 cl = c * mix(vec3(0.84, 0.8, 0.78), vec3(1.12, 1.1, 1.06), r1) * (0.9 + 0.2 * ruido(q * vec2(16., 40.)));
+    vec3 mo = mix(c, vec3(0.6, 0.49, 0.37), 0.6) * 0.92;
+    s.c = mix(mix(c, mo, 0.18) * (0.9 + 0.2 * ruido(q * vec2(4., 16.))), mix(mo, cl, lad), nit) * (0.8 + 0.34 * nubes(q * 0.6));
+    s.rel = vec3(0.5, 0.5 + 0.3 * nit * (f2.y < 0.009 ? -1. : f2.y > hil - 0.009 ? 1. : 0.), 0.9); s.fuerza = 0.8;
+    return s;
+  }
+  if (tipo < 43.5) {
+    // Piedra labrada de la portada: grano fino, tono vivo, líquenes en lo que mira al cielo y sombra bajo los vuelos.
+    float m1 = 0.5 * (nubes(w.xy * 2.1) + nubes(w.zy * 2.1 + 5.)), m2 = 0.5 * (ruido(w.xy * 17.) + ruido(w.zy * 17. + 3.));
+    s.c = c * (0.8 + 0.3 * m1 + 0.1 * m2) * grano(vec2(w.x - w.z, w.y * 1.4) / 1.5, 8., 0.4);
+    s.c *= 1. - 0.12 * smoothstep(0.62, 0.8, 0.5 * (ruido(w.xy * 42.) + ruido(w.zy * 42.))) * smoothstep(0.02, 0.004, fb);
+    s.c = mix(s.c, s.c * vec3(0.66, 0.64, 0.6), smoothstep(0.45, 0.9, n.y) * (0.45 + 0.75 * m1)); s.c *= 1. - 0.16 * smoothstep(0.3, 0.9, -n.y);
+    s.c *= mix(vec3(0.8, 0.76, 0.72), vec3(1.), smoothstep(0.05, 0.8, v - a.w + 0.5 * m1));
+    return s;
+  }
+  if (tipo < 44.5) {
+    // Tablón de madera: vetas a lo largo, alguna aguada más oscura y nudos sueltos.
+    float t0 = floor(u * 5.) * 3.7, v1 = ruido(vec2(u * 62. + 1.6 * ruido(vec2(u * 6., v * 1.7)), v * 1.6 + t0)), v2 = ruido(vec2(u * 170., v * 4. + t0));
+    vec2 nq = vec2(u * 5., v * 0.95 + t0), ni = floor(nq), nf = (fract(nq) - vec2(0.3 + 0.4 * h21(ni), 0.5)) * vec2(1., 3.2); float nudo = step(0.62, h21(ni + 8.)) * smoothstep(0.13, 0.05, length(nf));
+    float cer = smoothstep(0.02, 0.004, fb);
+    s.c = c * mix(1., 0.72 + 0.4 * v1 + 0.14 * v2, 0.35 + 0.65 * cer) * (0.88 + 0.22 * nubes(vec2(u * 3., v * 0.7) + t0));
+    s.c = mix(s.c, s.c * vec3(0.5, 0.42, 0.36), nudo * 0.8);
+    s.rel = vec3(0.5 + 0.22 * (v1 - 0.5) * cer, 0.5, 0.7); s.fuerza = 0.7; s.rug = 0.72;
+    return s;
+  }
+  // Cornisa de piezas aplantilladas puestas de canto: junta fina cada 7 cm.
+  float ps = 0.072, k = floor(u / ps), x = fract(u / ps) * ps, nit = smoothstep(0.03, 0.006, fb), ju = smoothstep(0.002 - fb, 0.008 + fb, min(x, ps - x));
+  float m1 = 0.5 * (nubes(w.xy * 1.7) + nubes(w.zy * 1.7 + 5.));
+  s.c = c * (0.82 + 0.28 * m1) * mix(1., 0.82 + 0.3 * h21(vec2(k, 3.)), nit) * mix(1. - 0.08, mix(0.52, 1., ju), nit) * (0.94 + 0.1 * ruido(vec2(u * 40., v * 25.)));
+  s.c = mix(s.c, s.c * vec3(0.66, 0.64, 0.6), smoothstep(0.5, 0.95, n.y) * (0.4 + 0.7 * m1)); s.c *= 1. - 0.12 * smoothstep(0.3, 0.9, -n.y);
+  s.rel = vec3(0.5 + 0.3 * nit * (x < 0.011 ? -1. : x > ps - 0.011 ? 1. : 0.), 0.5, 0.9); s.fuerza = 0.8;
+  return s;
+}
 Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   Sup s; s.c = c; s.rel = vec3(0.5, 0.5, 0.9); s.fuerza = 0.; s.rug = 0.9; s.met = 0.; s.uv = vec2(0.);
   float tipo = floor(a.z + 0.5);
+  if (tipo > 40.5) return iglesia(c, a, w, n, tipo);
   if (tipo > 0.5) {
     float u = a.x, v = a.y, pie = a.w, L = 1e3;
     float esq = floor(tipo / 10.); tipo -= esq * 10.;
@@ -204,6 +272,15 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     s.c = c * mix(1., 0.9 + 0.1 * z.z, smoothstep(12., 3., dis)) * (0.82 + 0.1 * z.w) + ca * vec3(0.2, 0.27, 0.25);
     s.uv = w.xz; s.rel = vec3(0.5 + 0.13 * vec2(ruido(p * 2.3 + uT * 0.5) - 0.5, ruido(p * 2.1 - uT * 0.45 + 9.) - 0.5), 0.05); s.fuerza = 1.; s.rug = 0.07; return s;
   }
+  if (m == 22) {
+    // Agua somera del río: el color del vértice manda la hondura; debajo se ve la grava y encima, un rizo suave.
+    float hon = clamp((0.3 - c.g) * 5., 0., 1.), k = smoothstep(0.4, 0.62, hon + (nubes(w.xz * 1.5) - 0.5) * 1.1);
+    vec3 lecho = vec3(0.4, 0.31, 0.23) * granoVario(w.xz / 1.1, 11., 1.) * (0.72 + 0.5 * nubes(w.xz * 0.9 + 5.));
+    vec2 p = w.xz * 2.6 + vec2(uT * 0.35, -uT * 0.3);
+    float bri = smoothstep(0.7, 0.92, ruido(p * 2.2)) * smoothstep(20., 4., dis);
+    s.c = mix(lecho * mix(1., 0.6, smoothstep(0.1, 0.45, hon)), lecho * vec3(0.4, 0.45, 0.38) + vec3(0.012, 0.018, 0.016) + bri * 0.07, k);
+    s.uv = w.xz / 1.1; s.rel = mix(texture(tRelieve, vec3(s.uv, 11.)).rgb, vec3(0.5 + 0.16 * vec2(ruido(p) - 0.5, ruido(p + 31.) - 0.5), 0.1), k); s.fuerza = 1.; s.rug = mix(0.85, 0.1, k); return s;
+  }
   if (m == 21) {
     vec2 q = fract(plano / vec2(0.166)); float li = step(0.05, min(q.x, q.y));
     s.c = mix(vec3(0.16, 0.18, 0.22), c, li); s.rug = 0.12; s.met = 0.2; return s;
@@ -247,6 +324,7 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     vec2 ul = (w.xz - uLejos.xy) / uLejos.zw;
     vec3 o = mix(texture(tLejos, ul).rgb, o1, enO);
     s.c = mix(o, mix(o * 1.12, c, 0.14), cerca) * 0.95;
+    { float l = dot(s.c, vec3(.3, .59, .11)); s.c *= 1. - 0.42 * smoothstep(.22, .6, l); s.c.b *= 1. - 0.1 * smoothstep(.22, .6, l); } // la foto aérea quema la tierra seca
     float verde = smoothstep(0.0, 0.09, s.c.g - max(s.c.r, s.c.b) * 0.97);
     s.uv = w.xz / 2.;
     float lej = smoothstep(90., 10., distance(w, cameraPosition));
@@ -296,7 +374,7 @@ export const comunes = { uT: { value: 0 }, u2k: { value: 0 }, tGrano2: { value: 
 /** Un único material para todo lo que sale de Malla. `capa` separa superficies casi coplanares. */
 export function materialMuros(mats: Materiales, capa = 0) {
   const m = new MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, side: DoubleSide });
-  if (capa) { m.polygonOffset = true; m.polygonOffsetFactor = -capa; m.polygonOffsetUnits = -capa; }
+  if (capa) { m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -capa * 4; } // sin factor de pendiente: hacía asomar los cantos a través de otras piezas
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, comunes);
     s.uniforms.tGrano = { value: mats.grano };

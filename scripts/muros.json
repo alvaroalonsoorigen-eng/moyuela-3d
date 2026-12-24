@@ -517,5 +517,164 @@
   ],
   "porton_w": 1.9,
   "n": "Tapia de mampostería junto al chalé de Malta 2, con portón de madera oscura"
+ },
+ {
+  "p": [
+   -39.4,
+   -74.4,
+   -40.0,
+   -70.0,
+   -40.6,
+   -63.4,
+   -41.0,
+   -59.7
+  ],
+  "tipo": "piedra",
+  "alto": 1.1,
+  "color": "#b08f6c",
+  "remate": "losa",
+  "porton": "no",
+  "n": "murete de contención de mampostería tras los paneles; altura estimada, baja hacia el sur"
+ },
+ {
+  "p": [
+   111,
+   -36.6,
+   111.7,
+   -31.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.5,
+  "color": "#b3aaa0",
+  "remate": "nada",
+  "porton": "granate",
+  "porton_en": [
+   111.3,
+   -34.4
+  ],
+  "porton_w": 2.5,
+  "n": "cierre de patio de Horno Bajo 1: portón de chapa granate con barrotes arriba, pilar izquierdo de ladrillo visto y derecho revocado"
+ },
+ {
+  "p": [
+   74.6,
+   -49.1,
+   71,
+   -50.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.7,
+  "color": "#8f8077",
+  "remate": "nada",
+  "porton": "no",
+  "n": "lado de Horno Bajo de Cementerio 12 (4453602 part3): es tapia, no fachada; puerta de tablas de 0,8 m junto al extremo derecho"
+ },
+ {
+  "p": [
+   49,
+   -120.5,
+   49.5,
+   -124
+  ],
+  "tipo": "ladrillo",
+  "alto": 1.9,
+  "color": "#c0603f",
+  "remate": "losa",
+  "porton": "no",
+  "n": "tapia de ladrillo hueco sin revocar entre dos casas; ocupa el frente de 4454802 part1"
+ },
+ {
+  "p": [
+   50.9,
+   -104.1,
+   51.3,
+   -97.5
+  ],
+  "tipo": "piedra",
+  "alto": 2.9,
+  "color": "#b59676",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "tapia de mampostería de Horno Bajo 26, solar en ladera detrás"
+ },
+ {
+  "p": [
+   51.3,
+   -97.5,
+   51.7,
+   -93.5
+  ],
+  "tipo": "encalada",
+  "alto": 2.6,
+  "color": "#8f7d72",
+  "remate": "nada",
+  "porton": "no",
+  "n": "continuación revocada de la tapia anterior"
+ },
+ {
+  "p": [
+   -141.2,
+   -152.6,
+   -141.2,
+   -159.7
+  ],
+  "tipo": "encalada",
+  "alto": 2.3,
+  "color": "#7f7468",
+  "remate": "nada",
+  "porton": "no",
+  "n": "tapia de revoco rugoso junto a San Clemente 24"
+ },
+ {
+  "p": [
+   -141.2,
+   -159.7,
+   -141.3,
+   -165
+  ],
+  "tipo": "ladrillo",
+  "alto": 2.3,
+  "color": "#b4573a",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   -141.2,
+   -162.3
+  ],
+  "porton_w": 3.0,
+  "n": "pilares de ladrillo rojo con portón de chapa azul grisáceo de dos hojas"
+ },
+ {
+  "p": [
+   32.7,
+   266.6,
+   32.1,
+   272.2
+  ],
+  "tipo": "piedra",
+  "alto": 1.0,
+  "color": "#b48a66",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "murete medio caído de Bajo Malta 4, con tablas viejas y un árbol grande detrás; posición aproximada"
+ },
+ {
+  "p": [
+   66.5,
+   120.8,
+   69,
+   123.3
+  ],
+  "tipo": "piedra",
+  "alto": 3.0,
+  "color": "#c6a07c",
+  "remate": "teja",
+  "porton": "verde",
+  "porton_en": [
+   67.6,
+   121.9
+  ],
+  "porton_w": 3.2,
+  "n": "portón verde de tablas en espiga bajo tejadillo, a la izquierda de Barranco 11; la tapia de mampostería sigue hacia la izquierda sin medir"
  }
 ]

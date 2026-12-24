@@ -5,7 +5,7 @@ export type V3 = [number, number, number];
 /** Material de las piezas sueltas (carpintería, forja, tejas...). Los muros usan `marco` con su aparejo (tipo positivo). */
 export const MAT = {
   liso: 0, teja: -1, madera: -2, metal: -3, vidrio: -4, enfoscado: -5, hormigon: -6, adoquin: -7, asfalto: -8,
-  tierra: -9, hierba: -10, piedra: -11, plastico: -12, tela: -13, barro: -14, hoja: -15, persiana: -16, cierre: -17, baldosa: -18, losa: -19, agua: -20, placa: -21,
+  tierra: -9, hierba: -10, piedra: -11, plastico: -12, tela: -13, barro: -14, hoja: -15, persiana: -16, cierre: -17, baldosa: -18, losa: -19, agua: -20, placa: -21, somera: -22,
 } as const;
 
 /** Colores ya convertidos: se repiten miles de veces y convertirlos cada vez costaba segundos en el móvil. */
@@ -74,6 +74,14 @@ export class Malla {
     }
   }
 
+  /** Triángulo con una normal por vértice, para superficies curvas (bolas, molduras, figuras). */
+  triS(a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3, color: Color | string) {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    if ((uy * vz - uz * vy) * (na[0] + nb[0] + nc[0]) + (uz * vx - ux * vz) * (na[1] + nb[1] + nc[1]) + (ux * vy - uy * vx) * (na[2] + nb[2] + nc[2]) < 0) { let t = b; b = c; c = t; t = nb; nb = nc; nc = t; }
+    const i = this.n; this.tri(a, b, c, color);
+    [na, nb, nc].forEach((v, q) => { const l = 127 / (Math.hypot(v[0], v[1], v[2]) || 1), k = (i + q) * 4; this.nor[k] = v[0] * l; this.nor[k + 1] = v[1] * l; this.nor[k + 2] = v[2] * l; });
+  }
+
   quad(a: V3, b: V3, c: V3, d: V3, color: Color | string, hacia?: V3) {
     this.tri(a, b, c, color, hacia);
     this.tri(a, c, d, color, hacia);
@@ -82,6 +90,8 @@ export class Malla {
   get triangulos() { return this.n / 3; }
 
   /** Vacía las listas al terminar: en el móvil, la memoria manda. */
+  /** Posiciones dibujadas hasta ahora, sin vaciar la malla. */
+  posiciones() { return this.pos.subarray(0, this.n * 3); }
   geometria(suave = false): BufferGeometry {
     const g = new BufferGeometry(), n = this.n, p = this.pos, nor = this.nor.slice(0, n * 4);
     g.setAttribute('position', new BufferAttribute(p.slice(0, n * 3), 3));

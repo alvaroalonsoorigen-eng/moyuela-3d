@@ -1314,9 +1314,9 @@ def main():
     print(f"Sin color: {sum(1 for ed in edificios if not ed['color'])}  "
           f"de OSM: {sum(1 for ed in edificios if ed.get('fuente') == 'osm')}")
     vc = casco['v']
-    print(f'Casco: {casco["nx"]}×{casco["nz"]} a {PASO_CASCO} m, cotas {min(vc)+alt0:.1f}–{max(vc)+alt0:.1f} m')
+    print(f'Casco: {casco["nx"]}×{casco["nz"]} a {PASO_CASCO} m, cotas {min(vc)+alt0:.1f} a {max(vc)+alt0:.1f} m')
     ve = entorno['v']
-    print(f'Entorno: {entorno["nx"]}×{entorno["nz"]} a {PASO_ENTORNO} m, cotas {min(ve)+alt0:.1f}–{max(ve)+alt0:.1f} m')
+    print(f'Entorno: {entorno["nx"]}×{entorno["nz"]} a {PASO_ENTORNO} m, cotas {min(ve)+alt0:.1f} a {max(ve)+alt0:.1f} m')
     print(f"Calles: {len(calles)} ({Counter(c['anchoFuente'] for c in calles)})  cauces: {len(cauces)}  "
           f"zonas: {len(zonas)} {dict(Counter(z['tipo'] for z in zonas))}  pois: {len(pois)}")
     print(f'JSON: {os.path.getsize(ruta)/1024:.0f} KB  binario: {len(bin_)/1024:.0f} KB')

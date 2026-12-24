@@ -71,7 +71,9 @@ export function mallaCasco(d: Datos): Malla {
       foto.setRGB(rr / ks.length / 255, gg / ks.length / 255, bb / ks.length / 255, SRGBColorSpace);
       foto.getHSL(hsl);
       // La foto aérea de Moyuela está muy clara: se oscurece y se le devuelve el tono rojizo de la tierra.
-      foto.setHSL(hsl.h, Math.min(1, hsl.s * 1.55), hsl.l * 0.84);
+      // Las sombras de la foto se aclaran (las pone el sol del juego) y los blancos se bajan, para que la tierra no salga quemada.
+      const seco = hsl.h < 0.14 || hsl.h > 0.6, luz = seco ? 0.5 + (hsl.l - 0.62) * 0.55 : hsl.l * 0.84;
+      foto.setHSL(seco ? 0.085 : hsl.h, Math.min(1, seco ? Math.max(0.2, hsl.s * 1.3) : hsl.s * 1.55), Math.max(0.36, luz));
       if (q?.t === 'cultivo') {
         const e = azar(q.z.p[0] * 3 + q.z.p[1] * 7);
         const tono = e < 0.6 ? '#7f9448' : e < 0.85 ? '#98a457' : '#9a7a58';

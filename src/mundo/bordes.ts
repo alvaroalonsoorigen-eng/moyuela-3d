@@ -7,6 +7,9 @@ type P2 = [number, number];
 
 /** Cables tendidos entre dos apoyos: `scripts/revisar.mjs` comprueba que cada extremo llega a una pared o a un poste. */
 export const CABLES: { a: V3; b: V3; flecha: number }[] = [];
+/** Puertas, portones y ventanas de las fachadas: `scripts/revisar.mjs` comprueba que arrancan del suelo y que nada los tapa. */
+export const HUECOS: { x: number; z: number; nx: number; nz: number; ux: number; uz: number; w: number; y0: number; y1: number; puerta: boolean }[] = [];
+export const anotaHueco = (P: { en: (s: number, y: number, d: number) => V3; nx: number; nz: number; ux: number; uz: number }, s: number, w: number, y0: number, y1: number, puerta: boolean) => { const p = P.en(s, 0, 0); HUECOS.push({ x: p[0], z: p[2], nx: P.nx, nz: P.nz, ux: P.ux, uz: P.uz, w, y0, y1, puerta }); };
 export const anotaCable = (a: V3, b: V3, flecha: number) => { CABLES.push({ a, b, flecha }); };
 
 /** Remate de un firme: canto gastado y arcén de tierra que baja hasta meterse en el terreno.
