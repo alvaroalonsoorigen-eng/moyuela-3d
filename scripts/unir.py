@@ -74,7 +74,9 @@ for m in muros:
     # Barandilla de la calle Castillo: mide 5,7 m y va por el borde, sobre el desnivel de la carretera. Es negra y de barrotes.
     if m['p'] in ([21.5, 101.7, 24.0, 101.2], [21.0, 101.4, 26.6, 102.3]): m.update(p=[21.0, 101.4, 26.6, 102.3], tipo='verja', alto=.9, murete=0, reja_h=.9, reja_color='#2b2b2e')
     # Verja de Capitán Godoy: cierra el patio entre 4451807 y la cochera, de pared a pared.
-    if m['p'] in ([47.0, 221.0, 47.3, 217.4], [47.1, 221.4, 47.7, 217.5]): m.update(p=[47.4, 220.7, 47.6, 217.05], alto=2.2, reja_h=2.2)
+    if m['p'] in ([47.0, 221.0, 47.3, 217.4], [47.1, 221.4, 47.7, 217.5]): m.update(p=[47.4, 220.7, 47.6, 217.05], alto=2.2, murete=0, reja_h=2.2)
+# Dos lecturas de la misma tapia con el mismo trazado final: una sola, o se pisan los materiales.
+muros = [m for k, m in enumerate(muros) if all(m['p'] != o['p'] for o in muros[:k])]
 # El cable del poste de Cementerio va a la esquina de la casa rosa.
 for c in via['cables']:
     if c['a'][0] == 41.8 and c['a'][2] == -63.3: c['a'] = [43.1, c['a'][1], -63.1]

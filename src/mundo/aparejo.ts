@@ -73,6 +73,17 @@ vec3 granoVario(vec2 uv, float capa, float fuerza) {
 Sup iglesia(vec3 c, vec4 a, vec3 w, vec3 n, float tipo) {
   Sup s; s.rel = vec3(0.5, 0.5, 0.9); s.fuerza = 0.; s.rug = 0.93; s.met = 0.; s.uv = a.xy;
   float u = a.x, v = a.y, fb = max(fwidth(u), fwidth(v)) * 0.7; vec2 q = a.xy;
+  if (tipo > 45.5) {
+    // Ladrillo cara vista del Ayuntamiento (46, a soga; 47, a sardinel): 24 x 5 cm, esmaltado, con llaga clara rehundida.
+    bool de = tipo > 46.5; float hil = 0.06, fila = de ? 0. : floor(v / hil), lar = de ? hil : 0.25, uu = u + mod(fila, 2.) * 0.125;
+    vec2 id = vec2(floor(uu / lar), fila), f2 = vec2(fract(uu / lar) * lar, de ? 0.03 : fract(v / hil) * hil), bo = min(f2, vec2(lar, hil) - f2);
+    float nit = smoothstep(0.024, 0.006, fb), lad = smoothstep(0.0035 - fb, 0.0065 + fb, min(bo.x, bo.y) + 0.0015 * (ruido(q * 60.) - 0.5)), r1 = h21(id + 3.), r2 = h21(id + 17.);
+    vec3 cl = c * mix(vec3(0.72, 0.7, 0.72), vec3(1.2, 1.16, 1.1), r1) * mix(vec3(1.), vec3(0.62, 0.6, 0.66), step(0.94, r2)) * (0.92 + 0.16 * ruido(q * vec2(22., 60.)));
+    vec3 mo = vec3(0.42, 0.33, 0.23) * (0.85 + 0.3 * ruido(q * 24.));
+    s.c = mix(mix(c, mo, 0.24), mix(mo, cl, lad), nit) * (0.86 + 0.26 * nubes(q * 0.45));
+    s.rel = vec3(0.5 + 0.34 * nit * (f2.x < 0.0095 ? -1. : f2.x > lar - 0.0095 ? 1. : 0.) + nit * 0.05 * (r1 - 0.5), 0.5 + (de ? 0. : 0.34 * nit * (f2.y < 0.0095 ? -1. : f2.y > hil - 0.0095 ? 1. : 0.)) + nit * 0.05 * (r2 - 0.5), 0.9); s.fuerza = 0.9; s.rug = mix(0.6, mix(0.95, 0.46, lad), nit);
+    return s;
+  }
   if (tipo < 41.5) {
     // Sillería de arenisca: dos hiladas por cada 92 cm, llagas desiguales y cada bloque con su propio encuadre del grano.
     float par = floor(v / 0.92), alt = 0.4 + 0.12 * h21(vec2(par, 5.)), vv = v - par * 0.92, arriba = step(alt, vv);

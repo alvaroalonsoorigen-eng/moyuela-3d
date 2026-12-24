@@ -1892,20 +1892,7 @@
   "remate": "nada",
   "porton": "no",
   "n": "Camino del Cementerio: verja negra de dos hojas, entre un pilar de bloque pegado a la casa roja y la pared de la cochera; ocupa todo el paso",
+  "murete": 0,
   "reja_h": 2.2
- },
- {
-  "p": [
-   65.6,
-   242.6,
-   60.2,
-   265.3
-  ],
-  "tipo": "piedra",
-  "alto": 6.2,
-  "color": "#8a5f45",
-  "remate": "nada",
-  "porton": "no",
-  "n": "obra sin terminar: mampostería con barro hasta unos 4,3 m al norte y 3 m al sur; encima, ladrillo hueco naranja #c4603f con pilares de hormigón cada 6 a 7 m, sin remate y con varillas a la vista"
  }
 ]
