@@ -612,7 +612,7 @@ function puertaCasa(m: Malla, P: Pared, s: number, g: number, c: Ctx, arco: bool
   c.cortes.push(h); anotaHueco(P, s, w, h.y0, h.y1, true);
   const rc = c.f.rc ? (c.f.rc === 'piedra' ? SILLAR_CLARO : c.f.rc) : c.piedra ? SILLAR_CLARO : '';
   if (rc) recercado(m, P, h, 0.17, rc, true);
-  const tp = c.f.pt ?? (c.f.e === 'mal' ? 1 : k < 0.45 ? 0 : k < 0.62 ? 1 : k < 0.85 ? 2 : 3);
+  const tp = c.f.pt ?? (c.f.e === 'mal' ? 1 : k < 0.45 ? 0 : k < 0.62 ? 1 : k < 0.85 ? 2 : 4);
   puertaR(c.mm, m, P, h, tp, c.puerta, rc ? new Color(rc) : c.pared.clone(), P.x + s * 3, c.f.kc);
   const xc = s + (c.rnd('ld') < 0.5 ? -1 : 1) * (w / 2 + 0.42);
   c.cont.push([xc, g + 1.35]);

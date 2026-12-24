@@ -38,7 +38,10 @@
   ],
   "porton_w": 4.4,
   "reja_color": "#3a3f45",
-  "n": "portón metálico gris ciego abajo y de barrotes arriba"
+  "n": "portón metálico gris ciego abajo y de barrotes arriba",
+  "murete": 0,
+  "reja_h": 2.3,
+  "chapa": 1.2
  },
  {
   "p": [
@@ -70,7 +73,7 @@
   "alto": 3.4,
   "color": "#c0a184",
   "remate": "nada",
-  "porton": "madera",
+  "porton": "ocre",
   "porton_en": [
    8.4,
    11.4
@@ -97,7 +100,10 @@
    70.0
   ],
   "porton_w": 2.8,
-  "n": "cierre de patio con zócalo gris, casa 24"
+  "n": "cierre de patio con zócalo gris, casa 24",
+  "zoc": 0.6,
+  "zoc_color": "#9a968d",
+  "zoc_marco": 3
  },
  {
   "p": [
@@ -121,7 +127,7 @@
    85.7,
    190.6
   ],
-  "tipo": "encalada",
+  "tipo": "ladrillo",
   "alto": 2.1,
   "color": "#c4694a",
   "remate": "nada",
@@ -160,7 +166,7 @@
   "alto": 2.0,
   "color": "#efe3d8",
   "remate": "nada",
-  "porton": "gris",
+  "porton": "blanco",
   "porton_en": [
    47.0,
    253.2
@@ -175,11 +181,14 @@
    60.2,
    265.3
   ],
-  "tipo": "piedra",
+  "tipo": "ladrillo",
   "alto": 4.0,
-  "color": "#b98a66",
+  "color": "#b4704e",
   "remate": "nada",
-  "n": "mampostería abajo (2,2 m) y ladrillo sin revocar encima, obra parada"
+  "n": "mampostería abajo (2,2 m) y ladrillo sin revocar encima, obra parada",
+  "zoc": 2.2,
+  "zoc_color": "#b98a66",
+  "zoc_marco": 2
  },
  {
   "p": [
@@ -221,7 +230,7 @@
   "alto": 3.3,
   "color": "#f1f0ee",
   "remate": "teja",
-  "porton": "gris",
+  "porton": "crema",
   "porton_en": [
    -6.4,
    58.5
@@ -257,9 +266,10 @@
   ],
   "tipo": "encalada",
   "alto": 2.9,
-  "color": "#cfc6b6",
+  "color": "#a19d94",
   "remate": "losa",
-  "n": "muro de bloque visto con coronación inclinada"
+  "n": "muro de bloque visto con coronación inclinada",
+  "marco": 9
  },
  {
   "p": [
@@ -269,10 +279,11 @@
    -127.2
   ],
   "tipo": "encalada",
-  "alto": 1.7,
+  "alto": 0.9,
   "color": "#f3e5b6",
   "remate": "nada",
-  "n": "murete con celosía de hormigón, entre las casas 24 y 22"
+  "n": "murete con celosía de hormigón, entre las casas 24 y 22",
+  "celosia": 0.8
  },
  {
   "p": [
@@ -298,8 +309,13 @@
   "alto": 2.5,
   "color": "#E4E0DA",
   "remate": "nada",
-  "porton": "no",
-  "n": "tapia encalada con chapa ondulada encima; puerta metalica azul (0.9 m) junto al extremo derecho"
+  "porton": "azul",
+  "n": "tapia encalada con chapa ondulada encima; puerta metalica azul (0.9 m) junto al extremo derecho",
+  "porton_w": 0.9,
+  "porton_en": [
+   195.44,
+   85.8
+  ]
  },
  {
   "p": [
@@ -394,11 +410,15 @@
    193.2,
    107.9
   ],
-  "tipo": "piedra",
+  "tipo": "encalada",
   "alto": 3.0,
-  "color": "#b9a588",
+  "color": "#a19d94",
   "remate": "nada",
-  "n": "Tapia: base de tierra y piedra con bloque de hormigón encima"
+  "n": "Tapia: base de tierra y piedra con bloque de hormigón encima",
+  "marco": 9,
+  "zoc": 1.3,
+  "zoc_color": "#b9a588",
+  "zoc_marco": 2
  },
  {
   "p": [
@@ -570,8 +590,13 @@
   "alto": 2.7,
   "color": "#8f8077",
   "remate": "nada",
-  "porton": "no",
-  "n": "lado de Horno Bajo de Cementerio 12 (4453602 part3): es tapia, no fachada; puerta de tablas de 0,8 m junto al extremo derecho"
+  "porton": "madera",
+  "n": "lado de Horno Bajo de Cementerio 12 (4453602 part3): es tapia, no fachada; puerta de tablas de 0,8 m junto al extremo derecho",
+  "porton_w": 0.8,
+  "porton_en": [
+   71.63,
+   -50.5
+  ]
  },
  {
   "p": [
@@ -842,7 +867,7 @@
   "alto": 2.4,
   "color": "#a98d6c",
   "remate": "teja",
-  "porton": "madera",
+  "porton": "marron",
   "n": "cierre con puerta metálica marrón",
   "porton_en": [
    149.9,
@@ -865,32 +890,13 @@
   "alto": 2.2,
   "color": "#a98d6c",
   "remate": "piedras",
-  "porton": "madera",
+  "porton": "ocre",
   "n": "tapia con puerta ocre estrecha",
   "porton_en": [
    152,
    9.6
   ],
   "porton_w": 0.9
- },
- {
-  "p": [
-   155.4,
-   14.2,
-   156.2,
-   18.4
-  ],
-  "tipo": "piedra",
-  "alto": 2.2,
-  "color": "#a98d6c",
-  "remate": "piedras",
-  "porton": "madera",
-  "n": "tapia con puerta metálica marrón",
-  "porton_en": [
-   156,
-   17.3
-  ],
-  "porton_w": 1
  },
  {
   "p": [
@@ -903,13 +909,14 @@
   "alto": 2.3,
   "color": "#b89a78",
   "remate": "nada",
-  "porton": "madera",
+  "porton": "marron",
   "n": "tapia revocada en tierra con puerta marrón",
   "porton_en": [
    157.1,
    20.3
   ],
-  "porton_w": 1
+  "porton_w": 1,
+  "marco": 7
  },
  {
   "p": [
@@ -932,7 +939,8 @@
    191.6,
    148
   ],
-  "porton_w": 3
+  "porton_w": 3,
+  "marco": 3
  },
  {
   "p": [
@@ -943,7 +951,7 @@
   ],
   "tipo": "encalada",
   "alto": 2.1,
-  "color": "#b3aea4",
+  "color": "#a19d94",
   "remate": "nada",
   "porton": "madera",
   "n": "tapia de bloque con puerta de tablas",
@@ -951,7 +959,8 @@
    224.5,
    54
   ],
-  "porton_w": 0.9
+  "porton_w": 0.9,
+  "marco": 9
  },
  {
   "p": [
@@ -981,7 +990,7 @@
   ],
   "tipo": "encalada",
   "alto": 2.3,
-  "color": "#b3aea4",
+  "color": "#a19d94",
   "remate": "nada",
   "porton": "gris",
   "n": "portón de chapa galvanizada entre pilares de bloque",
@@ -989,7 +998,8 @@
    -217,
    -138.2
   ],
-  "porton_w": 4
+  "porton_w": 4,
+  "marco": 9
  },
  {
   "p": [
@@ -1022,26 +1032,10 @@
    -93.3,
    -156
   ],
-  "porton_w": 2.8
- },
- {
-  "p": [
-   -105.5,
-   -123,
-   -98,
-   -117
-  ],
-  "tipo": "piedra",
-  "alto": 2.6,
-  "color": "#a98d6c",
-  "remate": "piedras",
-  "porton": "verde",
-  "n": "pared de mampostería con puerta verde; sitio de la puerta aproximado",
-  "porton_en": [
-   -104,
-   -121.8
-  ],
-  "porton_w": 1
+  "porton_w": 2.8,
+  "zoc": 0.6,
+  "zoc_color": "#9a9285",
+  "zoc_marco": 3
  },
  {
   "p": [
@@ -1071,15 +1065,16 @@
   ],
   "tipo": "encalada",
   "alto": 1.9,
-  "color": "#b3aea4",
+  "color": "#a19d94",
   "remate": "nada",
-  "porton": "madera",
+  "porton": "marron",
   "n": "tapia de bloque con portón marrón",
   "porton_en": [
    -234,
    -121.1
   ],
-  "porton_w": 4
+  "porton_w": 4,
+  "marco": 9
  },
  {
   "p": [
@@ -1090,10 +1085,11 @@
   ],
   "tipo": "encalada",
   "alto": 1.7,
-  "color": "#b3aea4",
+  "color": "#a19d94",
   "remate": "nada",
   "porton": "no",
-  "n": "tapia de bloque ante la carretera"
+  "n": "tapia de bloque ante la carretera",
+  "marco": 9
  },
  {
   "p": [
@@ -1104,10 +1100,11 @@
   ],
   "tipo": "encalada",
   "alto": 1.7,
-  "color": "#b3aea4",
+  "color": "#a19d94",
   "remate": "nada",
   "porton": "no",
-  "n": "tapia de bloque ante la carretera"
+  "n": "tapia de bloque ante la carretera",
+  "marco": 9
  },
  {
   "p": [
@@ -1145,19 +1142,20 @@
   ],
   "tipo": "encalada",
   "alto": 2,
-  "color": "#b3aea4",
+  "color": "#a19d94",
   "remate": "nada",
   "porton": "no",
-  "n": "tapia de bloque de la nave"
+  "n": "tapia de bloque de la nave",
+  "marco": 9
  },
  {
   "p": [
-   89.6,
-   266.2,
-   99,
-   275,
-   85.8,
-   284.2
+   90.6,
+   265.8,
+   99.8,
+   273.2,
+   86.4,
+   282.6
   ],
   "tipo": "piedra",
   "alto": 1.4,
@@ -1328,6 +1326,275 @@
  },
  {
   "p": [
+   163.2,
+   34.1,
+   159,
+   36.3
+  ],
+  "tipo": "encalada",
+  "alto": 2.6,
+  "color": "#ece9e4",
+  "n": "Foto del Catastro de 2015 y planta del Catastro. Tapia blanca del patio de Las Liebres con albardilla ocre y puerta junto a la casa 2.",
+  "remate": "losa",
+  "porton": "madera",
+  "porton_en": [
+   159.6,
+   36
+  ],
+  "porton_w": 0.8
+ },
+ {
+  "p": [
+   194.1,
+   17,
+   191.9,
+   17.9
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#b59a78",
+  "n": "Foto del Catastro de 2015 y planta del Catastro. Cierre del callejón entre la casa encalada y la cochera amarilla, con puerta de tablas.",
+  "remate": "teja",
+  "porton": "madera",
+  "porton_en": [
+   192.8,
+   17.5
+  ],
+  "porton_w": 1.0
+ },
+ {
+  "p": [
+   234.6,
+   60.4,
+   236.5,
+   67.9
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#a5907a",
+  "n": "Foto del Catastro de 2015 y planta del Catastro. Tapia de mampostería del patio con puerta de chapa gris junto a la cochera.",
+  "remate": "piedras",
+  "porton": "gris",
+  "porton_en": [
+   235,
+   61.8
+  ],
+  "porton_w": 1.0
+ },
+ {
+  "p": [
+   155.4,
+   14.2,
+   156.2,
+   18.4
+  ],
+  "tipo": "piedra",
+  "alto": 2.2,
+  "color": "#a98d6c",
+  "n": "Foto del Catastro de 2015 y planta del Catastro. Tapia con puerta de tablas marrón.",
+  "remate": "piedras",
+  "porton": "marron",
+  "porton_en": [
+   156,
+   17.1
+  ],
+  "porton_w": 1.4
+ },
+ {
+  "p": [
+   175,
+   -9.2,
+   177.5,
+   -7.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.6,
+  "color": "#e6e4de",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   176.48,
+   -8.37
+  ],
+  "porton_w": 1.6,
+  "n": "Las Costeras 21: cochera de ladrillo pintado de blanco con portón de chapa, entre 4653102 y 4653103"
+ },
+ {
+  "p": [
+   148.5,
+   204.6,
+   151.7,
+   208.3
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#b39a78",
+  "remate": "piedras",
+  "porton": "madera",
+  "porton_en": [
+   149.4,
+   205.6
+  ],
+  "porton_w": 0.9,
+  "porton_h": 2,
+  "n": "Toril 11: tapia de mamposteria con puerta metalica marron (foto de 4551915)"
+ },
+ {
+  "p": [
+   235.4,
+   118,
+   235.6,
+   121
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#b89a78",
+  "remate": "piedras",
+  "porton": "madera",
+  "porton_en": [
+   235.5,
+   119.5
+  ],
+  "porton_w": 1.1,
+  "porton_h": 2,
+  "n": "tapia con puerta de tablas junto a 4652114; une la casa con el cierre visto en la foto aerea"
+ },
+ {
+  "p": [
+   54.3,
+   582.5,
+   56.7,
+   588.4,
+   59.1,
+   594.2,
+   61.5,
+   600.1,
+   63.9,
+   606.0,
+   66.4,
+   611.9,
+   68.8,
+   617.8,
+   71.2,
+   623.6,
+   73.6,
+   629.5,
+   77.3,
+   634.6,
+   81.1,
+   639.7,
+   84.8,
+   644.8,
+   88.5,
+   649.8,
+   92.3,
+   654.9,
+   96.0,
+   660.0,
+   100.0,
+   665.1,
+   104.0,
+   670.3,
+   109.6,
+   667.5,
+   115.2,
+   664.6,
+   120.8,
+   661.8,
+   126.4,
+   659.0,
+   122.9,
+   653.7,
+   119.5,
+   648.4,
+   116.0,
+   643.1,
+   113.1,
+   638.0,
+   110.2,
+   632.9,
+   107.4,
+   627.7,
+   104.5,
+   622.6,
+   101.9,
+   616.7,
+   99.2,
+   610.8,
+   96.6,
+   604.8,
+   94.0,
+   598.9,
+   91.7,
+   592.8,
+   89.5,
+   586.8,
+   87.2,
+   580.7,
+   85.0,
+   574.7,
+   82.7,
+   568.6,
+   76.9,
+   571.5,
+   71.1,
+   574.3,
+   65.3,
+   577.2,
+   59.8,
+   579.9,
+   54.3,
+   582.5
+  ],
+  "tipo": "piedra",
+  "alto": 2.2,
+  "color": "#b09a7c",
+  "remate": "nada",
+  "porton": "no",
+  "n": "tapia del cementerio; alto estimado y puerta sin confirmar"
+ },
+ {
+  "p": [
+   83.6,
+   131.3,
+   90.9,
+   132.9
+  ],
+  "tipo": "piedra",
+  "alto": 2.7,
+  "color": "#b08f6f",
+  "remate": "losa",
+  "porton": "gris",
+  "porton_en": [
+   85.4,
+   131.7
+  ],
+  "porton_w": 1.2,
+  "porton_h": 2.2,
+  "n": "tapia del callejon junto a la casa 19, con puerta de chapa (foto de 4452711)"
+ },
+ {
+  "p": [
+   111.8,
+   213.5,
+   117.1,
+   207.1
+  ],
+  "tipo": "encalada",
+  "alto": 2.6,
+  "color": "#d8ccb8",
+  "remate": "teja",
+  "porton": "gris",
+  "porton_en": [
+   115.6,
+   208.9
+  ],
+  "porton_w": 3,
+  "porton_h": 2.3,
+  "n": "Toril 12: tapia del patio con teja y porton de chapa azul (el motor no tiene azul)"
+ },
+ {
+  "p": [
    53.0,
    -95.6,
    50.6,
@@ -1459,7 +1726,7 @@
  {
   "p": [
    74.9,
-   -52.6,
+   -53.5,
    82.2,
    -51.1
   ],
@@ -1470,7 +1737,7 @@
   "porton": "verde",
   "porton_en": [
    81.2,
-   -51.3
+   -51.43
   ],
   "porton_w": 1.9,
   "n": "Horno Bajo: tapia encalada con portón verde de tablas bajo losa y, en el extremo oeste, puerta azul; detrás hay un patio con higuera y casas al fondo (4453507)"
@@ -1556,5 +1823,43 @@
   "remate": "nada",
   "porton": "no",
   "n": "Horno Bajo norte: barandilla negra de barrotes en el borde del desnivel; el extremo sur es aproximado"
+ },
+ {
+  "p": [
+   188.9,
+   57.1,
+   194.0,
+   56.6
+  ],
+  "tipo": "encalada",
+  "alto": 3.4,
+  "color": "#e2b08c",
+  "remate": "nada",
+  "porton": "madera",
+  "porton_en": [
+   192.5,
+   56.8
+  ],
+  "porton_w": 1.0,
+  "n": "Ferial 16 (4552512): cuerpo bajo de fachada naranja claro en la línea de la calle, delante de la casa del fondo. De izquierda a derecha: ventana con reja de 1,4 m centrada a 1,2 m del extremo izquierdo y puerta de reja oscura con un escalón a 3,6 m. La casa de detrás, a 7 m, no tiene esa ventana ni esa puerta"
+ },
+ {
+  "p": [
+   194.0,
+   56.6,
+   197.2,
+   53.6
+  ],
+  "tipo": "encalada",
+  "alto": 2.8,
+  "color": "#b7a48e",
+  "remate": "losa",
+  "porton": "madera",
+  "porton_en": [
+   195.6,
+   54.6
+  ],
+  "porton_w": 2.3,
+  "n": "Ferial: la cancela sigue en 2025; es un portón de tablas pardo rojizo muy gastado, entre el 16 y la cochera de chapa gris; trazado aproximado"
  }
 ]

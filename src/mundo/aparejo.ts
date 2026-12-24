@@ -172,16 +172,16 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
       if (tipo == 7.) {
         // Revoco viejo: desconchones escasos, casi todos en el pie húmedo y en la esquina; primero asoma la torta de barro y, en el centro, la mampostería.
         float hs = pie > -900. ? v - pie : 3., baja = smoothstep(1.7, 0.1, hs), canto = smoothstep(0.8, 0.05, u) * smoothstep(4.2, 1., hs);
-        vec2 qd = q * vec2(1.05, 1.35) + 11.; float mella = 0.075 * (ruido(q * 8.) - 0.5) + 0.035 * (ruido(q * 23.) - 0.5), sesgo = mella + 0.2 * baja + 0.12 * canto - 0.15;
-        float k = nubes(qd) + sesgo, kArr = nubes(qd + vec2(0., 0.045)) + sesgo;
-        float af = max(fwidth(k), 0.004), borde = smoothstep(0.6 - af, 0.6 + af, k), hondo = smoothstep(0.66, 0.69, k + 0.05 * (ruido(q * 5. + 3.) - 0.5));
-        float labio = borde * (1. - smoothstep(0.6, 0.6 + 2. * af, kArr)), filo = smoothstep(0.572, 0.597, k) * (1. - borde);
+        vec2 qd = q * vec2(0.8, 1.05) + 11.; float mella = 0.2 * (ruido(q * 2.7 + 5.) - 0.5) + 0.07 * (ruido(q * 9.) - 0.5) + 0.025 * (ruido(q * 26.) - 0.5), sesgo = mella + 0.34 * baja + 0.2 * canto - 0.36;
+        float k = ruido(qd) + sesgo, kArr = ruido(qd + vec2(0., 0.05)) + sesgo;
+        float af = max(fwidth(k), 0.014), borde = smoothstep(0.6 - af, 0.6 + af, k), hondo = smoothstep(0.7, 0.78, k + 0.05 * (ruido(q * 5. + 3.) - 0.5));
+        float labio = borde * (1. - smoothstep(0.6, 0.6 + 2. * af, kArr)), filo = smoothstep(0.55, 0.595, k) * (1. - borde);
         vec3 torta = mix(c, vec3(0.36, 0.26, 0.17), 0.62) * grano(q / 1.3, 2., 0.7) * (0.85 + 0.3 * ruido(q * 13.));
         vec3 piedra = mix(vec3(0.42, 0.34, 0.24), c, 0.2) * grano(q / 2.3, 3., 0.9);
         // Remiendos de mortero y cerco de humedad: cambios de tono suaves, sin recorte.
         s.c *= mix(1., 0.9, smoothstep(0.55, 0.62, nubes(q * 0.55 + 41.))) * mix(vec3(1.), vec3(0.84, 0.81, 0.77), baja * smoothstep(0.35, 0.7, k + 0.1));
-        s.c = mix(s.c * (1. + 0.1 * filo), mix(torta, piedra, hondo), borde) * (1. - 0.45 * labio);
-        s.rel = mix(s.rel, mix(relie(q / 1.3, 2.).rgb, relie(q / 2.3, 3.).rgb, hondo), borde); s.rel.y = clamp(s.rel.y + 0.3 * filo - 0.3 * labio, 0., 1.);
+        s.c = mix(s.c * (1. + 0.1 * filo), mix(torta, piedra, hondo), borde) * (1. - 0.24 * labio);
+        s.rel = mix(s.rel, mix(relie(q / 1.3, 2.).rgb, relie(q / 2.3, 3.).rgb, hondo), borde); s.rel.y = clamp(s.rel.y + 0.22 * filo - 0.18 * labio, 0., 1.);
         s.fuerza = mix(s.fuerza, 1.2, borde);
       }
       // Churretes verticales bajo aleros y alféizares.

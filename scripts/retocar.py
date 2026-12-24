@@ -133,7 +133,7 @@ for e in eds:
         for k, v in (c or {}).items():
             # Los huecos solo van en el volumen que da a la calle: el resto del solar no hereda puertas.
             if k == 'h' and not (f.get('frente') or (c or {}).get('frente')): continue
-            if v == '' or v == 0: f.pop(k, None) if k != 'h' else f.update(h='_')
+            if v == '' or (v == 0 and k != 'pt'): f.pop(k, None) if k != 'h' else f.update(h='_')
             else: f[k] = v
     n += 1
 # Casas leídas en la foto de fachada del Catastro (2015 a 2019), solo donde no hay ficha de Street View.

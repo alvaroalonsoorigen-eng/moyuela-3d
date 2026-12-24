@@ -65,7 +65,9 @@ export function mallaViario(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[], 
     const gy = suelo(P.x, P.z), y = gy + (s.alto ?? 2.6) - 0.32; void g;
     if (s.tipo === 'S-13') K.figura(P, y, v);
     else if (s.tipo === 'R-301') { redondo(P, y, 0.3, v, ROJO, BLANCO); texto(P, s.texto ?? '', 0, y - 0.105, 0.21, v + 0.008, NEGRO); if (s.panel) { caja(P, -0.3, 0.3, y - 0.56, y - 0.34, v - 0.01, v, BLANCO, MAT.plastico); texto(P, 'EN TODO EL', 0, y - 0.435, 0.055, v + 0.004, NEGRO); texto(P, 'CASCO URBANO', 0, y - 0.53, 0.055, v + 0.004, NEGRO); } }
-    else if (s.tipo === 'R-205') { redondo(P, y, 0.3, v, ROJO, BLANCO); m.con(MAT.plastico, () => { poli(P, [[-0.07, y + 0.2], [0.07, y + 0.2], [0, y + 0.11]], v + 0.008, NEGRO); poli(P, [[-0.07, y - 0.2], [0.07, y - 0.2], [0, y - 0.11]], v + 0.008, NEGRO); }); }
+    else if (s.tipo === 'R-205') { redondo(P, y, 0.3, v, ROJO, BLANCO); m.con(MAT.plastico, () => { poli(P, [[-0.07, y + 0.2], [0.07, y + 0.2], [0, y + 0.11]], v + 0.008, NEGRO); poli(P, [[-0.07, y - 0.2], [0.07, y - 0.2], [0, y - 0.11]], v + 0.008, NEGRO); });
+      if (s.texto) { texto(P, s.texto, -0.035, y - 0.075, 0.15, v + 0.008, NEGRO); texto(P, 'm', 0.165, y - 0.075, 0.09, v + 0.008, NEGRO); }
+      if (typeof s.panel === 'string') { caja(P, -0.3, 0.3, y - 0.53, y - 0.35, v - 0.012, v, NEGRO, MAT.plastico); m.con(MAT.plastico, () => P.plano(m, -0.29, 0.29, y - 0.52, y - 0.36, v + 0.003, BLANCO)); texto(P, s.panel, 0, y - 0.475, 0.07, v + 0.007, NEGRO); } }
   }
 
   // ---- paneles informativos de las cuevas ----

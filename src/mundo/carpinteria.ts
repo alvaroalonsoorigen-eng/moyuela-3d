@@ -94,7 +94,7 @@ export function reja(m: Malla, P: Pared, a: number, b: number, y0: number, y1: n
   });
 }
 
-/** Tipos de puerta: 0 cuarterones de madera, 1 tablas viejas, 2 metálica con vidrio y barrotes, 3 cortina de calle. */
+/** Tipos de puerta: 0 cuarterones de madera, 1 tablas viejas, 2 metálica con vidrio y barrotes, 3 cortina de calle, 4 lisa moderna. */
 export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c: C, pared: C, sem: number, cortina?: string) {
   const D = 0.24, { a, b, y0, y1 } = h, w = b - a, H = y1 - y0, osc = tono(c, 0.72), d = -D;
   const mat = tipo === 2 ? MAT.metal : MAT.madera;
@@ -117,6 +117,9 @@ export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c
       for (const f of [0.14, 0.78]) P.caja(m, a + 0.08, b - 0.08, y0 + H * f, y0 + H * f + 0.1, d + 0.034, d + 0.055, osc);
       // Clavos de los travesaños.
       for (const f of [0.14, 0.78]) for (let i = 0; i < n; i += 2) { const q = a + 0.06 + (i + 0.5) * k; P.caja(m, q - 0.009, q + 0.009, y0 + H * f + 0.041, y0 + H * f + 0.059, d + 0.055, d + 0.062, '#3a332c'); }
+    } else if (tipo === 4) {
+      P.caja(m, a + 0.06, b - 0.06, y0 + 0.02, y1 - 0.06, d + 0.004, d + 0.03, c);
+      for (const f of [0.2, 0.4, 0.6, 0.8]) P.caja(m, a + 0.06, b - 0.06, y0 + H * f - 0.004, y0 + H * f + 0.004, d + 0.03, d + 0.032, osc);
     } else {
       P.caja(m, a + 0.06, b - 0.06, y0 + 0.02, y0 + H * 0.34, d + 0.004, d + 0.03, c);
       P.caja(m, a + 0.14, b - 0.14, y0 + 0.1, y0 + H * 0.3, d + 0.03, d + 0.042, osc);

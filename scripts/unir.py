@@ -9,16 +9,34 @@ via = {'postes': [], 'cables': [], 'senales': []}
 # Orden numérico; sv-7 (Street View, la imagen más reciente) va el último y manda, salvo si su ficha es dudosa o de lado y la zona (sv-21 a sv-29) la leyó de frente.
 def dudosa(f): return any(f.get(k) for k in ('duda', 'dudosa', 'dudoso', 'lado')) or bool(re.search(r'de lado|dudos|oblicu|sesgad|de refil', str(f.get('n', '')) + ' ' + str(f.get('nota', '')), re.I))
 num = lambda f: int(re.search(r'sv-(\d+)', os.path.basename(f))[1])
-zona = {}
+zona, cort, fund = {}, set(), {}
+MANDA7 = ('4453504', '4453506', '4453507', '4453508', '4652103')  # sv-7 completa: manda siempre
+QUEDA = ('4552516', '4652102XL7545B_part3', '4652404', '4552808', '4552809', '4453602XL7545C_part2')  # se queda la ficha anterior
+def altas(k, f):
+    """Street View no enseñó las plantas altas: se conservan las de la ficha anterior si es la misma pared."""
+    v = sv.get(k) or {}; ig = lambda a, b: a and b and (max(abs(p - q) for p, q in zip(a, b)) < .6 or max(abs(p - q) for p, q in zip(a, [*b[2:], *b[:2]])) < .6)
+    v = next((q for q in [v, *(v.get('otras') or [])] if ig(q.get('frente'), f.get('frente'))), None)
+    if not v or not f.get('h'): return
+    a, b = f['h'].split('/'), (v.get('h') or '').split('/')
+    if len(b) > len(a): f['h'] = '/'.join(a + b[len(a):])
 for f in sorted(glob.glob(R + '/data/raw/sv-*.json'), key=lambda f: (num(f) == 7, num(f))):
     j = lee(f); fs = j.get('fachadas', {})
     for m in j.get('muros', []): m['p'] = [v for q in m['p'] for v in (q if isinstance(q, list) else [q])]; m['_n'] = num(f)
-    if 21 <= num(f) <= 29: zona.update({k: 1 for k, v in fs.items() if not dudosa(v)})
+    if 21 <= num(f) <= 39: zona.update({k: v for k, v in fs.items() if isinstance(v, dict) and not dudosa(v)})
     if num(f) == 7:
-        fuera = [k for k, v in fs.items() if k in zona and dudosa(v)]; fs = {k: v for k, v in fs.items() if k not in fuera}
-        if fuera: print('sv-7 dudosa, manda la zona:', *fuera)
-    sv.update(fs); muros += j.get('muros', []); mob += j.get('mobiliario', []); arbs += j.get('arboles', [])
+        fuera = [k for k, v in fs.items() if k.startswith(QUEDA) or (k in zona and dudosa(v) and not k.startswith(MANDA7))]; fs = {k: v for k, v in fs.items() if k not in fuera}
+        if fuera: print('sv-7 no manda en:', *fuera)
+    if num(f) == 7: [altas(k, v) for k, v in fs.items() if not k.startswith(MANDA7)]
+    cort |= {k[:7] for k, v in fs.items() if isinstance(v, dict) and (v.get('kc') or 'cortina' in (v.get('n') or '').lower())}
+    fund.update(fs.pop('fundir', {})); fund.update(j.get('fundir', {}))
+    sv.update(fs); muros += [m for m in j.get('muros', []) if m['p'] != [-105.5, -123, -98, -117]]; mob += j.get('mobiliario', []); arbs += j.get('arboles', [])
     for k in via: via[k] += j.get(k, [])
+if fund: sv['fundir'] = fund
+if isinstance(sv.get('4454805XL7545C_part3'), dict): sv['4454805XL7545C_part3'].setdefault('otras', [{'frente': [45.5, -81.4, 48.2, -82.2], 'h': 'P@1.1:1.0/V@1.1:0.8/v@1.1:0.5'}])
+# Ferial 16: los huecos leídos son de los muros de delante, no del edificio.
+if isinstance(sv.get('4552512XL7545D_part2'), dict): sv['4552512XL7545D_part2'].update(h='_', otras=[])
+for k in sv:
+    if k.startswith('4453507') and sv[k].get('e') == 'mal': sv[k]['e'] = ''
 def encaja(f):
     """Las fachadas vistas de lado se leen más anchas o más estrechas: los huecos que se salen del frente del Catastro se encogen en proporción."""
     if not f.get('frente') or '@' not in f.get('h', ''): return
@@ -27,16 +45,24 @@ def encaja(f):
     k = min(1, (L - .2) / (max(s + w / 2 for s, w in q) - min(0, min(s - w / 2 for s, w in q))))
     def cabe(m): w = min(float(m[2]) * k, L - .3); return '@%.2f:%.2f' % (max(w / 2 + .12, min(L - w / 2 - .12, float(m[1]) * k)), w)
     f['h'] = re.sub(r'@([\d.]+):([\d.]+)', cabe, f['h'])
-for k, f in lee(R + '/data/raw/sv-5.json')['fachadas'].items():
+for k in [k for n in (5, 7, *range(21, 40)) if os.path.exists(R + f'/data/raw/sv-{n}.json') for k in lee(R + f'/data/raw/sv-{n}.json').get('fachadas', {})]:
+    if not isinstance(sv.get(k), dict): continue
     for g in [sv[k], *sv[k].get('otras', [])]: encaja(g)
 # La misma tapia leída dos veces: vale la lectura más reciente (sv-7) o, si no, la de la zona.
 def dMuro(x, z, m): return min(math.dist((x, z), (a + t * (c - a), b + t * (e - b))) for a, b, c, e in zip(m['p'][::2], m['p'][1::2], m['p'][2::2], m['p'][3::2]) for t in [max(0, min(1, ((x - a) * (c - a) + (z - b) * (e - b)) / ((c - a) ** 2 + (e - b) ** 2 or 1)))])
 def muestra(m): return [(a + (c - a) * k / 6, b + (e - b) * k / 6) for a, b, c, e in zip(m['p'][::2], m['p'][1::2], m['p'][2::2], m['p'][3::2]) for k in range(7)]
 rango = lambda m: 99 if m['_n'] == 7 else m['_n']
-rep = [m for m in muros if any(rango(o) > rango(m) and o['_n'] in (7, *range(21, 30)) and sum(dMuro(x, z, o) < 2.5 for x, z in muestra(m)) > .7 * len(muestra(m)) for o in muros)]
+rep = [m for m in muros if any(rango(o) > rango(m) and o['_n'] in (7, *range(21, 40)) and sum(dMuro(x, z, o) < 2.5 for x, z in muestra(m)) > .7 * len(muestra(m)) for o in muros)]
 for m in rep: print('tapia repetida, manda la nueva:', m['p'][:4], m.get('n', ''))
 muros = [m for m in muros if m not in rep]
 for m in muros: m.pop('_n')
+# Horno Bajo: el extremo oeste de la tapia, en la línea que marca su sombra en la foto aérea.
+for m in muros:
+    if m['p'] == [74.9, -52.6, 82.2, -51.1]: m['p'] = [74.9, -53.5, 82.2, -51.1]
+    if m.get('porton_en') == [81.2, -51.3]: m['porton_en'] = [81.2, -51.43]
+# El cable de Toril llegaba al hueco del portón de la nave: se ata al paño que hay entre la puerta y el portón.
+for c in via['cables']:
+    if c['a'][0] == 160.8 and c['a'][2] == 230.6: c['a'] = [162.5, c['a'][1], 232.2]
 # La tapia de la nave de Bajo Malta se leyó unos metros dentro del solar: la foto aérea la pone en el linde.
 for m in muros:
     if m['p'] == [68.9, 241.3, 64.2, 259]: m['p'] = [65.6, 242.6, 60.2, 265.3]
@@ -86,6 +112,10 @@ def calma(c, tope, giro=0):
 # Zócalo: si la lectura da su color o su altura, se dibuja (edificios.ts lo pide con z).
 for f in [*sv.values(), *fc.values()]:
     if isinstance(f, dict) and (f.get('zc') or f.get('zh')): f.setdefault('z', 1)
+    if isinstance(f, dict) and f.get('rc') == 'ladrillo': f['rc'] = '#a5664a'
+# Puerta 3 es la de cortina de calle; sin color de cortina ni nota que la cite es una hoja lisa moderna (4).
+for k, f in [*sv.items(), *fc.items()]:
+    if isinstance(f, dict) and f.get('pt') == 3 and k[:7] not in cort: f['pt'] = 4
 for f in [*sv.values(), *fc.values()]:
     for k, m in (('c', f.get('m')), ('c2', f.get('m2') or f.get('m'))):
         if f.get(k): f[k] = calma(f[k], .25 if m == 'l' else .28, .025 if m == 'l' else 0)
@@ -120,7 +150,7 @@ for p in via['postes']:
     if 'farola de brazo' in n: p['brazo'] = 'farola'
     elif 'brazo metálico' in n: p['brazo'] = 'brazo'
     print('poste', p['id'], 'movido', round(math.dist((p['x'], p['z']), (p['ox'], p['oz'])), 2), 'm')
-via['senales'].append({'x': 75.7, 'z': 184.4, 'tipo': 'R-205', 'soporte': 'poste metálico'})  # gálibo visto en sv-1; la cifra no se lee
+via['senales'].append({'x': 75.7, 'z': 184.4, 'tipo': 'R-205', 'soporte': 'poste metálico', 'texto': '2,1', 'panel': 'ATENCIÓN'})  # leído en las fotos del Catastro de 4451607 y 4451610
 for s in via['senales']:
     if 'noroeste' in s.pop('n', ''): s['mira'] = [-1, -1]
     if 'poste' in s.get('soporte', ''): s['x'], s['z'] = libre(s['x'], s['z'])

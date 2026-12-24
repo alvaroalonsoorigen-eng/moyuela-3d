@@ -88,7 +88,7 @@
   "h": "R R P/_ v _",
   "zc": "#cfccc4",
   "zh": 0.8,
-  "pt": 3,
+  "pt": 4,
   "z": 1
  },
  "001501200XL75E": {
@@ -1249,7 +1249,7 @@
   "c": "#8a5852",
   "k": "#b8b4a0",
   "h": "P",
-  "pt": 3,
+  "pt": 4,
   "n": "Fachada roja con terraza y barandilla encima"
  },
  "4451601XL7545A": {
@@ -1480,7 +1480,7 @@
   "gw": 2.4,
   "gh": 2.5,
   "kp": "#e8e6e0",
-  "pt": 3,
+  "pt": 4,
   "n": "Obra de ladrillo sin revocar, con semisótano"
  },
  "4451901XL7545A": {
@@ -1753,7 +1753,7 @@
   "k": "#c48e1c",
   "h": "P/_ v/v _",
   "e": "mal",
-  "pt": 3,
+  "pt": 4,
   "n": "revoco basto, puerta amarilla pequeña"
  },
  "4452617XL7545C": {
@@ -2958,7 +2958,7 @@
   "zh": 1.2,
   "al": "madera",
   "kp": "#3a5a8a",
-  "pt": 3,
+  "pt": 4,
   "z": 1
  },
  "4550302XL7545B": {
@@ -3272,7 +3272,7 @@
   "zh": 1.0,
   "rc": "#a4603c",
   "al": "ladrillo",
-  "pt": 3,
+  "pt": 4,
   "n": "local de peña con cercos de ladrillo salteados",
   "z": 1
  },
@@ -3625,7 +3625,7 @@
   "k": "#e4e2dc",
   "h": "P/B/B",
   "al": "ladrillo",
-  "pt": 3,
+  "pt": 4,
   "n": "obra nueva de ladrillo claro con galerías abiertas"
  },
  "4552704XL7545B": {
