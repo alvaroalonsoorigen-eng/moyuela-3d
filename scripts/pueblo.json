@@ -1,0 +1,365 @@
+{
+ "calles": {
+  "APAOLAZA": "Calle Apaolaza",
+  "S CLEMENTE": "Calle San Clemente",
+  "RECTOR": "Calle Rector",
+  "FERIAL": "Calle del Ferial",
+  "BARRIOVERDE": "Barrio Verde",
+  "TORIL": "Calle Toril",
+  "COSTERAS": "Calle las Costeras",
+  "CEMENTERIO": "Calle Cementerio",
+  "HORNO BAJO": "Calle Horno Bajo",
+  "BAJO MALTA": "Calle Bajo Malta",
+  "CL MALTA": "Calle Malta",
+  "LIEBRES": "Calle Las Liebres",
+  "MONEVA": "Calle Moneva",
+  "RANCHO": "Calle del Rancho",
+  "BARRANCO": "Godoy"
+ },
+ "mobiliario": [
+  {
+   "t": "banco",
+   "x": 15.1,
+   "z": 36.8
+  },
+  {
+   "t": "banco",
+   "x": 10.5,
+   "z": 32.6
+  },
+  {
+   "t": "banco",
+   "x": 5.9,
+   "z": 28.5
+  },
+  {
+   "t": "banco",
+   "x": 29.3,
+   "z": 49.1
+  },
+  {
+   "t": "banco",
+   "x": 24.7,
+   "z": 45.0
+  },
+  {
+   "t": "banco",
+   "x": 70.4,
+   "z": 64.2
+  },
+  {
+   "t": "banco",
+   "x": 59.9,
+   "z": 73.0
+  },
+  {
+   "t": "banco",
+   "x": 72.4,
+   "z": 83.7
+  },
+  {
+   "t": "banco",
+   "x": 87.7,
+   "z": 98.7
+  },
+  {
+   "t": "banco",
+   "x": 98.6,
+   "z": 112.6
+  },
+  {
+   "t": "banco",
+   "x": 102.8,
+   "z": 123.7
+  },
+  {
+   "t": "banco",
+   "x": 117.03,
+   "z": 115.82
+  },
+  {
+   "t": "farola_pie",
+   "x": -60.2,
+   "z": -51.3
+  },
+  {
+   "t": "farola_pie",
+   "x": -26.4,
+   "z": -7.6
+  },
+  {
+   "t": "farola_pie",
+   "x": -9.29,
+   "z": 12.84
+  },
+  {
+   "t": "farola_pie",
+   "x": 10.0,
+   "z": 28.7
+  },
+  {
+   "t": "farola_pie",
+   "x": 29.3,
+   "z": 45.8
+  },
+  {
+   "t": "farola_pie",
+   "x": 71.84,
+   "z": 65.93
+  },
+  {
+   "t": "farola_pie",
+   "x": 71.3,
+   "z": 82.4
+  },
+  {
+   "t": "farola_pie",
+   "x": 90.1,
+   "z": 100.2
+  },
+  {
+   "t": "farola_pie",
+   "x": 101.5,
+   "z": 119.0
+  },
+  {
+   "t": "farola_pie",
+   "x": 100.0,
+   "z": 141.7
+  },
+  {
+   "t": "farola_pie",
+   "x": 86.5,
+   "z": 161.9
+  },
+  {
+   "t": "farola_pie",
+   "x": 100.7,
+   "z": 188.0
+  },
+  {
+   "t": "farola_pie",
+   "x": 117.2,
+   "z": 106.2
+  },
+  {
+   "t": "farola_pie",
+   "x": 116.8,
+   "z": 137.7
+  },
+  {
+   "t": "farola_pie",
+   "x": 51.31,
+   "z": 48.12
+  },
+  {
+   "t": "farola_pie",
+   "x": -20.8,
+   "z": -19.8
+  },
+  {
+   "t": "farola_pie",
+   "x": 90.33,
+   "z": 81.98
+  },
+  {
+   "t": "farola_pie",
+   "x": 12.8,
+   "z": 13.8
+  },
+  {
+   "t": "senal",
+   "x": 75.73,
+   "z": 184.44
+  },
+  {
+   "t": "papelera",
+   "x": 73.4,
+   "z": 161.8
+  },
+  {
+   "t": "farola_pared",
+   "x": 47.3,
+   "z": 231.0
+  },
+  {
+   "t": "farola_pie",
+   "x": -16.7,
+   "z": 50.0
+  },
+  {
+   "t": "farola_pie",
+   "x": -37.1,
+   "z": 31.9
+  },
+  {
+   "t": "farola_pie",
+   "x": -70.47,
+   "z": -79.69
+  },
+  {
+   "t": "farola_pie",
+   "x": -91.14,
+   "z": -96.13
+  },
+  {
+   "t": "farola_pie",
+   "x": -112.9,
+   "z": -111.9
+  },
+  {
+   "t": "farola_pie",
+   "x": -108.08,
+   "z": -92.27
+  },
+  {
+   "t": "banco",
+   "x": -122.79,
+   "z": -102.06
+  },
+  {
+   "t": "banco",
+   "x": -124.2,
+   "z": -121.6
+  },
+  {
+   "t": "senal",
+   "x": -128.7,
+   "z": -126.3
+  },
+  {
+   "t": "farola_pared",
+   "x": 31.5,
+   "z": 91.0
+  },
+  {
+   "t": "farola_pared",
+   "x": 120.8,
+   "z": 12.6
+  },
+  {
+   "t": "farola_pared",
+   "x": 136.4,
+   "z": 25.6
+  },
+  {
+   "t": "farola_pared",
+   "x": 160.9,
+   "z": 52.3
+  },
+  {
+   "t": "farola_pared",
+   "x": 178.5,
+   "z": 73.5
+  },
+  {
+   "t": "farola_pared",
+   "x": 192.0,
+   "z": 91.2
+  },
+  {
+   "t": "farola_pared",
+   "x": 219.1,
+   "z": 115.2
+  },
+  {
+   "t": "farola_pared",
+   "x": 195.8,
+   "z": 64.2
+  },
+  {
+   "t": "farola_pared",
+   "x": 170.1,
+   "z": 59.7
+  },
+  {
+   "t": "farola_pared",
+   "x": 143.4,
+   "z": 72.4
+  },
+  {
+   "t": "farola_pared",
+   "x": 122.7,
+   "z": 79.4
+  },
+  {
+   "t": "farola_pared",
+   "x": 105.6,
+   "z": 88.3
+  },
+  {
+   "t": "farola_pared",
+   "x": 211.2,
+   "z": 48.0
+  },
+  {
+   "t": "farola_pared",
+   "x": 131.5,
+   "z": 68.3
+  },
+  {
+   "t": "farola_pared",
+   "x": 118.9,
+   "z": 54.0
+  },
+  {
+   "t": "farola_pared",
+   "x": 104.9,
+   "z": 39.5
+  },
+  {
+   "t": "farola_pie",
+   "x": 109.8,
+   "z": 11.4,
+   "c": "#26272a"
+  },
+  {
+   "t": "papelera",
+   "x": 106.57,
+   "z": 7.43,
+   "c": "#26272a"
+  },
+  {
+   "t": "bolardo",
+   "x": 149.88,
+   "z": 73.5
+  },
+  {
+   "t": "bolardo",
+   "x": 148.62,
+   "z": 71.71
+  },
+  {
+   "t": "farola_pared",
+   "x": 178.6,
+   "z": 132.1
+  },
+  {
+   "t": "farola_pared",
+   "x": 236.7,
+   "z": 76.9
+  },
+  {
+   "t": "farola_pared",
+   "x": 207.4,
+   "z": 109.6
+  },
+  {
+   "t": "farola_pared",
+   "x": 149.5,
+   "z": 160.3
+  },
+  {
+   "t": "farola_pie",
+   "x": 59.7,
+   "z": 179.5
+  },
+  {
+   "t": "farola_pie",
+   "x": 42.6,
+   "z": 210
+  }
+ ],
+ "nombres": {},
+ "nuevos": []
+}

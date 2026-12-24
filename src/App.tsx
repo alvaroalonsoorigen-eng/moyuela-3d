@@ -1,0 +1,221 @@
+import { useEffect, useRef, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { cargarDatos, type Datos } from './datos';
+import { LUGARES, type Lugar, SENS_RATON, TACTIL, URL_, abrirAyuda, abrirMenu, arrastrar, capturarRaton, entrada, getUi, girar, invertirGiro, irA, setUi, useUi, ventanaAbierta } from './entrada';
+import { cargarPueblo, type Pueblo } from './mundo/cocido';
+import { Mundo } from './mundo/Mundo';
+import { cargarMateriales, type Materiales } from './mundo/aparejo';
+import { Mapa } from './ui/Mapa';
+import { PUEBLO } from './pueblo';
+import escudo from './escudo.webp?inline';
+
+// Va dentro del código: así no puede aparecer roto si falla una descarga.
+const ESCUDO = escudo;
+if (URL_.has('foto')) document.documentElement.classList.add('foto');
+
+export default function App() {
+  const [datos, setDatos] = useState<Datos | null>(null);
+  const [mats, setMats] = useState<Materiales | null>(null), [pueblo, setPueblo] = useState<Pueblo | null>(null);
+  const dentro = useUi((u) => u.dentro);
+  useEffect(() => {
+    Promise.all([cargarDatos().then(async (d) => ({ d, p: await cargarPueblo(d) })), cargarMateriales(TACTIL)]).then(([{ d, p }, mt]) => { setMats(mt); setPueblo(p); setDatos(d); setUi({ cargado: true }); }, (e) => setUi({ error: String(e) }));
+  }, []);
+  return (
+    <>
+      {datos && mats && pueblo && (
+        <Canvas shadows="soft" frameloop={dentro ? 'always' : 'demand'} dpr={[1, TACTIL ? 1.25 : 1.5]} camera={{ fov: TACTIL ? 72 : 68, near: 0.1, far: 9000 }}
+          gl={{ antialias: true, powerPreference: 'high-performance', toneMappingExposure: 1.18 }}>
+          <Mundo datos={datos} mats={mats} pueblo={pueblo} />
+        </Canvas>
+      )}
+      {TACTIL ? <MandosTactiles /> : <RatonEscritorio />}
+      <Rotulo />
+      {datos && <Mapa datos={datos} />}
+      {datos && <Creditos texto={datos.attribution.texto} />}
+      <Menu />
+      <ComoJugar />
+      <Entrada />
+    </>
+  );
+}
+
+function Entrada() {
+  const dentro = useUi((u) => u.dentro), cargado = useUi((u) => u.cargado), error = useUi((u) => u.error);
+  const [yaEntro, setYaEntro] = useState(false);
+  if (dentro) return null;
+  const entrar = (l?: Lugar) => {
+    if (!cargado) return;
+    if (l) irA(l);
+    if (!TACTIL) capturarRaton();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+    setYaEntro(true);
+    setUi({ dentro: true });
+  };
+  return (
+    <main className="entrada">
+      <div className="tarjeta">
+        <img className="escudo" src={ESCUDO} width="62" height="79" alt={PUEBLO.escudo} />
+        <h1>{PUEBLO.nombre} 3D</h1>
+        <p className="sub">{PUEBLO.sub}</p>
+        <p className="intro">Pasea por las calles de {PUEBLO.nombre} desde el navegador, sin instalar nada.</p>
+        <button className="principal" disabled={!cargado} onClick={() => entrar()} aria-live="polite">
+          {error ? 'No se ha podido cargar' : !cargado ? 'Preparando el pueblo…' : yaEntro ? 'Seguir paseando' : 'Entrar en el pueblo'}
+        </button>
+        {error && <p className="fallo">Recarga la página. Si sigue igual, prueba con otro navegador actualizado.</p>}
+        {!error && <>
+          <p className="empieza">o empieza en</p>
+          <div className="lugares">{LUGARES.slice(1, 5).map((l) => <button key={l.nombre} disabled={!cargado} onClick={() => entrar(l)}>{l.nombre}</button>)}</div>
+        </>}
+        <button className="como" onClick={() => abrirAyuda(true)}>Cómo jugar</button>
+        <p className="nota">{TACTIL
+          ? 'Mando de la derecha para andar. Arrastra el resto de la pantalla para mirar.'
+          : <><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas para andar, ratón para mirar, <kbd>Mayús</kbd> para correr y <kbd>Esc</kbd> para salir.</>}</p>
+      </div>
+    </main>
+  );
+}
+
+function Menu() {
+  const menu = useUi((u) => u.menu), dentro = useUi((u) => u.dentro);
+  const [copiado, setCopiado] = useState(false);
+  if (!menu || !dentro) return null;
+  const compartir = async () => {
+    const url = location.origin + location.pathname;
+    try {
+      if (navigator.share && TACTIL) await navigator.share({ title: `${PUEBLO.nombre} 3D`, text: `Pasea por ${PUEBLO.nombre} en 3D`, url });
+      else { await navigator.clipboard.writeText(url); setCopiado(true); setTimeout(() => setCopiado(false), 2000); }
+    } catch { /* la persona ha cerrado el panel de compartir */ }
+  };
+  const salir = () => { setUi({ menu: false, dentro: false }); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+  return (
+    <div className="velo" onClick={() => abrirMenu(false)}>
+      <div className="panel" role="dialog" aria-modal="true" aria-label={`Lugares de ${PUEBLO.nombre}`} onClick={(e) => e.stopPropagation()}>
+        <header><h2>¿Adónde vamos?</h2><button className="cierra" aria-label="Cerrar" autoFocus onClick={() => abrirMenu(false)}>×</button></header>
+        <ul>{LUGARES.map((l) => <li key={l.nombre}><button onClick={() => { irA(l); capturarRaton(); }}><b>{l.nombre}</b><span>{l.que}</span></button></li>)}</ul>
+        <footer>
+          <button onClick={compartir}>{copiado ? 'Enlace copiado' : 'Compartir'}</button>
+          <button onClick={salir}>Volver a la portada</button>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+function ComoJugar() {
+  const ayuda = useUi((u) => u.ayuda), invertido = useUi((u) => u.invertido);
+  if (!ayuda) return null;
+  const pasos: [string, string][] = TACTIL ? [
+    ['Andar', 'Usa el mando redondo de abajo a la derecha. Cuanto más lo empujes, más rápido.'],
+    ['Mirar', 'Arrastra el dedo por cualquier otra parte de la pantalla para girar la vista.'],
+    ['Lugares', `Salta directamente a ${PUEBLO.saltos}.`],
+    ['Vista aérea', 'Sube por encima de los tejados. Pulsa «Bajar» para volver a la calle.'],
+    ['Ir rápido', 'Recorre el pueblo a más velocidad.'],
+    ['Mapa', 'Toca el círculo para verlo entero.'],
+  ] : [
+    ['Andar', 'Teclas W, A, S, D o flechas. Con Mayús, corres.'],
+    ['Mirar', 'Mueve el ratón. Con Esc lo sueltas.'],
+    ['Lugares', `Tecla L: salta a ${PUEBLO.saltos}.`],
+    ['Vista aérea', 'Tecla V: sube por encima de los tejados y vuelve a bajar.'],
+    ['Ir rápido', 'Tecla R: recorre el pueblo a más velocidad.'],
+    ['Mapa', 'Tecla M: lo abre entero.'],
+  ];
+  return (
+    <div className="velo" onClick={() => abrirAyuda(false)}>
+      <div className="panel" role="dialog" aria-modal="true" aria-label="Cómo jugar" onClick={(e) => e.stopPropagation()}>
+        <header><h2>Cómo jugar</h2><button className="cierra" aria-label="Cerrar" autoFocus onClick={() => abrirAyuda(false)}>×</button></header>
+        <dl className="pasos">{pasos.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        {TACTIL && <button className="alterna" aria-pressed={invertido} onClick={invertirGiro}>Invertir el giro: {invertido ? 'sí' : 'no'}</button>}
+        <button className="principal" onClick={() => abrirAyuda(false)}>Entendido</button>
+      </div>
+    </div>
+  );
+}
+
+function RatonEscritorio() {
+  const dentro = useUi((u) => u.dentro), raton = useUi((u) => u.raton), ventana = useUi((u) => u.menu || u.mapa || u.ayuda);
+  useEffect(() => {
+    const mover = (e: MouseEvent) => { if (document.pointerLockElement) girar(e.movementX, e.movementY, SENS_RATON); };
+    const cambio = () => {
+      const capturado = !!document.pointerLockElement;
+      setUi({ raton: capturado });
+      if (!capturado && !ventanaAbierta()) setUi({ dentro: false });
+    };
+    const clic = (e: MouseEvent) => {
+      if ((e.target as Element | null)?.tagName === 'CANVAS' && getUi().dentro && !ventanaAbierta()) capturarRaton();
+    };
+    addEventListener('mousemove', mover);
+    addEventListener('mousedown', clic);
+    document.addEventListener('pointerlockchange', cambio);
+    return () => { removeEventListener('mousemove', mover); removeEventListener('mousedown', clic); document.removeEventListener('pointerlockchange', cambio); };
+  }, []);
+  if (!dentro || raton || ventana) return null;
+  return <div className="aviso-raton">Haz clic para mirar con el ratón</div>;
+}
+
+function MandosTactiles() {
+  const dentro = useUi((u) => u.dentro);
+  const joy = useRef<{ id: number; x: number; y: number } | null>(null);
+  const mira = useRef<{ id: number; x: number; y: number } | null>(null);
+  const base = useRef<HTMLDivElement>(null);
+  const [pomo, setPomo] = useState<{ dx: number; dy: number } | null>(null);
+  const R = 56;
+  if (!dentro) return null;
+  const abajo = (e: React.PointerEvent) => {
+    (e.target as Element).setPointerCapture(e.pointerId);
+    // El mando de andar no se mueve de su sitio: solo responde si se toca encima. El resto de la pantalla gira la vista.
+    const b = base.current?.getBoundingClientRect(), x = b ? b.left + b.width / 2 : 0, y = b ? b.top + b.height / 2 : 0;
+    if (b && !joy.current && Math.hypot(e.clientX - x, e.clientY - y) < R * 1.3) { joy.current = { id: e.pointerId, x, y }; mueve(e); }
+    else if (!mira.current) mira.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  };
+  const mueve = (e: React.PointerEvent) => {
+    const j = joy.current, m = mira.current;
+    if (j && e.pointerId === j.id) {
+      let dx = e.clientX - j.x, dy = e.clientY - j.y;
+      const l = Math.hypot(dx, dy);
+      if (l > R) { dx *= R / l; dy *= R / l; }
+      entrada.joyX = dx / R; entrada.joyY = dy / R;
+      setPomo({ dx, dy });
+    } else if (m && e.pointerId === m.id) {
+      arrastrar(e.clientX - m.x, e.clientY - m.y);
+      m.x = e.clientX; m.y = e.clientY;
+    }
+  };
+  const arriba = (e: React.PointerEvent) => {
+    if (joy.current?.id === e.pointerId) { joy.current = null; entrada.joyX = entrada.joyY = 0; setPomo(null); }
+    if (mira.current?.id === e.pointerId) mira.current = null;
+  };
+  return (
+    <div className="tactil" onPointerDown={abajo} onPointerMove={mueve} onPointerUp={arriba} onPointerCancel={arriba}>
+      <div ref={base} className={pomo ? 'joy activo' : 'joy'}><div className="pomo" style={{ transform: `translate(${pomo?.dx ?? 0}px, ${pomo?.dy ?? 0}px)` }} /></div>
+      <Ayuda />
+    </div>
+  );
+}
+
+/** Primera vez en móvil: explica los dos pulgares y se va sola. */
+function Ayuda() {
+  const [ver, setVer] = useState(() => !URL_.has('foto'));
+  useEffect(() => { const t = setTimeout(() => setVer(false), 6000); return () => clearTimeout(t); }, []);
+  return ver ? <div className="ayuda" aria-hidden="true"><span>Arrastra la pantalla para mirar</span><span>Mueve el mando para andar</span></div> : null;
+}
+
+function Rotulo() {
+  const lugar = useUi((u) => u.lugar), dentro = useUi((u) => u.dentro);
+  if (!dentro || !lugar) return null;
+  return <div className="rotulo">{lugar}</div>;
+}
+
+function Creditos({ texto }: { texto: string }) {
+  const [abierto, setAbierto] = useState(false);
+  return (
+    <div className={`creditos${abierto ? ' abierto' : ''}`}>
+      <button aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>{abierto ? 'Cerrar créditos' : '© Catastro, IGN, OpenStreetMap'}</button>
+      {abierto && <div>
+        <p>{texto}</p>
+        <p>Hecho a partir de <a href="https://github.com/noentiendox/pueblo-3d" target="_blank" rel="noopener">pueblo-3d de noentiendox</a>, licencia PolyForm Noncommercial 1.0.0 (sin uso comercial).</p>
+        <p>Texturas y cielo: Poly Haven (CC0). {PUEBLO.creditoEscudo}</p>
+        <p>Las fachadas son una recreación orientativa: algunos detalles están estimados.</p>
+      </div>}
+    </div>
+  );
+}

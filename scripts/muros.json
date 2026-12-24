@@ -1,0 +1,521 @@
+[
+ {
+  "p": [
+   -40.3,
+   -50,
+   -36,
+   -40.9,
+   -34.1,
+   -38.2,
+   -30.8,
+   -32.2
+  ],
+  "tipo": "piedra",
+  "alto": 2.4,
+  "color": "#c9a27d",
+  "remate": "piedras",
+  "n": "tapia larga de mampostería tomada con barro"
+ },
+ {
+  "p": [
+   -47.2,
+   -25.5,
+   -50.2,
+   -30.6
+  ],
+  "tipo": "verja",
+  "alto": 2.3,
+  "color": "#8f979c",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   -48.7,
+   -28
+  ],
+  "porton_w": 4.4,
+  "reja_color": "#3a3f45",
+  "n": "portón metálico gris ciego abajo y de barrotes arriba"
+ },
+ {
+  "p": [
+   -8.7,
+   -5.6,
+   -5.5,
+   -2.1
+  ],
+  "tipo": "encalada",
+  "alto": 2.9,
+  "color": "#c2a487",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   -6.6,
+   -3.3
+  ],
+  "porton_w": 2.5,
+  "n": "junto a la casa 50, hay además una puerta gris de 0,9 m al lado norte"
+ },
+ {
+  "p": [
+   6.8,
+   9.9,
+   10.3,
+   13.1
+  ],
+  "tipo": "encalada",
+  "alto": 3.4,
+  "color": "#c0a184",
+  "remate": "nada",
+  "porton": "madera",
+  "porton_en": [
+   8.4,
+   11.4
+  ],
+  "porton_w": 2.7,
+  "n": "portón de chapa color ocre"
+ },
+ {
+  "p": [
+   75.5,
+   67.9,
+   80.6,
+   72.4,
+   83.5,
+   71.9
+  ],
+  "tipo": "encalada",
+  "alto": 3.0,
+  "color": "#e0c9a6",
+  "remate": "teja",
+  "porton": "gris",
+  "porton_en": [
+   77.9,
+   70.0
+  ],
+  "porton_w": 2.8,
+  "n": "cierre de patio con zócalo gris, casa 24"
+ },
+ {
+  "p": [
+   84.6,
+   76.1,
+   89.7,
+   81.1
+  ],
+  "tipo": "malla",
+  "alto": 1.6,
+  "color": "#9aa0a3",
+  "remate": "nada",
+  "n": "solar de Ferial 40: vallado con malla y palets, no hay fachada"
+ },
+ {
+  "p": [
+   94.5,
+   191,
+   90.8,
+   187.3,
+   85.7,
+   190.6
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#c4694a",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   92.6,
+   189.1
+  ],
+  "porton_w": 4,
+  "n": "tapia de ladrillo sin revocar"
+ },
+ {
+  "p": [
+   69.9,
+   196.2,
+   74.1,
+   192.7
+  ],
+  "tipo": "piedra",
+  "alto": 2.2,
+  "color": "#b79a7a",
+  "remate": "piedras"
+ },
+ {
+  "p": [
+   46.9,
+   255,
+   47.3,
+   247.1,
+   46.7,
+   242.3,
+   39.7,
+   239.9
+  ],
+  "tipo": "encalada",
+  "alto": 2.0,
+  "color": "#efe3d8",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   47.0,
+   253.2
+  ],
+  "porton_w": 1.0,
+  "n": "muro blanco con palmera detrás; puerta metálica blanca con tejadillo"
+ },
+ {
+  "p": [
+   68.9,
+   241.3,
+   64.2,
+   259
+  ],
+  "tipo": "piedra",
+  "alto": 4.0,
+  "color": "#b98a66",
+  "remate": "nada",
+  "n": "mampostería abajo (2,2 m) y ladrillo sin revocar encima, obra parada"
+ },
+ {
+  "p": [
+   47.0,
+   221.0,
+   47.3,
+   217.4
+  ],
+  "tipo": "verja",
+  "alto": 1.8,
+  "color": "#3a4540",
+  "remate": "nada",
+  "murete": 0,
+  "reja_h": 1.8,
+  "reja_color": "#2f3a36",
+  "n": "verja de paso de dos hojas"
+ },
+ {
+  "p": [
+   45.5,
+   101.9,
+   50.6,
+   105.5
+  ],
+  "tipo": "piedra",
+  "alto": 3.6,
+  "color": "#c9966c",
+  "remate": "piedras",
+  "n": "fachada en ruina de mampostería con hueco de puerta de madera rota hacia la mitad; entre ella y Carretera 4 hay un solar abierto con maleza"
+ },
+ {
+  "p": [
+   -8.6,
+   56.9,
+   -5.0,
+   60.5
+  ],
+  "tipo": "encalada",
+  "alto": 3.3,
+  "color": "#f1f0ee",
+  "remate": "teja",
+  "porton": "gris",
+  "porton_en": [
+   -6.4,
+   58.5
+  ],
+  "porton_w": 2.3,
+  "n": "muro blanco de revoco rugoso; portón de chapa color crema con tejadillo"
+ },
+ {
+  "p": [
+   -139.3,
+   -182.7,
+   -139.2,
+   -178.7
+  ],
+  "tipo": "encalada",
+  "alto": 3.2,
+  "color": "#b59a7c",
+  "remate": "teja",
+  "porton": "madera",
+  "porton_en": [
+   -139.3,
+   -180.5
+  ],
+  "porton_w": 2.6,
+  "n": "portón de tablas en espiga, verde gastado"
+ },
+ {
+  "p": [
+   -139.1,
+   -170.6,
+   -139,
+   -163.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.9,
+  "color": "#cfc6b6",
+  "remate": "losa",
+  "n": "muro de bloque visto con coronación inclinada"
+ },
+ {
+  "p": [
+   -127.9,
+   -132.4,
+   -129.2,
+   -127.2
+  ],
+  "tipo": "encalada",
+  "alto": 1.7,
+  "color": "#f3e5b6",
+  "remate": "nada",
+  "n": "murete con celosía de hormigón, entre las casas 24 y 22"
+ },
+ {
+  "p": [
+   21.5,
+   101.7,
+   24.0,
+   101.2
+  ],
+  "tipo": "barandilla",
+  "alto": 1.0,
+  "color": "#2b2b2e",
+  "remate": "nada",
+  "n": "barandilla negra entre la calle Castillo y la carretera"
+ },
+ {
+  "p": [
+   188.4,
+   79.6,
+   196,
+   86.3
+  ],
+  "tipo": "encalada",
+  "alto": 2.5,
+  "color": "#E4E0DA",
+  "remate": "nada",
+  "porton": "no",
+  "n": "tapia encalada con chapa ondulada encima; puerta metalica azul (0.9 m) junto al extremo derecho"
+ },
+ {
+  "p": [
+   201.5,
+   90.6,
+   203.9,
+   92.5
+  ],
+  "tipo": "encalada",
+  "alto": 3,
+  "color": "#C9B59A",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   202.7,
+   91.5
+  ],
+  "porton_w": 2.4,
+  "n": "cochera de chapa entre las dos penas"
+ },
+ {
+  "p": [
+   223.6,
+   111.3,
+   233.6,
+   117.2
+  ],
+  "tipo": "piedra",
+  "alto": 2.4,
+  "color": "#B08A68",
+  "remate": "piedras",
+  "porton": "madera",
+  "porton_en": [
+   227.2,
+   113.4
+  ],
+  "porton_w": 2.6,
+  "n": "tapia de mamposteria medio arruinada, porton de madera vieja de dos hojas"
+ },
+ {
+  "p": [
+   132.3,
+   56.2,
+   133.8,
+   58.2,
+   136.3,
+   61.4
+  ],
+  "tipo": "encalada",
+  "alto": 2.6,
+  "color": "#C49A74",
+  "remate": "losa",
+  "porton": "no",
+  "n": "tapia enlucida del patio de Ferial 28; detras se ven galerias con tejadillo. Junto a la esquina hay una puerta de tablas roja (1 m)"
+ },
+ {
+  "p": [
+   204.2,
+   104,
+   200.5,
+   108.5,
+   198.6,
+   114.9,
+   200.5,
+   120.5
+  ],
+  "tipo": "piedra",
+  "alto": 1.2,
+  "color": "#a9805a",
+  "remate": "losa",
+  "porton": "no",
+  "n": "Muro de contención curvo de mampostería delante de Rector 13 y 15; sostiene la placeta con arbolillos"
+ },
+ {
+  "p": [
+   224.2,
+   83.7,
+   221.5,
+   86.6,
+   219.1,
+   90
+  ],
+  "tipo": "barandilla",
+  "alto": 1.0,
+  "reja_color": "#22252a",
+  "n": "Barandilla negra de barrotes delante de Rector 9, con escalera"
+ },
+ {
+  "p": [
+   189.3,
+   111.4,
+   193.2,
+   107.9
+  ],
+  "tipo": "piedra",
+  "alto": 3.0,
+  "color": "#b9a588",
+  "remate": "nada",
+  "n": "Tapia: base de tierra y piedra con bloque de hormigón encima"
+ },
+ {
+  "p": [
+   296.9,
+   48.8,
+   302.3,
+   44.4
+  ],
+  "tipo": "encalada",
+  "alto": 2.9,
+  "color": "#d8cdbd",
+  "remate": "teja",
+  "porton": "gris",
+  "porton_en": [
+   299.8,
+   46.4
+  ],
+  "porton_w": 2.8,
+  "n": "Frente de cochera blanca con portón de chapa gris, junto al portón azul; no figura como edificio en el Catastro"
+ },
+ {
+  "p": [
+   306.4,
+   46.2,
+   314.5,
+   46.2,
+   324.5,
+   48.3
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#c2a07a",
+  "remate": "piedras",
+  "porton": "madera",
+  "porton_en": [
+   311.5,
+   46.2
+  ],
+  "porton_w": 1.0,
+  "n": "Tapia de mampostería con puertecilla de madera, ruinas detrás"
+ },
+ {
+  "p": [
+   205.5,
+   13.2,
+   210.5,
+   15.9,
+   216.5,
+   19.8
+  ],
+  "tipo": "piedra",
+  "alto": 1.6,
+  "color": "#a58c70",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Murete de mampostería en el borde sur de las Costeras; posición aproximada (1 m)"
+ },
+ {
+  "p": [
+   226.5,
+   21.8,
+   230.7,
+   25.1
+  ],
+  "tipo": "barandilla",
+  "alto": 1.6,
+  "reja_color": "#b4bac4",
+  "n": "Valla metálica gris clara de barrotes; posición aproximada (1 m)"
+ },
+ {
+  "p": [
+   230.7,
+   25.1,
+   234,
+   27.7
+  ],
+  "tipo": "encalada",
+  "alto": 2.3,
+  "color": "#d9d2c8",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Tapia baja blanca pegada a la casa de ladrillo del 41"
+ },
+ {
+  "p": [
+   68.6,
+   161,
+   62.5,
+   171.8,
+   60.2,
+   176.6
+  ],
+  "tipo": "piedra",
+  "alto": 1.9,
+  "color": "#9a7858",
+  "remate": "piedras",
+  "porton": "madera",
+  "porton_en": [
+   63.9,
+   169.4
+  ],
+  "porton_w": 1.0,
+  "n": "Tapias de corral seguidas en la carretera A-2306, con varias puertecillas viejas de madera y chapa; posición aproximada (1 m)"
+ },
+ {
+  "p": [
+   30.4,
+   255.6,
+   31.5,
+   263.7
+  ],
+  "tipo": "piedra",
+  "alto": 2.6,
+  "color": "#ad8560",
+  "remate": "nada",
+  "porton": "madera",
+  "porton_en": [
+   30.6,
+   257.1
+  ],
+  "porton_w": 1.9,
+  "n": "Tapia de mampostería junto al chalé de Malta 2, con portón de madera oscura"
+ }
+]

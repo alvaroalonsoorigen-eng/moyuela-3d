@@ -1,0 +1,19 @@
+{
+  "nombre": "Moyuela",
+  "casco": {
+    "sur": 41.1228,
+    "norte": 41.1345,
+    "oeste": -0.931,
+    "este": -0.916
+  },
+  "entorno": {
+    "sur": 41.092,
+    "norte": 41.164,
+    "oeste": -0.972,
+    "este": -0.875
+  },
+  "origen": {
+    "lat": 41.1285,
+    "lon": -0.9235
+  }
+}
