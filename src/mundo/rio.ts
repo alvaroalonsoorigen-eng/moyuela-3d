@@ -35,5 +35,38 @@ export function mallaRio(d: Datos): Malla {
       for (let f = 0; f < 6; f++) { const [p, q, r, t] = [filas[k][f], filas[k][f + 1], filas[k + 1][f + 1], filas[k + 1][f]]; m.triC(p, q, r, TONO[f], TONO[f + 1], TONO[f + 1], [0, 1, 0]); m.triC(p, r, t, TONO[f], TONO[f + 1], TONO[f], [0, 1, 0]); }
     }
   }
+  ribazos(d, m);
   return m;
+}
+
+/** Eje del lecho de grava que dibuja detalles.ts en el centro del pueblo (8,6 m de ancho). */
+const LECHO: [number, number][] = [[-132, 40], [-129, 24], [-111, -10], [-104, -22], [-95, -37], [-79, -58], [-15, -129], [-6, -137], [4, -154]];
+/** Tapia de las piscinas hacia el cauce (detalles.ts): el ribazo muere contra ella. */
+const TAPIA_PISCINA = [-62.5, -84.5, -55, -93.4, -47.5, -102.7, -40, -112, -34, -119.6];
+
+/** Distancia del eje del lecho en el centro, para que las matas no salgan de dentro del agua ni queden medio enterradas en el ribazo. */
+export function alLecho(x: number, z: number) {
+  let r = 1e9;
+  for (let k = 0; k + 1 < LECHO.length; k++) { const [ax, az] = LECHO[k], ex = LECHO[k + 1][0] - ax, ez = LECHO[k + 1][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez))); r = Math.min(r, Math.hypot(ax + ex * t - x, az + ez * t - z)); }
+  return r;
+}
+
+/** Ribazo bajo de tierra a cada lado del lecho: el terreno del modelo (una cota cada 5 m) no recoge el escalón de la orilla. Alto estimado, unos 40 cm. */
+function ribazos(d: Datos, m: Malla) {
+  const muros = [...(d.tapias ?? []), TAPIA_PISCINA, ...d.edificios.filter((e) => e.p[0] > -190 && e.p[0] < 60 && e.p[1] > -220 && e.p[1] < 90).map((e) => [...e.p, e.p[0], e.p[1]])];
+  const libre = (x: number, z: number) => { let r = 1e9; for (const p of muros) for (let k = 0; k + 3 < p.length; k += 2) { const ex = p[k + 2] - p[k], ez = p[k + 3] - p[k + 1], t = Math.max(0, Math.min(1, ((x - p[k]) * ex + (z - p[k + 1]) * ez) / (ex * ex + ez * ez || 1))); r = Math.min(r, Math.hypot(p[k] + ex * t - x, p[k + 1] + ez * t - z)); } return r; };
+  const pts: { x: number; z: number; ux: number; uz: number }[] = [];
+  for (let k = 0; k + 1 < LECHO.length; k++) { const [ax, az] = LECHO[k], [bx, bz] = LECHO[k + 1], L = Math.hypot(bx - ax, bz - az), n = Math.ceil(L / 1.5); for (let i = 0; i < n; i++) pts.push({ x: ax + ((bx - ax) * i) / n, z: az + ((bz - az) * i) / n, ux: (bx - ax) / L, uz: (bz - az) / L }); }
+  // La dirección se suaviza para que en los quiebros las filas no se crucen.
+  const dir = pts.map((_, k) => { let x = 0, z = 0; for (let j = Math.max(0, k - 4); j <= Math.min(pts.length - 1, k + 4); j++) { x += pts[j].ux; z += pts[j].uz; } const l = Math.hypot(x, z) || 1; return [x / l, z / l]; });
+  const O = [3.5, 4.1, 4.55, 5.1, 6.4, 8.2], H = [-0.06, 0.16, 0.4, 0.46, 0.26, -0.06], TONO = ['#a88d72', '#a08366', '#a98e6c', '#b9a27c', '#c2ad88', '#c9b592'];
+  for (const s of [1, -1]) {
+    const ok = pts.map((p, k) => { const [ux, uz] = dir[k], a = (o: number): [number, number] => [p.x - uz * s * o, p.z + ux * s * o]; return !O.some((o) => enCalle(d, ...a(o), 0.4)) && libre(...a(4.4)) > 1.5; });
+    const alto = pts.map((_, k) => { let r = 5; for (let j = -5; j <= 5; j++) if (!ok[k + j]) r = Math.min(r, Math.abs(j)); return r / 5; });
+    // Donde hay un muro cerca, el ribazo llega hasta su cara y muere ahí, sin escalones ni restos al otro lado.
+    const tope = pts.map((p, k) => { const [ux, uz] = dir[k]; let o = 4.4; while (o < 8.2 && libre(p.x - uz * s * o, p.z + ux * s * o) > 0.12) o += 0.06; return o; });
+    const perfil = (o: number) => { let i = 0; while (i < 4 && O[i + 1] < o) i++; return H[i] + (H[i + 1] - H[i]) * Math.min(1, (o - O[i]) / (O[i + 1] - O[i])); };
+    const filas = pts.map((p, k): V3[] => { const [ux, uz] = dir[k], irr = 0.85 + 0.3 * Math.abs(Math.sin(k * 0.71) * Math.cos(k * 0.27)); return O.map((o, i): V3 => { const c = Math.min(o, tope[k]), h = perfil(c), q = c + (i > 1 && i < 5 && c === o ? 0.12 * Math.sin(k * 0.9 + i) : 0), x = p.x - uz * s * q, z = p.z + ux * s * q; return [x, alturaTerreno(d, x, z) + (h > 0 ? h * alto[k] * irr - 0.06 * (1 - alto[k]) : h), z]; }); });
+    m.con(MAT.tierra, () => { for (let k = 0; k + 1 < pts.length; k++) { if (!ok[k] || !ok[k + 1]) continue; for (let i = 0; i < 5; i++) { const [a, b, c, e] = [filas[k][i], filas[k][i + 1], filas[k + 1][i + 1], filas[k + 1][i]]; m.triC(a, b, c, TONO[i], TONO[i + 1], TONO[i + 1], [0, 1, 0]); m.triC(a, c, e, TONO[i], TONO[i + 1], TONO[i], [0, 1, 0]); } } });
+  }
 }

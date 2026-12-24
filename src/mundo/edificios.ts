@@ -1,4 +1,4 @@
-import { Color, ShapeUtils, Vector2 } from 'three';
+import { Color, ShapeUtils, Vector2, SRGBColorSpace } from 'three';
 import { azar, caja, dentro, registrarSuelo, type Datos, type Edificio, type Fachada } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
@@ -259,8 +259,9 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     if (f.c2) matiz(f.c2, rnd('f2'), 0.03, cAlta); else cAlta.copy(cFach);
     matiz(SILLAR, t, 0.06, cPied);
     const hz = f.z ? (f.zh ? f.zh : f.zc === 'piedra' ? 1.2 : 0.8 + rnd('z') * 0.35) : 0;
-    if (f.z) { if (f.zc === 'piedra') cZoc.copy(cPied); else matiz(f.zc ?? '#b0553c', t, 0.04, cZoc); }
-    const viejo = ruina || f.e === 'mal' || (f.m === 'r' && f.pt === undefined && (e.ano ?? 1990) < 1945 && rnd('vj') < 0.16);
+    if (f.z) { if (f.zc === 'piedra') cZoc.copy(cPied); else if (f.zc) { matiz(f.zc, t, 0.04, cZoc); const g = { h: 0, s: 0, l: 0 }; cZoc.getHSL(g, SRGBColorSpace); cZoc.setHSL(g.h, g.s > 0.3 ? 0.3 + (g.s - 0.3) * 0.62 : g.s, g.l, SRGBColorSpace); } else cZoc.copy(cFach).multiplyScalar(0.8); }
+    // Solo se desconcha lo que se ha visto en mal estado: nada de sorteos por antigüedad.
+    const viejo = ruina || f.e === 'mal';
     const tipo = viejo && (TIPO[f.m] ?? 3) === 3 ? 7 : TIPO[f.m] ?? 3, tipo2 = f.m2 ? TIPO[f.m2] ?? 3 : tipo;
     const yPiso = e.h1 + BAJA - 0.1;
     const tipoPiedra = f.pb === 2 ? 2 : 1;

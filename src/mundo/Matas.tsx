@@ -4,6 +4,7 @@ import { type BufferGeometry, Color, type Group, InstancedMesh, Matrix4, type Me
 import { azar, caja, dentro, type Datos } from '../datos';
 import { TACTIL } from '../entrada';
 import { mata, materialFollaje } from './follaje';
+import { alLecho } from './rio';
 
 const FUERA = new Set(['cultivo', 'plaza', 'deporte', 'piscina', 'cementerio', 'aparcamiento', 'agua']);
 
@@ -40,8 +41,17 @@ export function puestos(d: Datos): number[][] {
     const verde = G - (R + B) / 2;
     const p = verde > 6 ? 0.55 : verde > 1 ? 0.25 : 0.06;
     if (azar(jx * 13.7 + jz * 5.1) > p) continue;
-    if (ocupa.has(Math.floor(jx / C) * 100003 + Math.floor(jz / C)) || enZona(jx, jz)) continue;
+    if (ocupa.has(Math.floor(jx / C) * 100003 + Math.floor(jz / C)) || enZona(jx, jz) || alLecho(jx, jz) < 8) continue;
     out.push([jx, jz, verde > 6 ? 1 : 0]);
+  }
+  // Solares cerrados con hierba seca a la vista en la foto aérea: matas más juntas, siempre a más de un metro de muros y casas.
+  for (const q of d.maleza ?? []) {
+    const b = caja(q);
+    for (let z = b.z0; z <= b.z1; z += 1.5) for (let x = b.x0; x <= b.x1; x += 1.5) {
+      const jx = x + (azar(x * 3.7 + z) - 0.5) * 1.3, jz = z + (azar(x + z * 5.9) - 0.5) * 1.3;
+      if (azar(jx * 9.1 + jz * 4.3) > 0.6 || !dentro(jx, jz, q) || ocupa.has(Math.floor(jx / C) * 100003 + Math.floor(jz / C))) continue;
+      out.push([jx, jz, 0]);
+    }
   }
   return out;
 }

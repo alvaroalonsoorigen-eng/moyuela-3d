@@ -42,14 +42,18 @@ export function Mapa({ datos }: { datos: Datos }) {
     let f = 0;
     const c = datos.casco, yo: [number, number] = [entrada.x, entrada.z];
     const pois = datos.pois.filter((p) => p.tipo !== 'place=village' && p.tipo !== 'tourism=attraction');
-    let clave = '', rotulos: Rotulo[] = [];
+    let clave = '', rotulos: Rotulo[] = [], visto = '';
     const pintar = () => {
       f = requestAnimationFrame(pintar);
       const cv = ref.current;
       if (!cv) return;
       const g = cv.getContext('2d')!, dpr = devicePixelRatio || 1;
       const w = cv.clientWidth, h = cv.clientHeight;
-      if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+      // Sin movimiento no se repinta, y el lienzo solo se rehace si cambia de tamaño de verdad.
+      const W = Math.round(w * dpr), H = Math.round(h * dpr), v = `${W},${H},${entrada.x.toFixed(1)},${entrada.z.toFixed(1)},${entrada.yaw.toFixed(2)}`;
+      if (v === visto) return;
+      visto = v;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
       const px = entrada.x - c.x0, pz = entrada.z - c.z0;

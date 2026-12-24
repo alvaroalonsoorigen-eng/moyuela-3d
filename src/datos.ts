@@ -26,6 +26,8 @@ type Json = {
   terreno: { casco: MetaRejilla; entorno: MetaRejilla; colorCasco?: number };
   edificios: Edificio[]; calles: Calle[]; cauces: Calle[]; zonas: Zona[]; pois: Poi[];
   arboles?: number[][];
+  /** Contornos de solares con hierba vista en la foto aérea (scripts/entorno.py). */
+  maleza?: number[][];
   /** Huecos pavimentados entre calle y fachada: calle, contorno y clase de cada lado (0 pared, 1 libre, 2 junta, 3 calzada). */
   /** Postes, tendidos y señales vistos en la calle (data/raw/sv-*.json). */
   viario?: { postes: { id: string; x: number; z: number; ox: number; oz: number; alto: number; material: string; brazo?: 'farola' | 'brazo' }[]; cables: { de: V3_; a: V3_; dos?: number }[]; senales: { x: number; z: number; tipo: string; texto?: string; panel?: string; soporte?: string; alto?: number; mira?: [number, number] }[] };
@@ -43,8 +45,10 @@ type V3_ = [number, number, number];
 export type TipoTapia = {
   tipo?: 'piedra' | 'ladrillo' | 'encalada' | 'sillar' | 'tapial' | 'poyete' | 'verja' | 'barandilla' | 'jardin' | 'malla' | 'terraza';
   alto?: number; color?: string; teja?: boolean; opaca?: boolean; murete?: number;
-  porton?: 'no' | 'madera' | 'verde' | 'granate' | 'gris' | 'arco'; porton_en?: [number, number]; porton_w?: number; porton_h?: number;
+  porton?: 'no' | 'madera' | 'verde' | 'granate' | 'gris' | 'arco' | 'negro' | 'marron' | 'azul' | 'blanco' | 'crema' | 'ocre'; porton_en?: [number, number]; porton_w?: number; porton_h?: number;
  reja_color?: string; reja_h?: number;
+  /** Zócalo saliente (alto, color y aparejo), celosía calada encima (alto), color del cerco de la puerta y chapa ciega al pie de la verja (alto). */
+  zoc?: number; zoc_color?: string; zoc_marco?: number; celosia?: number; cerco?: string; chapa?: number;
   /** Aparejo (el mismo número que en las fachadas) y remate, cuando se han visto en la calle. */
   marco?: number; remate?: 'teja' | 'losa' | 'piedras' | 'nada';
 };

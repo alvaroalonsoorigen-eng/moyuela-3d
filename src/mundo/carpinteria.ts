@@ -57,6 +57,13 @@ export function ventanaR(mm: Malla, m: Malla, P: Pared, h: Hueco, o: OpVentana) 
   caja_(mm, P, h, D, o.pared, visillo ? '#6d6f6e' : VIDRIO, MAT.vidrio);
   const mat = o.metal ? MAT.metal : MAT.madera, d = -D + 0.012;
   marcoHoja(m, P, a, b, y0, y1, d, 0.055, 0.055, o.carp, mat);
+  // Bastidor de cada hoja, metido respecto al cerco, y manilla en el encuentro.
+  const bajaP = o.persiana ? (alto - 0.06) * o.persiana : 0;
+  if (alto > 0.5 && w > 0.45 && alto - bajaP > 0.3) {
+    const hojas = w > 0.62 ? [[a + 0.055, (a + b) / 2 - 0.045], [(a + b) / 2 + 0.045, b - 0.055]] : [[a + 0.055, b - 0.055]], lz = tono(o.carp, 0.9), tope = y1 - 0.055 - Math.max(0, bajaP - 0.055);
+    m.con(mat, () => { for (const [q, z] of hojas) { P.caja(m, q, q + 0.03, y0 + 0.055, tope, d, d + 0.036, lz); P.caja(m, z - 0.03, z, y0 + 0.055, tope, d, d + 0.036, lz); P.caja(m, q + 0.03, z - 0.03, y0 + 0.055, y0 + 0.095, d, d + 0.036, lz); } });
+    if (y0 + alto * 0.38 + 0.11 < tope) m.con(MAT.metal, () => P.caja(m, (a + b) / 2 - 0.012, (a + b) / 2 + 0.012, y0 + alto * 0.38, y0 + alto * 0.38 + 0.11, d + 0.065, d + 0.082, '#8f8c84'));
+  }
   if (w > 0.62) m.con(mat, () => P.caja(m, (a + b) / 2 - 0.045, (a + b) / 2 + 0.045, y0 + 0.05, y1 - 0.05, d, 0.065 + d, o.carp));
   if (!o.metal && alto > 1.5) m.con(mat, () => P.caja(m, a + 0.05, b - 0.05, y0 + alto * 0.36, y0 + alto * 0.36 + 0.05, d, 0.05 + d, o.carp));
   if (visillo) m.con(MAT.tela, () => { for (const [q, r] of [[a + 0.06, a + w * 0.3], [b - w * 0.3, b - 0.06]]) P.plano(m, q, r, y0 + 0.06, y1 - 0.06, -D + 0.006, '#b9b6ad'); });
@@ -64,11 +71,15 @@ export function ventanaR(mm: Malla, m: Malla, P: Pared, h: Hueco, o: OpVentana) 
     const cp = o.colorPersiana ?? BLANCO, baja = Math.max(0.12, (alto - 0.06) * o.persiana), dp = Math.min(-0.03, d + 0.075);
     lamas(m, P, a + 0.02, b - 0.02, y1 - baja, y1, dp, cp);
     m.con(MAT.plastico, () => P.caja(m, a + 0.02, b - 0.02, y1 - baja - 0.035, y1 - baja, dp, dp + 0.022, tono(cp, 0.85)));
+    // Guías laterales por las que corre la persiana.
+    m.con(MAT.metal, () => { for (const q of [a, b - 0.028]) P.caja(m, q, q + 0.028, y0, y1, dp - 0.012, dp + 0.026, tono(o.carp, 0.92)); });
   }
   if (o.contra) m.con(MAT.madera, () => {
     for (const [q, r] of [[a - w * 0.5, a - 0.02], [b + 0.02, b + w * 0.5]]) { P.caja(m, q, r, y0, y1, 0.02, 0.055, o.carp); for (const f of [0.12, 0.8]) P.caja(m, q + 0.02, r - 0.02, y0 + alto * f, y0 + alto * f + 0.07, 0.055, 0.07, tono(o.carp, 0.85)); }
   });
   if (o.alfeizar) m.con(MAT.piedra, () => P.caja(m, a - 0.07, b + 0.07, y0 - 0.05, y0 + 0.004, -D * 0.6, 0.07, o.alfeizar!));
+  // Goterón: el canto que cuelga bajo el vuelo del alféizar.
+  if (o.alfeizar) m.con(MAT.piedra, () => P.caja(m, a - 0.07, b + 0.07, y0 - 0.066, y0 - 0.05, 0.048, 0.07, tono(o.alfeizar!, 0.88)));
   if (o.reja) reja(m, P, a, b, y0, y1, 0.09);
 }
 
@@ -78,7 +89,7 @@ export function reja(m: Malla, P: Pared, a: number, b: number, y0: number, y1: n
     for (let i = 0; i <= n; i++) barra(m, P, a + i * p, y0 - 0.05, y1 + 0.05, d, 0.0075, c);
     for (const y of [y0 + 0.02, (y0 + y1) / 2, y1 - 0.03]) {
       P.caja(m, a - 0.02, b + 0.02, y, y + 0.014, d - 0.016, d + 0.016, c);
-      for (const s of [a - 0.02, b + 0.005]) P.caja(m, s, s + 0.015, y, y + 0.014, 0, d, c);
+      for (const s of [a - 0.02, b + 0.005]) { P.caja(m, s, s + 0.015, y, y + 0.014, 0, d, c); P.caja(m, s - 0.013, s + 0.028, y - 0.014, y + 0.028, 0, 0.006, c); }
     }
   });
 }
@@ -104,6 +115,8 @@ export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c
       const n = Math.max(4, Math.round(w / 0.14)), k = (w - 0.12) / n;
       for (let i = 0; i < n; i++) P.caja(m, a + 0.06 + i * k + 0.004, a + 0.06 + (i + 1) * k - 0.004, y0 + 0.02 + azar(sem + i) * 0.03, y1 - 0.06, d + 0.004, d + 0.028 + azar(sem * 3 + i) * 0.006, matiz('#' + (typeof c === 'string' ? new Color(c) : c).getHexString(), azar(sem * 7 + i), 0.12));
       for (const f of [0.14, 0.78]) P.caja(m, a + 0.08, b - 0.08, y0 + H * f, y0 + H * f + 0.1, d + 0.034, d + 0.055, osc);
+      // Clavos de los travesaños.
+      for (const f of [0.14, 0.78]) for (let i = 0; i < n; i += 2) { const q = a + 0.06 + (i + 0.5) * k; P.caja(m, q - 0.009, q + 0.009, y0 + H * f + 0.041, y0 + H * f + 0.059, d + 0.055, d + 0.062, '#3a332c'); }
     } else {
       P.caja(m, a + 0.06, b - 0.06, y0 + 0.02, y0 + H * 0.34, d + 0.004, d + 0.03, c);
       P.caja(m, a + 0.14, b - 0.14, y0 + 0.1, y0 + H * 0.3, d + 0.03, d + 0.042, osc);
@@ -118,7 +131,9 @@ export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c
     const cc = cortina ?? ['#7c5a3a', '#8a7452', '#6b5a48'][Math.floor(azar(sem + 9) * 3)], n = Math.round(w / 0.07);
     for (let i = 0; i < n; i++) { const s = a + 0.02 + (i * (w - 0.04)) / n, q = i % 2 ? 0.02 : 0; P.caja(m, s, s + (w - 0.04) / n, y0 + 0.06, y1 - 0.03, -0.07 + q, -0.05 + q, matiz(cc, azar(sem + i), 0.12)); }
   });
-  m.con(MAT.metal, () => { const s = b - 0.13; P.caja(m, s - 0.02, s + 0.02, y0 + H * 0.45, y0 + H * 0.52, d + 0.03, d + 0.045, '#8c7a4a'); P.caja(m, s - 0.06, s + 0.01, y0 + H * 0.49, y0 + H * 0.505, d + 0.06, d + 0.08, '#8c7a4a'); });
+  m.con(MAT.metal, () => { const s = b - 0.13; P.caja(m, s - 0.02, s + 0.02, y0 + H * 0.45, y0 + H * 0.52, d + 0.03, d + 0.045, '#8c7a4a'); P.caja(m, s - 0.06, s + 0.01, y0 + H * 0.49, y0 + H * 0.505, d + 0.06, d + 0.08, '#8c7a4a');
+    // Pernios en el lado contrario a la manilla.
+    for (const f of [0.12, 0.5, 0.86]) P.caja(m, a + 0.05, a + 0.072, y0 + H * f, y0 + H * f + 0.1, d + 0.03, d + 0.07, osc); });
   m.con(MAT.piedra, () => P.caja(m, a - 0.02, b + 0.02, y0 - 0.2, y0 + 0.02, -D, 0.05, '#a39c90'));
 }
 

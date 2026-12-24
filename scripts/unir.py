@@ -6,8 +6,18 @@ lee = lambda f: json.load(open(f))
 d = lee(R + '/public/data/pueblo.json'); ids = {e['id'] for e in d['edificios']}; refs = {i.split('_')[0] for i in ids}
 sv, muros, mob, fc, arbs = {}, [], [], {}, []
 via = {'postes': [], 'cables': [], 'senales': []}
-for f in sorted(glob.glob(R + '/data/raw/sv-*.json')):
-    j = lee(f); sv.update(j.get('fachadas', {})); muros += j.get('muros', []); mob += j.get('mobiliario', []); arbs += j.get('arboles', [])
+# Orden numérico; sv-7 (Street View, la imagen más reciente) va el último y manda, salvo si su ficha es dudosa o de lado y la zona (sv-21 a sv-29) la leyó de frente.
+def dudosa(f): return any(f.get(k) for k in ('duda', 'dudosa', 'dudoso', 'lado')) or bool(re.search(r'de lado|dudos|oblicu|sesgad|de refil', str(f.get('n', '')) + ' ' + str(f.get('nota', '')), re.I))
+num = lambda f: int(re.search(r'sv-(\d+)', os.path.basename(f))[1])
+zona = {}
+for f in sorted(glob.glob(R + '/data/raw/sv-*.json'), key=lambda f: (num(f) == 7, num(f))):
+    j = lee(f); fs = j.get('fachadas', {})
+    for m in j.get('muros', []): m['p'] = [v for q in m['p'] for v in (q if isinstance(q, list) else [q])]; m['_n'] = num(f)
+    if 21 <= num(f) <= 29: zona.update({k: 1 for k, v in fs.items() if not dudosa(v)})
+    if num(f) == 7:
+        fuera = [k for k, v in fs.items() if k in zona and dudosa(v)]; fs = {k: v for k, v in fs.items() if k not in fuera}
+        if fuera: print('sv-7 dudosa, manda la zona:', *fuera)
+    sv.update(fs); muros += j.get('muros', []); mob += j.get('mobiliario', []); arbs += j.get('arboles', [])
     for k in via: via[k] += j.get(k, [])
 def encaja(f):
     """Las fachadas vistas de lado se leen más anchas o más estrechas: los huecos que se salen del frente del Catastro se encogen en proporción."""
@@ -19,6 +29,14 @@ def encaja(f):
     f['h'] = re.sub(r'@([\d.]+):([\d.]+)', cabe, f['h'])
 for k, f in lee(R + '/data/raw/sv-5.json')['fachadas'].items():
     for g in [sv[k], *sv[k].get('otras', [])]: encaja(g)
+# La misma tapia leída dos veces: vale la lectura más reciente (sv-7) o, si no, la de la zona.
+def dMuro(x, z, m): return min(math.dist((x, z), (a + t * (c - a), b + t * (e - b))) for a, b, c, e in zip(m['p'][::2], m['p'][1::2], m['p'][2::2], m['p'][3::2]) for t in [max(0, min(1, ((x - a) * (c - a) + (z - b) * (e - b)) / ((c - a) ** 2 + (e - b) ** 2 or 1)))])
+def muestra(m): return [(a + (c - a) * k / 6, b + (e - b) * k / 6) for a, b, c, e in zip(m['p'][::2], m['p'][1::2], m['p'][2::2], m['p'][3::2]) for k in range(7)]
+rango = lambda m: 99 if m['_n'] == 7 else m['_n']
+rep = [m for m in muros if any(rango(o) > rango(m) and o['_n'] in (7, *range(21, 30)) and sum(dMuro(x, z, o) < 2.5 for x, z in muestra(m)) > .7 * len(muestra(m)) for o in muros)]
+for m in rep: print('tapia repetida, manda la nueva:', m['p'][:4], m.get('n', ''))
+muros = [m for m in muros if m not in rep]
+for m in muros: m.pop('_n')
 # La tapia de la nave de Bajo Malta se leyó unos metros dentro del solar: la foto aérea la pone en el linde.
 for m in muros:
     if m['p'] == [68.9, 241.3, 64.2, 259]: m['p'] = [65.6, 242.6, 60.2, 265.3]
@@ -65,6 +83,9 @@ def calma(c, tope, giro=0):
     if not (isinstance(c, str) and len(c) == 7): return c
     h, s, v = colorsys.rgb_to_hsv(*(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)))
     return '#%02x%02x%02x' % tuple(round(q * 255) for q in colorsys.hsv_to_rgb((h - giro * max(0, min(1, (h * 360 - 20) / 15))) % 1 if h < .5 else h, tope + (s - tope) * .3 if s > tope else s, v))
+# Zócalo: si la lectura da su color o su altura, se dibuja (edificios.ts lo pide con z).
+for f in [*sv.values(), *fc.values()]:
+    if isinstance(f, dict) and (f.get('zc') or f.get('zh')): f.setdefault('z', 1)
 for f in [*sv.values(), *fc.values()]:
     for k, m in (('c', f.get('m')), ('c2', f.get('m2') or f.get('m'))):
         if f.get(k): f[k] = calma(f[k], .25 if m == 'l' else .28, .025 if m == 'l' else 0)

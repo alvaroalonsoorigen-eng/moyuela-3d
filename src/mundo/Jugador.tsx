@@ -134,6 +134,9 @@ export function Jugador({ datos, paredes, libre, sol }: {
     p.y += (objetivo - p.y) * Math.min(1, dt * (p.v > 2 ? 30 : 12));
     camera.position.set(p.x, p.y, p.z);
     camera.rotation.set(entrada.pitch, entrada.yaw, 0);
+    // Desde el aire no hay nada a menos de un metro: con el plano cercano más lejos, los suelos casi coplanares no parpadean.
+    const cerca = p.v > 25 ? 2 : p.v > 8 ? 0.6 : 0.14;
+    if (camera.near !== cerca) { camera.near = cerca; camera.updateProjectionMatrix(); }
 
     const l = sol.current;
     if (l) {

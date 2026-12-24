@@ -50,13 +50,15 @@ function envasar(s: Saco, P: Paquete, suave: boolean) {
   let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9;
   for (let k = 0; k < s.p.length; k += 3) { x0 = Math.min(x0, s.p[k]); x1 = Math.max(x1, s.p[k]); y0 = Math.min(y0, s.p[k + 1]); y1 = Math.max(y1, s.p[k + 1]); z0 = Math.min(z0, s.p[k + 2]); z1 = Math.max(z1, s.p[k + 2]); }
   const o = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], esc = Math.max(x1 - x0, y1 - y0, z1 - z0, 1) / 2 / 32700;
+  // Los firmes no necesitan precisión de milímetro: con pasos de unos 4 mm en planta y 2 grados en la normal pesan la mitad.
+  const via = s.capa === 'calle', red = (v: number, k: number) => Math.round(v / k) * k;
   const pos: number[] = [], nor: number[] = [], col: number[] = [], mu: number[] = [], idx: number[] = [], vistos = new Map<string, number>();
   let grande = 0, medio = 0;
   orden.forEach((k) => {
     if (tanda(k) < 1) grande = idx.length + 3; if (tanda(k) < 2) medio = idx.length + 3;
     for (let q = 0; q < 3; q++) {
-      const v = k * 3 + q, e = [0, 1, 2].map((c) => Math.round((s.p[v * 3 + c] - o[c]) / esc));
-      const nn = [0, 1, 2].map((c) => s.n[v * 3 + c]), cc = [0, 1, 2].map((c) => s.c[v * 3 + c]), mm = s.muro ? [0, 1, 2].map((c) => s.m[v * 3 + c]) : [];
+      const v = k * 3 + q, e = [0, 1, 2].map((c) => red(Math.round((s.p[v * 3 + c] - o[c]) / esc), via && c !== 1 ? 3 : 1));
+      const nn = [0, 1, 2].map((c) => (via ? red(s.n[v * 3 + c], 4) : s.n[v * 3 + c])), cc = [0, 1, 2].map((c) => s.c[v * 3 + c]), mm = s.muro ? [0, 1, 2].map((c) => s.m[v * 3 + c]) : [];
       const kk = `${e},${s.t[v]},${nn},${s.g[v]},${cc},${mm}`;
       let i = vistos.get(kk);
       if (i === undefined) { vistos.set(kk, i = pos.length / 4); pos.push(...e, s.t[v]); nor.push(...nn, s.g[v]); col.push(...cc, 255); if (s.muro) mu.push(...mm, 0); }
@@ -79,6 +81,8 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   const troncos = (d.arboles ?? []).flatMap(([x, z]) => { const r = 0.25; return [x - r, z - r, x + r, z - r, x + r, z - r, x + r, z + r, x + r, z + r, x - r, z + r, x - r, z + r, x - r, z - r]; });
   const segs = new Float32Array([...[...ed.segmentos, ...tap.segmentos, ...urb.segmentos, ...mob.segmentos].flat(), ...troncos]);
   const sacos = new Map<string, Saco>(), finos = new Map<string, Saco>();
+  // Fuera del alcance del paseo los caminos ya salen en la foto aérea: allí sobran los arcenes y, muy lejos, el firme entero.
+  const K = d.casco, lejania = (x: number, z: number) => Math.hypot(Math.max(0, K.x0 - x, x - K.x0 - (K.nx - 1) * K.paso), Math.max(0, K.z0 - z, z - K.z0 - (K.nz - 1) * K.paso));
   const echa = (g: BufferGeometry, capa: string, modo: 'todo' | 'fino' | 'reparte', lado = LADO) => {
     const p = g.attributes.position.array as Float32Array, n = g.attributes.normal.array as Int8Array, c = g.attributes.color.array as Uint8Array, a = g.attributes.aspecto.array as Float32Array;
     for (let t = 0; t < p.length / 9; t++) {
@@ -86,6 +90,7 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
       const ux = p[o + 3] - p[o], uy = p[o + 4] - p[o + 1], uz = p[o + 5] - p[o + 2], vx = p[o + 6] - p[o], vy = p[o + 7] - p[o + 1], vz = p[o + 8] - p[o + 2];
       const s2 = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2, l = Math.max(Math.hypot(ux, uy, uz), Math.hypot(vx, vy, vz));
       if (s2 < 1e-7) continue;
+      if (capa === 'calle') { const D = lejania(cx, cz); if (D > 900 || (D > 160 && s2 < 0.35)) continue; }
       const fino = modo === 'fino' || (modo === 'reparte' && (s2 < 0.03 || s2 / l < 0.02)), L = fino ? FINO : lado, i = Math.floor(cx / L), j = Math.floor(cz / L);
       const M = fino ? finos : sacos, k = (fino ? '' : capa + ',') + i + ',' + j;
       let s = M.get(k);
@@ -113,7 +118,7 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   });
   // Ninguna mata a menos de 1,1 m de un muro: sus hojas lo atravesaban.
   const pegada = (x: number, z: number) => { for (let k = 0; k < segs.length; k += 4) { const ax = segs[k], az = segs[k + 1], ex = segs[k + 2] - ax, ez = segs[k + 3] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(ax + ex * t - x, az + ez * t - z) < 1.1) return true; } return false; };
-  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z)).flatMap(([x, z, v]) => [x, suelo(x, z), z, v]));
+  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z)).flatMap(([x, z, v]) => [Math.round(x * 32) / 32, Math.round(suelo(x, z) * 64) / 64, Math.round(z * 32) / 32, v]));
   const celdas: Record<string, { nombre: string; datos: Uint8Array }> = {};
   let tri = 0;
   for (const [k, s] of finos) { const P = new Paquete(), h = envasar(s, P, false); tri += s.p.length / 9; celdas[k] = { nombre: `c_${k.replace(',', '_')}.letux`, datos: P.cerrar({ mallas: [h] }) }; }

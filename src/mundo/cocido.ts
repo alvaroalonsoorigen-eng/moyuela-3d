@@ -24,6 +24,9 @@ function pieza(f: Ficha, b: Uint8Array): Pieza {
   g.setAttribute('color', new BufferAttribute(v(f.c), 4, true));
   if (f.m) g.setAttribute('muro', new BufferAttribute(v(f.m), 4));
   g.setIndex(new BufferAttribute(v(f.x), 1));
+  // Una vez en la tarjeta gráfica, la copia en memoria sobra: en el móvil es la diferencia entre aguantar o recargarse la página.
+  const suelta = function (this: { array: unknown }) { this.array = null; } as unknown as () => void;
+  p.onUpload(suelta); n.onUpload(suelta); (g.attributes.color as BufferAttribute).onUpload(suelta); (g.attributes.muro as BufferAttribute | undefined)?.onUpload(suelta); g.index!.onUpload(suelta);
   g.boundingSphere = new Sphere(new Vector3(), f.r / f.esc);
   return { capa: f.capa, g, o: f.o, esc: f.esc, r: f.r, grande: f.grande, medio: f.medio, total: f.x[1] };
 }

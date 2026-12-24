@@ -6,7 +6,8 @@
   "h": "R P R",
   "zc": "#6a645c",
   "zh": 1.0,
-  "n": "Casa baja con porche elevado y ala izquierda blanca"
+  "n": "Casa baja con porche elevado y ala izquierda blanca",
+  "z": 1
  },
  "001500200XL75E": {
   "m": "r",
@@ -40,7 +41,8 @@
   "zc": "#8c8879",
   "zh": 1.2,
   "no": "7",
-  "n": "Tejadillo de teja sobre la puerta"
+  "n": "Tejadillo de teja sobre la puerta",
+  "z": 1
  },
  "001500700XL75E": {
   "m": "r",
@@ -66,7 +68,8 @@
   "zc": "piedra",
   "zh": 1.0,
   "pt": 2,
-  "rc": "#b59a68"
+  "rc": "#b59a68",
+  "z": 1
  },
  "001501000XL75E": {
   "m": "r",
@@ -85,7 +88,8 @@
   "h": "R R P/_ v _",
   "zc": "#cfccc4",
   "zh": 0.8,
-  "pt": 3
+  "pt": 3,
+  "z": 1
  },
  "001501200XL75E": {
   "m": "r",
@@ -103,7 +107,8 @@
   "zc": "piedra",
   "zh": 1.2,
   "al": "madera",
-  "n": "Rejas azules"
+  "n": "Rejas azules",
+  "z": 1
  },
  "001501400XL75E": {
   "m": "r",
@@ -112,7 +117,8 @@
   "h": "P R R/_ B B",
   "zc": "piedra",
   "zh": 0.9,
-  "kp": "#dcdcd8"
+  "kp": "#dcdcd8",
+  "z": 1
  },
  "001501600XL75E": {
   "m": "r",
@@ -122,7 +128,8 @@
   "zc": "piedra",
   "zh": 1.0,
   "pt": 1,
-  "e": "mal"
+  "e": "mal",
+  "z": 1
  },
  "001501700XL75E": {
   "m": "r",
@@ -132,7 +139,8 @@
   "zc": "piedra",
   "zh": 1.0,
   "rc": "#d8c878",
-  "kp": "#e4e4e0"
+  "kp": "#e4e4e0",
+  "z": 1
  },
  "001501800XL75E": {
   "m": "r",
@@ -141,7 +149,8 @@
   "h": "P/V V",
   "zc": "piedra",
   "zh": 0.8,
-  "n": "Patio de entrada con verja"
+  "n": "Patio de entrada con verja",
+  "z": 1
  },
  "001501900XL75E": {
   "m": "r",
@@ -150,7 +159,8 @@
   "h": "R v P/_ V _",
   "zc": "piedra",
   "zh": 0.7,
-  "kp": "#e6e6e2"
+  "kp": "#e6e6e2",
+  "z": 1
  },
  "001502000XL75E": {
   "m": "r",
@@ -159,7 +169,8 @@
   "h": "R P R/v v",
   "zc": "piedra",
   "zh": 1.0,
-  "n": "Cortina en la puerta"
+  "n": "Cortina en la puerta",
+  "z": 1
  },
  "001502100XL75E": {
   "m": "r",
@@ -186,7 +197,8 @@
   "h": "R R P/v V",
   "zc": "#857f6e",
   "zh": 0.9,
-  "rc": "#b06a48"
+  "rc": "#b06a48",
+  "z": 1
  },
  "001502400XL75E": {
   "m": "r",
@@ -198,7 +210,8 @@
   "kp": "#e0e0dc",
   "no": "15",
   "pt": 2,
-  "n": "Cortina en la puerta"
+  "n": "Cortina en la puerta",
+  "z": 1
  },
  "001502500XL75E": {
   "m": "r",
@@ -217,7 +230,8 @@
   "zc": "piedra",
   "zh": 0.9,
   "pt": 2,
-  "n": "Catastro no le da plantas"
+  "n": "Catastro no le da plantas",
+  "z": 1
  },
  "001502700XL75E": {
   "m": "r",
@@ -226,7 +240,8 @@
   "h": "R P",
   "zc": "piedra",
   "zh": 1.0,
-  "n": "Puerta en entrante de color teja, Catastro no le da plantas"
+  "n": "Puerta en entrante de color teja, Catastro no le da plantas",
+  "z": 1
  },
  "001502800XL75E": {
   "m": "r",
@@ -236,7 +251,8 @@
   "zc": "piedra",
   "zh": 0.9,
   "pt": 2,
-  "n": "Casa cueva con patio de entrada"
+  "n": "Casa cueva con patio de entrada",
+  "z": 1
  },
  "001502900XL75E": {
   "m": "r",
@@ -267,7 +283,8 @@
   "zh": 1.1,
   "kp": "#d8d8d4",
   "no": "40",
-  "n": "Cortina de rayas en la puerta"
+  "n": "Cortina de rayas en la puerta",
+  "z": 1
  },
  "001503200XL75E": {
   "m": "r",
@@ -277,7 +294,8 @@
   "kp": "#6a3a20",
   "zc": "#8a8c90",
   "zh": 0.6,
-  "n": "Contraventanas de madera y tejadillo de pizarra sobre la puerta"
+  "n": "Contraventanas de madera y tejadillo de pizarra sobre la puerta",
+  "z": 1
  },
  "001503400XL75E": {
   "m": "r",
@@ -286,7 +304,8 @@
   "h": "R P/V P",
   "zc": "#8c8574",
   "zh": 1.0,
-  "n": "Escalera exterior a la puerta de la planta alta"
+  "n": "Escalera exterior a la puerta de la planta alta",
+  "z": 1
  },
  "001503700XL75E": {
   "m": "r",
@@ -303,7 +322,8 @@
   "zc": "piedra",
   "zh": 0.9,
   "pt": 2,
-  "n": "Carpintería azul en ventanas y cuerpo alto encalado"
+  "n": "Carpintería azul en ventanas y cuerpo alto encalado",
+  "z": 1
  },
  "001504100XL75E": {
   "m": "b",
@@ -451,7 +471,8 @@
   "zc": "#a4603e",
   "zh": 1.6,
   "pt": 2,
-  "n": "Porche elevado con antepecho de azulejo y escalones"
+  "n": "Porche elevado con antepecho de azulejo y escalones",
+  "z": 1
  },
  "001508200XL75E": {
   "m": "b",
@@ -483,7 +504,8 @@
   "gw": 3.0,
   "gh": 2.3,
   "pt": 2,
-  "n": "Casa con porche de pilares y reja"
+  "n": "Casa con porche de pilares y reja",
+  "z": 1
  },
  "4154501XL7545C": {
   "m": "r",
@@ -492,7 +514,8 @@
   "h": "R P R/V B _",
   "zc": "#e2ded2",
   "zh": 1.3,
-  "n": "Rampa y escalera con barandilla azul"
+  "n": "Rampa y escalera con barandilla azul",
+  "z": 1
  },
  "4154502XL7545C": {
   "m": "r",
@@ -526,7 +549,8 @@
   "h": "v V P/_ _ v",
   "zc": "piedra",
   "zh": 0.8,
-  "n": "Caseta de báscula con torre estrecha"
+  "n": "Caseta de báscula con torre estrecha",
+  "z": 1
  },
  "4156801XL7545E": {
   "m": "m",
@@ -575,7 +599,8 @@
   "rc": "#a86a60",
   "zc": "#9c5a55",
   "zh": 1.1,
-  "n": "Parte derecha de la casa rosada; la parte izquierda es la 4254707XL7545C. Árboles delante"
+  "n": "Parte derecha de la casa rosada; la parte izquierda es la 4254707XL7545C. Árboles delante",
+  "z": 1
  },
  "4254704XL7545C": {
   "m": "r",
@@ -587,7 +612,8 @@
   "rc": "#b98a3c",
   "po": "metal",
   "gw": 2.4,
-  "gh": 2.9
+  "gh": 2.9,
+  "z": 1
  },
  "4254705XL7545C": {
   "m": "r",
@@ -602,7 +628,8 @@
   "po": "metal",
   "gw": 2.8,
   "gh": 2.6,
-  "n": "Portón de cochera rojizo"
+  "n": "Portón de cochera rojizo",
+  "z": 1
  },
  "4254706XL7545C": {
   "m": "r",
@@ -622,7 +649,8 @@
   "rc": "#a86a60",
   "zc": "#9c5a55",
   "zh": 1.1,
-  "n": "Parte izquierda (recuadrada en la foto) de la casa rosada, tras un árbol"
+  "n": "Parte izquierda (recuadrada en la foto) de la casa rosada, tras un árbol",
+  "z": 1
  },
  "4254801XL7545C": {
   "m": "l",
@@ -639,7 +667,8 @@
   "h": "R R P R R",
   "zc": "#cfc8b4",
   "zh": 1.0,
-  "n": "Pabellón bajo a dos aguas tras árboles"
+  "n": "Pabellón bajo a dos aguas tras árboles",
+  "z": 1
  },
  "4255101XL7545E": {
   "m": "m",
@@ -661,7 +690,8 @@
   "zc": "#8a7c60",
   "zh": 0.6,
   "kp": "#d8d4c4",
-  "n": "Revoco que imita sillares"
+  "n": "Revoco que imita sillares",
+  "z": 1
  },
  "4255802XL7545E": {
   "m": "r",
@@ -671,7 +701,8 @@
   "zc": "#7a4a40",
   "zh": 0.8,
   "kp": "#2e7a5a",
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4350701XL7545A": {
   "m": "r",
@@ -700,7 +731,8 @@
   "gh": 2.2,
   "zc": "#7a4a3a",
   "zh": 0.8,
-  "n": "Caseta con portón metálico y tejado de chapa, la casa queda detrás"
+  "n": "Caseta con portón metálico y tejado de chapa, la casa queda detrás",
+  "z": 1
  },
  "4352701XL7545A": {
   "m": "r",
@@ -720,7 +752,8 @@
   "h": "_ _ _ _ _ _ _",
   "zc": "#7a3e32",
   "zh": 0.9,
-  "n": "Pórtico abierto con pilares de ladrillo y paneles al fondo"
+  "n": "Pórtico abierto con pilares de ladrillo y paneles al fondo",
+  "z": 1
  },
  "4353705XL7545C": {
   "m": "r",
@@ -730,7 +763,8 @@
   "zc": "#8a8a86",
   "zh": 0.9,
   "kp": "#4a4440",
-  "n": "Bajo con oficina de Ibercaja y cortina en la otra puerta"
+  "n": "Bajo con oficina de Ibercaja y cortina en la otra puerta",
+  "z": 1
  },
  "4353706XL7545C": {
   "m": "l",
@@ -750,7 +784,8 @@
   "zc": "#b08a2a",
   "zh": 1.0,
   "rc": "#c89a2a",
-  "kp": "#2e5a38"
+  "kp": "#2e5a38",
+  "z": 1
  },
  "4353709XL7545C": {
   "m": "r",
@@ -771,7 +806,8 @@
   "rc": "#4a3028",
   "zc": "#6a707a",
   "zh": 0.6,
-  "n": "Casa encalada con recercados marrones tras verja azul"
+  "n": "Casa encalada con recercados marrones tras verja azul",
+  "z": 1
  },
  "4353714XL7545C": {
   "m": "r",
@@ -784,7 +820,8 @@
   "zh": 1.3,
   "kp": "#d8ceb0",
   "pt": 2,
-  "n": "Patio con verja azul y macetas, cortina de rayas"
+  "n": "Patio con verja azul y macetas, cortina de rayas",
+  "z": 1
  },
  "4353715XL7545C": {
   "m": "l",
@@ -805,7 +842,8 @@
   "po": "metal",
   "gw": 2.6,
   "gh": 2.6,
-  "n": "Portón azul con zócalo rosa"
+  "n": "Portón azul con zócalo rosa",
+  "z": 1
  },
  "4353718XL7545C": {
   "m": "r",
@@ -817,7 +855,8 @@
   "zc": "#7a7a78",
   "zh": 0.8,
   "gw": 2.2,
-  "gh": 2.7
+  "gh": 2.7,
+  "z": 1
  },
  "4353720XL7545C": {
   "m": "r",
@@ -834,7 +873,8 @@
   "zc": "piedra",
   "zh": 1.0,
   "kp": "#e0e0dc",
-  "n": "Puerta en un entrante con escalones"
+  "n": "Puerta en un entrante con escalones",
+  "z": 1
  },
  "4353723XL7545C": {
   "m": "l",
@@ -846,7 +886,8 @@
   "zc": "piedra",
   "zh": 1.2,
   "kp": "#8a5426",
-  "n": "Balcón corrido de madera y reja"
+  "n": "Balcón corrido de madera y reja",
+  "z": 1
  },
  "4353724XL7545C": {
   "m": "l",
@@ -856,7 +897,8 @@
   "zc": "piedra",
   "zh": 0.8,
   "kp": "#e0ddd4",
-  "n": "Puerta en un entrante con reja"
+  "n": "Puerta en un entrante con reja",
+  "z": 1
  },
  "4353730XL7545C": {
   "m": "r",
@@ -887,7 +929,8 @@
   "po": "metal",
   "gw": 3.4,
   "gh": 3.0,
-  "n": "Casa de dos plantas seguida de verja verde y nave con portón abierto"
+  "n": "Casa de dos plantas seguida de verja verde y nave con portón abierto",
+  "z": 1
  },
  "4354403XL7545C": {
   "m": "m",
@@ -958,7 +1001,8 @@
   "zc": "#b07a44",
   "zh": 0.7,
   "no": "8",
-  "n": "Cortina en la puerta"
+  "n": "Cortina en la puerta",
+  "z": 1
  },
  "4354411XL7545C": {
   "m": "l",
@@ -1002,7 +1046,8 @@
   "gw": 2.6,
   "gh": 2.6,
   "kp": "#b86a30",
-  "n": "Escalera exterior a la planta alta"
+  "n": "Escalera exterior a la planta alta",
+  "z": 1
  },
  "4354416XL7545C": {
   "m": "r",
@@ -1014,7 +1059,8 @@
   "rc": "#8a4a34",
   "al": "madera",
   "kp": "#e0ddd4",
-  "n": "Casa de esquina con escalera y murete de piedra"
+  "n": "Casa de esquina con escalera y murete de piedra",
+  "z": 1
  },
  "4354417XL7545C": {
   "m": "r",
@@ -1037,7 +1083,8 @@
   "gw": 2.8,
   "gh": 2.5,
   "al": "madera",
-  "n": "Planta baja de mampostería a la izquierda"
+  "n": "Planta baja de mampostería a la izquierda",
+  "z": 1
  },
  "4354701XL7545C": {
   "m": "r",
@@ -1085,7 +1132,8 @@
   "gh": 2.5,
   "rc": "#c29a5a",
   "zc": "#b8925a",
-  "zh": 1.0
+  "zh": 1.0,
+  "z": 1
  },
  "4450303XL7545A": {
   "m": "r",
@@ -1102,7 +1150,8 @@
   "no": "7",
   "al": "madera",
   "kp": "#e4e4e0",
-  "n": "Cortina en la puerta y cochera abierta"
+  "n": "Cortina en la puerta y cochera abierta",
+  "z": 1
  },
  "4450903XL7545A": {
   "m": "b",
@@ -1111,7 +1160,8 @@
   "h": "_ _/P _",
   "zc": "#a8926c",
   "zh": 1.4,
-  "n": "Nave de bloque con escalera exterior a una puerta verde en alto"
+  "n": "Nave de bloque con escalera exterior a una puerta verde en alto",
+  "z": 1
  },
  "4451101XL7545A": {
   "m": "r",
@@ -1131,7 +1181,8 @@
   "zh": 0.9,
   "rc": "#7a785c",
   "kp": "#e0ddd4",
-  "pt": 1
+  "pt": 1,
+  "z": 1
  },
  "4451104XL7545A": {
   "m": "r",
@@ -1140,7 +1191,8 @@
   "h": "P v",
   "zc": "#6a5e48",
   "zh": 0.8,
-  "n": "Muro encalado con puerta blanca y ventanuco"
+  "n": "Muro encalado con puerta blanca y ventanuco",
+  "z": 1
  },
  "4451106XL7545A": {
   "m": "r",
@@ -1167,7 +1219,8 @@
   "k": "#2a5a8a",
   "h": "P R R/V _ V/v _ _",
   "zc": "#aaa8a0",
-  "zh": 0.8
+  "zh": 0.8,
+  "z": 1
  },
  "4451111XL7545A": {
   "m": "r",
@@ -1178,7 +1231,8 @@
   "e": "mal",
   "zc": "#857a68",
   "zh": 1.2,
-  "kp": "#c8c8c4"
+  "kp": "#c8c8c4",
+  "z": 1
  },
  "4451201XL7545A": {
   "m": "r",
@@ -1209,7 +1263,8 @@
   "zc": "piedra",
   "zh": 0.8,
   "bc": 1,
-  "n": "Planta alta retranqueada como terraza con barandilla roja y alero de pizarra"
+  "n": "Planta alta retranqueada como terraza con barandilla roja y alero de pizarra",
+  "z": 1
  },
  "4451602XL7545A": {
   "m": "r",
@@ -1220,7 +1275,8 @@
   "zh": 0.8,
   "rc": "#d8b040",
   "kp": "#e4e2da",
-  "n": "Solana abierta en la última planta"
+  "n": "Solana abierta en la última planta",
+  "z": 1
  },
  "4451603XL7545A": {
   "m": "r",
@@ -1229,7 +1285,8 @@
   "h": "R P R/V _ v/v _ _",
   "zc": "#9a6654",
   "zh": 1.9,
-  "n": "Zócalo alto pintado imitando sillares"
+  "n": "Zócalo alto pintado imitando sillares",
+  "z": 1
  },
  "4451604XL7545A": {
   "m": "l",
@@ -1240,7 +1297,8 @@
   "zh": 1.0,
   "no": "13",
   "kp": "#e0ddd4",
-  "n": "Cortina en la puerta"
+  "n": "Cortina en la puerta",
+  "z": 1
  },
  "4451605XL7545A": {
   "m": "r",
@@ -1252,7 +1310,8 @@
   "zh": 1.2,
   "no": "11",
   "kp": "#7a5a34",
-  "rc": "#4a6a7a"
+  "rc": "#4a6a7a",
+  "z": 1
  },
  "4451606XL7545A": {
   "m": "l",
@@ -1263,7 +1322,8 @@
   "zh": 1.0,
   "no": "9",
   "kp": "#e4e2dc",
-  "n": "Cortina en la puerta y azotea con balaustrada blanca"
+  "n": "Cortina en la puerta y azotea con balaustrada blanca",
+  "z": 1
  },
  "4451607XL7545A": {
   "m": "r",
@@ -1274,7 +1334,8 @@
   "zh": 0.9,
   "no": "7",
   "kp": "#e4e4e0",
-  "al": "madera"
+  "al": "madera",
+  "z": 1
  },
  "4451608XL7545A": {
   "m": "r",
@@ -1293,7 +1354,8 @@
   "rc": "#8a8a74",
   "zc": "#8a8878",
   "zh": 0.6,
-  "kp": "#c0a878"
+  "kp": "#c0a878",
+  "z": 1
  },
  "4451610XL7545A": {
   "m": "r",
@@ -1373,7 +1435,8 @@
   "k": "#1f3a34",
   "h": "R P/v v",
   "zc": "#8a8a8c",
-  "zh": 0.9
+  "zh": 0.9,
+  "z": 1
  },
  "4451802XL7545A": {
   "m": "r",
@@ -1440,7 +1503,8 @@
   "po": "metal",
   "gw": 2.0,
   "gh": 2.6,
-  "al": "madera"
+  "al": "madera",
+  "z": 1
  },
  "4451903XL7545A": {
   "m": "r",
@@ -1451,7 +1515,8 @@
   "m2": "r",
   "zc": "#8a8478",
   "zh": 0.7,
-  "n": "Planta baja y primera encaladas, última en ocre, lateral de mampostería"
+  "n": "Planta baja y primera encaladas, última en ocre, lateral de mampostería",
+  "z": 1
  },
  "4452101XL7545A": {
   "m": "r",
@@ -1491,7 +1556,8 @@
   "gh": 2.8,
   "zc": "#7a7066",
   "zh": 0.9,
-  "n": "Foto con reflejos del sol"
+  "n": "Foto con reflejos del sol",
+  "z": 1
  },
  "4452105XL7545A": {
   "m": "r",
@@ -1501,7 +1567,8 @@
   "no": "18",
   "zc": "#7a7268",
   "zh": 0.7,
-  "n": "Anejo bajo a la izquierda con terraza y celosía"
+  "n": "Anejo bajo a la izquierda con terraza y celosía",
+  "z": 1
  },
  "4452107XL7545A": {
   "m": "l",
@@ -1512,7 +1579,8 @@
   "zh": 0.8,
   "pt": 2,
   "e": "mal",
-  "n": "Cobertizo de ladrillo visto sobre base de piedra"
+  "n": "Cobertizo de ladrillo visto sobre base de piedra",
+  "z": 1
  },
  "4452108XL7545A": {
   "m": "r",
@@ -1531,7 +1599,8 @@
   "rc": "#6a6258",
   "zc": "#4a2e30",
   "zh": 1.0,
-  "n": "Bar con terraza y cortina en la puerta"
+  "n": "Bar con terraza y cortina en la puerta",
+  "z": 1
  },
  "4452601XL7545C": {
   "m": "r",
@@ -1543,7 +1612,8 @@
   "zc": "#c49a5c",
   "zh": 1.2,
   "al": "madera",
-  "pt": 0
+  "pt": 0,
+  "z": 1
  },
  "4452602XL7545C": {
   "m": "r",
@@ -1585,7 +1655,8 @@
   "kp": "#6f8a68",
   "no": 11,
   "gw": 2.3,
-  "gh": 2.2
+  "gh": 2.2,
+  "z": 1
  },
  "4452606XL7545C": {
   "m": "l",
@@ -1597,7 +1668,8 @@
   "zh": 1.0,
   "po": "metal",
   "pt": 1,
-  "n": "portón metálico claro"
+  "n": "portón metálico claro",
+  "z": 1
  },
  "4452607XL7545C": {
   "m": "l",
@@ -1607,7 +1679,8 @@
   "zc": "piedra",
   "al": "madera",
   "rc": "#9a5a40",
-  "pt": 0
+  "pt": 0,
+  "z": 1
  },
  "4452608XL7545C": {
   "m": "l",
@@ -1625,7 +1698,8 @@
   "h": "P v R/_ V V/v V _",
   "zc": "#77726a",
   "zh": 0.7,
-  "rc": "#d5caa0"
+  "rc": "#d5caa0",
+  "z": 1
  },
  "4452610XL7545C": {
   "m": "r",
@@ -1636,7 +1710,8 @@
   "rc": "#77756c",
   "no": 32,
   "al": "ladrillo",
-  "n": "revoco con despiece imitando sillares y bandas grises"
+  "n": "revoco con despiece imitando sillares y bandas grises",
+  "z": 1
  },
  "4452611XL7545C": {
   "m": "r",
@@ -1645,7 +1720,8 @@
   "h": "P R/R/v",
   "zc": "#553a32",
   "zh": 1.0,
-  "rc": "#9a6656"
+  "rc": "#9a6656",
+  "z": 1
  },
  "4452612XL7545C": {
   "m": "r",
@@ -1656,7 +1732,8 @@
   "zh": 1.2,
   "rc": "#a8503a",
   "kp": "#2f6a4a",
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4452613XL7545C": {
   "m": "r",
@@ -1667,7 +1744,8 @@
   "zh": 1.0,
   "rc": "#9a7c62",
   "no": 38,
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4452616XL7545C": {
   "m": "r",
@@ -1686,7 +1764,8 @@
   "zc": "#776658",
   "rc": "#8a6644",
   "al": "madera",
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4452618XL7545C": {
   "m": "l",
@@ -1695,7 +1774,8 @@
   "h": "R P/B/B",
   "zc": "piedra",
   "zh": 1.1,
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4452619XL7545C": {
   "m": "r",
@@ -1703,7 +1783,8 @@
   "k": "#3a3430",
   "h": "R/B/v",
   "zc": "#9a958c",
-  "kp": "#2f5a44"
+  "kp": "#2f5a44",
+  "z": 1
  },
  "4452620XL7545C": {
   "m": "r",
@@ -1721,7 +1802,8 @@
   "h": "R P/V V/v v",
   "zc": "#7e786a",
   "rc": "#ae5c4a",
-  "no": 32
+  "no": 32,
+  "z": 1
  },
  "4452622XL7545C": {
   "m": "r",
@@ -1739,7 +1821,8 @@
   "zc": "#6e3228",
   "zh": 1.0,
   "rc": "#8a4632",
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4452701XL7545A": {
   "m": "r",
@@ -1750,7 +1833,8 @@
   "zh": 1.3,
   "rc": "#26388a",
   "pt": 1,
-  "n": "recercados azules y dovelas de piedra; fachada lateral larga a la calle en cuesta"
+  "n": "recercados azules y dovelas de piedra; fachada lateral larga a la calle en cuesta",
+  "z": 1
  },
  "4452702XL7545A": {
   "m": "l",
@@ -1761,7 +1845,8 @@
   "zh": 2.0,
   "al": "madera",
   "no": 23,
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4452703XL7545A": {
   "m": "r",
@@ -1773,7 +1858,8 @@
   "zc": "#b4b0a4",
   "zh": 1.0,
   "rc": "#8a3030",
-  "n": "planta alta con galería abierta de tres vanos y barandilla roja; puerta con cortina"
+  "n": "planta alta con galería abierta de tres vanos y barandilla roja; puerta con cortina",
+  "z": 1
  },
  "4452704XL7545A": {
   "m": "r",
@@ -1784,7 +1870,8 @@
   "al": "ladrillo",
   "no": 19,
   "pt": 2,
-  "n": "planta primera tapada por un árbol"
+  "n": "planta primera tapada por un árbol",
+  "z": 1
  },
  "4452705XL7545A": {
   "m": "r",
@@ -1793,7 +1880,8 @@
   "h": "R V P/B V B V/V V V",
   "zc": "#a7a296",
   "zh": 1.2,
-  "al": "madera"
+  "al": "madera",
+  "z": 1
  },
  "4452706XL7545A": {
   "m": "r",
@@ -1821,7 +1909,8 @@
   "zc": "#b2aea4",
   "zh": 1.0,
   "al": "ladrillo",
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4452709XL7545A": {
   "m": "r",
@@ -1831,7 +1920,8 @@
   "zc": "#96462f",
   "zh": 0.9,
   "al": "ladrillo",
-  "n": "aplacado en despiece claro, en parte tapado por árboles"
+  "n": "aplacado en despiece claro, en parte tapado por árboles",
+  "z": 1
  },
  "4452710XL7545A": {
   "m": "r",
@@ -1843,7 +1933,8 @@
   "kp": "#2f6e4e",
   "al": "ladrillo",
   "pt": 2,
-  "n": "fachada quebrada con bandas grises"
+  "n": "fachada quebrada con bandas grises",
+  "z": 1
  },
  "4452714XL7545A": {
   "m": "r",
@@ -1854,7 +1945,8 @@
   "zh": 0.9,
   "rc": "#66605e",
   "al": "ladrillo",
-  "n": "cuerpo estrecho con panel recercado sobre la ventana"
+  "n": "cuerpo estrecho con panel recercado sobre la ventana",
+  "z": 1
  },
  "4452712XL7545A": {
   "m": "m",
@@ -1871,7 +1963,8 @@
   "h": "R P R/B B B/v _ v",
   "zc": "#6c6458",
   "zh": 0.8,
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4453201XL7545C": {
   "m": "r",
@@ -1890,7 +1983,8 @@
   "zh": 1.0,
   "al": "ladrillo",
   "po": "metal",
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4453203XL7545C": {
   "m": "l",
@@ -1899,7 +1993,8 @@
   "h": "R/V",
   "zc": "#6a5c46",
   "zh": 0.8,
-  "kp": "#c8c0ae"
+  "kp": "#c8c0ae",
+  "z": 1
  },
  "4453204XL7545C": {
   "m": "r",
@@ -1910,7 +2005,8 @@
   "zh": 1.1,
   "rc": "#a8a49a",
   "no": 43,
-  "pt": 0
+  "pt": 0,
+  "z": 1
  },
  "4453205XL7545C": {
   "m": "l",
@@ -1920,7 +2016,8 @@
   "zc": "#b8b0a0",
   "zh": 0.8,
   "al": "madera",
-  "kp": "#6e3a24"
+  "kp": "#6e3a24",
+  "z": 1
  },
  "4453206XL7545C": {
   "m": "r",
@@ -1934,7 +2031,8 @@
   "po": "metal",
   "gw": 2.4,
   "gh": 2.3,
-  "n": "esquinas dentadas pintadas en ocre, portón gris verdoso"
+  "n": "esquinas dentadas pintadas en ocre, portón gris verdoso",
+  "z": 1
  },
  "4453207XL7545C": {
   "m": "r",
@@ -1944,7 +2042,8 @@
   "zc": "#9a6a44",
   "rc": "#a86a3c",
   "al": "ladrillo",
-  "n": "cadenas y recercos de ladrillo visto, puerta con cortina"
+  "n": "cadenas y recercos de ladrillo visto, puerta con cortina",
+  "z": 1
  },
  "4453208XL7545C": {
   "m": "r",
@@ -1955,7 +2054,8 @@
   "zh": 1.4,
   "rc": "#e6e2d6",
   "no": 35,
-  "pt": 1
+  "pt": 1,
+  "z": 1
  },
  "4453209XL7545C": {
   "m": "r",
@@ -1966,7 +2066,8 @@
   "zh": 0.9,
   "rc": "#35589a",
   "no": 33,
-  "n": "puerta con cortina de rayas"
+  "n": "puerta con cortina de rayas",
+  "z": 1
  },
  "4453210XL7545C": {
   "m": "r",
@@ -1976,7 +2077,8 @@
   "zc": "#5a3a30",
   "zh": 1.0,
   "al": "madera",
-  "n": "cuerpo blanco estrecho"
+  "n": "cuerpo blanco estrecho",
+  "z": 1
  },
  "4453211XL7545C": {
   "m": "r",
@@ -1987,7 +2089,8 @@
   "zh": 1.0,
   "rc": "#2a55b0",
   "al": "madera",
-  "n": "puerta con cortina azul"
+  "n": "puerta con cortina azul",
+  "z": 1
  },
  "4453212XL7545C": {
   "m": "r",
@@ -2024,7 +2127,8 @@
   "no": 25,
   "pt": 0,
   "e": "mal",
-  "n": "pintadas junto a la puerta"
+  "n": "pintadas junto a la puerta",
+  "z": 1
  },
  "4453215XL7545C": {
   "m": "r",
@@ -2040,7 +2144,8 @@
   "gw": 3.4,
   "gh": 2.9,
   "no": 23,
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4453216XL7545C": {
   "m": "r",
@@ -2065,7 +2170,8 @@
   "k": "#d8d6d0",
   "h": "R P/B/v",
   "zc": "#5c606a",
-  "zh": 2.8
+  "zh": 2.8,
+  "z": 1
  },
  "4453219XL7545C": {
   "m": "r",
@@ -2077,7 +2183,8 @@
   "zc": "#6a3a30",
   "zh": 0.6,
   "rc": "#6a3e32",
-  "al": "madera"
+  "al": "madera",
+  "z": 1
  },
  "4453220XL7545C": {
   "m": "r",
@@ -2090,7 +2197,8 @@
   "po": "metal",
   "gw": 3.0,
   "gh": 3.0,
-  "n": "cochera con cubierta de fibrocemento; arriba hueco tapado con tablas"
+  "n": "cochera con cubierta de fibrocemento; arriba hueco tapado con tablas",
+  "z": 1
  },
  "4453221XL7545C": {
   "m": "l",
@@ -2108,7 +2216,8 @@
   "zh": 0.9,
   "rc": "#c29a30",
   "al": "ladrillo",
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4453223XL7545C": {
   "m": "r",
@@ -2121,7 +2230,8 @@
   "po": "metal",
   "gw": 2.6,
   "gh": 2.4,
-  "n": "portón de rejas en planta baja"
+  "n": "portón de rejas en planta baja",
+  "z": 1
  },
  "4453224XL7545C": {
   "m": "r",
@@ -2131,7 +2241,8 @@
   "zc": "piedra",
   "zh": 1.2,
   "al": "ladrillo",
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4453225XL7545C": {
   "m": "l",
@@ -2141,7 +2252,8 @@
   "zc": "piedra",
   "zh": 0.8,
   "al": "madera",
-  "pt": 1
+  "pt": 1,
+  "z": 1
  },
  "4453226XL7545C": {
   "m": "r",
@@ -2152,7 +2264,8 @@
   "zh": 1.3,
   "no": 42,
   "pt": 1,
-  "n": "remate plano sin alero"
+  "n": "remate plano sin alero",
+  "z": 1
  },
  "4453227XL7545C": {
   "m": "r",
@@ -2163,7 +2276,8 @@
   "zh": 1.2,
   "al": "ladrillo",
   "no": 46,
-  "pt": 1
+  "pt": 1,
+  "z": 1
  },
  "4453228XL7545C": {
   "m": "r",
@@ -2174,7 +2288,8 @@
   "zh": 0.8,
   "al": "madera",
   "no": 44,
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4453229XL7545C": {
   "m": "l",
@@ -2187,7 +2302,8 @@
   "gh": 2.6,
   "rc": "#a23e3c",
   "zc": "#a84a44",
-  "n": "bloque con bandas rojas, planta baja en revoco amarillo y último piso retranqueado"
+  "n": "bloque con bandas rojas, planta baja en revoco amarillo y último piso retranqueado",
+  "z": 1
  },
  "4453230XL7545C": {
   "m": "l",
@@ -2197,7 +2313,8 @@
   "zc": "piedra",
   "zh": 1.4,
   "pt": 2,
-  "n": "planta alta retranqueada con terraza y barandilla"
+  "n": "planta alta retranqueada con terraza y barandilla",
+  "z": 1
  },
  "4453231XL7545C": {
   "m": "r",
@@ -2208,7 +2325,8 @@
   "zh": 1.0,
   "al": "madera",
   "rc": "#8a7c5c",
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4453232XL7545C": {
   "m": "r",
@@ -2249,7 +2367,8 @@
   "zc": "#8a8c9c",
   "zh": 0.9,
   "rc": "#d8c49c",
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4453236XL7545C": {
   "m": "r",
@@ -2261,7 +2380,8 @@
   "al": "ladrillo",
   "pt": 2,
   "no": 45,
-  "n": "puede incluir el portal contiguo"
+  "n": "puede incluir el portal contiguo",
+  "z": 1
  },
  "4453237XL7545C": {
   "m": "r",
@@ -2278,7 +2398,8 @@
   "gw": 3.8,
   "gh": 2.7,
   "pt": 1,
-  "n": "portón verde oscuro"
+  "n": "portón verde oscuro",
+  "z": 1
  },
  "4453302XL7545C": {
   "m": "l",
@@ -2288,7 +2409,8 @@
   "zc": "piedra",
   "zh": 1.3,
   "al": "madera",
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4453303XL7545C": {
   "m": "r",
@@ -2298,7 +2420,8 @@
   "zc": "#8a867a",
   "zh": 1.1,
   "rc": "#e0dcd4",
-  "n": "puerta con cortina amarilla y tejadillo de teja roja"
+  "n": "puerta con cortina amarilla y tejadillo de teja roja",
+  "z": 1
  },
  "4453304XL7545C": {
   "m": "l",
@@ -2309,7 +2432,8 @@
   "zh": 0.9,
   "al": "ladrillo",
   "no": 34,
-  "n": "puerta con cortina de rayas, rejas grises"
+  "n": "puerta con cortina de rayas, rejas grises",
+  "z": 1
  },
  "4453305XL7545C": {
   "m": "l",
@@ -2332,7 +2456,8 @@
   "zc": "piedra",
   "zh": 0.8,
   "pt": 2,
-  "no": 30
+  "no": 30,
+  "z": 1
  },
  "4453307XL7545C": {
   "m": "r",
@@ -2346,7 +2471,8 @@
   "al": "ladrillo",
   "no": 28,
   "e": "mal",
-  "n": "andamio delante en 2015"
+  "n": "andamio delante en 2015",
+  "z": 1
  },
  "4453308XL7545C": {
   "m": "r",
@@ -2359,7 +2485,8 @@
   "zh": 0.7,
   "kp": "#7a9c90",
   "al": "ladrillo",
-  "e": "mal"
+  "e": "mal",
+  "z": 1
  },
  "4453309XL7545C": {
   "m": "r",
@@ -2368,7 +2495,8 @@
   "h": "R P/V V/v",
   "zc": "#9a825c",
   "al": "ladrillo",
-  "n": "esquina, fachada lateral larga en ocre tostado"
+  "n": "esquina, fachada lateral larga en ocre tostado",
+  "z": 1
  },
  "4453311XL7545C": {
   "m": "l",
@@ -2405,7 +2533,8 @@
   "zc": "#8a7c64",
   "zh": 0.8,
   "al": "ladrillo",
-  "n": "pintada de peña en la fachada"
+  "n": "pintada de peña en la fachada",
+  "z": 1
  },
  "4453315XL7545C": {
   "m": "l",
@@ -2415,7 +2544,8 @@
   "zc": "piedra",
   "zh": 0.9,
   "no": 36,
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4453502XL7545C": {
   "m": "m",
@@ -2447,7 +2577,8 @@
   "po": "metal",
   "gw": 2.2,
   "gh": 2.3,
-  "n": "terraza sobre la cochera con barandilla azul"
+  "n": "terraza sobre la cochera con barandilla azul",
+  "z": 1
  },
  "4453506XL7545C": {
   "m": "r",
@@ -2457,7 +2588,8 @@
   "zc": "#736a58",
   "zh": 1.0,
   "rc": "#8a867a",
-  "n": "pilastras y bandas grises"
+  "n": "pilastras y bandas grises",
+  "z": 1
  },
  "4453507XL7545C": {
   "m": "r",
@@ -2483,7 +2615,8 @@
   "zc": "piedra",
   "zh": 1.2,
   "al": "madera",
-  "n": "puerta con cortina de rayas"
+  "n": "puerta con cortina de rayas",
+  "z": 1
  },
  "4453510XL7545C": {
   "m": "r",
@@ -2494,7 +2627,8 @@
   "zh": 1.2,
   "al": "madera",
   "no": 8,
-  "n": "escudo de piedra, azulejo y puerta con cortina azul"
+  "n": "escudo de piedra, azulejo y puerta con cortina azul",
+  "z": 1
  },
  "4453511XL7545C": {
   "m": "r",
@@ -2505,7 +2639,8 @@
   "zh": 1.2,
   "al": "madera",
   "no": 6,
-  "n": "azulejo junto a la puerta, cortina azul"
+  "n": "azulejo junto a la puerta, cortina azul",
+  "z": 1
  },
  "4453512XL7545C": {
   "m": "r",
@@ -2516,7 +2651,8 @@
   "zh": 1.0,
   "rc": "#c29c60",
   "al": "ladrillo",
-  "n": "puerta en arco cegado, casa en cuesta"
+  "n": "puerta en arco cegado, casa en cuesta",
+  "z": 1
  },
  "4453513XL7545C": {
   "m": "r",
@@ -2524,7 +2660,8 @@
   "k": "#2e7650",
   "h": "V P/V",
   "zc": "#8c867a",
-  "zh": 0.7
+  "zh": 0.7,
+  "z": 1
  },
  "4453601XL7545C": {
   "m": "r",
@@ -2538,7 +2675,8 @@
   "po": "metal",
   "gw": 2.6,
   "gh": 2.3,
-  "n": "franja alta roja con óvalo y rombos blancos; cochera blanca en la tapia contigua"
+  "n": "franja alta roja con óvalo y rombos blancos; cochera blanca en la tapia contigua",
+  "z": 1
  },
  "4453603XL7545C": {
   "m": "r",
@@ -2551,7 +2689,8 @@
   "po": "metal",
   "gw": 2.2,
   "gh": 2.2,
-  "n": "portón azul"
+  "n": "portón azul",
+  "z": 1
  },
  "4453604XL7545C": {
   "m": "r",
@@ -2561,7 +2700,8 @@
   "zc": "#6e685c",
   "zh": 0.9,
   "no": 5,
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4453605XL7545C": {
   "m": "r",
@@ -2572,7 +2712,8 @@
   "zh": 1.3,
   "kp": "#3a7a5a",
   "al": "ladrillo",
-  "n": "carpintería azul y contrafuerte"
+  "n": "carpintería azul y contrafuerte",
+  "z": 1
  },
  "4453606XL7545C": {
   "m": "r",
@@ -2585,7 +2726,8 @@
   "rc": "#9a7a5e",
   "al": "ladrillo",
   "pt": 2,
-  "n": "aplacado rosado en despiece de sillares"
+  "n": "aplacado rosado en despiece de sillares",
+  "z": 1
  },
  "4453607XL7545C": {
   "m": "r",
@@ -2634,7 +2776,8 @@
   "zh": 1.1,
   "rc": "#2e58b8",
   "al": "madera",
-  "kp": "#d8d4cc"
+  "kp": "#d8d4cc",
+  "z": 1
  },
  "4453904XL7545C": {
   "m": "r",
@@ -2645,7 +2788,8 @@
   "zh": 1.0,
   "rc": "#8e3c30",
   "al": "ladrillo",
-  "n": "bandas rojizas, hueco de puerta con cerco azul claro"
+  "n": "bandas rojizas, hueco de puerta con cerco azul claro",
+  "z": 1
  },
  "4453905XL7545C": {
   "m": "r",
@@ -2654,7 +2798,8 @@
   "h": "R P/B B/B B",
   "zc": "#4e3a36",
   "zh": 0.8,
-  "al": "madera"
+  "al": "madera",
+  "z": 1
  },
  "4453906XL7545C": {
   "m": "m",
@@ -2682,7 +2827,8 @@
   "rc": "#35449a",
   "kp": "#2e6a44",
   "al": "madera",
-  "no": 10
+  "no": 10,
+  "z": 1
  },
  "4453910XL7545C": {
   "m": "r",
@@ -2692,7 +2838,8 @@
   "zc": "piedra",
   "zh": 0.8,
   "al": "madera",
-  "kp": "#ddd8c8"
+  "kp": "#ddd8c8",
+  "z": 1
  },
  "4454801XL7545C": {
   "m": "r",
@@ -2712,7 +2859,8 @@
   "h": "P v P v/V V V V V",
   "zc": "#6e3238",
   "zh": 1.0,
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4454805XL7545C": {
   "m": "r",
@@ -2725,7 +2873,8 @@
   "no": 19,
   "e": "mal",
   "al": "ladrillo",
-  "n": "esquina en cuesta, revoco desconchado"
+  "n": "esquina en cuesta, revoco desconchado",
+  "z": 1
  },
  "4454806XL7545C": {
   "m": "r",
@@ -2735,7 +2884,8 @@
   "zc": "#c49c50",
   "zh": 0.9,
   "rc": "#c49c50",
-  "pt": 1
+  "pt": 1,
+  "z": 1
  },
  "4454807XL7545C": {
   "m": "r",
@@ -2753,7 +2903,8 @@
   "zc": "#7e3e38",
   "zh": 0.7,
   "rc": "#9a524c",
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4454810XL7545C": {
   "m": "r",
@@ -2762,7 +2913,8 @@
   "h": "P R/_ V/v _",
   "zc": "#76726a",
   "zh": 0.9,
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4454811XL7545C": {
   "m": "r",
@@ -2772,7 +2924,8 @@
   "zc": "#8a867c",
   "zh": 0.7,
   "rc": "#a8a49a",
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4454812XL7545C": {
   "m": "r",
@@ -2805,7 +2958,8 @@
   "zh": 1.2,
   "al": "madera",
   "kp": "#3a5a8a",
-  "pt": 3
+  "pt": 3,
+  "z": 1
  },
  "4550302XL7545B": {
   "m": "m",
@@ -2837,7 +2991,8 @@
   "zh": 1.1,
   "al": "ladrillo",
   "pt": 1,
-  "n": "rótulo de peña sobre la puerta"
+  "n": "rótulo de peña sobre la puerta",
+  "z": 1
  },
  "4550306XL7545B": {
   "m": "m",
@@ -2867,7 +3022,8 @@
   "zc": "#8a806c",
   "zh": 1.3,
   "al": "ladrillo",
-  "n": "marcos de ventana verdes"
+  "n": "marcos de ventana verdes",
+  "z": 1
  },
  "4550309XL7545B": {
   "m": "r",
@@ -2986,7 +3142,8 @@
   "rc": "#6e342e",
   "al": "madera",
   "pt": 1,
-  "n": "esquina con balcón largo y puerta con cortina"
+  "n": "esquina con balcón largo y puerta con cortina",
+  "z": 1
  },
  "4551902XL7545B": {
   "m": "m",
@@ -3027,7 +3184,8 @@
   "zh": 0.9,
   "rc": "#6a463a",
   "al": "madera",
-  "n": "reja saliente con tejadillo; portón metálico gris"
+  "n": "reja saliente con tejadillo; portón metálico gris",
+  "z": 1
  },
  "4551907XL7545B": {
   "m": "l",
@@ -3038,7 +3196,8 @@
   "zh": 1.3,
   "al": "madera",
   "pt": 2,
-  "n": "cuerpo estrecho de ladrillo más alto que los vecinos"
+  "n": "cuerpo estrecho de ladrillo más alto que los vecinos",
+  "z": 1
  },
  "4551908XL7545B": {
   "m": "r",
@@ -3050,7 +3209,8 @@
   "zc": "#5a2e28",
   "zh": 1.0,
   "al": "ladrillo",
-  "n": "ventana en arco de ladrillo con reja y contrafuerte; parte izquierda desconchada"
+  "n": "ventana en arco de ladrillo con reja y contrafuerte; parte izquierda desconchada",
+  "z": 1
  },
  "4551909XL7545B": {
   "m": "r",
@@ -3063,7 +3223,8 @@
   "al": "madera",
   "gw": 2.3,
   "gh": 2.4,
-  "pt": 1
+  "pt": 1,
+  "z": 1
  },
  "4551910XL7545B": {
   "m": "r",
@@ -3076,7 +3237,8 @@
   "gw": 2.6,
   "gh": 2.6,
   "pt": 1,
-  "n": "portón de madera azul turquesa"
+  "n": "portón de madera azul turquesa",
+  "z": 1
  },
  "4551911XL7545B": {
   "m": "r",
@@ -3111,7 +3273,8 @@
   "rc": "#a4603c",
   "al": "ladrillo",
   "pt": 3,
-  "n": "local de peña con cercos de ladrillo salteados"
+  "n": "local de peña con cercos de ladrillo salteados",
+  "z": 1
  },
  "4551914XL7545B": {
   "m": "m",
@@ -3144,7 +3307,8 @@
   "zh": 1.0,
   "al": "madera",
   "e": "mal",
-  "n": "puerta con cortina de rayas, revoco desgastado"
+  "n": "puerta con cortina de rayas, revoco desgastado",
+  "z": 1
  },
  "4552402XL7545D": {
   "m": "r",
@@ -3154,7 +3318,8 @@
   "zc": "#6e604a",
   "zh": 1.0,
   "rc": "#8a7a60",
-  "al": "madera"
+  "al": "madera",
+  "z": 1
  },
  "4552403XL7545D": {
   "m": "r",
@@ -3164,7 +3329,8 @@
   "zc": "#77726a",
   "zh": 0.9,
   "al": "madera",
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4552404XL7545D": {
   "m": "r",
@@ -3173,7 +3339,8 @@
   "h": "G P/V V/v v",
   "zc": "#8a7c66",
   "zh": 0.7,
-  "al": "ladrillo"
+  "al": "ladrillo",
+  "z": 1
  },
  "4552405XL7545D": {
   "m": "r",
@@ -3185,7 +3352,8 @@
   "rc": "#721e22",
   "al": "madera",
   "no": 23,
-  "n": "pintura decorativa granate"
+  "n": "pintura decorativa granate",
+  "z": 1
  },
  "4552406XL7545D": {
   "m": "r",
@@ -3242,7 +3410,8 @@
   "h": "v V P P/B B/v _",
   "rc": "#b08a36",
   "zc": "#85827c",
-  "zh": 1
+  "zh": 1,
+  "z": 1
  },
  "4552412XL7545D": {
   "m": "l",
@@ -3253,7 +3422,8 @@
   "zh": 0.8,
   "po": "metal",
   "kp": "#c9bba6",
-  "n": "portón azul, ladrillo caravista"
+  "n": "portón azul, ladrillo caravista",
+  "z": 1
  },
  "4552413XL7545D": {
   "m": "r",
@@ -3265,7 +3435,8 @@
   "rc": "#8c8270",
   "al": "madera",
   "e": "mal",
-  "n": "zócalo desconchado, puerta con cortina"
+  "n": "zócalo desconchado, puerta con cortina",
+  "z": 1
  },
  "4552502XL7545D": {
   "m": "r",
@@ -3301,7 +3472,8 @@
   "zc": "piedra",
   "zh": 0.9,
   "no": 8,
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4552509XL7545D": {
   "m": "r",
@@ -3323,7 +3495,8 @@
   "zh": 1.1,
   "kp": "#b09088",
   "no": 18,
-  "pt": 1
+  "pt": 1,
+  "z": 1
  },
  "4552514XL7545D": {
   "m": "r",
@@ -3343,7 +3516,8 @@
   "zc": "#6f6250",
   "zh": 1,
   "no": 22,
-  "n": "casa de esquina redondeada, puerta de rejas"
+  "n": "casa de esquina redondeada, puerta de rejas",
+  "z": 1
  },
  "4552516XL7545D": {
   "m": "r",
@@ -3353,7 +3527,8 @@
   "rc": "#4f8a86",
   "zc": "#a87a52",
   "zh": 1.1,
-  "n": "casa de esquina: puerta en el costado, balcón en el frente"
+  "n": "casa de esquina: puerta en el costado, balcón en el frente",
+  "z": 1
  },
  "4552518XL7545D": {
   "m": "l",
@@ -3373,7 +3548,8 @@
   "al": "ladrillo",
   "no": 8,
   "pt": 1,
-  "n": "franjas en zigzag de revoco rugoso, terraza cubierta arriba"
+  "n": "franjas en zigzag de revoco rugoso, terraza cubierta arriba",
+  "z": 1
  },
  "4552520XL7545D": {
   "m": "r",
@@ -3385,7 +3561,8 @@
   "rc": "#a9adb0",
   "no": 10,
   "pt": 1,
-  "n": "puerta verde vista en la foto de la casa contigua"
+  "n": "puerta verde vista en la foto de la casa contigua",
+  "z": 1
  },
  "4552521XL7545D": {
   "m": "r",
@@ -3397,7 +3574,8 @@
   "rc": "#a9adb0",
   "kp": "#dcdbd5",
   "no": 12,
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4552522XL7545D": {
   "m": "r",
@@ -3409,7 +3587,8 @@
   "rc": "#a9adb0",
   "kp": "#dcdbd5",
   "al": "ladrillo",
-  "n": "misma fachada blanca que el número 12, en calle en cuesta"
+  "n": "misma fachada blanca que el número 12, en calle en cuesta",
+  "z": 1
  },
  "4552523XL7545D": {
   "m": "r",
@@ -3420,7 +3599,8 @@
   "gw": 3.2,
   "gh": 2.6,
   "zc": "#8d887c",
-  "zh": 0.9
+  "zh": 0.9,
+  "z": 1
  },
  "4552524XL7545D": {
   "m": "r",
@@ -3457,7 +3637,8 @@
   "zh": 0.7,
   "kp": "#b89a58",
   "no": 9,
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4552705XL7545B": {
   "m": "r",
@@ -3479,7 +3660,8 @@
   "no": 5,
   "zc": "#8a7c66",
   "zh": 0.5,
-  "n": "aplacado de bloque claro"
+  "n": "aplacado de bloque claro",
+  "z": 1
  },
  "4552801XL7545B": {
   "m": "r",
@@ -3490,7 +3672,8 @@
   "zc": "#5e3a34",
   "zh": 0.9,
   "al": "madera",
-  "n": "casa de esquina, pintura desconchada"
+  "n": "casa de esquina, pintura desconchada",
+  "z": 1
  },
  "4552803XL7545B": {
   "m": "r",
@@ -3511,7 +3694,8 @@
   "zc": "piedra",
   "zh": 0.8,
   "kp": "#2f4670",
-  "no": 5
+  "no": 5,
+  "z": 1
  },
  "4552806XL7545B": {
   "m": "r",
@@ -3522,7 +3706,8 @@
   "zc": "#93323c",
   "zh": 1.2,
   "al": "ladrillo",
-  "kp": "#cbb592"
+  "kp": "#cbb592",
+  "z": 1
  },
  "4552807XL7545B": {
   "m": "r",
@@ -3542,7 +3727,8 @@
   "zc": "#8a7a52",
   "zh": 1,
   "no": 4,
-  "n": "zócalo con rombos, puerta con cortina"
+  "n": "zócalo con rombos, puerta con cortina",
+  "z": 1
  },
  "4552809XL7545B": {
   "m": "r",
@@ -3552,7 +3738,8 @@
   "zc": "#8a7a52",
   "zh": 1.3,
   "kp": "#d9d4c6",
-  "n": "portón verde en tapia de mampostería a la izquierda, zócalo con rombos"
+  "n": "portón verde en tapia de mampostería a la izquierda, zócalo con rombos",
+  "z": 1
  },
  "4552810XL7545B": {
   "m": "r",
@@ -3573,7 +3760,8 @@
   "zc": "#94836a",
   "zh": 0.6,
   "no": 6,
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4552812XL7545B": {
   "m": "r",
@@ -3583,7 +3771,8 @@
   "rc": "#7e1f28",
   "zc": "#7e1f28",
   "zh": 1.1,
-  "n": "casa naranja junto a la plaza, puerta con cortina de rayas"
+  "n": "casa naranja junto a la plaza, puerta con cortina de rayas",
+  "z": 1
  },
  "4552813XL7545B": {
   "m": "r",
@@ -3611,7 +3800,8 @@
   "zc": "#8a8676",
   "zh": 0.8,
   "al": "ladrillo",
-  "n": "puerta con cortina rosa, ropa tendida"
+  "n": "puerta con cortina rosa, ropa tendida",
+  "z": 1
  },
  "4552817XL7545B": {
   "m": "r",
@@ -3622,7 +3812,8 @@
   "zc": "piedra",
   "zh": 1,
   "al": "madera",
-  "no": 14
+  "no": 14,
+  "z": 1
  },
  "4552818XL7545B": {
   "m": "r",
@@ -3634,7 +3825,8 @@
   "zh": 1,
   "al": "madera",
   "no": 16,
-  "n": "recuadro blanco en la ventana baja, balcón con recercado rojo"
+  "n": "recuadro blanco en la ventana baja, balcón con recercado rojo",
+  "z": 1
  },
  "4552819XL7545B": {
   "m": "r",
@@ -3646,7 +3838,8 @@
   "zh": 0.8,
   "al": "madera",
   "kp": "#5a4640",
-  "no": 18
+  "no": 18,
+  "z": 1
  },
  "4552820XL7545B": {
   "m": "r",
@@ -3657,7 +3850,8 @@
   "zc": "#8a8678",
   "zh": 0.8,
   "al": "madera",
-  "no": 20
+  "no": 20,
+  "z": 1
  },
  "4552821XL7545B": {
   "m": "r",
@@ -3670,7 +3864,8 @@
   "al": "madera",
   "bc": 1,
   "no": 22,
-  "n": "hornacina junto al balcón, puerta con cortina"
+  "n": "hornacina junto al balcón, puerta con cortina",
+  "z": 1
  },
  "4552822XL7545B": {
   "m": "r",
@@ -3681,7 +3876,8 @@
   "zc": "#5a3830",
   "zh": 0.8,
   "al": "madera",
-  "n": "casa crema contigua al número 27; la puerta no sale en la foto"
+  "n": "casa crema contigua al número 27; la puerta no sale en la foto",
+  "z": 1
  },
  "4552823XL7545B": {
   "m": "r",
@@ -3694,7 +3890,8 @@
   "kp": "#dcdad2",
   "al": "ladrillo",
   "no": 27,
-  "pt": 2
+  "pt": 2,
+  "z": 1
  },
  "4552824XL7545B": {
   "m": "r",
@@ -3707,7 +3904,8 @@
   "kp": "#dcdad2",
   "al": "ladrillo",
   "no": 25,
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4552825XL7545B": {
   "m": "r",
@@ -3731,7 +3929,8 @@
   "kp": "#e4e2dc",
   "al": "ladrillo",
   "no": 21,
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4552827XL7545B": {
   "m": "r",
@@ -3771,7 +3970,8 @@
   "h": "R R P R R/V _ _ _ _/V _ _ _ _",
   "zc": "#77756e",
   "zh": 1,
-  "n": "cuerpo bajo con terraza y torre de tres plantas a la izquierda"
+  "n": "cuerpo bajo con terraza y torre de tres plantas a la izquierda",
+  "z": 1
  },
  "4553604XL7545D": {
   "m": "r",
@@ -3782,7 +3982,8 @@
   "zh": 0.8,
   "kp": "#3f5a40",
   "al": "madera",
-  "n": "calle en cuesta, zócalo desconchado"
+  "n": "calle en cuesta, zócalo desconchado",
+  "z": 1
  },
  "4553605XL7545D": {
   "m": "r",
@@ -3793,7 +3994,8 @@
   "zc": "#85868a",
   "zh": 1,
   "al": "ladrillo",
-  "n": "planta alta solo en el cuerpo izquierdo"
+  "n": "planta alta solo en el cuerpo izquierdo",
+  "z": 1
  },
  "4553607XL7545D": {
   "m": "r",
@@ -3814,7 +4016,8 @@
   "zh": 1.2,
   "al": "ladrillo",
   "kp": "#dcdad4",
-  "n": "casa de esquina con motivos pintados"
+  "n": "casa de esquina con motivos pintados",
+  "z": 1
  },
  "4553802XL7545D": {
   "m": "r",
@@ -3826,7 +4029,8 @@
   "rc": "#a65a3a",
   "al": "ladrillo",
   "no": 8,
-  "n": "motivos pintados en la pared, macetas"
+  "n": "motivos pintados en la pared, macetas",
+  "z": 1
  },
  "4553803XL7545D": {
   "m": "r",
@@ -3835,7 +4039,8 @@
   "h": "R P R/V V _",
   "zc": "#7d7256",
   "zh": 0.9,
-  "n": "rejas y marcos rojizos en planta baja"
+  "n": "rejas y marcos rojizos en planta baja",
+  "z": 1
  },
  "4553804XL7545D": {
   "m": "r",
@@ -3846,7 +4051,8 @@
   "zh": 0.9,
   "al": "madera",
   "no": 4,
-  "n": "ropa tendida"
+  "n": "ropa tendida",
+  "z": 1
  },
  "4553805XL7545D": {
   "m": "l",
@@ -3857,7 +4063,8 @@
   "zh": 1.1,
   "al": "madera",
   "kp": "#dcdad4",
-  "n": "ladrillo caravista, puerta con cortina"
+  "n": "ladrillo caravista, puerta con cortina",
+  "z": 1
  },
  "4553806XL7545D": {
   "m": "r",
@@ -3867,7 +4074,8 @@
   "zc": "#68664c",
   "zh": 1.1,
   "rc": "#68664c",
-  "n": "puerta con cortina blanca, recercados de revoco rugoso"
+  "n": "puerta con cortina blanca, recercados de revoco rugoso",
+  "z": 1
  },
  "4553807XL7545D": {
   "m": "r",
@@ -3877,7 +4085,8 @@
   "zc": "#7e3c40",
   "zh": 1,
   "no": 42,
-  "n": "arco de ladrillo pintado granate sobre la puerta, cartel de se vende"
+  "n": "arco de ladrillo pintado granate sobre la puerta, cartel de se vende",
+  "z": 1
  },
  "4553808XL7545D": {
   "m": "r",
@@ -3888,7 +4097,8 @@
   "zh": 0.9,
   "rc": "#a87a5a",
   "no": 40,
-  "n": "recercados de piedra en puerta y reja"
+  "n": "recercados de piedra en puerta y reja",
+  "z": 1
  },
  "4553809XL7545D": {
   "m": "r",
@@ -3899,7 +4109,8 @@
   "zh": 1.3,
   "rc": "#8c8a6c",
   "no": 38,
-  "kp": "#4a3028"
+  "kp": "#4a3028",
+  "z": 1
  },
  "4553810XL7545D": {
   "m": "r",
@@ -3912,7 +4123,8 @@
   "q": 1,
   "al": "ladrillo",
   "no": 36,
-  "n": "recercados y esquinas de piedra, puerta con cortina verde"
+  "n": "recercados y esquinas de piedra, puerta con cortina verde",
+  "z": 1
  },
  "4553811XL7545D": {
   "m": "r",
@@ -3924,7 +4136,8 @@
   "kp": "#4a3428",
   "al": "ladrillo",
   "no": 34,
-  "n": "puerta con cortina blanca"
+  "n": "puerta con cortina blanca",
+  "z": 1
  },
  "4553812XL7545D": {
   "m": "r",
@@ -3934,7 +4147,8 @@
   "zc": "#77745e",
   "zh": 0.9,
   "al": "madera",
-  "no": 32
+  "no": 32,
+  "z": 1
  },
  "4553813XL7545D": {
   "m": "r",
@@ -3945,7 +4159,8 @@
   "zc": "piedra",
   "zh": 0.7,
   "no": 30,
-  "n": "recercados rosas, cortina roja y blanca"
+  "n": "recercados rosas, cortina roja y blanca",
+  "z": 1
  },
  "4553814XL7545D": {
   "m": "r",
@@ -3956,7 +4171,8 @@
   "zh": 1.9,
   "no": 28,
   "kp": "#3a2a20",
-  "n": "planta baja forrada de piedra, verja en la puerta"
+  "n": "planta baja forrada de piedra, verja en la puerta",
+  "z": 1
  },
  "4553815XL7545D": {
   "m": "r",
@@ -3967,7 +4183,8 @@
   "zh": 0.9,
   "no": 26,
   "al": "madera",
-  "n": "casa de esquina"
+  "n": "casa de esquina",
+  "z": 1
  },
  "4553820XL7545D": {
   "m": "r",
@@ -3977,7 +4194,8 @@
   "zc": "#3f7a55",
   "zh": 1.1,
   "e": "mal",
-  "n": "casa baja de esquina en cuesta, zócalo verde desconchado"
+  "n": "casa baja de esquina en cuesta, zócalo verde desconchado",
+  "z": 1
  },
  "4553821XL7545D": {
   "m": "r",
@@ -3987,7 +4205,8 @@
   "zc": "#8d949c",
   "zh": 1.1,
   "rc": "#8d949c",
-  "n": "calle en cuesta"
+  "n": "calle en cuesta",
+  "z": 1
  },
  "4553822XL7545D": {
   "m": "r",
@@ -3997,7 +4216,8 @@
   "zc": "#6e6a58",
   "zh": 0.8,
   "al": "ladrillo",
-  "n": "cuerpo bajo con reja verde junto a la casa alta"
+  "n": "cuerpo bajo con reja verde junto a la casa alta",
+  "z": 1
  },
  "4553823XL7545D": {
   "m": "r",
@@ -4036,7 +4256,8 @@
   "zh": 0.8,
   "al": "ladrillo",
   "no": 5,
-  "n": "rejas granates, recercados y zócalo de revoco gris"
+  "n": "rejas granates, recercados y zócalo de revoco gris",
+  "z": 1
  },
  "4553904XL7545D": {
   "m": "l",
@@ -4047,7 +4268,8 @@
   "e": "mal",
   "zc": "piedra",
   "zh": 0.8,
-  "n": "ladrillo antiguo con restos de revoco, placa junto a la puerta"
+  "n": "ladrillo antiguo con restos de revoco, placa junto a la puerta",
+  "z": 1
  },
  "4651301XL7545B": {
   "m": "r",
@@ -4057,7 +4279,8 @@
   "zc": "#8c8a80",
   "zh": 1,
   "kp": "#a89888",
-  "n": "puerta con cortina"
+  "n": "puerta con cortina",
+  "z": 1
  },
  "4651302XL7545B": {
   "m": "l",
@@ -4086,7 +4309,8 @@
   "zc": "#77756a",
   "zh": 0.9,
   "no": 1,
-  "n": "casa en cuesta con parra, puerta con cortina"
+  "n": "casa en cuesta con parra, puerta con cortina",
+  "z": 1
  },
  "4651305XL7545B": {
   "m": "r",
@@ -4127,7 +4351,8 @@
   "zh": 1.1,
   "q": 1,
   "al": "ladrillo",
-  "n": "casa de esquina, puerta de rejas o cortina a rayas"
+  "n": "casa de esquina, puerta de rejas o cortina a rayas",
+  "z": 1
  },
  "4652102XL7545B": {
   "m": "r",
@@ -4139,7 +4364,8 @@
   "al": "ladrillo",
   "no": 11,
   "e": "mal",
-  "n": "revoco agrietado, puerta con cortina de colores"
+  "n": "revoco agrietado, puerta con cortina de colores",
+  "z": 1
  },
  "4652103XL7545B": {
   "m": "r",
@@ -4152,7 +4378,8 @@
   "po": "metal",
   "gw": 2.4,
   "gh": 2.6,
-  "n": "casa de esquina recién pintada"
+  "n": "casa de esquina recién pintada",
+  "z": 1
  },
  "4652105XL7545B": {
   "m": "r",
@@ -4182,7 +4409,8 @@
   "po": "metal",
   "kp": "#7fb0a0",
   "no": 10,
-  "n": "terrazas abiertas arriba, parte de ladrillo claro"
+  "n": "terrazas abiertas arriba, parte de ladrillo claro",
+  "z": 1
  },
  "4652108XL7545B": {
   "m": "r",
@@ -4193,7 +4421,8 @@
   "zc": "#7a2830",
   "zh": 0.9,
   "al": "ladrillo",
-  "n": "recercados azules, casa de esquina"
+  "n": "recercados azules, casa de esquina",
+  "z": 1
  },
  "4652109XL7545B": {
   "m": "r",
@@ -4205,7 +4434,8 @@
   "po": "metal",
   "gw": 3.2,
   "gh": 2.4,
-  "n": "cochera de una planta con cubierta de chapa delante de la casa alta"
+  "n": "cochera de una planta con cubierta de chapa delante de la casa alta",
+  "z": 1
  },
  "4652111XL7545B": {
   "m": "r",
@@ -4217,7 +4447,8 @@
   "zh": 0.8,
   "al": "madera",
   "kp": "#b87a3a",
-  "n": "recercados azules, tejadillo sobre la puerta"
+  "n": "recercados azules, tejadillo sobre la puerta",
+  "z": 1
  },
  "4652112XL7545B": {
   "m": "r",
@@ -4228,7 +4459,8 @@
   "zc": "piedra",
   "zh": 1,
   "al": "ladrillo",
-  "n": "puerta recercada de ladrillo, parte derecha de mampostería"
+  "n": "puerta recercada de ladrillo, parte derecha de mampostería",
+  "z": 1
  },
  "4652201XL7545D": {
   "m": "r",
@@ -4303,7 +4535,8 @@
   "no": 9,
   "al": "ladrillo",
   "e": "mal",
-  "n": "zócalo aplacado y planta baja rosada, fachada agrietada"
+  "n": "zócalo aplacado y planta baja rosada, fachada agrietada",
+  "z": 1
  },
  "4652608XL7545B": {
   "m": "b",
@@ -4335,7 +4568,8 @@
   "gh": 2.6,
   "zc": "#8c7a58",
   "zh": 2.8,
-  "n": "planta baja de revoco más oscuro"
+  "n": "planta baja de revoco más oscuro",
+  "z": 1
  },
  "4652903XL7545B": {
   "m": "r",
@@ -4435,7 +4669,8 @@
   "zh": 1.2,
   "q": 1,
   "no": 15,
-  "n": "recercados y esquinas de pizarra o piedra gris, puerta con cortina"
+  "n": "recercados y esquinas de pizarra o piedra gris, puerta con cortina",
+  "z": 1
  },
  "4653105XL7545D": {
   "m": "r",
@@ -4457,7 +4692,8 @@
   "kp": "#5a7aa8",
   "zc": "#8e897a",
   "zh": 1,
-  "n": "pintada de se vende en la pared, anexo con terraza a la izquierda"
+  "n": "pintada de se vende en la pared, anexo con terraza a la izquierda",
+  "z": 1
  },
  "4653107XL7545D": {
   "m": "r",
@@ -4551,7 +4787,8 @@
   "zc": "piedra",
   "rc": "#d0c4a4",
   "n": "chalé de piedra con tejadillo de vigas azules entre plantas",
-  "kp": "#7a5232"
+  "kp": "#7a5232",
+  "z": 1
  },
  "50180A01100073": {
   "m": "r",

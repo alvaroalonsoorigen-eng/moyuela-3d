@@ -25,7 +25,7 @@ function lamina(): CanvasTexture {
     }
   };
   ramo(0, 0, 330, 34, 15, 1); ramo(LADO, 0, 620, 30, 6, 1); ramo(0, LADO, 950, 22, 6, 1);
-  for (let k = 0; k < 190; k++) { const x = LADO * (1.5 + (r() - 0.5) * 0.7), an = -Math.PI / 2 + (x / LADO - 1.5) * 1.5 + (r() - 0.5) * 0.5; hoja(x, LADO * 2 - 3, an, LADO * (0.35 + r() * 0.5), 5 + r() * 5, 0.5 + r() * 0.5); }
+  for (let k = 0; k < 190; k++) { const q = r() - 0.5, x = LADO * (1.5 + q * 0.26), an = -Math.PI / 2 + q * 1.9 + (r() - 0.5) * 0.45; hoja(x, LADO * 2 - 3, an, LADO * (0.35 + r() * 0.5) * (1 - Math.abs(q) * 0.7), 5 + r() * 5, 0.5 + r() * 0.5); }
   g.fillStyle = '#fff'; g.fillRect(0, 0, LISO, LISO);
   const t = new CanvasTexture(cv); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t;
 }
@@ -113,9 +113,6 @@ export function podado(cerca: boolean): BufferGeometry {
 /** Mata baja: tres planos en pie. `celda` 3 es hierba alta y 1 es arbusto. */
 export function mata(celda: number): BufferGeometry {
   const P = new Planta(), b = new Color('#fff');
-  for (let k = 0; k < 3; k++) { const a = (k * Math.PI) / 3, e = new Vector3(Math.cos(a), 0, Math.sin(a)); P.ramo(new Vector3(0, 0.75, 0), 1, e, 0, new Vector3(0, -1.5, 0), b, celda, 0.85); }
-  // El pie se recoge hacia el centro: la mata nace de un punto y no de tres cantos rectos apoyados en el suelo.
-  const g = P.geo(), p = g.getAttribute('position'); let y0 = Infinity; for (let i = 0; i < p.count; i++) y0 = Math.min(y0, p.getY(i));
-  for (let i = 0; i < p.count; i++) if (p.getY(i) < y0 + 0.05) p.setXYZ(i, p.getX(i) * 0.28, p.getY(i), p.getZ(i) * 0.28);
-  return g;
+  for (let k = 0; k < 3; k++) { const a = (k * Math.PI) / 3, e = new Vector3(Math.cos(a), 0, Math.sin(a)); P.ramo(new Vector3(0, 0.66, 0), 1, e, 0, new Vector3(0, -1.5, 0), b, celda, 0.85); }
+  return P.geo();
 }

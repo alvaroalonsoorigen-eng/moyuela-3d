@@ -1,6 +1,6 @@
 """Afina public/data/pueblo.json: fachada en la calle de su dirección oficial, número de portal, tejado paralelo a la calle
 y las correcciones a mano de scripts/retoques.json. Se puede repetir las veces que haga falta."""
-import json, math, os
+import json, math, os, re
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 P = R + '/public/data/pueblo.json'
 d, t = json.load(open(P)), json.load(open(R + '/scripts/retoques.json'))
@@ -167,6 +167,38 @@ for e in eds:
     if f.get('m') == 'm' and str(f.get('c', '')).startswith('#'): f['_ap'] = f['c']; f['c'] = apaga(f['c'])
     else: f.pop('_ap', None)
 print(nf, 'fachadas tomadas de la foto del Catastro')
+# Fachadas colgadas de una medianera: la casa saldría lisa. Solo se mueven si queda un único lado claramente libre; el resto se apunta en data/raw/medianeras.json.
+PL = [pts(e['p']) for e in eds]; CJ = [(min(x for x, _ in r), max(x for x, _ in r), min(z for _, z in r), max(z for _, z in r)) for r in PL]
+def abierto(a, b, r):
+    """Metros abiertos delante del lado (0 a 4), de media en cinco puntos."""
+    L = math.dist(a, b); n = ((b[1] - a[1]) / L, -(b[0] - a[0]) / L)
+    if dentro((a[0] + b[0]) / 2 + n[0] * .1, (a[1] + b[1]) / 2 + n[1] * .1, r): n = (-n[0], -n[1])
+    o = []
+    for k in (.1, .3, .5, .7, .9):
+        x, z = a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k
+        o.append(next((q for q in (.3, .6, 1, 1.5, 2, 3) if any(c[0] <= x + n[0] * q <= c[1] and c[2] <= z + n[1] * q <= c[3] and dentro(x + n[0] * q, z + n[1] * q, w) for c, w in zip(CJ, PL))), 4))
+    return sum(o) / 5
+MED = []
+for i, e in enumerate(eds):
+    f = e.get('fachada') or {}; fr = f.get('frente')
+    if not fr or not f.get('h', '_').replace('/', '').strip(' _') or e.get('especial'): continue
+    A = abierto(fr[:2], fr[2:], PL[i])
+    if A >= 1.5: continue
+    r = PL[i]; g_ = [(k, a, b) for k, r_ in ((k, PL[k]) for k in range(len(eds)) if eds[k]['id'].split('_')[0] == e['id'].split('_')[0]) for a, b in zip(r_, r_[1:] + r_[:1]) if math.dist(a, b) > 2]
+    lb = sorted(((math.dist(a, b), k, a, b) for k, a, b in g_ if abierto(a, b, PL[k]) >= 2), reverse=True)
+    ot = [set(((round(o['frente'][0], 1), round(o['frente'][1], 1)), (round(o['frente'][2], 1), round(o['frente'][3], 1)))) for o in f.get('otras') or []]
+    lb = [q for q in lb if {(round(q[2][0], 1), round(q[2][1], 1)), (round(q[3][0], 1), round(q[3][1], 1))} not in ot]
+    mano = bool((sv.get(e['id']) or {}).get('frente') or e['id'].split('_')[0] in FRENTES)
+    cabe = max([float(q.split(':')[0]) + float(q.split(':')[1]) / 2 for q in re.findall(r'@([\d.]+:[\d.]+)', f['h'])] or [0])
+    seguro = bool(lb) and not mano and lb[0][0] >= cabe and (len(lb) == 1 or lb[0][0] > 1.4 * lb[1][0])
+    MED.append({'id': e['id'], 'x': round(fr[0], 1), 'z': round(fr[1], 1), 'frente': fr, 'abierto_m': round(A, 1), 'h': f['h'], 'puesto_a_mano': mano, 'recolocada': seguro, 'lados_libres': [{'id': eds[k]['id'], 'largo': round(l, 1), 'frente': [*a, *b]} for l, k, a, b in lb[:4]]})
+    if seguro:
+        _, k, a, b = lb[0]; q = eds[k].setdefault('fachada', {})
+        for v in ('h', 'no', 'bc'):
+            if v in f and k != i: q[v] = f.pop(v)
+        q['frente'] = [*a, *b]; k != i and f.pop('frente', None)
+json.dump(MED, open(R + '/data/raw/medianeras.json', 'w'), ensure_ascii=False, indent=1)
+print(len(MED), 'fachadas en medianera,', sum(m['recolocada'] for m in MED), 'recolocadas')
 # Plantas: manda la foto cuando enseña más pisos que el Catastro y el láser lo confirma.
 try: _al = json.load(open(R + '/data/raw/alturas.json'))
 except OSError: _al = {}

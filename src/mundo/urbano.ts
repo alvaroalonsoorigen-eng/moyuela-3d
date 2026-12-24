@@ -95,9 +95,11 @@ export function mallaUrbano(d: Datos, suelo: (x: number, z: number) => number) {
   const lados = new Rejilla<number[]>();
   for (const e of d.edificios) { const r = pares(e.p); r.forEach((p, i) => { const q = r[(i + 1) % r.length]; lados.meter(p[0], p[1], q[0], q[1], [...p, ...q]); }); }
   for (const t of d.tapias ?? []) for (let k = 0; k + 3 < t.length; k += 2) lados.meter(t[k], t[k + 1], t[k + 2], t[k + 3], t.slice(k, k + 4));
+  // De frente y en diagonal: en una esquina el paso se estrecha en oblicuo.
   const libre = (P: Pared, s: number) => {
     const [x, , z] = P.en(s, 0, 0.15); let mejor = 9;
-    for (const [ax, az, bx, bz] of lados.cerca(x, z, 9)) { const ex = bx - ax, ez = bz - az, D = P.nx * ez - P.nz * ex; if (Math.abs(D) < 1e-6) continue; const t = ((ax - x) * ez - (az - z) * ex) / D, u = ((ax - x) * P.nz - (az - z) * P.nx) / D; if (t > 0 && u >= 0 && u <= 1) mejor = Math.min(mejor, t); }
+    for (const g of [0, -0.6, 0.6]) { const c = Math.cos(g), q = Math.sin(g), rx = P.nx * c + P.ux * q, rz = P.nz * c + P.uz * q;
+      for (const [ax, az, bx, bz] of lados.cerca(x, z, 9)) { const ex = bx - ax, ez = bz - az, D = rx * ez - rz * ex; if (Math.abs(D) < 1e-6) continue; const t = ((ax - x) * ez - (az - z) * ex) / D, u = ((ax - x) * rz - (az - z) * rx) / D; if (t > 0.05 && u >= 0 && u <= 1 && t < mejor) mejor = t; } }
     return mejor + 0.15;
   };
   // Aceras: solo donde existen en la calle real (Street View, enero de 2025). En las calles estrechas no hay bordillo,

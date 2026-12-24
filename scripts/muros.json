@@ -575,48 +575,6 @@
  },
  {
   "p": [
-   49,
-   -120.5,
-   49.5,
-   -124
-  ],
-  "tipo": "ladrillo",
-  "alto": 1.9,
-  "color": "#c0603f",
-  "remate": "losa",
-  "porton": "no",
-  "n": "tapia de ladrillo hueco sin revocar entre dos casas; ocupa el frente de 4454802 part1"
- },
- {
-  "p": [
-   50.9,
-   -104.1,
-   51.3,
-   -97.5
-  ],
-  "tipo": "piedra",
-  "alto": 2.9,
-  "color": "#b59676",
-  "remate": "piedras",
-  "porton": "no",
-  "n": "tapia de mampostería de Horno Bajo 26, solar en ladera detrás"
- },
- {
-  "p": [
-   51.3,
-   -97.5,
-   51.7,
-   -93.5
-  ],
-  "tipo": "encalada",
-  "alto": 2.6,
-  "color": "#8f7d72",
-  "remate": "nada",
-  "porton": "no",
-  "n": "continuación revocada de la tapia anterior"
- },
- {
-  "p": [
    -141.2,
    -152.6,
    -141.2,
@@ -817,25 +775,6 @@
  },
  {
   "p": [
-   147.8,
-   218,
-   154.5,
-   224.9
-  ],
-  "tipo": "ladrillo",
-  "alto": 2.2,
-  "color": "#a87c66",
-  "remate": "nada",
-  "porton": "gris",
-  "n": "tapia de ladrillo con portón de chapa de dos hojas; lado según la foto aérea",
-  "porton_en": [
-   151,
-   221.3
-  ],
-  "porton_w": 3.4
- },
- {
-  "p": [
    112.8,
    241.4,
    108.2,
@@ -858,27 +797,6 @@
    260.7
   ],
   "porton_w": 2.6
- },
- {
-  "p": [
-   105.7,
-   232,
-   118.3,
-   217,
-   126.5,
-   213.8
-  ],
-  "tipo": "encalada",
-  "alto": 2.2,
-  "color": "#b3aea4",
-  "remate": "nada",
-  "porton": "gris",
-  "n": "tapia de bloque con portón largo de chapa; sitio del portón aproximado",
-  "porton_en": [
-   111,
-   225.7
-  ],
-  "porton_w": 5
  },
  {
   "p": [
@@ -1369,5 +1287,274 @@
   "remate": "nada",
   "porton": "no",
   "n": "cierre visto en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   -222.7,
+   -130.4,
+   -219,
+   -135.8
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#a98a66",
+  "remate": "piedras",
+  "porton": "madera",
+  "porton_en": [
+   -219.8,
+   -134.6
+  ],
+  "porton_w": 1.0,
+  "porton_h": 2.0,
+  "n": "tapia de mampostería con puerta de tablas junto a la cochera de San Clemente 19; alto estimado"
+ },
+ {
+  "p": [
+   315.3,
+   45.6,
+   316.1,
+   41.4,
+   321,
+   43.6,
+   320.3,
+   46.7
+  ],
+  "tipo": "piedra",
+  "alto": 1.7,
+  "color": "#b89a78",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "paredes de ruina sin cubierta vistas en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   53.0,
+   -95.6,
+   50.6,
+   -100
+  ],
+  "tipo": "encalada",
+  "alto": 2.0,
+  "color": "#8d9094",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   51.8,
+   -97.8
+  ],
+  "porton_w": 4.4,
+  "n": "Horno Bajo: solar cerrado con portón de chapa ondulada gris, con pilar blanco en el extremo norte"
+ },
+ {
+  "p": [
+   4.8,
+   272.5,
+   5.3,
+   266.8,
+   8.4,
+   259.8
+  ],
+  "tipo": "piedra",
+  "alto": 1.4,
+  "color": "#a08468",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Malta: tapia de mampostería y bloque del huerto de la palmera, con malla verde encima; trazado aproximado"
+ },
+ {
+  "p": [
+   8.2,
+   308.9,
+   8.0,
+   312
+  ],
+  "tipo": "encalada",
+  "alto": 2.2,
+  "color": "#a99c8c",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Malta: tapia de tierra abajo y bloque gris encima; en su extremo sur, un hueco bajo con puerta de madera, junto a la casa 4350703"
+ },
+ {
+  "p": [
+   12.5,
+   203.3,
+   11.4,
+   205.6
+  ],
+  "tipo": "barandilla",
+  "alto": 1.0,
+  "color": "#26272a",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Malta: barandilla negra de barrotes en la bajada junto a 4451108"
+ },
+ {
+  "p": [
+   129.3,
+   181,
+   136.2,
+   187.7,
+   140.9,
+   195.8
+  ],
+  "tipo": "encalada",
+  "alto": 3.0,
+  "color": "#cdb08a",
+  "remate": "teja",
+  "porton": "gris",
+  "porton_en": [
+   135.1,
+   186.2
+  ],
+  "porton_w": 3.4,
+  "n": "Toril: tapia alta con portón de chapa gris bajo tejadillo; después sigue en mampostería, más baja, con hiedra"
+ },
+ {
+  "p": [
+   125.9,
+   212.6,
+   120.0,
+   215.3,
+   119.3,
+   216.4,
+   112.6,
+   226.3
+  ],
+  "tipo": "piedra",
+  "alto": 1.9,
+  "color": "#a89a88",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   123,
+   214
+  ],
+  "porton_w": 5.6,
+  "n": "Toril 12: tapia de bloque gris con portón de chapa ondulada de dos hojas, 2,6 m de alto; cierra el solar que hay delante de 4550322; el último tramo, aproximado"
+ },
+ {
+  "p": [
+   154.7,
+   223.9,
+   153.7,
+   222.2,
+   151.3,
+   219.5,
+   149.6,
+   215.4
+  ],
+  "tipo": "encalada",
+  "alto": 2.0,
+  "color": "#c9764e",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   152.5,
+   220.8
+  ],
+  "porton_w": 3.6,
+  "n": "Toril: tapia de ladrillo visto con portón de chapa gris de dos hojas"
+ },
+ {
+  "p": [
+   74.9,
+   -52.6,
+   82.2,
+   -51.1
+  ],
+  "tipo": "encalada",
+  "alto": 2.0,
+  "color": "#dcd0c0",
+  "remate": "losa",
+  "porton": "verde",
+  "porton_en": [
+   81.2,
+   -51.3
+  ],
+  "porton_w": 1.9,
+  "n": "Horno Bajo: tapia encalada con portón verde de tablas bajo losa y, en el extremo oeste, puerta azul; detrás hay un patio con higuera y casas al fondo (4453507)"
+ },
+ {
+  "p": [
+   110.6,
+   -36.6,
+   108.3,
+   -33.3
+  ],
+  "tipo": "encalada",
+  "alto": 2.0,
+  "color": "#b8a48e",
+  "remate": "teja",
+  "porton": "madera",
+  "porton_en": [
+   110.6,
+   -35.4
+  ],
+  "porton_w": 2.1,
+  "n": "Horno Bajo: portón metálico granate con celosía junto a la caseta 4553901; la tapia sigue hacia el sur con teja"
+ },
+ {
+  "p": [
+   53.9,
+   -78.5,
+   54.2,
+   -72.1
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#d0805a",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Horno Bajo: solar tapiado con ladrillo hueco, con puerta metálica blanca estrecha en el extremo norte"
+ },
+ {
+  "p": [
+   50.8,
+   -68.4,
+   51.1,
+   -72.5
+  ],
+  "tipo": "encalada",
+  "alto": 2.3,
+  "color": "#c9ae96",
+  "remate": "losa",
+  "porton": "madera",
+  "porton_en": [
+   51.0,
+   -71.4
+  ],
+  "porton_w": 0.9,
+  "n": "Horno Bajo: tapia de la terraza de 4454807, con puerta verde de tablas"
+ },
+ {
+  "p": [
+   49.3,
+   -118.5,
+   49.5,
+   -125.3
+  ],
+  "tipo": "encalada",
+  "alto": 1.7,
+  "color": "#d0805a",
+  "remate": "losa",
+  "porton": "no",
+  "n": "Horno Bajo: tapia de ladrillo hueco delante de 4454802 y 4454803; detrás no se ve edificio desde la calle"
+ },
+ {
+  "p": [
+   50.9,
+   -131,
+   49.6,
+   -151.6,
+   49.4,
+   -157
+  ],
+  "tipo": "barandilla",
+  "alto": 1.0,
+  "color": "#26272a",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Horno Bajo norte: barandilla negra de barrotes en el borde del desnivel; el extremo sur es aproximado"
  }
 ]

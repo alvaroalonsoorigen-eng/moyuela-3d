@@ -7,8 +7,8 @@ export function estiloFirme(c: Calle): { color: string; sobre: number; mat: numb
   const n = c.nombre ?? '', f = PUEBLO.firmes.find(([r]) => r.test(n));
   if (f) return { ...f[1], mat: MAT[f[1].mat] };
   if (c.firme === 'asphalt' || c.tipo === 'primary' || c.tipo === 'tertiary') return { color: '#6f6d6a', sobre: 0.15, mat: MAT.asfalto };
-  if (c.tipo === 'residential' || c.tipo === 'living_street' || c.tipo === 'pedestrian' || c.tipo === 'unclassified') return { color: '#b3aea3', sobre: 0.13, mat: MAT.hormigon };
-  if (c.tipo === 'service') return { color: '#a39985', sobre: 0.11, mat: MAT.hormigon };
+  if (c.tipo === 'residential' || c.tipo === 'living_street' || c.tipo === 'pedestrian' || c.tipo === 'unclassified') return { color: '#8f8579', sobre: 0.13, mat: MAT.hormigon }; // mismo tono que las calles con nombre: es el mismo hormigón
+  if (c.tipo === 'service') return { color: '#91877a', sobre: 0.12, mat: MAT.hormigon };
   return { color: '#bfa780', sobre: 0.09, mat: MAT.tierra };
 }
 

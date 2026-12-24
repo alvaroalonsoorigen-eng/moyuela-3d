@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { cargarDatos, type Datos } from './datos';
 import { LUGARES, type Lugar, SENS_RATON, TACTIL, URL_, abrirAyuda, abrirMenu, arrastrar, capturarRaton, entrada, getUi, girar, invertirGiro, irA, setUi, useUi, ventanaAbierta } from './entrada';
-import { cargarPueblo, type Pueblo } from './mundo/cocido';
-import { Mundo } from './mundo/Mundo';
-import { cargarMateriales, type Materiales } from './mundo/aparejo';
+import type { Pueblo } from './mundo/cocido';
+import type { Materiales } from './mundo/aparejo';
 import { Mapa } from './ui/Mapa';
 import { PUEBLO } from './pueblo';
 import escudo from './escudo.webp?inline';
+
+// El motor 3D va en un archivo aparte: la portada se pinta sin esperar a que baje.
+const motor = import('./mundo/Escena'), Escena = lazy(() => motor.then((m) => ({ default: m.Escena })));
 
 // Va dentro del código: así no puede aparecer roto si falla una descarga.
 const ESCUDO = escudo;
@@ -16,17 +17,14 @@ if (URL_.has('foto')) document.documentElement.classList.add('foto');
 export default function App() {
   const [datos, setDatos] = useState<Datos | null>(null);
   const [mats, setMats] = useState<Materiales | null>(null), [pueblo, setPueblo] = useState<Pueblo | null>(null);
-  const dentro = useUi((u) => u.dentro);
   useEffect(() => {
-    Promise.all([cargarDatos().then(async (d) => ({ d, p: await cargarPueblo(d) })), cargarMateriales(TACTIL)]).then(([{ d, p }, mt]) => { setMats(mt); setPueblo(p); setDatos(d); setUi({ cargado: true }); }, (e) => setUi({ error: String(e) }));
+    const datosYa = cargarDatos();
+    motor.then(({ cargarPueblo, cargarMateriales }) => Promise.all([datosYa.then(async (d) => ({ d, p: await cargarPueblo(d) })), cargarMateriales(TACTIL)])).then(([{ d, p }, mt]) => { setMats(mt); setPueblo(p); setDatos(d); setUi({ cargado: true }); }, (e) => setUi({ error: String(e) }));
   }, []);
   return (
     <>
       {datos && mats && pueblo && (
-        <Canvas shadows="soft" frameloop={dentro ? 'always' : 'demand'} dpr={[1, TACTIL ? 1.25 : 1.5]} camera={{ fov: TACTIL ? 72 : 68, near: 0.1, far: 9000 }}
-          gl={{ antialias: true, powerPreference: 'high-performance', toneMappingExposure: 1.18 }}>
-          <Mundo datos={datos} mats={mats} pueblo={pueblo} />
-        </Canvas>
+        <Suspense><Escena datos={datos} mats={mats} pueblo={pueblo} /></Suspense>
       )}
       {TACTIL ? <MandosTactiles /> : <RatonEscritorio />}
       <Rotulo />
@@ -160,6 +158,13 @@ function MandosTactiles() {
   const base = useRef<HTMLDivElement>(null);
   const [pomo, setPomo] = useState<{ dx: number; dy: number } | null>(null);
   const R = 56;
+  // Al salir a la portada, cambiar de aplicación o girar el móvil no llega el aviso de «dedo levantado»: se sueltan a mano.
+  useEffect(() => {
+    const suelta = () => { joy.current = mira.current = null; entrada.joyX = entrada.joyY = 0; setPomo(null); };
+    if (!dentro) suelta();
+    addEventListener('blur', suelta); addEventListener('orientationchange', suelta); document.addEventListener('visibilitychange', suelta);
+    return () => { removeEventListener('blur', suelta); removeEventListener('orientationchange', suelta); document.removeEventListener('visibilitychange', suelta); };
+  }, [dentro]);
   if (!dentro) return null;
   const abajo = (e: React.PointerEvent) => {
     (e.target as Element).setPointerCapture(e.pointerId);
@@ -186,7 +191,7 @@ function MandosTactiles() {
     if (mira.current?.id === e.pointerId) mira.current = null;
   };
   return (
-    <div className="tactil" onPointerDown={abajo} onPointerMove={mueve} onPointerUp={arriba} onPointerCancel={arriba}>
+    <div className="tactil" onPointerDown={abajo} onPointerMove={mueve} onPointerUp={arriba} onPointerCancel={arriba} onLostPointerCapture={arriba}>
       <div ref={base} className={pomo ? 'joy activo' : 'joy'}><div className="pomo" style={{ transform: `translate(${pomo?.dx ?? 0}px, ${pomo?.dy ?? 0}px)` }} /></div>
       <Ayuda />
     </div>

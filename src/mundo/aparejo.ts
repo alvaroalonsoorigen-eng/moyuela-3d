@@ -170,15 +170,19 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     if (revoco) {
       s.c *= 0.93 + 0.13 * nubes(q * 0.7);
       if (tipo == 7.) {
-        // Revoco viejo: asoma la mampostería por donde se ha caído, más cerca del suelo.
-        float alto = pie > -900. ? clamp((v - pie) / 4., 0., 1.) : 0.6;
-        float k = nubes(q * vec2(0.9, 1.1) + 11.) + (0.16 - alto * 0.2);
-        float borde = smoothstep(0.57, 0.6, k);
-        vec3 piedra = vec3(0.47, 0.36, 0.23) * grano(q / 2.3, 3., 1.);
-        s.c = mix(s.c * mix(1., 0.75, smoothstep(0.5, 0.57, k)), piedra, borde);
-        s.rel = mix(s.rel, relie(q / 2.3, 3.).rgb, borde);
-        s.fuerza = mix(s.fuerza, 1.3, borde);
-        s.c = mix(s.c, s.c * grano(q / 3., 1., 0.8), 1. - borde);
+        // Revoco viejo: desconchones escasos, casi todos en el pie húmedo y en la esquina; primero asoma la torta de barro y, en el centro, la mampostería.
+        float hs = pie > -900. ? v - pie : 3., baja = smoothstep(1.7, 0.1, hs), canto = smoothstep(0.8, 0.05, u) * smoothstep(4.2, 1., hs);
+        vec2 qd = q * vec2(1.05, 1.35) + 11.; float mella = 0.075 * (ruido(q * 8.) - 0.5) + 0.035 * (ruido(q * 23.) - 0.5), sesgo = mella + 0.2 * baja + 0.12 * canto - 0.15;
+        float k = nubes(qd) + sesgo, kArr = nubes(qd + vec2(0., 0.045)) + sesgo;
+        float af = max(fwidth(k), 0.004), borde = smoothstep(0.6 - af, 0.6 + af, k), hondo = smoothstep(0.66, 0.69, k + 0.05 * (ruido(q * 5. + 3.) - 0.5));
+        float labio = borde * (1. - smoothstep(0.6, 0.6 + 2. * af, kArr)), filo = smoothstep(0.572, 0.597, k) * (1. - borde);
+        vec3 torta = mix(c, vec3(0.36, 0.26, 0.17), 0.62) * grano(q / 1.3, 2., 0.7) * (0.85 + 0.3 * ruido(q * 13.));
+        vec3 piedra = mix(vec3(0.42, 0.34, 0.24), c, 0.2) * grano(q / 2.3, 3., 0.9);
+        // Remiendos de mortero y cerco de humedad: cambios de tono suaves, sin recorte.
+        s.c *= mix(1., 0.9, smoothstep(0.55, 0.62, nubes(q * 0.55 + 41.))) * mix(vec3(1.), vec3(0.84, 0.81, 0.77), baja * smoothstep(0.35, 0.7, k + 0.1));
+        s.c = mix(s.c * (1. + 0.1 * filo), mix(torta, piedra, hondo), borde) * (1. - 0.45 * labio);
+        s.rel = mix(s.rel, mix(relie(q / 1.3, 2.).rgb, relie(q / 2.3, 3.).rgb, hondo), borde); s.rel.y = clamp(s.rel.y + 0.3 * filo - 0.3 * labio, 0., 1.);
+        s.fuerza = mix(s.fuerza, 1.2, borde);
       }
       // Churretes verticales bajo aleros y alféizares.
       float ch = ruido(vec2(u * 5., v * 0.35)) * ruido(vec2(u * 1.3 + 5., v * 0.2));
@@ -211,6 +215,18 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
       s.c = mix(mix(cl, mo, 0.2), mix(mo, cl, lad), nit);
       vec2 g = vec2(f2.x < 0.0065 ? -1. : f2.x > 0.2435 ? 1. : 0., f2.y < 0.0065 ? -1. : f2.y > hil - 0.0065 ? 1. : 0.);
       s.rel = vec3(0.5 + 0.4 * g * nit, 0.82); s.fuerza = 1.;
+    }
+    if (tipo == 9.) {
+      // Bloque de hormigón: piezas de 40 x 20 cm a rompejuntas, con la junta rehundida.
+      float fila = floor(v / 0.2), uu = u + mod(fila, 2.) * 0.2;
+      vec2 id = vec2(floor(uu / 0.4), fila), f2 = vec2(fract(uu / 0.4) * 0.4, fract(v / 0.2) * 0.2);
+      float nit = smoothstep(0.06, 0.015, fwidth(v)), fb = max(fwidth(u), fwidth(v)) * 0.6;
+      vec2 bo = min(f2, vec2(0.4, 0.2) - f2);
+      float lad = smoothstep(0.003 - fb, 0.01 + fb, min(bo.x, bo.y));
+      vec3 cl = c * (0.88 + 0.2 * h21(id)) * mix(vec3(1.), grano(q / 1.1, 0., 1.), 0.6) * (0.86 + 0.24 * nubes(q * 1.1));
+      s.c = mix(cl * 0.96, mix(c * 0.66, cl, lad), nit);
+      vec2 g = vec2(f2.x < 0.01 ? -1. : f2.x > 0.39 ? 1. : 0., f2.y < 0.01 ? -1. : f2.y > 0.19 ? 1. : 0.);
+      s.rel = vec3(0.5 + 0.35 * g * nit, 0.9); s.fuerza = 1.;
     }
     if (pie > -900.) {
       float h = v - pie;
