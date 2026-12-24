@@ -1,0 +1,37 @@
+{
+ "nombre": "Moyuela", "clave": "moyuela-3d", "color": "#9c4f33", "carpeta": "que-ver-en-moyuela",
+ "titulo": "Qué ver en Moyuela (Zaragoza): guía con paseo virtual en 3D",
+ "descripcion": "Qué ver en Moyuela, en el Campo de Belchite: iglesia de la Piedad y su torre mudéjar, San Clemente, Santa María de Allende y San Jorge, con paseo en 3D.",
+ "entradilla": "Moyuela es un pueblo de la comarca Campo de Belchite, en la provincia de Zaragoza, junto al río del mismo nombre. Estos son sus lugares principales. Cada uno tiene un enlace que te deja delante, en el paseo en 3D, desde el móvil o el ordenador.",
+ "lugares": [
+  {"id": "iglesia-de-la-piedad", "h": "Iglesia de Nuestra Señora de la Piedad y su torre mudéjar", "pos": "106.9,29.9,0&yaw=25&pitch=20", "alt": "Iglesia de Nuestra Señora de la Piedad de Moyuela, con su torre mudéjar, recreada en 3D", "tipo": "Church",
+   "t": ["Es de origen mudéjar y del siglo XVI. Hacia 1640 el arzobispo Pedro Apaolaza, nacido en Moyuela, mandó ampliarla, y por eso mezcla elementos mudéjares y barrocos. En su interior está el sepulcro del arzobispo.", "La torre, de finales del siglo XVI, tiene la base de piedra y el resto de ladrillo, con cruces que forman rombos y un arco de medio punto en cada lado del campanario. Es Bien de Interés Cultural."]},
+  {"id": "ermita-de-san-clemente", "h": "Ermita de San Clemente", "pos": "-174,-146,0&yaw=42&pitch=17", "alt": "Ermita barroca de San Clemente de Moyuela recreada en 3D", "tipo": "Church",
+   "t": ["Consagrada en 1758, es una ermita barroca con planta de cruz griega y cuatro cúpulas alrededor de la central. La comarca la presenta como la más compleja y la mayor de su grupo en el sur de la provincia de Zaragoza.", "La fachada principal es de piedra, con decoración floral en los arcos y una hornacina entre pilastras."]},
+  {"id": "santa-maria-de-allende", "h": "Ermita de Santa María de Allende", "pos": "-198,-78,0&yaw=22&pitch=6", "alt": "Ermita de Santa María de Allende de Moyuela, con su pórtico y su espadaña, en 3D", "tipo": "Church",
+   "t": ["Está al otro lado del río y se cree que fue la primera iglesia del pueblo, de los siglos XII o XIII. Es de estilo románico de transición, con una sola nave, ábside semicircular, pórtico de columnas octogonales y espadaña de dos huecos."]},
+  {"id": "san-jorge-y-el-castillo", "h": "Ermita de San Jorge y restos del castillo", "pos": "4.5,160,0&yaw=154&pitch=7", "alt": "Ermita de San Jorge de Moyuela, en lo alto del pueblo, en 3D", "tipo": "LandmarksOrHistoricalBuildings",
+   "t": ["La ermita, del siglo XVII, se levanta sobre los restos de un antiguo castillo, en uno de los dos cerros que rodean el pueblo."]},
+  {"id": "fuente-y-lavadero", "h": "Calle Capitán Godoy: fuente, abrevadero y lavadero", "pos": "44,50,0&yaw=138&pitch=3", "alt": "Fuente y abrevadero de la calle Capitán Godoy de Moyuela en 3D", "tipo": "TouristAttraction",
+   "t": ["Una de las calles principales ocupa el antiguo barranco que organiza el pueblo. En ella está el lavadero, que sigue en uso y reúne paneles sobre la vida y la historia de Moyuela."]},
+  {"id": "casas-cueva", "h": "Casas cueva del cabezo Toril", "pos": "", "alt": "", "tipo": "TouristAttraction",
+   "t": ["En una ladera junto al casco urbano se excavaron cuevas que sirvieron de vivienda. Algunas siguen habitadas y otras se han restaurado para enseñarlas a los visitantes. En el paseo 3D no se puede entrar en ellas."]},
+  {"id": "mirador-del-gallo", "h": "El Gallo y el mirador de Santa Bárbara", "pos": "92,-100,0&yaw=-42&pitch=20", "alt": "Escultura del Gallo en el mirador de Santa Bárbara de Moyuela en 3D", "tipo": "TouristAttraction",
+   "t": ["La figura del Gallo está en el mirador de Santa Bárbara, por encima de las casas."]}
+ ],
+ "preguntas": [
+  ["¿Dónde está Moyuela?", "En la provincia de Zaragoza (Aragón), en la comarca Campo de Belchite, a orillas del río Moyuela y a unos 75 km de Zaragoza."],
+  ["¿Cuántos habitantes tiene Moyuela?", "213 habitantes, según la cifra del INE (Instituto Nacional de Estadística) de 2026 que recoge Wikipedia."],
+  ["¿Se puede visitar Moyuela por internet?", "Sí. Moyuela 3D permite recorrer sus calles a pie y verlas desde el aire, gratis y sin instalar nada."],
+  ["¿Es una web oficial?", "No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento o con la web de turismo de la comarca."]
+ ],
+ "fuentes": [
+  ["Turismo Campo de Belchite: Moyuela", "https://turismocampodebelchite.es/moyuela/l.212"],
+  ["Turismo Campo de Belchite: iglesia de la Piedad", "https://turismocampodebelchite.es/iglesia-parroquial-de-nuestra-senora-de-la-piedad/l.97"],
+  ["Turismo Campo de Belchite: San Clemente", "https://turismocampodebelchite.es/ermita-de-san-clemente/l.77"],
+  ["Turismo Campo de Belchite: Santa María de Allende", "https://turismocampodebelchite.es/ermita-de-sta-maria-allende/l.83"],
+  ["Comarca Campo de Belchite: municipios", "https://campodebelchite.com/la-comarca/municipios/"],
+  ["Wikipedia: Moyuela", "https://es.wikipedia.org/wiki/Moyuela"]
+ ],
+ "geo": [41.1285, -0.9235], "region": "Zaragoza", "mismo": ["https://es.wikipedia.org/wiki/Moyuela", "https://www.wikidata.org/wiki/Q1640188"]
+}

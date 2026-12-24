@@ -80,9 +80,13 @@ export function mallaCalles(d: Datos): Malla {
     // Dentro del pueblo la carretera no lleva líneas pintadas (comprobado en Street View).
     if ((c.tipo === 'primary' || c.tipo === 'tertiary') && !c.nombre) {
       let acc = 0;
+      // Los trazos discontinuos van enteros: si un cruce corta uno, no se pinta el trozo que sobra.
+      const cortados = new Set<number>();
+      { let t = 0; for (let k = 0; k + 1 < muestras.length; k++) { const [ax, az] = muestras[k], [bx, bz] = muestras[k + 1], t0 = t; t += Math.hypot(bx - ax, bz - az); if (cruces.some(([x, z]) => Math.hypot(ax - x, az - z) <= c.ancho + 4 || Math.hypot(bx - x, bz - z) <= c.ancho + 4)) for (let n = Math.floor(t0 / 7.5); n * 7.5 < t; n++) if (n * 7.5 + 3.5 > t0) cortados.add(n); } cortados.add(Math.floor(t / 7.5)); }
       for (let k = 0; k + 1 < muestras.length; k++) {
         const [ax, az] = muestras[k], [bx, bz] = muestras[k + 1], l = Math.hypot(bx - ax, bz - az);
         const libre = cruces.every(([x, z]) => Math.hypot(ax - x, az - z) > c.ancho + 4 && Math.hypot(bx - x, bz - z) > c.ancho + 4);
+        const antes = acc;
         acc += l;
         if (!libre || l < 0.05) continue;
         const nx = -(bz - az) / l, nz = (bx - ax) / l;
@@ -91,7 +95,12 @@ export function mallaCalles(d: Datos): Malla {
           m.quad(p(ax, az, -0.5), p(ax, az, 0.5), p(bx, bz, 0.5), p(bx, bz, -0.5), '#d5d2c8', [0, 1, 0]);
         };
         tira(semi - 0.35, 0.12); tira(-(semi - 0.35), 0.12);
-        if (acc % 7.5 < 3.5) tira(0, 0.12);
+        for (let n = Math.floor(antes / 7.5); n * 7.5 < acc; n++) {
+          const a = Math.max(antes, n * 7.5), b = Math.min(acc, n * 7.5 + 3.5);
+          if (b - a < 0.01 || cortados.has(n)) continue;
+          const q = (t: number, f: number): V3 => { const e = (t - antes) / l, x = ax + (bx - ax) * e + nx * f * 0.12, z = az + (bz - az) * e + nz * f * 0.12; return [x, alturaSuelo(d, x, z) + sobre + 0.015, z]; };
+          m.quad(q(a, -0.5), q(a, 0.5), q(b, 0.5), q(b, -0.5), '#d5d2c8', [0, 1, 0]);
+        }
       }
     }
   }

@@ -108,8 +108,8 @@ export function kit(m: Malla, d: Malla, segmentos: Segmento[], piedras: string[]
     const arco = (s: number, w: number, h0: number, h1: number, v: number, c: string) => {
       const r = w / 2, hr = h1 - r; d.mat = deColor(c);
       if (hr > h0) rect(s - r, s + r, h0, hr, v, c);
-      for (let i = 0; i < 10; i++) {
-        const a = (Math.PI * i) / 10, b = (Math.PI * (i + 1)) / 10;
+      for (let i = 0; i < 20; i++) {
+        const a = (Math.PI * i) / 20, b = (Math.PI * (i + 1)) / 20;
         d.tri(en(s, hr, v), en(s + Math.cos(a) * r, hr + Math.sin(a) * r, v), en(s + Math.cos(b) * r, hr + Math.sin(b) * r, v), c, n);
       }
     };

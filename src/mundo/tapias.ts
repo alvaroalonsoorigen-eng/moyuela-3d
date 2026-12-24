@@ -1,7 +1,7 @@
 import { Color } from 'three';
 import { azar, caja, dentro, type Datos, type TipoTapia } from '../datos';
 import { prisma } from './piezas';
-import { Malla, matiz, type V3 } from './malla';
+import { Malla, MAT, matiz, type V3 } from './malla';
 
 const PIEDRAS = ['#b49a72', '#a89070', '#b8a07a', '#a8957a', '#b09670'];
 const ENCALADO = '#ebe6dc', TEJA = '#9a5c46', MADERA = '#6a4a32';
@@ -68,7 +68,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
   else cRem.copy(cMuro).offsetHSL(0, -0.03, 0.06);
   let porton = -1;
   const pc = tt.porton && tt.porton !== 'no' ? PORTONES[tt.porton] : MADERA;
-  if (tt.porton && tt.porton !== 'no' && total > 2.2) {
+  if (tt.porton && tt.porton !== 'no' && total > 2) {
     porton = total / 2;
     if (tt.porton_en) {
       let mejor = 1e9, acc = 0;
@@ -143,9 +143,9 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         }
       }
     }
-    if (porton >= acum && porton < acum + L - 1.4 && alto > 1.5) {
+    if (porton >= acum && porton < acum + L - Math.min(1.4, tt.porton_w ?? 9) && alto > 1.5) {
       const s0 = Math.max(0.2, porton - acum), w = Math.min(tt.porton_w ?? (tt.porton ? 2.3 : 2.6), L - s0 - 0.2);
-      if (w > 1.6) {
+      if (w > (tt.porton_w ? 0.7 : 1.6)) {
         const q0: [number, number] = [ax + ux * s0, az + uz * s0], q1: [number, number] = [ax + ux * (s0 + w), az + uz * (s0 + w)];
         const gq = Math.min(suelo(...q0), suelo(...q1)), hp = Math.min(alto - 0.3, tt.porton_h ?? (tt.porton === 'arco' ? 2.6 : 2.3));
         const qm: [number, number] = [(q0[0] + q1[0]) / 2, (q0[1] + q1[1]) / 2];
@@ -162,12 +162,15 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
               m.quad(P(A0, s * 1.01, yr + r * Math.sin(a0)), P(B0, s * 1.01, yr + (r + 0.3) * Math.sin(a0)), P(B1, s * 1.01, yr + (r + 0.3) * Math.sin(a1)), P(A1, s * 1.01, yr + r * Math.sin(a1)), '#d4c29c', N);
             }
           } else {
-            m.quad(P(q0, s, gq), P(q1, s, gq), P(q1, s, gq + hp), P(q0, s, gq + hp), pc, N);
+            const chapa = tt.porton === 'gris', tabla = tt.porton === 'madera' || tt.porton === 'verde';
+            m.con(chapa ? MAT.metal : tabla ? MAT.madera : MAT.liso, () => m.quad(P(q0, s, gq), P(q1, s, gq), P(q1, s, gq + hp), P(q0, s, gq + hp), pc, N));
+            // Dintel y jambas: el hueco se lee como puerta y no como un parche.
+            m.con(tabla ? MAT.madera : MAT.metal, () => { const an = 0.07, x = (t: number): [number, number] => [q0[0] + ux * t, q0[1] + uz * t], J = tabla ? '#5a4231' : '#7d8285'; for (const [a, b, y0, y1] of [[-an, 0, 0, hp + an], [w, w + an, 0, hp + an], [0, w, hp, hp + an]]) m.quad(P(x(a), s * 1.06, gq + y0), P(x(b), s * 1.06, gq + y0), P(x(b), s * 1.06, gq + y1), P(x(a), s * 1.06, gq + y1), J, N); });
             const oscuro = tt.porton === 'gris' ? '#6d7275' : tt.porton === 'verde' ? '#2f5a33' : '#4a3424';
             m.quad(P([qm[0] - ux * 0.03, qm[1] - uz * 0.03], s * 1.02, gq), P([qm[0] + ux * 0.03, qm[1] + uz * 0.03], s * 1.02, gq),
               P([qm[0] + ux * 0.03, qm[1] + uz * 0.03], s * 1.02, gq + hp), P([qm[0] - ux * 0.03, qm[1] - uz * 0.03], s * 1.02, gq + hp), oscuro, N);
-            if (tt.porton === 'gris' || tt.porton === 'verde') for (let i = 1; i < (tt.porton === 'verde' ? 16 : 8); i++) {
-              const nn = tt.porton === 'verde' ? 16 : 8;
+            const nn = Math.max(4, Math.round(w / (chapa ? 0.3 : 0.16)));
+            for (let i = 1; i < nn; i++) {
               const f = i / nn, c: [number, number] = [q0[0] + (q1[0] - q0[0]) * f, q0[1] + (q1[1] - q0[1]) * f];
               m.quad(P([c[0] - ux * 0.015, c[1] - uz * 0.015], s * 1.015, gq), P([c[0] + ux * 0.015, c[1] + uz * 0.015], s * 1.015, gq),
                 P([c[0] + ux * 0.015, c[1] + uz * 0.015], s * 1.015, gq + hp), P([c[0] - ux * 0.015, c[1] - uz * 0.015], s * 1.015, gq + hp), oscuro, N);

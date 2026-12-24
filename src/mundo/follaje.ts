@@ -114,5 +114,8 @@ export function podado(cerca: boolean): BufferGeometry {
 export function mata(celda: number): BufferGeometry {
   const P = new Planta(), b = new Color('#fff');
   for (let k = 0; k < 3; k++) { const a = (k * Math.PI) / 3, e = new Vector3(Math.cos(a), 0, Math.sin(a)); P.ramo(new Vector3(0, 0.75, 0), 1, e, 0, new Vector3(0, -1.5, 0), b, celda, 0.85); }
-  return P.geo();
+  // El pie se recoge hacia el centro: la mata nace de un punto y no de tres cantos rectos apoyados en el suelo.
+  const g = P.geo(), p = g.getAttribute('position'); let y0 = Infinity; for (let i = 0; i < p.count; i++) y0 = Math.min(y0, p.getY(i));
+  for (let i = 0; i < p.count; i++) if (p.getY(i) < y0 + 0.05) p.setXYZ(i, p.getX(i) * 0.28, p.getY(i), p.getZ(i) * 0.28);
+  return g;
 }

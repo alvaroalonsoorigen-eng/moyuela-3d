@@ -91,6 +91,15 @@ export function mallaUrbano(d: Datos, suelo: (x: number, z: number) => number) {
       porMuro.meter(Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz), w);
     }
   }
+  // Paredes y tapias, para medir la calle de fachada a fachada.
+  const lados = new Rejilla<number[]>();
+  for (const e of d.edificios) { const r = pares(e.p); r.forEach((p, i) => { const q = r[(i + 1) % r.length]; lados.meter(p[0], p[1], q[0], q[1], [...p, ...q]); }); }
+  for (const t of d.tapias ?? []) for (let k = 0; k + 3 < t.length; k += 2) lados.meter(t[k], t[k + 1], t[k + 2], t[k + 3], t.slice(k, k + 4));
+  const libre = (P: Pared, s: number) => {
+    const [x, , z] = P.en(s, 0, 0.15); let mejor = 9;
+    for (const [ax, az, bx, bz] of lados.cerca(x, z, 9)) { const ex = bx - ax, ez = bz - az, D = P.nx * ez - P.nz * ex; if (Math.abs(D) < 1e-6) continue; const t = ((ax - x) * ez - (az - z) * ex) / D, u = ((ax - x) * P.nz - (az - z) * P.nx) / D; if (t > 0 && u >= 0 && u <= 1) mejor = Math.min(mejor, t); }
+    return mejor + 0.15;
+  };
   // Aceras: solo donde existen en la calle real (Street View, enero de 2025). En las calles estrechas no hay bordillo,
   // sino una franja de ladrillo a ras del hormigón; en muchas otras el firme llega liso hasta la pared.
   const puntas: { x: number; z: number; n: [number, number]; sale: [number, number]; ac: Acera }[] = [];
@@ -98,29 +107,33 @@ export function mallaUrbano(d: Datos, suelo: (x: number, z: number) => number) {
     if (w.plaza && (!w.calle || ENLOSADAS.test(w.calle.nombre ?? ''))) continue;
     const ac = aceraDe(w.calle);
     if (!ac || PUEBLO.sinAcera?.(...((q) => [q[0], q[2]] as [number, number])(w.p.en(w.p.L / 2, 0, 0)))) continue;
-    const P = w.p, n = Math.max(1, Math.round(P.L / 2.4)), { ancho, alto, color } = ac;
+    const P = w.p, n = Math.max(1, Math.round(P.L / 1.2)), { alto, color } = ac;
+    // En los tramos estrechos la acera cede: siempre quedan 3 m de calzada, y por debajo de 35 cm no hay acera.
+    const cabe = Array.from({ length: n + 1 }, (_, k) => { const l = libre(P, Math.min(P.L - 0.1, Math.max(0.1, (k * P.L) / n))), q = Math.min(ac.ancho, (l - 3) / 2 - 0.13); return q < 0.35 ? 0 : q; });
+    const an = cabe.map((_, k) => Math.min(...cabe.slice(Math.max(0, k - 2), k + 3)));
     m.mat = ac.mat; m.giro = Math.atan2(P.uz, P.ux);
     for (let k = 0; k < n; k++) {
       const s0 = (k * P.L) / n, s1 = ((k + 1) * P.L) / n;
       const y = (s: number, dd: number) => { const [x, , z] = P.en(s, 0, dd); return suelo(x, z) + ac.firme + alto; };
-      const a = P.en(s0, y(s0, 0), 0), b = P.en(s1, y(s1, 0), 0), c = P.en(s1, y(s1, ancho), ancho), e = P.en(s0, y(s0, ancho), ancho);
+      const w0 = an[k], w1 = an[k + 1]; if (!w0 && !w1) continue;
+      const a = P.en(s0, y(s0, 0), 0), b = P.en(s1, y(s1, 0), 0), c = P.en(s1, y(s1, w1), w1), e = P.en(s0, y(s0, w0), w0);
       m.quad(a, b, c, e, matiz(color, azar(P.x * 7 + P.z + k), 0.05), ARRIBA);
       if (alto > 0.03) m.con(MAT.hormigon, () => {
-        const q0 = P.en(s0, y(s0, ancho) + 0.005, ancho), q1 = P.en(s1, y(s1, ancho) + 0.005, ancho), r0 = P.en(s0, y(s0, ancho) + 0.005, ancho + 0.13), r1 = P.en(s1, y(s1, ancho) + 0.005, ancho + 0.13);
+        const q0 = P.en(s0, y(s0, w0) + 0.005, w0), q1 = P.en(s1, y(s1, w1) + 0.005, w1), r0 = P.en(s0, y(s0, w0) + 0.005, w0 + 0.13), r1 = P.en(s1, y(s1, w1) + 0.005, w1 + 0.13);
         m.quad(q0, q1, r1, r0, '#b9b3a7', ARRIBA);
         m.quad(r0, r1, [r1[0], r1[1] - alto - 0.24, r1[2]], [r0[0], r0[1] - alto - 0.24, r0[2]], '#a49d90', [P.nx, 0, P.nz]);
       });
     }
     // Testeros: la acera es un cuerpo macizo también en los extremos.
-    if (alto > 0.03) m.con(MAT.hormigon, () => { for (const [s, g] of [[0, -1], [P.L, 1]]) { const q = (dd: number, h: number): V3 => { const [x, , z] = P.en(s, 0, dd); return [x, suelo(x, z) + (h ? ac.firme + alto : -0.1), z]; }; m.quad(q(0, 0), q(ancho + 0.13, 0), q(ancho + 0.13, 1), q(0, 1), '#a49d90', [P.ux * g, 0, P.uz * g]); } });
+    if (alto > 0.03) m.con(MAT.hormigon, () => { for (const [s, g, ancho] of [[0, -1, an[0]], [P.L, 1, an[n]]]) if (ancho) { const q = (dd: number, h: number): V3 => { const [x, , z] = P.en(s, 0, dd); return [x, suelo(x, z) + (h ? ac.firme + alto : -0.1), z]; }; m.quad(q(0, 0), q(ancho + 0.13, 0), q(ancho + 0.13, 1), q(0, 1), '#a49d90', [P.ux * g, 0, P.uz * g]); } });
     m.mat = MAT.liso;
-    for (const [s, g] of [[0, -1], [P.L, 1]]) { const [x, , z] = P.en(s, 0, 0); puntas.push({ x, z, n: [P.nx, P.nz], sale: [P.ux * g, P.uz * g], ac }); }
+    for (const [s, g, an_] of [[0, -1, an[0]], [P.L, 1, an[n]]]) if (an_) { const [x, , z] = P.en(s, 0, 0); puntas.push({ x, z, n: [P.nx, P.nz], sale: [P.ux * g, P.uz * g], ac: { ...ac, ancho: an_ } }); }
   }
   // Esquinas: donde la fachada dobla hacia fuera, la cuña que faltaba entre dos aceras, con su bordillo.
   puntas.forEach((a, i) => puntas.slice(i + 1).forEach((b) => {
     if (Math.hypot(a.x - b.x, a.z - b.z) > 0.06 || a.n[0] * b.n[0] + a.n[1] * b.n[1] < 0.2 || a.sale[0] * b.n[0] + a.sale[1] * b.n[1] < 0.02) return;
-    const { ac } = a, c = (n: [number, number], dd: number, baja = 0): V3 => { const x = a.x + n[0] * dd, z = a.z + n[1] * dd; return [x, suelo(x, z) + ac.firme + ac.alto + 0.003 - baja, z]; }, l = Math.hypot(a.n[0] + b.n[0], a.n[1] + b.n[1]), me: [number, number] = [(a.n[0] + b.n[0]) / l, (a.n[1] + b.n[1]) / l], N = [a.n, me, b.n] as [number, number][];
-    for (let k = 0; k < 2; k++) { m.con(ac.mat, () => m.tri(c(N[k], 0), c(N[k], ac.ancho), c(N[k + 1], ac.ancho), matiz(ac.color, 0.5, 0.05), ARRIBA)); if (ac.alto > 0.03) m.con(MAT.hormigon, () => { m.quad(c(N[k], ac.ancho), c(N[k + 1], ac.ancho), c(N[k + 1], ac.ancho + 0.13), c(N[k], ac.ancho + 0.13), '#b9b3a7', ARRIBA); m.quad(c(N[k], ac.ancho + 0.13), c(N[k + 1], ac.ancho + 0.13), c(N[k + 1], ac.ancho + 0.13, ac.alto + 0.24), c(N[k], ac.ancho + 0.13, ac.alto + 0.24), '#a49d90', [me[0], 0, me[1]]); }); }
+    const { ac } = a, W = [a.ac.ancho, (a.ac.ancho + b.ac.ancho) / 2, b.ac.ancho], c = (n: [number, number], dd: number, baja = 0): V3 => { const x = a.x + n[0] * dd, z = a.z + n[1] * dd; return [x, suelo(x, z) + ac.firme + ac.alto + 0.003 - baja, z]; }, l = Math.hypot(a.n[0] + b.n[0], a.n[1] + b.n[1]), me: [number, number] = [(a.n[0] + b.n[0]) / l, (a.n[1] + b.n[1]) / l], N = [a.n, me, b.n] as [number, number][];
+    for (let k = 0; k < 2; k++) { m.con(ac.mat, () => m.tri(c(N[k], 0), c(N[k], W[k]), c(N[k + 1], W[k + 1]), matiz(ac.color, 0.5, 0.05), ARRIBA)); if (ac.alto > 0.03) m.con(MAT.hormigon, () => { m.quad(c(N[k], W[k]), c(N[k + 1], W[k + 1]), c(N[k + 1], W[k + 1] + 0.13), c(N[k], W[k] + 0.13), '#b9b3a7', ARRIBA); m.quad(c(N[k], W[k] + 0.13), c(N[k + 1], W[k + 1] + 0.13), c(N[k + 1], W[k + 1] + 0.13, ac.alto + 0.24), c(N[k], W[k] + 0.13, ac.alto + 0.24), '#a49d90', [me[0], 0, me[1]]); }); }
   }));
 
   mallaFranjas(m, d);

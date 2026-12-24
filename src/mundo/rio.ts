@@ -1,6 +1,6 @@
 // Lámina de agua de los ríos sobre el trazado de OpenStreetMap. La anchura es orientativa.
-import { alturaTerreno, azar, type Datos } from '../datos';
-import { Malla, MAT, matiz, type V3 } from './malla';
+import { alturaTerreno, type Datos } from '../datos';
+import { Malla, MAT, type V3 } from './malla';
 
 /** Dentro de una calle (con su arcén): ahí no se dibujan ni la grava ni el agua, que en la realidad van por debajo. */
 export function enCalle(d: Datos, x: number, z: number, margen = 0.6) {
@@ -23,19 +23,17 @@ export function mallaRio(d: Datos): Malla {
       const [ax, az, bx, bz] = [r.p[k], r.p[k + 2], r.p[k + 3], r.p[k + 5]], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 1.6));
       for (let i = 0; i < n; i++) pts.push([ax + ((bx - ax) * i) / n, az + ((bz - az) * i) / n]);
     }
-    const tira = (w: number, sobre: number, color: string[]) => {
-      const filas = pts.map(([x, z], k): V3[] => {
-        const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-        const nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, s = w * (0.85 + 0.38 * Math.sin(k * 0.31) + 0.22 * Math.sin(k * 0.83 + 1.7));
-        return [-1, -0.6, -0.25, 0.25, 0.6, 1].map((f): V3 => { const px = x + nx * s * f, pz = z + nz * s * f; return [px, alturaTerreno(d, px, pz) + sobre, pz]; });
-      });
-      for (let k = 0; k + 1 < filas.length; k++) {
-        if (!dentroCasco(...pts[k]) || !dentroCasco(...pts[k + 1]) || enCalle(d, ...pts[k]) || enCalle(d, ...pts[k + 1])) continue;
-        // Orilla de grava mojada, borde somero y centro algo más hondo.
-        for (let f = 0; f < 5; f++) m.quad(filas[k][f], filas[k][f + 1], filas[k + 1][f + 1], filas[k + 1][f], matiz(color[Math.min(f, 4 - f)], azar(k * 5 + f), 0.05), [0, 1, 0]);
-      }
-    };
-    tira(1.5, 0.17, ['#a89a88', '#87796a', '#5f5a50']);
+    // De la orilla al centro: fuera se hunde en la grava y se deshace en manchas (lo hace el sombreador según el color); dentro gana hondura.
+    const F = [-1.75, -1.15, -0.6, 0, 0.6, 1.15, 1.75], SOBRE = [-0.05, 0.14, 0.165, 0.17, 0.165, 0.14, -0.05], TONO = ['#ffffff', '#c8c0b4', '#87796a', '#565349', '#87796a', '#c8c0b4', '#ffffff'];
+    const filas = pts.map(([x, z], k): V3[] => {
+      const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      const nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, s = 1.5 * (0.85 + 0.38 * Math.sin(k * 0.31) + 0.22 * Math.sin(k * 0.83 + 1.7)), giro = 0.55 * Math.sin(k * 0.17 + 0.6) + 0.25 * Math.sin(k * 0.47);
+      return F.map((f, i): V3 => { const px = x + nx * (s * f + giro), pz = z + nz * (s * f + giro); return [px, alturaTerreno(d, px, pz) + SOBRE[i], pz]; });
+    });
+    for (let k = 0; k + 1 < filas.length; k++) {
+      if (!dentroCasco(...pts[k]) || !dentroCasco(...pts[k + 1]) || enCalle(d, ...pts[k]) || enCalle(d, ...pts[k + 1])) continue;
+      for (let f = 0; f < 6; f++) { const [p, q, r, t] = [filas[k][f], filas[k][f + 1], filas[k + 1][f + 1], filas[k + 1][f]]; m.triC(p, q, r, TONO[f], TONO[f + 1], TONO[f + 1], [0, 1, 0]); m.triC(p, r, t, TONO[f], TONO[f + 1], TONO[f], [0, 1, 0]); }
+    }
   }
   return m;
 }

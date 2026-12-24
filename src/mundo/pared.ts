@@ -27,7 +27,7 @@ export class Pared {
   arco(m: Malla, sc: number, w: number, y0: number, y1: number, d: number, c: Color | string) {
     const r = w / 2, yr = y1 - r, n: V3 = [this.nx, 0, this.nz];
     if (yr > y0) this.plano(m, sc - r, sc + r, y0, yr, d, c);
-    const k = 8;
+    const k = 20;
     for (let i = 0; i < k; i++) {
       const a = (Math.PI * i) / k, b = (Math.PI * (i + 1)) / k;
       m.tri(this.en(sc, yr, d), this.en(sc + Math.cos(a) * r, yr + Math.sin(a) * r, d), this.en(sc + Math.cos(b) * r, yr + Math.sin(b) * r, d), c, n);

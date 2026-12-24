@@ -82,6 +82,12 @@ export class Malla {
     [na, nb, nc].forEach((v, q) => { const l = 127 / (Math.hypot(v[0], v[1], v[2]) || 1), k = (i + q) * 4; this.nor[k] = v[0] * l; this.nor[k + 1] = v[1] * l; this.nor[k + 2] = v[2] * l; });
   }
 
+  /** Triángulo con un color por vértice, para fundidos (la orilla del agua). */
+  triC(a: V3, b: V3, c: V3, ca: string, cb: string, cc: string, hacia?: V3) {
+    const i = this.n; this.tri(a, b, c, ca, hacia);
+    for (let q = 0; q < 3; q++) { const o = (i + q) * 3, es = (v: V3) => Math.abs(this.pos[o] - v[0]) + Math.abs(this.pos[o + 1] - v[1]) + Math.abs(this.pos[o + 2] - v[2]) < 1e-3; temporal.set(es(a) ? ca : es(b) ? cb : cc); this.col.set([byte(temporal.r), byte(temporal.g), byte(temporal.b)], (i + q) * 4); }
+  }
+
   quad(a: V3, b: V3, c: V3, d: V3, color: Color | string, hacia?: V3) {
     this.tri(a, b, c, color, hacia);
     this.tri(a, c, d, color, hacia);

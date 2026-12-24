@@ -2472,7 +2472,7 @@
   "m": "r",
   "c": "#aaa497",
   "k": "#8a7a68",
-  "h": "v P R/_ V",
+  "h": "v P R/_ V/_ V",
   "n": "puerta con cortina, revoco gris parcheado"
  },
  "4453509XL7545C": {
@@ -2489,7 +2489,7 @@
   "m": "r",
   "c": "#d9c18c",
   "k": "#4a68a8",
-  "h": "R P/B B/v",
+  "h": "R P/B B",
   "zc": "piedra",
   "zh": 1.2,
   "al": "madera",
@@ -2500,7 +2500,7 @@
   "m": "r",
   "c": "#d9c18c",
   "k": "#4a68a8",
-  "h": "P R/B B/v v",
+  "h": "P R/B B",
   "zc": "piedra",
   "zh": 1.2,
   "al": "madera",

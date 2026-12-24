@@ -4,10 +4,10 @@ import colorsys, json, glob, math, os, re, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 lee = lambda f: json.load(open(f))
 d = lee(R + '/public/data/pueblo.json'); ids = {e['id'] for e in d['edificios']}; refs = {i.split('_')[0] for i in ids}
-sv, muros, mob, fc = {}, [], [], {}
+sv, muros, mob, fc, arbs = {}, [], [], {}, []
 via = {'postes': [], 'cables': [], 'senales': []}
 for f in sorted(glob.glob(R + '/data/raw/sv-*.json')):
-    j = lee(f); sv.update(j.get('fachadas', {})); muros += j.get('muros', []); mob += j.get('mobiliario', [])
+    j = lee(f); sv.update(j.get('fachadas', {})); muros += j.get('muros', []); mob += j.get('mobiliario', []); arbs += j.get('arboles', [])
     for k in via: via[k] += j.get(k, [])
 def encaja(f):
     """Las fachadas vistas de lado se leen más anchas o más estrechas: los huecos que se salen del frente del Catastro se encogen en proporción."""
@@ -19,7 +19,10 @@ def encaja(f):
     f['h'] = re.sub(r'@([\d.]+):([\d.]+)', cabe, f['h'])
 for k, f in lee(R + '/data/raw/sv-5.json')['fachadas'].items():
     for g in [sv[k], *sv[k].get('otras', [])]: encaja(g)
+# La tapia de la nave de Bajo Malta se leyó unos metros dentro del solar: la foto aérea la pone en el linde.
 for m in muros:
+    if m['p'] == [68.9, 241.3, 64.2, 259]: m['p'] = [65.6, 242.6, 60.2, 265.3]
+    if m['p'][:4] == [-40.3, -50, -36, -40.9]: m['p'] = [-33.6, -61.6, -41.4, -50.9, -41.9, -46.7, -37.7, -41.1, -34.1, -38.2, -30.8, -32.2]
     if 'portón verde' in m.get('n', ''): m['porton'] = 'verde'
 carpeta = sys.argv[1] if len(sys.argv) > 1 else R + '/data/raw/fichas'
 for f in sorted(glob.glob(carpeta + '/f-*.json')): fc.update({k: v for k, v in lee(f).items() if not k.startswith('_')})
@@ -101,13 +104,16 @@ for s in via['senales']:
     if 'noroeste' in s.pop('n', ''): s['mira'] = [-1, -1]
     if 'poste' in s.get('soporte', ''): s['x'], s['z'] = libre(s['x'], s['z'])
     if s.get('soporte') == 'farola' and not any(q['t'] == 'farola_pie' and math.dist((q['x'], q['z']), (s['x'], s['z'])) < 4 for q in out): u, v = libre(s['x'], s['z']); out.append({'t': 'farola_pie', 'x': u, 'z': v})
+# Lecturas con 1 o 2 m de error que caían en mal sitio: dos bancos dentro del abrevadero, una farola en la calzada y un farol sobre un balcón.
+COLOCA = {('banco', 29.3, 49.1): (30.05, 48.23), ('banco', 24.7, 45.0): (25.4, 44.2), ('farola_pie', 50.9, 48.6): (51.85, 49.4), ('farola_pared', 31.5, 91.0): (32.23, 91.62)}
+for q in out: q['x'], q['z'] = COLOCA.get((q['t'], q['x'], q['z']), (q['x'], q['z']))
 # Los tres paneles van en fila delante del murete de contención, no dentro de él.
 for q in out:
     if q['t'] == 'panel': q['z'] = {'cuevas': -67.4, 'planos': -65.55, 'camino': -63.7}[q['c']]; q['x'] = round(-40.6 - (q['z'] + 63.4) * -.0909 - .62, 2); q['r'] = 265
 # El tendido de Las Liebres acaba junto al farol de la cochera: a un lado del portón, no encima.
 for c in via['cables']:
     if c['a'] == [184, 3.9, 21.4]: c['a'] = [182.9, 3.9, 21.86]
-P = R + '/scripts/pueblo.json'; pc = lee(P); pc['mobiliario'] = out; pc['viario'] = via
+P = R + '/scripts/pueblo.json'; pc = lee(P); pc['mobiliario'] = out; pc['arboles'] = arbs; pc['viario'] = via
 E_ = lambda f, o: json.dump(o, open(f, 'w'), ensure_ascii=False, indent=1)
 E_(P, pc); E_(R + '/scripts/street_view.json', sv); E_(R + '/scripts/muros.json', muros); E_(R + '/scripts/fotos_catastro.json', fc)
 arb = [(q['x'], q['z'], q.get('n', '')) for q in mob if q['t'] == 'arbol']; json.dump(arb, open(R + '/data/raw/arboles-vistos.json', 'w'), ensure_ascii=False)

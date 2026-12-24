@@ -58,6 +58,18 @@ for ref, partes in json.load(open(R + '/scripts/street_view.json')).get('fundir'
         if e is None: print('no se puede fundir', ref); break
         r = funde(r, pts(e['p'])); queda.remove(e); d['edificios'].remove(e)
     base['p'] = [c for p in r for c in p]
+# Cobertizos que enseña la foto aérea y no están en el Catastro ("volumenes").
+for v in t.get('volumenes', []): d['edificios'] = [e for e in d['edificios'] if e['id'] != v['id']] + [dict(v, fuente='aerea', h0=0, h1=0, fachada=dict(v['fachada']))]
+# Casas escalonadas en la ladera: el cuerpo de la calle y el de atrás van a distinta cota (scripts/retoques.json, "corta": id -> línea).
+for i_, (ax, az, bx, bz) in t.get('corta', {}).items():
+    e = next((e for e in d['edificios'] if e['id'] == i_), None)
+    if e is None or any(q['id'] == i_ + 'b' for q in d['edificios']): continue
+    lado = lambda q: (bx - ax) * (q[1] - az) - (bz - az) * (q[0] - ax); r = pts(e['p']); A, B = [], []
+    for q, w in zip(r, r[1:] + r[:1]):
+        u, v = lado(q), lado(w); (A if u >= 0 else B).append(q)
+        if u * v < 0: c = (round(q[0] + (w[0] - q[0]) * u / (u - v), 2), round(q[1] + (w[1] - q[1]) * u / (u - v), 2)); A.append(c); B.append(c)
+    f = dict(e.get('fachada') or {}); [f.pop(k, None) for k in ('frente', 'h', 'no', 'otras')]
+    e.update(p=[v for q in A for v in q], plantas=2); e.pop('at', None); d['edificios'].append(dict(e, id=i_ + 'b', p=[v for q in B for v in q], plantas=1, fachada=f))
 eds = d['edificios']; plantas = [pts(e['p']) for e in eds]
 cajas = [(min(x for x, _ in r), max(x for x, _ in r), min(z for _, z in r), max(z for _, z in r)) for r in plantas]
 def tapado(x, z): return any(c[0] <= x <= c[1] and c[2] <= z <= c[3] and dentro(x, z, r) for c, r in zip(cajas, plantas))
@@ -161,21 +173,76 @@ except OSError: _al = {}
 for e in eds:
     f = e.get('fachada') or {}; k = len(str(f.get('h', '')).split('/')); v = _al.get(e['id'])
     if f.get('frente') and k > (e.get('plantas') or 1) and v and v[1] >= 2.1 * k: e['plantas'] = k
+for e in eds:
+    if (e.get('fachada') or {}).get('pl'): e['plantas'] = e['fachada']['pl']
 # Alturas de cornisa medidas por láser (IGN). La medida incluye el tejado, así que se descuenta media pendiente.
 med = 0
 try: alt = json.load(open(R + '/data/raw/alturas.json'))
 except OSError: alt = {}
 for e in eds:
     v, f = alt.get(e['id']), e.get('fachada')
-    if not v or v[2] < 40 or not e.get('plantas') or e.get('uso') in ('industrial', 'agricola') or e.get('especial'): continue
+    ar_ = abs(sum(e['p'][i - 2] * e['p'][i + 1] - e['p'][i] * e['p'][i - 1] for i in range(0, len(e['p']), 2))) / 2; ciega = not (f and f.get('frente') and f.get('h', '_').replace('/', '').strip(' _'))
+    if not v or v[2] < (max(20, .4 * ar_ / .49) if ciega else 40) or not e.get('plantas') or e.get('especial'): continue
     fijo = (sv.get(e['id']) or {}).get('at') or (sv.get(e['id'][:7]) or {}).get('at') or (t.get(e['id'][:7]) or {}).get('at')
     if fijo: continue
     r = pts(e['p']); fondo = min(max(x for x, _ in r) - min(x for x, _ in r), max(z for _, z in r) - min(z for _, z in r))
     k = e['plantas']; base = 3 + (k - 1) * 2.65
-    a = v[0] - min(fondo * .5 * .32, 3.2) * .5
-    a = max(2.3 + (k - 1) * 2.2, min(base + 1.8, a))
+    nv = e.get('uso') in ('industrial', 'agricola'); a = v[0] - min(fondo * .5 * (.2 if nv else .32), 2.5 if nv else 3.2) * .5
+    a = max(2.3 if ciega else 2.3 + (k - 1) * 2.2, min(8 if nv else base + 1.8, a))
     if abs(a - base) > .45: e['at'] = round(a, 2); med += 1
     else: e.pop('at', None)
+# Casas en ladera: la cornisa se cuenta desde el suelo de la fachada, no desde el punto más alto del solar (hs), y se contrasta con el láser.
+import struct
+CT = d['terreno']['casco']; BIN = R + '/public/data/' + d['terreno']['archivo']; ORIG = R + '/data/raw/terreno-original.bin'
+if not os.path.exists(ORIG): open(ORIG, 'wb').write(open(BIN, 'rb').read())
+crudo = bytearray(open(ORIG, 'rb').read()); VT = list(struct.unpack_from('<%dh' % (CT['nx'] * CT['nz']), crudo, CT['offset']))
+# Naves metidas en un desmonte que el modelo del terreno no recoge: explanada bajo la planta (scripts/retoques.json, "explana": id -> cota).
+for i_, co in t.get('explana', {}).items():
+    for e in eds:
+        if e['id'] != i_: continue
+        r = pts(e['p'])
+        for j in range(CT['nz']):
+            for i in range(CT['nx']):
+                q = (CT['x0'] + i * CT['paso'], CT['z0'] + j * CT['paso'])
+                if abs(q[0] - r[0][0]) < 60 and abs(q[1] - r[0][1]) < 60 and (dentro(*q, r) or min(ds(q, r[k - 1], r[k])[0] for k in range(len(r))) < 2): VT[j * CT['nx'] + i] = min(VT[j * CT['nx'] + i], round(co * 10))
+struct.pack_into('<%dh' % len(VT), crudo, CT['offset'], *VT); open(BIN, 'wb').write(crudo)
+def terr(x, z):
+    u, w = (x - CT['x0']) / CT['paso'], (z - CT['z0']) / CT['paso']
+    if not (0 <= u < CT['nx'] - 1 and 0 <= w < CT['nz'] - 1): return None
+    i, j = int(u), int(w); fx, fz = u - i, w - j; q = lambda i, j: VT[j * CT['nx'] + i] / 10
+    a, b, c, e = q(i, j), q(i + 1, j), q(i, j + 1), q(i + 1, j + 1)
+    return a + (b - a) * fx + (c - a) * fz if fx + fz <= 1 else e + (c - e) * (1 - fx) + (b - e) * (1 - fz)
+def laser():
+    b = open(R + '/data/raw/mdsn_e.tif', 'rb').read(); o = struct.unpack_from('<I', b, 4)[0]; n = struct.unpack_from('<H', b, o)[0]; F = {3: 'H', 4: 'I', 12: 'd'}; g = {}
+    for k in range(n):
+        a, ty, c, _ = struct.unpack_from('<HHII', b, o + 2 + 12 * k)
+        if ty in F: l = struct.calcsize(F[ty]) * c; q = o + 10 + 12 * k; g[a] = struct.unpack_from(f'<{c}{F[ty]}', b, q if l <= 4 else struct.unpack_from('<I', b, q)[0])
+    W = g[256][0]; f = struct.unpack('<%dh' % (W * g[257][0]), b''.join(b[x:x + y] for x, y in zip(g[273], g[279]))[:W * g[257][0] * 2]); sx, sy = g[33550][:2]; x0, y0 = g[33922][3:5]; og, mg = d['origen'], d['metrosPorGrado']
+    return lambda x, z: f[int((y0 - (og['lat'] - z / mg['lat'])) / sy) * W + int((og['lon'] + x / mg['lon'] - x0) / sx)]
+LZ = laser(); lad = 0
+cor = {}
+for e in sorted(eds, key=lambda e: 0 if (e.get('fachada') or {}).get('frente') and e['fachada'].get('h', '_') != '_' else 1):
+    if e.get('fuente') == 'aerea': z_ = [terr(*q) for q in pts(e['p'])]; e['h0'], e['h1'] = min(z_), max(z_); continue
+    H = e['hs'] = e.get('hs', e['h1']); e['h1'] = H; r = pts(e['p']); f = e.get('fachada') or {}; fr = f.get('frente')
+    if e['id'] in t.get('explana', {}): e['h0'] = min(terr(*q) for q in r); H = max(terr(*q) for q in r)
+    if H - e['h0'] < .8 or e.get('especial') or not e.get('plantas') or e['id'].startswith('osm:'): continue
+    xs, zs = [q[0] for q in r], [q[1] for q in r]; P_ = [(min(xs) + .3 + a * .7, min(zs) + .3 + b * .7) for a in range(int((max(xs) - min(xs)) / .7) + 1) for b in range(int((max(zs) - min(zs)) / .7) + 1)]
+    P_ = [q for q in P_ if dentro(*q, r) and terr(*q) is not None]
+    if not P_ or (fr and (terr(*fr[:2]) is None or terr(*fr[2:]) is None)): continue
+    g = sorted(terr(*q) for q in P_); L = sorted(terr(*q) + LZ(*q) for q in P_ if 1.5 < LZ(*q) < 60); medio = min(min(max(xs) - min(xs), max(zs) - min(zs)) * (.1 if e.get('uso') in ('industrial', 'agricola') else .16), 3.2) * .5
+    gf = max(terr(fr[0] + (fr[2] - fr[0]) * k / 4, fr[1] + (fr[3] - fr[1]) * k / 4) for k in range(5)) if fr else g[len(g) // 2]
+    ve = fr and f.get('h', '_') != '_'; k = len(f['h'].split('/')) if ve else e['plantas']; ref = e['id'].split('_')[0]; bajo = 2.3 + (k - 1) * 2.5 if ve else 2.3  # sin huecos vistos manda el láser, no las plantas del Catastro (cuentan las enterradas)
+    nave = e.get('uso') in ('industrial', 'agricola')
+    fijo = f.get('at') or (sv.get(e['id']) or {}).get('at') or (sv.get(e['id'][:7]) or {}).get('at')
+    a = fijo or (max(bajo, min(8 if nave else 4.8 + (k - 1) * 2.65, L[len(L) // 2] - medio - gf)) if len(L) >= 20 else 3 + (k - 1) * 2.65)
+    if not fijo and not ve and len(L) < 20 and ref in cor: a = max(2.3, min(a, cor[ref] - gf))
+    if not fijo: a = max(a, H + .45 - gf)  # que el terreno de atrás no asome por el tejado
+    # Lado alto que da a una calle: el alero queda como mínimo a esa altura sobre ella (láser del borde; 1,2 m si no hay dato). "sobreCalle": id -> [x, z, metros].
+    if e['id'] in t.get('sobreCalle', {}): x_, z_, m_ = t['sobreCalle'][e['id']]; a = max(a, terr(x_, z_) + m_ - gf)
+    if e['id'] in t.get('alero', {}): a = t['alero'][e['id']]  # anejo que taparía una ventana vista en foto
+    e['h1'] = round(gf, 2); e['at'] = round(a, 2); lad += 1
+    if ve: cor[ref] = max(cor.get(ref, -99), gf + a)
+print(lad, 'casas en ladera con la cornisa contada desde su fachada')
 d['solares'] = d.get('solares') or solares
 # Muros y vallas: solo los vistos en Street View (scripts/muros.json). Los que salían de lindes de parcela se descartan.
 antes = len(d['tapias'])
@@ -183,6 +250,8 @@ if not os.path.exists(R + '/data/raw/tapias-auto.json') or not d.get('soloVistos
 M = json.load(open(R + '/scripts/muros.json')) if os.path.exists(R + '/scripts/muros.json') else []
 d['tapias'], d['tapiaTipos'] = [m['p'] for m in M], [dict({'porton': 'no'}, **{k: v for k, v in m.items() if k not in ('p', 'n', 'id')}) for m in M]
 d['soloVistos'] = 1
+for q in PC.get('arboles', []):
+    if all(math.dist(q[:2], w[:2]) > .5 for w in d['arboles']): d['arboles'].append(q)
 d['mobiliario'] = PC.get('mobiliario', []); d['viario'] = PC.get('viario', {'postes': [], 'cables': [], 'senales': []})
 for q in d['pois']: q['nombre'] = PC.get('nombres', {}).get(q['osm'], q['nombre'])
 d['pois'] = [q for q in d['pois'] if not q['osm'].startswith('propio/')] + [{'nombre': n_, 'tipo': 'propio', 'x': x_, 'y': 0, 'z': z_, 'osm': f'propio/{i_}'} for i_, (n_, x_, z_) in enumerate(PC.get('nuevos', []))]

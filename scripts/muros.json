@@ -1,10 +1,14 @@
 [
  {
   "p": [
-   -40.3,
-   -50,
-   -36,
-   -40.9,
+   -33.6,
+   -61.6,
+   -41.4,
+   -50.9,
+   -41.9,
+   -46.7,
+   -37.7,
+   -41.1,
    -34.1,
    -38.2,
    -30.8,
@@ -166,10 +170,10 @@
  },
  {
   "p": [
-   68.9,
-   241.3,
-   64.2,
-   259
+   65.6,
+   242.6,
+   60.2,
+   265.3
   ],
   "tipo": "piedra",
   "alto": 4.0,
@@ -676,5 +680,694 @@
   ],
   "porton_w": 3.2,
   "n": "portón verde de tablas en espiga bajo tejadillo, a la izquierda de Barranco 11; la tapia de mampostería sigue hacia la izquierda sin medir"
+ },
+ {
+  "p": [
+   -15.7,
+   218.8,
+   -11.7,
+   221.1
+  ],
+  "tipo": "encalada",
+  "alto": 3.1,
+  "color": "#d3bfb2",
+  "remate": "piedras",
+  "porton": "arco",
+  "n": "boca de bodega cueva encalada, puerta de tablas en arco",
+  "porton_en": [
+   -14,
+   220.1
+  ],
+  "porton_w": 1.25,
+  "porton_h": 2.1
+ },
+ {
+  "p": [
+   -36.6,
+   11.9,
+   -38.8,
+   10.7,
+   -39.7,
+   12.1,
+   -37.5,
+   13.4,
+   -36.6,
+   11.9
+  ],
+  "tipo": "piedra",
+  "alto": 1.3,
+  "color": "#a09a90",
+  "remate": "losa",
+  "porton": "no",
+  "n": "balsa de piedra"
+ },
+ {
+  "p": [
+   14.8,
+   199.2,
+   18.2,
+   201.7
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#b89a78",
+  "remate": "teja",
+  "porton": "madera",
+  "n": "tapia con puerta de tablas; lado según la foto aérea",
+  "porton_en": [
+   16.6,
+   200.5
+  ],
+  "porton_w": 1.1
+ },
+ {
+  "p": [
+   15.5,
+   101.2,
+   22.8,
+   104.9
+  ],
+  "tipo": "piedra",
+  "alto": 3,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "tapia alta de mampostería"
+ },
+ {
+  "p": [
+   40.9,
+   271.6,
+   40.7,
+   275.8
+  ],
+  "tipo": "piedra",
+  "alto": 1.9,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "tapia con portón de tablas en ruina; sitio del portón aproximado",
+  "porton_en": [
+   40.8,
+   274.2
+  ],
+  "porton_w": 2.2
+ },
+ {
+  "p": [
+   65.7,
+   242.2,
+   73.5,
+   244.3,
+   80,
+   248
+  ],
+  "tipo": "ladrillo",
+  "alto": 2.4,
+  "color": "#a87c66",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "tapia con portón corredero de chapa gris",
+  "porton_en": [
+   77,
+   246.3
+  ],
+  "porton_w": 4.2
+ },
+ {
+  "p": [
+   79.8,
+   -13.7,
+   81.8,
+   -12.1,
+   79.7,
+   -9.7
+  ],
+  "tipo": "piedra",
+  "alto": 2.2,
+  "color": "#b89a78",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "tapia de esquina con puerta de tablas",
+  "porton_en": [
+   81.2,
+   -12.6
+  ],
+  "porton_w": 1
+ },
+ {
+  "p": [
+   147.8,
+   218,
+   154.5,
+   224.9
+  ],
+  "tipo": "ladrillo",
+  "alto": 2.2,
+  "color": "#a87c66",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "tapia de ladrillo con portón de chapa de dos hojas; lado según la foto aérea",
+  "porton_en": [
+   151,
+   221.3
+  ],
+  "porton_w": 3.4
+ },
+ {
+  "p": [
+   112.8,
+   241.4,
+   108.2,
+   262.1,
+   118.6,
+   267,
+   125.3,
+   264.6,
+   134.8,
+   256.8
+  ],
+  "tipo": "piedra",
+  "alto": 2,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "cerca del corral con portada de tablas; sitio de la portada aproximado",
+  "porton_en": [
+   130,
+   260.7
+  ],
+  "porton_w": 2.6
+ },
+ {
+  "p": [
+   105.7,
+   232,
+   118.3,
+   217,
+   126.5,
+   213.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.2,
+  "color": "#b3aea4",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "tapia de bloque con portón largo de chapa; sitio del portón aproximado",
+  "porton_en": [
+   111,
+   225.7
+  ],
+  "porton_w": 5
+ },
+ {
+  "p": [
+   220.4,
+   43.1,
+   223.4,
+   41.8
+  ],
+  "tipo": "piedra",
+  "alto": 2.2,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "tapia con portón de tablas grises",
+  "porton_en": [
+   221.9,
+   42.5
+  ],
+  "porton_w": 2.1
+ },
+ {
+  "p": [
+   223.4,
+   41.8,
+   226.4,
+   40.5
+  ],
+  "tipo": "piedra",
+  "alto": 1.8,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "la tapia sigue en el solar vecino (sombra en la foto aérea)"
+ },
+ {
+  "p": [
+   149,
+   10.7,
+   150.8,
+   9.6
+  ],
+  "tipo": "piedra",
+  "alto": 2.4,
+  "color": "#a98d6c",
+  "remate": "teja",
+  "porton": "madera",
+  "n": "cierre con puerta metálica marrón",
+  "porton_en": [
+   149.9,
+   10.2
+  ],
+  "porton_w": 1.1
+ },
+ {
+  "p": [
+   149,
+   7.6,
+   150.8,
+   9.5,
+   153,
+   9.7,
+   158,
+   5.2
+  ],
+  "tipo": "piedra",
+  "alto": 2.2,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "tapia con puerta ocre estrecha",
+  "porton_en": [
+   152,
+   9.6
+  ],
+  "porton_w": 0.9
+ },
+ {
+  "p": [
+   155.4,
+   14.2,
+   156.2,
+   18.4
+  ],
+  "tipo": "piedra",
+  "alto": 2.2,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "tapia con puerta metálica marrón",
+  "porton_en": [
+   156,
+   17.3
+  ],
+  "porton_w": 1
+ },
+ {
+  "p": [
+   156.2,
+   18.4,
+   157.9,
+   22.2
+  ],
+  "tipo": "encalada",
+  "alto": 2.3,
+  "color": "#b89a78",
+  "remate": "nada",
+  "porton": "madera",
+  "n": "tapia revocada en tierra con puerta marrón",
+  "porton_en": [
+   157.1,
+   20.3
+  ],
+  "porton_w": 1
+ },
+ {
+  "p": [
+   192.5,
+   144,
+   191.5,
+   146,
+   191.7,
+   150.2,
+   193.4,
+   152.2
+  ],
+  "tipo": "tapial",
+  "alto": 2.3,
+  "color": "#b89a78",
+  "remate": "teja",
+  "porton": "gris",
+  "n": "tapia de adobe con portón de chapa",
+  "porton_en": [
+   191.6,
+   148
+  ],
+  "porton_w": 3
+ },
+ {
+  "p": [
+   221.4,
+   54.2,
+   225.3,
+   53.9
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#b3aea4",
+  "remate": "nada",
+  "porton": "madera",
+  "n": "tapia de bloque con puerta de tablas",
+  "porton_en": [
+   224.5,
+   54
+  ],
+  "porton_w": 0.9
+ },
+ {
+  "p": [
+   286.9,
+   48,
+   292.3,
+   48.9
+  ],
+  "tipo": "encalada",
+  "alto": 2.4,
+  "color": "#b5aea2",
+  "remate": "nada",
+  "porton": "verde",
+  "n": "tapia revocada con puerta verde",
+  "porton_en": [
+   291.3,
+   48.7
+  ],
+  "porton_w": 1
+ },
+ {
+  "p": [
+   -219,
+   -135.8,
+   -215.1,
+   -140.7
+  ],
+  "tipo": "encalada",
+  "alto": 2.3,
+  "color": "#b3aea4",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "portón de chapa galvanizada entre pilares de bloque",
+  "porton_en": [
+   -217,
+   -138.2
+  ],
+  "porton_w": 4
+ },
+ {
+  "p": [
+   -141.2,
+   -114.1,
+   -124.7,
+   -103.2
+  ],
+  "tipo": "piedra",
+  "alto": 1.5,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "tapia baja junto a la acera arbolada"
+ },
+ {
+  "p": [
+   -92.4,
+   -158,
+   -95.6,
+   -151
+  ],
+  "tipo": "encalada",
+  "alto": 2.4,
+  "color": "#c9bfae",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "tapia revocada con zócalo y portón metálico",
+  "porton_en": [
+   -93.3,
+   -156
+  ],
+  "porton_w": 2.8
+ },
+ {
+  "p": [
+   -105.5,
+   -123,
+   -98,
+   -117
+  ],
+  "tipo": "piedra",
+  "alto": 2.6,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "verde",
+  "n": "pared de mampostería con puerta verde; sitio de la puerta aproximado",
+  "porton_en": [
+   -104,
+   -121.8
+  ],
+  "porton_w": 1
+ },
+ {
+  "p": [
+   -258.7,
+   -96.2,
+   -260.2,
+   -92.9
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#a98a6c",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "portón de chapa junto a la cochera",
+  "porton_en": [
+   -259.4,
+   -94.6
+  ],
+  "porton_w": 2.6
+ },
+ {
+  "p": [
+   -237.5,
+   -118.3,
+   -229.1,
+   -125.1
+  ],
+  "tipo": "encalada",
+  "alto": 1.9,
+  "color": "#b3aea4",
+  "remate": "nada",
+  "porton": "madera",
+  "n": "tapia de bloque con portón marrón",
+  "porton_en": [
+   -234,
+   -121.1
+  ],
+  "porton_w": 4
+ },
+ {
+  "p": [
+   -109,
+   187.6,
+   -97,
+   182.4
+  ],
+  "tipo": "encalada",
+  "alto": 1.7,
+  "color": "#b3aea4",
+  "remate": "nada",
+  "porton": "no",
+  "n": "tapia de bloque ante la carretera"
+ },
+ {
+  "p": [
+   -93.4,
+   181,
+   -84.6,
+   177.3
+  ],
+  "tipo": "encalada",
+  "alto": 1.7,
+  "color": "#b3aea4",
+  "remate": "nada",
+  "porton": "no",
+  "n": "tapia de bloque ante la carretera"
+ },
+ {
+  "p": [
+   -0.4,
+   -328,
+   -0.9,
+   -318,
+   -1.6,
+   -305.6,
+   -8,
+   -303.2
+  ],
+  "tipo": "piedra",
+  "alto": 1.9,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "cerca de mampostería con portalón de tejadillo; sitio del portalón aproximado",
+  "porton_en": [
+   -1.3,
+   -311
+  ],
+  "porton_w": 1.8
+ },
+ {
+  "p": [
+   -329.2,
+   -128,
+   -324,
+   -138,
+   -305.2,
+   -131.2,
+   -308.6,
+   -123.4
+  ],
+  "tipo": "encalada",
+  "alto": 2,
+  "color": "#b3aea4",
+  "remate": "nada",
+  "porton": "no",
+  "n": "tapia de bloque de la nave"
+ },
+ {
+  "p": [
+   89.6,
+   266.2,
+   99,
+   275,
+   85.8,
+   284.2
+  ],
+  "tipo": "piedra",
+  "alto": 1.4,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "cierre visto en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   7.5,
+   209.4,
+   5.2,
+   216.1
+  ],
+  "tipo": "piedra",
+  "alto": 1.9,
+  "color": "#b89a78",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "cierre visto en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   22.9,
+   216.2,
+   18.7,
+   226.4,
+   15.4,
+   225.2
+  ],
+  "tipo": "piedra",
+  "alto": 1.9,
+  "color": "#b89a78",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "cierre visto en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   98,
+   201.4,
+   93.8,
+   209,
+   97.5,
+   212.6
+  ],
+  "tipo": "piedra",
+  "alto": 1.9,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "cierre visto en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   244.2,
+   114.6,
+   239.4,
+   122.1,
+   235.6,
+   121
+  ],
+  "tipo": "piedra",
+  "alto": 2.1,
+  "color": "#b89a78",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "cierre visto en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   3.9,
+   67.7,
+   6.7,
+   70.6
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#b89a78",
+  "remate": "nada",
+  "porton": "no",
+  "n": "cierre visto en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   14,
+   65.2,
+   6.9,
+   70.8,
+   13.6,
+   76.9,
+   18.9,
+   75
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#b89a78",
+  "remate": "nada",
+  "porton": "no",
+  "n": "cierre visto en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   224.4,
+   22.9,
+   230.6,
+   18.1
+  ],
+  "tipo": "piedra",
+  "alto": 1.8,
+  "color": "#a98d6c",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "cierre visto en la foto aérea; material y alto estimados"
+ },
+ {
+  "p": [
+   243.2,
+   68.4,
+   248.7,
+   66.2
+  ],
+  "tipo": "encalada",
+  "alto": 2,
+  "color": "#b3aea4",
+  "remate": "nada",
+  "porton": "no",
+  "n": "cierre visto en la foto aérea; material y alto estimados"
  }
 ]

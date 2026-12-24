@@ -11,8 +11,11 @@ export const PUEBLO: {
   firmes: [RegExp, Firme][]; aceras: [RegExp, Acera][];
   /** Zonas donde la calle llega lisa a la pared aunque el resto lleve acera. */
   sinAcera?: (x: number, z: number) => boolean;
+  /** Página de texto con lo que se puede visitar. */
+  guia?: string;
 } = {
   nombre: 'Moyuela', clave: 'moyuela', sub: 'Campo de Belchite, Zaragoza', escudo: 'Escudo de Moyuela', creditoEscudo: 'Escudo de Moyuela: Anenja, Wikimedia Commons, CC BY-SA 3.0.',
+  guia: './que-ver-en-moyuela/',
   saltos: 'la iglesia, el Ayuntamiento, San Clemente, el castillo y otras calles',
   inicio: { x: 106.9, z: 29.9, yaw: 25, pitch: 20 },
   lugares: [
