@@ -5,7 +5,7 @@ import type { Segmento } from './edificios';
 import { ARRIBA, SILLERIA, MAMPOSTERIA, ENLUCIDO, DE_LADRILLO, HUECO, FORJA, MADERA, kit, type P2 } from './kit';
 
 /** Parcelas del Catastro que se sustituyen por el modelo hecho a mano. */
-const SUSTITUIDAS = new Set<string>(['4553101XL7545D', '4552702XL7545B_part1', '4552702XL7545B_part2', '4552702XL7545B_part3', '4255102XL7545E_part2', '4254204XL7545C_part1', '001504400XL75E_part1', 'osm:way/908142562', '4453301XL7545C_part1']);
+const SUSTITUIDAS = new Set<string>(['4553101XL7545D', '4552702XL7545B_part1', '4552702XL7545B_part2', '4552702XL7545B_part3', '4255102XL7545E_part2', '4254204XL7545C_part1', '001504400XL75E_part1', 'osm:way/908142562', '4353702XL7545C_part3', '4453301XL7545C_part1']);
 export const esMonumento = (id: string) => SUSTITUIDAS.has(id.split('_')[0]) || SUSTITUIDAS.has(id);
 
 const SILLAR_R = '#d3a896', SILLAR_C = '#dcbcab', LADR = '#b88570', LADR_C = '#c4957f', MAMP = '#cdbfa8', TEJA_A = '#a58371', ROJO = '#b07a68', ROJO_C = '#b4705b', AZULEJO = '#3f6184', TAPIA = '#b98d6a', OCRE = '#d1ad7f', BLANCO = '#e9e4da', PERSIANA = '#dedbd3';

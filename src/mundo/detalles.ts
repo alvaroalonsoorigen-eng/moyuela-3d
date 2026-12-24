@@ -196,5 +196,39 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
     for (let k = 0; k < 6; k++) { const x = -61.5 + k * 4.3, z = -90 - k * 5.35; cipres(x, z, 6.4 + azar(k) * 1); cipres(x + 1.1, z - 1.4, 6.1 + azar(k + 9)); }
     abeto(-37.5, -119.5, 9, 2.4); }
   void caja3; void raya;  void tapa; void barandilla; void farola; void fernandina; void cerca; void grande;  void disco;
-  void cable; void mata; void redonda; void roca; void junco; void paso; void cebra; void trazos; void direccion; void patas; void arbusto; void texto;
+  // ==================== lavadero viejo: pórtico de pilares de ladrillo ====================
+  { const A: P2 = [-23.1, -1.6], B: P2 = [-38.1, -21.5], P = frente(A, B), LAD = '#b0776a', GR = '#8f4a3f', F = 5.5, g = (s: number, d = 0) => { const [x, , z] = P.en(s, 0, d); return suelo(x, z); };
+    let ym = -99; for (let s = 0; s <= P.L; s += 1) ym = Math.max(ym, g(s)); const alero = ym + 2.5, cumbre = alero + 0.95, S = frente(B, A), dentro = (s0: number, s1: number, y0: number, y1: number, d: number, c: string, mat: number) => caja(P, s0, s1, y0, y1, d, d + 0.06, c, mat);
+    // solera, pared interior amarilla con zócalo granate y testeros
+    firme([A, B, [-42.2, -17.8], [-28, 1.4]], 0.16, MAT.hormigon, '#9c9287', 2);
+    dentro(0, P.L, ym - 1.6, alero - 0.1, -F, '#d9a94a', MAT.enfoscado); dentro(0, P.L, ym - 1.6, ym + 0.95, -F + 0.05, GR, MAT.enfoscado);
+    m.con(MAT.enfoscado, () => { S.x = P.en(P.L, 0, -F)[0]; S.z = P.en(P.L, 0, -F)[2]; S.plano(m, 0, P.L, ym - 1.6, alero, 0.02, '#cbb596'); });
+    for (const [s, f] of [[0, 1], [P.L, -1]]) { const e = (d: number, y: number, o: number): V3 => P.en(s + o * f, y, d); m.con(MAT.piedra, () => { for (const [o, v] of [[0, -1], [0.3, 1]]) { const N: V3 = [P.ux * v * f, 0, P.uz * v * f]; m.quad(e(0, ym - 1.6, o), e(-F, ym - 1.6, o), e(-F, alero, o), e(0, alero, o), v < 0 ? '#c4ad8c' : '#d9a94a', N); m.tri(e(0, alero, o), e(-F, alero, o), e(-F / 2, cumbre - 0.06, o), v < 0 ? '#c4ad8c' : '#d9a94a', N); } }); }
+    // paneles informativos, sin texto: no se leía en la imagen
+    for (const s of [6, 11, 16]) caja(P, s, s + 1.2, ym + 1.05, ym + 1.85, -F + 0.05, -F + 0.1, '#e9e6dd', MAT.plastico);
+    // pilares, viga de madera y antepecho corrido con un paso en cada extremo
+    const cortes = [0, 3.1, 7.2, 11.3, 15.4, 19.5, 22, P.L]; 
+    cortes.forEach((s, k) => { const a = Math.min(P.L - 0.42, Math.max(0, s - 0.21)); m.marco = { ox: P.x, oz: P.z, ux: P.ux, uz: P.uz, tipo: 4, L: P.L }; caja(P, a, a + 0.42, g(a) - 0.5, alero - 0.2, -0.42, 0, LAD, MAT.enfoscado); m.marco = null; const [x, , z] = P.en(a + 0.2, 0, -0.2); choca(x, z, 0.22);
+      if (k > 0 && k < cortes.length - 2) { const b = cortes[k + 1] - 0.21, y = Math.max(g(s), g(b)) + 0.9; caja(P, s + 0.21, b, y - 1.7, y, -0.32, -0.08, GR, MAT.enfoscado); caja(P, s + 0.21, b, y, y + 0.05, -0.36, -0.04, '#a4584b', MAT.enfoscado); segs.push([P.en(s, 0, -0.2)[0], P.en(s, 0, -0.2)[2], P.en(b, 0, -0.2)[0], P.en(b, 0, -0.2)[2]]); } });
+    caja(P, 0, P.L, alero - 0.22, alero, -0.34, -0.06, '#6b4a34', MAT.madera);
+    // cubierta de teja a dos aguas, con su cara interior de madera
+    const t = (s: number, d: number, y: number) => P.en(s, y, d); m.con(MAT.teja, () => { m.quad(t(-0.2, 0.4, alero - 0.1), t(P.L + 0.2, 0.4, alero - 0.1), t(P.L + 0.2, -F / 2, cumbre), t(-0.2, -F / 2, cumbre), '#a58371', ARRIBA); m.quad(t(-0.2, -F - 0.4, alero - 0.1), t(P.L + 0.2, -F - 0.4, alero - 0.1), t(P.L + 0.2, -F / 2, cumbre), t(-0.2, -F / 2, cumbre), '#a58371', ARRIBA); });
+    m.con(MAT.madera, () => { for (const d of [0.4, -F - 0.4]) m.quad(t(-0.2, d, alero - 0.18), t(P.L + 0.2, d, alero - 0.18), t(P.L + 0.2, -F / 2, cumbre - 0.08), t(-0.2, -F / 2, cumbre - 0.08), '#8a6a4f', [0, -1, 0]); }); for (const [Q, d] of [[P, 0.4]] as [Pared, number][]) caja(Q, -0.2, P.L + 0.2, alero - 0.18, alero - 0.09, d - 0.03, d, '#8b6a58', MAT.barro);
+    const q = [P.en(0, 0, -F), P.en(P.L, 0, -F)]; segs.push([q[0][0], q[0][2], q[1][0], q[1][2]], [...A, q[0][0], q[0][2]], [...B, q[1][0], q[1][2]]); }
+
+  // ==================== jardinera triangular con el letrero del pueblo ====================
+  { const T: P2[] = [[112.6, 103.2], [116, 108.6], [113.7, 109.4]], y = Math.max(...T.map((p) => suelo(...p))) + 0.62;
+    firme([[106.6, 97.8], [110.4, 95.6], [114.6, 101.2], [118.3, 108.4], [119, 113.4], [115.6, 114.2], [112.9, 108.6]], 0.14, MAT.hormigon, '#a3978a', 2);
+    T.forEach((a, k) => { const b = T[(k + 1) % 3]; for (const P of [frente(a, b), frente(b, a)]) caja(P, -0.08, P.L + 0.08, y - 1.3, y, 0, 0.1, '#ece9e1', MAT.enfoscado); segs.push([...a, ...b]); });
+    m.con(MAT.tierra, () => m.tri([T[0][0], y - 0.08, T[0][1]], [T[1][0], y - 0.08, T[1][1]], [T[2][0], y - 0.08, T[2][1]], '#7b6350', ARRIBA));
+    const cx = 114, cz = 107.3, P = hacia(cx, cz, [106, 104]); caja(P, -0.32, 0.32, y - 0.3, y + 1.75, -0.32, 0.32, '#efece5', MAT.enfoscado); caja(P, -0.4, 0.4, y + 1.75, y + 1.84, -0.4, 0.4, '#d8d3c8', MAT.piedra);
+    // escudo simplificado y letrero
+    m.con(MAT.plastico, () => { const e = (a: number, b: number, c: number, d: number, col: string) => P.plano(m, a, b, y + c, y + d, 0.33, col); e(-0.17, 0, 1.1, 1.32, '#2f6db5'); e(0, 0.17, 1.1, 1.32, '#2d8a5a'); e(-0.17, 0, 0.88, 1.1, '#e8b93a'); e(0, 0.17, 0.88, 1.1, '#c0303a'); e(-0.15, 0.15, 1.34, 1.46, '#d8a531'); });
+    texto(P, 'MOYUELA', 0, y + 0.55, 0.085, 0.335, NEGRO);
+    // gallo de forja: silueta plana vista por las dos caras
+    m.con(MAT.metal, () => { const G: P2[] = [[-0.32, 0.62], [-0.18, 0.4], [-0.05, 0.22], [0.12, 0.22], [0.22, 0.4], [0.24, 0.62], [0.36, 0.66], [0.24, 0.74], [0.2, 0.86], [0.1, 0.78], [0.06, 0.55], [-0.1, 0.5], [-0.2, 0.78], [-0.36, 0.82]], R = hacia(cx, cz, [122, 110.6]); poli(P, G.map(([a, b]): P2 => [a, y + 1.84 + b]), 0.01, NEGRO); poli(R, G.map(([a, b]): P2 => [-a, y + 1.84 + b]), 0.01, NEGRO); poste(m, cx, cz, y + 1.8, y + 2.1, 0.03, NEGRO); }); }
+
+  // ==================== paso de peatones de la A-2306 ante el bar ====================
+  cebra([15.3, 88.9], [19.1, 84.3], 4);
+  void cable; void mata; void redonda; void roca; void junco; void paso; void trazos; void direccion; void patas; void arbusto; void texto;
 }
