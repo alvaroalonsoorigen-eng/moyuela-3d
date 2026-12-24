@@ -610,15 +610,6 @@
     "material": "madera",
     "ox": -1.5,
     "oz": 314.9
-   },
-   {
-    "id": "P21",
-    "x": 41.6,
-    "z": -62.92,
-    "alto": 7.7,
-    "material": "sin identificar",
-    "ox": 40.2,
-    "oz": -60.5
    }
   ],
   "cables": [

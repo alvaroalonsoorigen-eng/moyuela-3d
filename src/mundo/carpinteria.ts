@@ -94,6 +94,15 @@ export function reja(m: Malla, P: Pared, a: number, b: number, y0: number, y1: n
   });
 }
 
+/** Barandilla baja de forja a paño, sin losa: dos pletinas y barrotes sujetos a las jambas. */
+export function baranda(m: Malla, P: Pared, a: number, b: number, y0: number, alto = 0.95) {
+  const d = 0.05, n = Math.max(4, Math.round((b - a) / 0.12)), x0 = a - 0.04, x1 = b + 0.04;
+  m.con(MAT.metal, () => {
+    for (const y of [y0 + 0.06, y0 + alto - 0.03]) { P.caja(m, x0, x1, y, y + 0.025, d - 0.014, d + 0.014, FORJA); for (const s of [x0, x1 - 0.02]) P.caja(m, s, s + 0.02, y, y + 0.025, 0, d, FORJA); }
+    for (let i = 0; i <= n; i++) barra(m, P, x0 + 0.01 + (i * (x1 - x0 - 0.02)) / n, y0 + 0.06, y0 + alto, d, 0.007, FORJA);
+  });
+}
+
 /** Tipos de puerta: 0 cuarterones de madera, 1 tablas viejas, 2 metálica con vidrio y barrotes, 3 cortina de calle, 4 lisa moderna. */
 export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c: C, pared: C, sem: number, cortina?: string) {
   const D = 0.24, { a, b, y0, y1 } = h, w = b - a, H = y1 - y0, osc = tono(c, 0.72), d = -D;

@@ -1100,7 +1100,7 @@
    110.3,
    94.8
   ],
-  "h": "R@0.85:0.95 P@2.1:0.8 P@3.55:1.0 R@4.9:0.8/V@1.25:0.85 V@4.4:0.85/V@1.3:0.95 V@4.2:0.95",
+  "h": "R@0.85:0.95 P@2.1:0.8 P@3.55:1.0 R@4.9:0.8/F@1.25:0.85 F@4.4:0.85/F@1.3:0.95::7.3:8.25 F@4.2:0.95::7.3:8.25",
   "m": "r",
   "c": "#ecd8c0",
   "zc": "#a89a90",
@@ -1891,7 +1891,10 @@
      191.6,
      69.9,
      196.2
-    ]
+    ],
+    "m": "r",
+    "c": "#a09888",
+    "z": 0
    },
    {
     "h": "G@2.9:3.0 R@6.9:1.1/V@2.05:0.85 V@6.8:1.25/B@2.75:0.9:5 B@6.95:1.5:4.46",
@@ -1900,7 +1903,14 @@
      196.2,
      62.8,
      201.9
-    ]
+    ],
+    "m": "r",
+    "c": "#a59c8a",
+    "m2": "l",
+    "c2": "#dfc48c",
+    "z": 0,
+    "k": "#dcdad2",
+    "kg": "#8b9298"
    }
   ],
   "c2": "#e3c5a6",
@@ -1917,9 +1927,9 @@
   ],
   "h": "G@2.9:2.9 v@5.2:0.6 v@7.7:0.5 v@9.1:0.45/R@1.8:1.15 R@8.1:0.6 R@9.4:0.8",
   "m": "r",
-  "c": "#e0d8d0",
-  "zc": "#77737a",
-  "zh": 0.9,
+  "c": "#b9a282",
+  "zc": "",
+  "zh": 0,
   "k": "#8f979c",
   "rj": 1,
   "pt": 2,
@@ -1932,7 +1942,11 @@
      200,
      58,
      196
-    ]
+    ],
+    "c": "#e0d8d0",
+    "z": 1,
+    "zc": "#77737a",
+    "zh": 0.9
    },
    {
     "h": "R@1.7:1.2",
@@ -1941,14 +1955,20 @@
      203,
      52.1,
      200
-    ]
+    ],
+    "c": "#e0d8d0",
+    "z": 1,
+    "zc": "#77737a",
+    "zh": 0.9
    }
   ],
   "gw": 2.9,
   "gh": 2.5,
   "at": 5.0,
   "n": "frente a la calle de atrás, dos plantas: cochera de chapa y ventana con reja encima; por Bajo Malta, metro y pico más alta, solo asoma una planta",
-  "z": 1
+  "z": 0,
+  "al": "ladrillo",
+  "kg": "#a3a8aa"
  },
  "4451705XL7545A_part1": {
   "frente": [
@@ -3774,20 +3794,36 @@
   "e": ""
  },
  "4552518XL7545D_part2": {
+  "m": "l",
+  "c": "#d9b7a3",
+  "k": "#6a5a48",
   "frente": [
    151.1,
    40.3,
    154.1,
    44.3
   ],
-  "h": "R@1.5:1.4 P@4.0:0.8/B@1.5:1.3/B@1.4:1.3",
-  "m": "l",
-  "c": "#d9bba2",
+  "h": "R@1.5:1.4 P@4.0:0.8/F@1.5:1.3/F@1.4:1.3",
   "rj": 1,
   "pt": 3,
   "kc": "#3F7A5C",
   "kp": "#E9E7E2",
-  "no": 2
+  "no": 2,
+  "otras": [
+   {
+    "h": "R@4.5:0.6",
+    "frente": [
+     155.7,
+     38,
+     151.1,
+     40.3
+    ],
+    "m": "r",
+    "c": "#8f8872",
+    "kp": "#e9e7e2"
+   }
+  ],
+  "n": "ladrillo claro a la calle y revoco pardo en el costado (foto del Catastro de 2015); barandillas a paño, sin vuelo"
  },
  "4552517XL7545D_part8": {
   "frente": [
@@ -6657,10 +6693,15 @@
      13.8,
      194.1,
      17
-    ]
+    ],
+    "m": "r",
+    "c": "#e9e9e6",
+    "e": "",
+    "rc": "#8f2f33",
+    "k": "#7b7b7d"
    }
   ],
-  "n": "Foto del Catastro de 2015 y planta del Catastro. Se añade el lado de la placeta alta de Las Liebres, encalado y con recercado rojo en la realidad."
+  "n": "lado de la placeta alta encalado con recercado rojo; el resto, revoco viejo. En la foto el hueco alto no lleva recercado rojo"
  },
  "4552502XL7545D_part4": {
   "frente": [

@@ -138,6 +138,8 @@ for q in out:
 # Fuera los cables dudosos y los postes de 2008 (P13 y P14) que la foto aérea actual no confirma.
 via['cables'] = [{'de': c['de'], 'a': c['a'], **({'dos': 1} if re.search(r'\bdos (hilos|cables|conductores)', c.get('n', '')) else {})} for c in via['cables'] if not c.get('dudoso')]
 via['postes'] = [p for p in via['postes'] if '2008' not in p.get('n', '')]
+# El mismo poste leído dos veces: vale la primera ficha, que lleva el material y el brazo.
+via['postes'] = [p for i, p in enumerate(via['postes']) if not any(math.dist((p['x'], p['z']), (o['x'], o['z'])) < .5 for o in via['postes'][:i])]
 def enPol(x, z, r):
     s = False
     for (a, b), (c, e) in zip(r, r[1:] + r[:1]):

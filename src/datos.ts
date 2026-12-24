@@ -4,6 +4,8 @@ export type Edificio = {
   fuente?: string; especial?: string; at?: number; eje?: [number, number]; fachada?: Fachada;
 };
 export type Fachada = {
+  /** kg: color del portón cuando no es el de las ventanas. */
+  kg?: string;
   m: string; c: string; k: string; b?: number; arco?: number; z?: number; e?: string; frente?: number[]; h?: string;
   zc?: string; pb?: number; pj?: number; rc?: string; q?: number; al?: string; bc?: number; mi?: number; ch?: number;
   rj?: number; po?: string; pu?: string; te?: number; mp?: number;
@@ -14,7 +16,9 @@ export type Fachada = {
   c2?: string; m2?: string; pt?: number; pv?: number; zh?: number; kp?: string;
   /** at: altura del alero sobre la rasante; vu: vuelo; pd: pendiente del tejado. */
   cb?: number; no?: number; gi?: number; at?: number; vu?: number; pd?: number;
- ac?: number; fj?: string; sol?: number[][]; kc?: string; otras?: { frente: number[]; h: string }[];
+ ac?: number; fj?: string; sol?: number[][]; kc?: string; 
+  /** Otros lados del edificio. Cada uno puede llevar su material y color (m, c, m2, c2, z, zc, zh) y su carpintería (k, kg, kp, pt, rc, po, fj...). */
+  otras?: ({ frente: number[]; h: string } & Partial<Omit<Fachada, 'frente' | 'h' | 'otras'>>)[];
 };
 export type Calle = { id: number; tipo: string; nombre?: string; ancho: number; firme?: string; p: number[] };
 export type Zona = { id?: number; tipo: string; nombre?: string; p: number[]; huecos?: number[][] };
