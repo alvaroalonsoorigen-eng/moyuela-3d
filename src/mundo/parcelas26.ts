@@ -116,13 +116,10 @@ function roca(m: Malla, suelo: Suelo) {
   m.con(MAT.hoja, () => hojas(m, 260, 88, 0.3, ['#a8955f', '#9b8a58', '#b8a66e', '#7f7a4a'], (a, b) => { const q = p(Math.floor(a * N), 1 + Math.floor(b * (K - 3))); return { p: [q[0] + azar(a * 99) * 0.4, q[1] + 0.03, q[2] - azar(b * 77) * 0.5], n: [0.2, 1, 0.1] }; }));
 }
 
-export function parcelas26(suelo: Suelo, m: Malla) {
-  for (const s of SUELOS) firme(m, suelo, s.mat === MAT.hierba ? deshilacha(pares(s.p) as P2[]) : pares(s.p), s.sobre, s.mat, s.c, !!s.bordillo, s.junta);
-  // Huerto de 4353701: surcos y siete hileras en la dirección que se ve en el vuelo de 2021
-  const VERDE = ['#3f5a26', '#4b672e', '#365020', '#566f34'];
-  for (let k = 0; k < 7; k++) seto(m, suelo, [-60.6 + k * 0.95, -18.2 + k * 0.95], [-69.6 + k * 0.95, -7.4 + k * 0.95], 0.55, 0.45, 26, VERDE, 0.2);
-  // Huertos pequeños del vuelo de 2021: [x0, z0, x1, z1, ancho, alto] de cada hilera que se ve en verde
-  const HILERAS = [
+// Huertos pequeños del vuelo de 2021 y de la aérea de 2024: [x0, z0, x1, z1, ancho, alto] de cada hilera que se ve en verde
+const HILERAS = [
+    // 4353701: siete hileras en la dirección del vuelo de 2021
+    ...Array.from({ length: 7 }, (_, k) => [-60.6 + k * 0.95, -18.2 + k * 0.95, -69.6 + k * 0.95, -7.4 + k * 0.95, 0.55, 0.45]),
     // 4353720, al oeste de la nave: el cuadro verde y los surcos largos
     [-68.2, -4.6, -65.2, -8.2, 1.3, 0.4], [-67.6, -2.8, -63.8, -7.6, 1.3, 0.4], [-66.8, -1.2, -62.8, -6.4, 1.3, 0.4], [-61.2, -4.6, -56.4, -11.2, 0.5, 0.35], [-59.6, 0.6, -53.8, -6.2, 0.5, 0.35],
     // 4353720, al este de la nave
@@ -138,7 +135,19 @@ export function parcelas26(suelo: Suelo, m: Malla) {
     // 4451701
     [87.6, 191.4, 91, 188.8, 1, 0.7], [88.8, 192.6, 92, 190.2, 1, 0.7],
   ];
-  for (const [a, b, c, e, w, h] of HILERAS) seto(m, suelo, [a, b], [c, e], w, h, w > 0.8 ? 32 : 24, VERDE, 0.2);
+/** Macizos bajos entre la carretera y 4450201: [x0, z0, x1, z1, ancho]. */
+const MACIZOS = [[27.8, 240.4, 27.6, 244.2, 2.4], [27.2, 246, 28.2, 256, 2.4]];
+/** Plantas bajas en matas de hoja menuda: [x, z, valor]. 0,6 más la talla en centésimas para hortaliza; 0,8 para macizo (las lee matasMoyuela.ts). */
+export function plantas(): number[][] {
+  const o: number[][] = [];
+  const fila = (a: number[], sep: number, v: (t: number) => number) => { const L = Math.hypot(a[2] - a[0], a[3] - a[1]), ux = (a[2] - a[0]) / L, uz = (a[3] - a[1]) / L, n = Math.max(1, Math.round(a[4] / 0.6)); for (let j = 0; j < n; j++) for (let s = sep / 2; s < L; s += sep) { const t = azar(s * 7.7 + a[0] + j * 3.1), q = n > 1 ? ((j + 0.5) / n - 0.5) * a[4] : 0, w = s + (t - 0.5) * sep * 0.5, k = q + (azar(s * 3.3 + a[1] + j) - 0.5) * 0.14; if (t > 0.07) o.push([a[0] + ux * w - uz * k, a[1] + uz * w + ux * k, v(t)]); } };
+  for (const h of HILERAS) fila(h, 0.42, () => 0.6 + h[5] * 0.1);
+  for (const h of MACIZOS) fila(h, 0.5, () => 0.8);
+  return o;
+}
+
+export function parcelas26(suelo: Suelo, m: Malla) {
+  for (const s of SUELOS) firme(m, suelo, s.mat === MAT.hierba ? deshilacha(pares(s.p) as P2[]) : pares(s.p), s.sobre, s.mat, s.c, !!s.bordillo, s.junta);
   // Macizo verde del patio de 4354409, detrás de la tapia
   seto(m, suelo, [-93.4, -154.2], [-85.8, -150.6], 3.4, 1.9, 150, ['#34502a', '#3f5c2c', '#4a6a34'], 0.24);
   // Plantas de la isleta de Las Liebres
@@ -147,9 +156,6 @@ export function parcelas26(suelo: Suelo, m: Malla) {
   // Setos en tira del huerto del oeste del río; el alto es estimado, el largo y el ancho salen de la foto aérea
   const TIRA = ['#2f4726', '#39532c', '#435f33', '#2a3f22'];
   for (const [a, b, c, e] of [[-185, 6.6, -170.4, 14.8], [-170.4, 14.8, -163.4, 22.8], [-179.4, 16.2, -165, 25.8], [-181.8, 19.4, -164.8, 30.4], [-203.4, 13.2, -186, 22.4], [-186, 22.4, -169.8, 31.2]]) seto(m, suelo, [a, b], [c, e], 1.6, 1.8, 190, TIRA, 0.15);
-  // Macizos bajos entre la carretera y 4450201
-  seto(m, suelo, [27.8, 240.4], [27.6, 244.2], 2.4, 0.7, 300, ['#4a4f30', '#565b38', '#3f4529'], 0.12);
-  seto(m, suelo, [27.2, 246], [28.2, 256], 2.4, 0.7, 300, ['#4a4f30', '#565b38', '#3f4529'], 0.12);
   // Setos del jardín de 2100149
   const SETO = ['#3f5c2c', '#4d6d34', '#5a7a3c', '#36502a'];
   seto(m, suelo, [-237.8, 45.6], [-229.2, 38.3], 1.1, 1.7, 90, SETO, 0.2);

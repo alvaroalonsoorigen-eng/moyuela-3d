@@ -36,7 +36,8 @@ export function mallaRio(d: Datos): Malla {
     // De la orilla al centro: fuera se hunde en la grava y se deshace en manchas (lo hace el sombreador según el color); dentro gana hondura.
     const F = [-1.75, -1.15, -0.6, 0, 0.6, 1.15, 1.75], SOBRE = [-0.05, 0.14, 0.165, 0.17, 0.165, 0.14, -0.05], TONO = ['#ffffff', '#c8c0b4', '#87796a', '#565349', '#87796a', '#c8c0b4', '#ffffff'];
     // Al llegar a un camino el agua y su grava se estrechan hasta cerrarse: cortadas en recto parecían retales.
-    const cierra = pts.map(([x, z]) => Math.max(0, Math.min(1, (aCalle(d, x, z) - 0.7) / 7)));
+    // En el lecho ancho del centro se cierra antes: junto a la carretera quedaban cuñas de agua sueltas sobre la grava.
+    const cierra = pts.map(([x, z]) => Math.max(0, Math.min(1, (aCalle(d, x, z) - (alLecho(x, z) < 7 ? 9 : 0.7)) / 7)));
     const FG = [-3.4, -2.3, 0, 2.3, 3.4], SG = [-0.08, 0.05, 0.07, 0.05, -0.08], TG = ['#c9b592', '#a99478', '#948370', '#a99478', '#c9b592'];
     const grava = pts.map(([x, z], k): V3[] => {
       const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, an = cierra[k] * (1 + 0.16 * Math.sin(k * 0.37) + 0.1 * Math.sin(k * 0.91));
