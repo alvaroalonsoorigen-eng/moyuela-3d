@@ -7737,15 +7737,15 @@
   "po": "metal",
   "gw": 3.1,
   "gh": 3.4,
-  "at": 4.0,
+  "n": "cochera con reja sobre el porton. Lado noreste: a la izquierda se ve la casilla 4550601",
   "frente": [
    183.1,
    263,
-   179.7,
-   260.2
+   177.8,
+   258.6
   ],
   "h": "G@2.3:3.1",
-  "n": "cochera con reja sobre el porton. Lado noreste: a la izquierda se ve la casilla 4550601"
+  "at": 4.0
  },
  "4550320XL7545B_part1": {
   "frente": [
@@ -19929,5 +19929,141 @@
    1,
    2
   ]
+ },
+ "50180A02100270_part1": {
+  "m": "r",
+  "c": "#d3cbbd",
+  "k": "#a9b4b8",
+  "n": "nave pegada a la 2100269: mismo acabado; ningún hueco leído"
+ },
+ "50180A02100271_part1": {
+  "m": "r",
+  "c": "#d3cbbd",
+  "k": "#a9b4b8",
+  "n": "cobertizo pegado a la 2100270: mismo acabado; ningún hueco leído"
+ },
+ "50180A02200082_part1": {
+  "m": "b",
+  "c": "#c9c5bb",
+  "k": "#8f9497",
+  "n": "nave sin foto de cerca: material estimado por sus vecinas; ningún hueco leído"
+ },
+ "50180A02200072_part1": {
+  "m": "b",
+  "c": "#cfc8ba",
+  "k": "#8f9497",
+  "n": "nave sin foto de cerca: material estimado por sus vecinas; ningún hueco leído"
+ },
+ "50180A02200072_part2": {
+  "m": "b",
+  "c": "#cfc8ba",
+  "k": "#8f9497",
+  "n": "nave sin foto de cerca: material estimado por sus vecinas; ningún hueco leído"
+ },
+ "50180A02200106_part1": {
+  "m": "b",
+  "c": "#c4bfb4",
+  "k": "#8f9497",
+  "n": "nave sin foto de cerca: material estimado por sus vecinas; ningún hueco leído"
+ },
+ "50180A02200110_part1": {
+  "m": "b",
+  "c": "#c6c0b4",
+  "k": "#8f9497",
+  "n": "nave sin foto de cerca: material estimado por sus vecinas; ningún hueco leído"
+ },
+ "50180A02400138_part1": {
+  "m": "b",
+  "c": "#c6c0b4",
+  "k": "#8f9497",
+  "n": "nave sin foto de cerca: material estimado por sus vecinas; ningún hueco leído"
+ },
+ "50180A01200002_part1": {
+  "m": "m",
+  "c": "#a19382",
+  "k": "#6a5a48",
+  "_ap": "#a99176",
+  "n": "corral de piedra: material del resto de corrales del paraje; ningún hueco leído",
+  "e": "ruina"
+ },
+ "50180A01200007_part1": {
+  "m": "m",
+  "c": "#a19382",
+  "k": "#6a5a48",
+  "_ap": "#a99176",
+  "n": "corral de piedra: material del resto de corrales del paraje; ningún hueco leído"
+ },
+ "50180A01200008_part1": {
+  "m": "m",
+  "c": "#a19382",
+  "k": "#6a5a48",
+  "_ap": "#a99176",
+  "n": "corral de piedra: material del resto de corrales del paraje; ningún hueco leído",
+  "e": "ruina"
+ },
+ "50180A01200010_part1": {
+  "m": "m",
+  "c": "#a19382",
+  "k": "#6a5a48",
+  "_ap": "#a99176",
+  "n": "corral de piedra: material del resto de corrales del paraje; ningún hueco leído"
+ },
+ "50180A01200011_part1": {
+  "m": "m",
+  "c": "#a19382",
+  "k": "#6a5a48",
+  "_ap": "#a99176",
+  "n": "corral de piedra: material del resto de corrales del paraje; ningún hueco leído"
+ },
+ "50180A01200018_part1": {
+  "m": "m",
+  "c": "#a19382",
+  "k": "#6a5a48",
+  "_ap": "#a99176",
+  "n": "corral de piedra: material del resto de corrales del paraje; ningún hueco leído",
+  "e": "mal"
+ },
+ "50180A02100149_part2": {
+  "m": "r",
+  "c": "#c3b294",
+  "k": "#4a3226",
+  "kp": "#4a3226",
+  "al": "madera",
+  "frente": [
+   -228.2,
+   38,
+   -219.9,
+   43.5
+  ],
+  "h": "P@3.3:1.0",
+  "n": "casa con jardín: puerta oscura al fondo del camino de losas, paño claro con listones y alero de madera (foto del Catastro de 2015); el resto queda tapado por setos"
+ },
+ "50180A02100149_part1": {
+  "m": "r",
+  "c": "#c3b294",
+  "k": "#4a3226",
+  "n": "caseta de la entrada, vista desde el aire"
+ },
+ "50180A02100149_part3": {
+  "m": "r",
+  "c": "#c3b294",
+  "k": "#4a3226"
+ },
+ "001508400XL75E_part1": {
+  "m": "r",
+  "c": "#c6b698",
+  "k": "#8f9497",
+  "n": "nave baja de teja vista de lejos en la foto del Catastro de 2015; huecos sin leer"
+ },
+ "001508400XL75E_part2": {
+  "m": "r",
+  "c": "#c6b698",
+  "k": "#8f9497"
+ },
+ "osm:way/1052644924": {
+  "m": "b",
+  "c": "#c4b8a6",
+  "k": "#8f9497",
+  "n": "nave sin foto de cerca: material estimado por sus vecinas; ningún hueco leído"
  }
 }

@@ -254,6 +254,681 @@
     "h": "_/B@0.9:1.0/v@0.8:0.5"
    },
    "at": 8.3
+  },
+  {
+   "id": "vuelo-11",
+   "p": [
+    98.4,
+    202.7,
+    100.5,
+    204.3,
+    98.6,
+    207,
+    96.5,
+    205.7
+   ],
+   "color": "#c98f8c",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#c4b5a2",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.3,
+   "h0": 6.98,
+   "h1": 7.41
+  },
+  {
+   "id": "vuelo-12",
+   "p": [
+    8.6,
+    214,
+    13,
+    215.9,
+    12.1,
+    218.5,
+    7.6,
+    216.8
+   ],
+   "color": "#c6cbdc",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#c9bdaa",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 1.7,
+   "h0": 13.85,
+   "h1": 15.7
+  },
+  {
+   "id": "vuelo-13",
+   "p": [
+    240.3,
+    22.9,
+    242,
+    23.8,
+    238.4,
+    30.1,
+    236.7,
+    29.1
+   ],
+   "color": "#e8f1f3",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "l",
+    "c": "#b98777",
+    "k": "#8f9497",
+    "n": "bajo la misma cubierta blanca que 4652404, en los tres vuelos; ladrillo como el de la foto del Catastro"
+   },
+   "at": 1.99,
+   "h0": 22.88,
+   "h1": 26.51
+  },
+  {
+   "id": "vuelo-14",
+   "p": [
+    -407.2,
+    -79.6,
+    -399.9,
+    -75.9,
+    -405.2,
+    -65.3,
+    -411.6,
+    -67
+   ],
+   "color": "#b9a49c",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#cfc8ba",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.4,
+   "h0": 13.08,
+   "h1": 13.6
+  },
+  {
+   "id": "vuelo-15",
+   "p": [
+    -411.6,
+    -67,
+    -405.2,
+    -65.3,
+    -408.3,
+    -58.9,
+    -411,
+    -59.4
+   ],
+   "color": "#c48586",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#cfc8ba",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.4,
+   "h0": 13.21,
+   "h1": 13.6
+  },
+  {
+   "id": "vuelo-16",
+   "p": [
+    551.3,
+    656.5,
+    559.1,
+    651.9,
+    583.9,
+    694.2,
+    576.1,
+    698.7
+   ],
+   "color": "#bd8a80",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.8,
+   "h0": 50.55,
+   "h1": 53.15
+  },
+  {
+   "id": "vuelo-17",
+   "p": [
+    534.7,
+    648,
+    539.8,
+    644.8,
+    546,
+    661.5,
+    540.7,
+    663.6
+   ],
+   "color": "#b8b2a8",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.5,
+   "h0": 50.04,
+   "h1": 51.14
+  },
+  {
+   "id": "vuelo-18",
+   "p": [
+    540.7,
+    663.6,
+    546,
+    661.5,
+    557.4,
+    692.6,
+    551.8,
+    694.8
+   ],
+   "color": "#bd8a80",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.5,
+   "h0": 51.09,
+   "h1": 53.24
+  },
+  {
+   "id": "vuelo-20",
+   "p": [
+    559,
+    694.8,
+    563.8,
+    693.2,
+    571.2,
+    709.2,
+    564.4,
+    711.6
+   ],
+   "color": "#cfcac4",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.5,
+   "h0": 52.97,
+   "h1": 54.16
+  },
+  {
+   "id": "vuelo-21",
+   "p": [
+    568.8,
+    714.2,
+    575.8,
+    711.4,
+    578,
+    716.2,
+    569.6,
+    719.2
+   ],
+   "color": "#a9a29a",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.4,
+   "h0": 54.26,
+   "h1": 54.89
+  },
+  {
+   "id": "vuelo-22",
+   "p": [
+    567.8,
+    720.8,
+    579.5,
+    716.8,
+    582.4,
+    723.2,
+    570.4,
+    727.6
+   ],
+   "color": "#e6ddd2",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.8,
+   "h0": 54.77,
+   "h1": 55.64
+  },
+  {
+   "id": "vuelo-23",
+   "p": [
+    570.6,
+    728.2,
+    583.6,
+    723.8,
+    587.2,
+    730.2,
+    573,
+    735.2
+   ],
+   "color": "#b9877c",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.6,
+   "h0": 55.43,
+   "h1": 56.35
+  },
+  {
+   "id": "vuelo-24",
+   "p": [
+    582.2,
+    733.6,
+    590.6,
+    730.8,
+    592.2,
+    734.6,
+    583.6,
+    737.6
+   ],
+   "color": "#ebe8e0",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.3,
+   "h0": 56.13,
+   "h1": 56.67
+  },
+  {
+   "id": "vuelo-25",
+   "p": [
+    580.6,
+    704.4,
+    586.2,
+    702,
+    597.6,
+    723.2,
+    592.2,
+    726.4
+   ],
+   "color": "#bf978a",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.5,
+   "h0": 53.54,
+   "h1": 55.75
+  },
+  {
+   "id": "vuelo-19",
+   "p": [
+    549.2,
+    696.0,
+    558.4,
+    692.6,
+    561.73,
+    702.95,
+    552.7,
+    706.38
+   ],
+   "color": "#c08d80",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.8,
+   "h0": 53.01,
+   "h1": 53.97
+  },
+  {
+   "id": "vuelo-26",
+   "p": [
+    552.7,
+    706.38,
+    561.73,
+    702.95,
+    565.05,
+    713.3,
+    556.2,
+    716.75
+   ],
+   "color": "#c08d80",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.8,
+   "h0": 53.62,
+   "h1": 54.59
+  },
+  {
+   "id": "vuelo-27",
+   "p": [
+    556.2,
+    716.75,
+    565.05,
+    713.3,
+    568.38,
+    723.65,
+    559.7,
+    727.12
+   ],
+   "color": "#c08d80",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.8,
+   "h0": 54.32,
+   "h1": 55.49
+  },
+  {
+   "id": "vuelo-28",
+   "p": [
+    559.7,
+    727.12,
+    568.38,
+    723.65,
+    571.7,
+    734.0,
+    563.2,
+    737.5
+   ],
+   "color": "#c08d80",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "b",
+    "c": "#c4b8a6",
+    "k": "#8f9497",
+    "n": "vista en la foto aérea; material y alto estimados"
+   },
+   "at": 2.8,
+   "h0": 55.26,
+   "h1": 56.46
+  },
+  {
+   "id": "vuelo-30",
+   "p": [
+    56.9,
+    586.2,
+    60.6,
+    584.5,
+    63.8,
+    592.6,
+    60.1,
+    594.2
+   ],
+   "color": "#bd8f82",
+   "uso": "residencial",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#ece9e2",
+    "k": "#8f9497",
+    "n": "bloque blanco del cementerio: planta y cubierta de la foto aérea, paredes blancas de la foto del Catastro de 2015; sin huecos leídos"
+   },
+   "at": 2.9,
+   "h0": 12.98,
+   "h1": 13.96
+  },
+  {
+   "id": "vuelo-31",
+   "p": [
+    60.1,
+    594.2,
+    63.8,
+    592.6,
+    67.2,
+    601.4,
+    63.5,
+    602.9
+   ],
+   "color": "#b5a79d",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#ece9e2",
+    "k": "#8f9497",
+    "n": "bloque blanco del cementerio: planta y cubierta de la foto aérea, paredes blancas de la foto del Catastro de 2015; sin huecos leídos"
+   },
+   "at": 2.9,
+   "h0": 13.43,
+   "h1": 14.42
+  },
+  {
+   "id": "vuelo-32",
+   "p": [
+    76.1,
+    631.6,
+    79.7,
+    629.3,
+    84.6,
+    636,
+    81,
+    638.7
+   ],
+   "color": "#c08f84",
+   "uso": "residencial",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#ece9e2",
+    "k": "#8f9497",
+    "n": "bloque blanco del cementerio: planta y cubierta de la foto aérea, paredes blancas de la foto del Catastro de 2015; sin huecos leídos"
+   },
+   "at": 3.2,
+   "h0": 15.72,
+   "h1": 16.26
+  },
+  {
+   "id": "vuelo-33",
+   "p": [
+    81,
+    638.7,
+    84.6,
+    636,
+    94,
+    649.2,
+    90.6,
+    651.7
+   ],
+   "color": "#cdbfb2",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#ece9e2",
+    "k": "#8f9497",
+    "n": "bloque blanco del cementerio: planta y cubierta de la foto aérea, paredes blancas de la foto del Catastro de 2015; sin huecos leídos"
+   },
+   "at": 3.1,
+   "h0": 16.26,
+   "h1": 16.97
+  },
+  {
+   "id": "vuelo-34",
+   "p": [
+    81.5,
+    577.4,
+    84.9,
+    576.1,
+    88.4,
+    585.7,
+    85.1,
+    587
+   ],
+   "color": "#bd8f82",
+   "uso": "residencial",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#ece9e2",
+    "k": "#8f9497",
+    "n": "bloque blanco del cementerio: planta y cubierta de la foto aérea, paredes blancas de la foto del Catastro de 2015; sin huecos leídos"
+   },
+   "at": 2.7,
+   "h0": 14.07,
+   "h1": 14.67
+  },
+  {
+   "id": "vuelo-35",
+   "p": [
+    85.1,
+    587,
+    88.4,
+    585.7,
+    92.1,
+    595.8,
+    88.8,
+    597.1
+   ],
+   "color": "#aaa59c",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#ece9e2",
+    "k": "#8f9497",
+    "n": "bloque blanco del cementerio: planta y cubierta de la foto aérea, paredes blancas de la foto del Catastro de 2015; sin huecos leídos"
+   },
+   "at": 2.6,
+   "h0": 14.42,
+   "h1": 14.93
+  },
+  {
+   "id": "vuelo-36",
+   "p": [
+    90.4,
+    601.3,
+    93.7,
+    600,
+    98.9,
+    612.1,
+    95.6,
+    613.5
+   ],
+   "color": "#b98f84",
+   "uso": "residencial",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#ece9e2",
+    "k": "#8f9497",
+    "n": "bloque blanco del cementerio: planta y cubierta de la foto aérea, paredes blancas de la foto del Catastro de 2015; sin huecos leídos"
+   },
+   "at": 2.6,
+   "h0": 15.03,
+   "h1": 15.84
+  },
+  {
+   "id": "vuelo-37",
+   "p": [
+    97.6,
+    621.9,
+    101.7,
+    619.8,
+    108.3,
+    631.6,
+    104.3,
+    633.9
+   ],
+   "color": "#cfb8a8",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#ece9e2",
+    "k": "#8f9497",
+    "n": "bloque blanco del cementerio: planta y cubierta de la foto aérea, paredes blancas de la foto del Catastro de 2015; sin huecos leídos"
+   },
+   "at": 2.9,
+   "h0": 16.03,
+   "h1": 16.86
+  },
+  {
+   "id": "vuelo-38",
+   "p": [
+    97.4,
+    661.2,
+    100.2,
+    659,
+    105.9,
+    666,
+    103.2,
+    668.1
+   ],
+   "color": "#eeeae4",
+   "uso": "agricola",
+   "plantas": 1,
+   "fachada": {
+    "m": "r",
+    "c": "#ece9e2",
+    "k": "#8f9497",
+    "n": "bloque blanco del cementerio: planta y cubierta de la foto aérea, paredes blancas de la foto del Catastro de 2015; sin huecos leídos"
+   },
+   "at": 2.8,
+   "h0": 17.4,
+   "h1": 17.86
   }
  ],
  "sobreCalle": {

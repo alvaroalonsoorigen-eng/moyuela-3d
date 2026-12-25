@@ -59,7 +59,7 @@ for ref, partes in json.load(open(R + '/scripts/street_view.json')).get('fundir'
         r = funde(r, pts(e['p'])); queda.remove(e); d['edificios'].remove(e)
     base['p'] = [c for p in r for c in p]
 # Cobertizos que enseña la foto aérea y no están en el Catastro ("volumenes").
-for v in t.get('volumenes', []): d['edificios'] = [e for e in d['edificios'] if e['id'] != v['id']] + [dict(v, fuente='aerea', h0=0, h1=0, fachada=dict(v['fachada']))]
+for v in t.get('volumenes', []): d['edificios'] = [e for e in d['edificios'] if e['id'] != v['id']] + [dict({'h0': 0, 'h1': 0}, **v, fuente='aerea') | {'fachada': dict(v['fachada'])}]
 # Casas escalonadas en la ladera: el cuerpo de la calle y el de atrás van a distinta cota (scripts/retoques.json, "corta": id -> línea).
 for i_, (ax, az, bx, bz) in t.get('corta', {}).items():
     e = next((e for e in d['edificios'] if e['id'] == i_), None)
@@ -268,7 +268,7 @@ def laser():
 LZ = laser(); lad = 0
 cor = {}
 for e in sorted(eds, key=lambda e: 0 if (e.get('fachada') or {}).get('frente') and e['fachada'].get('h', '_') != '_' else 1):
-    if e.get('fuente') == 'aerea': z_ = [terr(*q) for q in pts(e['p'])]; e['h0'], e['h1'] = min(z_), max(z_); continue
+    if e.get('fuente') == 'aerea': z_ = [terr(*q) for q in pts(e['p'])]; e['h0'], e['h1'] = (min(z_), max(z_)) if None not in z_ else (e['h0'], e['h1']); continue  # fuera del casco no hay rejilla fina: valen las cotas de retoques.json
     H = e['hs'] = e.get('hs', e['h1']); e['h1'] = H; r = pts(e['p']); f = e.get('fachada') or {}; fr = f.get('frente')
     if e['id'] in t.get('explana', {}): e['h0'] = min(terr(*q) for q in r); H = max(terr(*q) for q in r)
     if any(abs(terr(*q) - terr(*q, V0)) > .05 for q in r if terr(*q) is not None): e['h0'] = round(min(e['h0'], *(terr(*q) - .3 for q in r)), 2)  # la calle rebajada no deja la pared en el aire
