@@ -32,6 +32,15 @@ export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordi
   { p: [78.2, 589, 79.9, 588.4, 90.6, 613.2, 99.4, 634.4, 109.6, 654.2, 108, 655, 97.8, 635.2, 89, 614], c: '#cfc7b9', mat: MAT.hormigon, sobre: 0.12 },
   // Huerto de 4353701: tierra labrada
   { p: [-73, -13.5, -61.5, -19.8, -54.6, -13.2, -64.8, 0, -73.8, -4], c: '#8f7555', mat: MAT.enfoscado, sobre: 0.17 },
+  // Huerto de 4353720: las dos hojas labradas, a los lados de la nave
+  { p: [-67.5, -0.6, -61.5, -8, -56, -14, -52, -8, -54.8, -1.2, -58, 1.6, -62.5, 1.6], c: '#94795a', mat: MAT.enfoscado, sobre: 0.15 },
+  { p: [-57, 6.4, -52, 3.4, -49.6, 4.4, -42.2, -3.4, -38.6, -2.4, -36.6, 4, -38.8, 9.4, -44.6, 18.4, -51, 12.8, -57.4, 9], c: '#947757', mat: MAT.enfoscado, sobre: 0.15 },
+  // Huerto al norte de 4454812, al otro lado del camino
+  { p: [1.5, -124, 6, -129.5, 12, -133.5, 17, -131.5, 27.5, -128.5, 27, -124, 19, -118.6, 14.5, -117.6, 5.5, -121.5], c: '#7f7350', mat: MAT.enfoscado, sobre: 0.15 },
+  // Huerto pequeño entre 4550310 y 4550314
+  { p: [139, 225.2, 146.2, 219.8, 148.6, 218.6, 154.3, 225, 145.2, 232, 142, 229.4], c: '#94795a', mat: MAT.enfoscado, sobre: 0.15 },
+  // Rincón plantado de 4451701, junto a la calle
+  { p: [86.4, 191, 90.7, 187.7, 93, 190.2, 88.6, 193.4], c: '#7d6a4c', mat: MAT.enfoscado, sobre: 0.13 },
   // Jardín de 2100149: césped a los dos lados del camino de losas
   { p: [-237.4, 46, -228.8, 38.9, -225.9, 41, -233.7, 48.6], c: '#5c6838', mat: MAT.hierba, sobre: 0.12 },
   { p: [-224.6, 41.9, -220.2, 44.9, -225.6, 53, -231.9, 49.6], c: '#5c6838', mat: MAT.hierba, sobre: 0.12 },
@@ -90,8 +99,25 @@ export function parcelas26(suelo: Suelo, m: Malla) {
   // Huerto de 4353701: surcos y siete hileras en la dirección que se ve en el vuelo de 2021
   const VERDE = ['#3f5a26', '#4b672e', '#365020', '#566f34'];
   for (let k = 0; k < 7; k++) seto(m, suelo, [-60.6 + k * 0.95, -18.2 + k * 0.95], [-69.6 + k * 0.95, -7.4 + k * 0.95], 0.55, 0.45, 26, VERDE, 0.2);
+  // Huertos pequeños del vuelo de 2021: [x0, z0, x1, z1, ancho, alto] de cada hilera que se ve en verde
+  const HILERAS = [
+    // 4353720, al oeste de la nave: el cuadro verde y los surcos largos
+    [-68.2, -4.6, -65.2, -8.2, 1.3, 0.4], [-67.6, -2.8, -63.8, -7.6, 1.3, 0.4], [-66.8, -1.2, -62.8, -6.4, 1.3, 0.4], [-61.2, -4.6, -56.4, -11.2, 0.5, 0.35], [-59.6, 0.6, -53.8, -6.2, 0.5, 0.35],
+    // 4353720, al este de la nave
+    [-50.4, 11.4, -41.2, 0, 0.6, 0.45], [-45.6, 16.4, -38.2, 4.2, 0.9, 0.6], [-44, 17.2, -39.4, 9.6, 0.6, 0.45],
+    // Norte de 4454812
+    [12.8, -126, 21.8, -120.2, 0.7, 0.45], [11.8, -124.2, 20.4, -119.2, 0.7, 0.45], [11, -122.4, 17.8, -118.6, 0.7, 0.45], [14.4, -127, 23.6, -121.4, 0.7, 0.45], [17.4, -130.4, 26.2, -127, 0.8, 0.45], [7.2, -129.6, 11.6, -126.6, 0.8, 0.45],
+    // Entre 4550310 y 4550314
+    [140.4, 225.4, 143.2, 229, 0.9, 0.5], [141.8, 224.2, 144.8, 227.8, 0.9, 0.5], [143.2, 223, 146.4, 226.6, 0.7, 0.45], [145.2, 221.4, 148.2, 225.2, 0.5, 0.35],
+    // 4451701
+    [87.6, 191.4, 91, 188.8, 1, 0.7], [88.8, 192.6, 92, 190.2, 1, 0.7],
+  ];
+  for (const [a, b, c, e, w, h] of HILERAS) seto(m, suelo, [a, b], [c, e], w, h, w > 0.8 ? 32 : 24, VERDE, 0.2);
+  // Macizo verde del patio de 4354409, detrás de la tapia
+  seto(m, suelo, [-93.4, -154.2], [-85.8, -150.6], 3.4, 1.9, 150, ['#34502a', '#3f5c2c', '#4a6a34'], 0.24);
   // Plantas de la isleta de Las Liebres
-  seto(m, suelo, [178.3, 1.2], [183.2, 7.6], 0.8, 0.55, 26, ['#46582a', '#536433', '#3b4d26'], 0.2);
+  m.con(MAT.tierra, () => { const q = (x: number, z: number): V3 => [x, suelo(x, z) + 0.33, z]; m.quad(q(177.8, 1.6), q(178.8, 0.8), q(183.7, 7.2), q(182.7, 8), '#8a7252', ARRIBA); });
+  seto(m, suelo, [178.3, 1.2], [183.2, 7.6], 0.9, 0.6, 130, ['#46582a', '#536433', '#3b4d26'], 0.2);
   // Setos del jardín de 2100149
   const SETO = ['#3f5c2c', '#4d6d34', '#5a7a3c', '#36502a'];
   seto(m, suelo, [-237.8, 45.6], [-229.2, 38.3], 1.1, 1.7, 90, SETO, 0.2);

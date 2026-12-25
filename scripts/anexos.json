@@ -1475,5 +1475,35 @@
   "y": 1.9,
   "c": "#a5a49e",
   "n": "foto Catastro 2015; aparato de aire"
+ },
+ {
+  "id": "4452606XL7545C_part1",
+  "t": "paves",
+  "lado": [
+   107.8,
+   42.3,
+   97.4,
+   32.1
+  ],
+  "s0": 5.2,
+  "s1": 5.64,
+  "y": 0.25,
+  "alto": 2.4,
+  "n": "foto Catastro 2015 y blog de Moyuela"
+ },
+ {
+  "id": "4452606XL7545C_part1",
+  "t": "paves",
+  "lado": [
+   107.8,
+   42.3,
+   97.4,
+   32.1
+  ],
+  "s0": 8.56,
+  "s1": 9.0,
+  "y": 0.25,
+  "alto": 2.4,
+  "n": "foto Catastro 2015 y blog de Moyuela"
  }
 ]

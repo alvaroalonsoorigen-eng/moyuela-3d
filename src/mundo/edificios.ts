@@ -612,7 +612,8 @@ function compuesta(m: Malla, P: Pared, c: Ctx, h: string, g: (s: number) => numb
   const { e, f, ale } = c, L = P.L;
   const filas = h.split('/').map((fila) => fila.trim().split(/\s+/));
   // «P@8.1:1.1:2» = puerta con el centro a 8,1 m del extremo izquierdo, 1,1 m de ancho y, si es balcón, 2 m de vuelo.
-  const fijo = (t: string) => { const v = t.split('@')[1]?.split(':').map(Number); return v && { s: L - v[0], w: v[1], b: v[2], y: v.length > 4 ? [v[3], v[4]] : undefined }; };
+  // «B@8.9:1.1:6.3:-0.55» = balcón de 6,3 m corrido 0,55 m a la izquierda de su puerta.
+  const fijo = (t: string) => { const v = t.split('@')[1]?.split(':').map(Number); return v && { s: L - v[0], w: v[1], b: v[2], o: v.length === 4 ? v[3] : 0, y: v.length > 4 ? [v[3], v[4]] : undefined }; };
   // Con «:abajo:arriba» detrás («V@1.8:0.9::1.2:2.4») el hueco va a esa altura sobre la acera, sin reparto por plantas.
   const medido = (t: string, q: { s: number; w: number; b: number; y?: number[] }) => {
     const [a, b] = q.y!, gs = g(q.s), y0 = gs + a, y1 = gs + b;
@@ -661,7 +662,7 @@ function compuesta(m: Malla, P: Pared, c: Ctx, h: string, g: (s: number) => numb
       if (t === 'F' && hq >= 1.7) { const v = ventana(m, P, s, y + 0.02, y + 2.1 * fk, q?.w ?? Math.min(0.95, w), c, { persiana: true, alfeizar: false }); if (v) baranda(m, P, v.a, v.b, v.y0); }
       else if (t === 'B' && hq >= 1.7) {
         ventana(m, P, s, y + 0.02, y + 2.1 * fk, q?.w ?? Math.min(0.95, w), c, { persiana: true, alfeizar: false });
-        if (corrido && k === 1) balcones.push(s); else { const b = q?.b ? q.b / 2 - 0.28 : 0.5; balcon(m, P, s - b, s + b, y, c.mm); }
+        if (corrido && k === 1) balcones.push(s); else { const b = q?.b ? q.b / 2 - 0.28 : 0.5, o = q?.o ?? 0; balcon(m, P, s - b - o, s + b - o, y, c.mm); }
       } else if (t === 'M' && hq >= 2.3) mirador_(m, P, s, y, c);
       else if (t === 'v') ventana(m, P, s, y + 0.9 * fk, y + 1.5 * fk, Math.min(0.6, w), c, { persiana: false, alfeizar: false });
       else if (t !== '_') ventana(m, P, s, y + 0.75 * fk, y + 2.05 * fk, q?.w ?? Math.min(0.85, w), c, { reja: t === 'R', persiana: true, alfeizar: true });

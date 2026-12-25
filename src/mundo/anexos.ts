@@ -129,6 +129,13 @@ function escalera(C: Cara, a: Anexo, Y: number, pisa: Suelo, segs: Segmento[]) {
   segs.push([...k0, ...k1] as Segmento, [...k1, ...k2] as Segmento, [...k3, ...k0] as Segmento); if (Math.max(ini, fin) > C.L || Math.min(ini, fin) < 0) segs.push([...k2, ...k3] as Segmento);
 }
 
+/** Tiras de pavés junto a un portón: marco oscuro y retícula de 20 cm. */
+function paves(C: Cara, a: Anexo, y: number) {
+  const s0 = a.s0 ?? 0, s1 = a.s1 ?? 0.45, H = a.alto ?? 2.4, n = Math.max(1, Math.round((s1 - s0) / 0.2)), k = Math.round(H / 0.2), u = (s1 - s0) / n, v = H / k;
+  C.m.con(MAT.metal, () => C.P.plano(C.m, C.L - s1 - 0.04, C.L - s0 + 0.04, y - 0.04, y + H + 0.04, 0.012, a.c2 ?? '#4b463f'));
+  C.m.con(MAT.vidrio, () => { for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) C.P.plano(C.m, C.L - s0 - (i + 1) * u + 0.012, C.L - s0 - i * u - 0.012, y + j * v + 0.012, y + (j + 1) * v - 0.012, 0.018, a.c ?? '#7f8d8c'); });
+}
+
 function balcon(C: Cara, a: Anexo, y: number) {
   const s0 = a.s0 ?? 0, s1 = a.s1 ?? C.L, v = a.vuelo ?? 1, H = a.alto ?? 1, c = a.c ?? '#c2a28e', c2 = a.c2 ?? '#5e4a44', g = 0.12;
   C.m.con(MAT.enfoscado, () => { C.caja(s0, s1, y - 0.2, y, 0, v, c2, true); C.caja(s0 - 0.02, s1 + 0.02, y + H, y + H + 0.05, v - g - 0.02, v + 0.02, c2); for (const s of [s0, s1 - g]) C.caja(s - 0.01, s + g + 0.01, y + H, y + H + 0.05, 0, v - g, c2); });
@@ -138,7 +145,7 @@ function balcon(C: Cara, a: Anexo, y: number) {
 /** Azotea pisable a la vista: solado, pretil de obra, pilares y barandilla en los lados que dan a la calle. */
 function terraza(C: Cara, a: Anexo, Y: number) {
   const { m } = C, p = a.suelo ?? [], h = a.pretil ?? 0.3, c = a.c ?? '#efece6', al = a.alto ?? 1, b = a.barra ?? NEGRO, tipo = a.c2 === 'revoco' ? 3 : 8, pil = a.pilares ?? [], s0 = a.s0 ?? 0, s1 = a.s1 ?? C.L;
-  m.con(MAT.baldosa, () => { for (let i = 2; i + 1 < p.length; i += 2) m.tri([p[0], Y, p[1]], [p[i], Y, p[i + 1]], [p[i + 2], Y, p[i + 3]], '#b98a72', [0, 1, 0]); });
+  m.con(MAT.baldosa, () => { for (let i = 2; i + 3 < p.length; i += 2) m.tri([p[0], Y, p[1]], [p[i], Y, p[i + 1]], [p[i + 2], Y, p[i + 3]], '#b98a72', [0, 1, 0]); });
   C.obra(s0, s1, Y - 0.6, Y + h, -0.12, 0.16, c, tipo);
   m.con(MAT.piedra, () => C.caja(s0 - 0.02, s1 + 0.02, Y + h, Y + h + 0.05, -0.14, 0.18, LOSA));
   for (const s of pil) { const q = Math.max(0.17, Math.min(C.L - 0.17, s)); C.obra(q - 0.17, q + 0.17, Y + h, Y + h + al, -0.16, 0.16, a.poste_c ?? c, a.poste_c ? 3 : tipo); m.con(MAT.piedra, () => C.caja(q - 0.21, q + 0.21, Y + h + al, Y + h + al + 0.07, -0.2, 0.2, '#e4e0d6', true)); }
@@ -278,6 +285,7 @@ export function montaAnexos(d: Datos, pisa: Suelo, a: { malla: Malla; segmentos:
     else if (q.t === 'canalon') canalon(C, q, e, pisa);
     else if (q.t === 'escalera') escalera(C, q, pisa(...(([x, , z]) => [x, z] as [number, number])(C.en(q.s0 ?? 0, 0, 0.5))) + y, pisa, a.segmentos);
     else if (q.t === 'puerta') hoja(C, { s: q.s ?? 0, w: q.w ?? 0.8, h: q.alto ?? 2, c: q.c ?? '#d8d8d4', vidrio: q.vidrio }, g + y);
+    else if (q.t === 'paves') paves(C, q, g + y);
     else if (q.t === 'balcon') balcon(C, q, e.h1 + y);
     else if (q.t === 'terraza') terraza(C, q, e.h1 + alero(e) + 0.17);
     else if (q.t === 'galeria') bs.push(galeria(C, q, (q.suelo_en === 'terreno' ? g : e.h1) + y, e.fachada?.c ?? '#d8cfc0', e.h1 + alero(e) - 0.12));

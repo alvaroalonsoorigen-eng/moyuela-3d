@@ -15,6 +15,9 @@ M = [m for m in M if m['p'] != [110.6, -36.6, 108.3, -33.3]]
 for q in S['muros']:
     if not any(m['p'] == q['p'] for m in M): M.append(q)
 json.dump(M, open(R + '/scripts/muros.json', 'w'), ensure_ascii=False, indent=1)
+# Tapias prolongadas hasta la pared de al lado (scripts/cierres.json, lo calcula versiones/utilidades/cierra26.py).
+CI = {json.dumps(c['de']): c for c in (json.load(open(R + '/scripts/cierres.json')) if os.path.exists(R + '/scripts/cierres.json') else [])}
+M = [dict(m, **{k: v for k, v in CI.get(json.dumps(m['p']), {}).items() if k != 'de'}) for m in M]
 d['tapias'] = [m['p'] for m in M]; d['tapiaTipos'] = [dict({'porton': 'no'}, **{k: v for k, v in m.items() if k not in ('p', 'n', 'id')}) for m in M]
 d['maleza'] = S['maleza']
 def fuera(q):

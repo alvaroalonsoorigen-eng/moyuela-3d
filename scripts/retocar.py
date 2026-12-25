@@ -251,6 +251,8 @@ for j in range(CT['nz']):
             k = max(0, min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / (math.dist(a[:2], b[:2]) ** 2 or 1))); m_ = min(m_, (math.dist(q, (a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1]))), a[2] + k * (b[2] - a[2])))
         o_ = V0[j * CT['nx'] + i]; w_ = max(0, min(1, (11 - m_[0]) / 4.5 if m_[1] * 10 < o_ else (7 - m_[0]) / 3.5))
         if w_: VT[j * CT['nx'] + i] = round(o_ * (1 - w_) + m_[1] * 10 * w_)
+# Nodos sueltos del terreno corregidos a mano (scripts/retoques.json, "cotas": [x, z, cota]).
+for x_, z_, c_ in t.get('cotas', []): VT[round((z_ - CT['z0']) / CT['paso']) * CT['nx'] + round((x_ - CT['x0']) / CT['paso'])] = round(c_ * 10)
 struct.pack_into('<%dh' % len(VT), crudo, CT['offset'], *VT); open(BIN, 'wb').write(crudo)
 def terr(x, z, VT=VT):
     u, w = (x - CT['x0']) / CT['paso'], (z - CT['z0']) / CT['paso']
@@ -272,6 +274,7 @@ for e in sorted(eds, key=lambda e: 0 if (e.get('fachada') or {}).get('frente') a
     H = e['hs'] = e.get('hs', e['h1']); e['h1'] = H; r = pts(e['p']); f = e.get('fachada') or {}; fr = f.get('frente')
     if e['id'] in t.get('explana', {}): e['h0'] = min(terr(*q) for q in r); H = max(terr(*q) for q in r)
     if any(abs(terr(*q) - terr(*q, V0)) > .05 for q in r if terr(*q) is not None): e['h0'] = round(min(e['h0'], *(terr(*q) - .3 for q in r)), 2)  # la calle rebajada no deja la pared en el aire
+    if H - e['h0'] < .8 and e['id'] in t.get('alero', {}): e['at'] = t['alero'][e['id']]  # en llano también manda el alto puesto a mano
     if H - e['h0'] < .8 or e.get('especial') or not e.get('plantas') or e['id'].startswith('osm:'): continue
     xs, zs = [q[0] for q in r], [q[1] for q in r]; P_ = [(min(xs) + .3 + a * .7, min(zs) + .3 + b * .7) for a in range(int((max(xs) - min(xs)) / .7) + 1) for b in range(int((max(zs) - min(zs)) / .7) + 1)]
     P_ = [q for q in P_ if dentro(*q, r) and terr(*q) is not None]
