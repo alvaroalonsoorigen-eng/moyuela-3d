@@ -44,8 +44,20 @@ export function puestos(d: Datos): number[][] {
     const verde = G - (R + B) / 2;
     const p = verde > 6 ? 0.55 : verde > 1 ? 0.25 : 0.06;
     if (azar(jx * 13.7 + jz * 5.1) > p) continue;
-    if (ocupa.has(Math.floor(jx / C) * 100003 + Math.floor(jz / C)) || enZona(jx, jz) || alLecho(jx, jz) < 8) continue;
+    if (ocupa.has(Math.floor(jx / C) * 100003 + Math.floor(jz / C)) || enZona(jx, jz) || alLecho(jx, jz) < (verde > 1 ? 5 : 8)) continue;
     out.push([jx, jz, verde > 6 ? 1 : 0]);
+  }
+  // Orilla del río: hierba apretada donde la foto aérea es verde.
+  for (let z = r.z0 + 1; z < r.z0 + (r.nz - 2) * r.paso; z += 1.3) for (let x = r.x0 + 1; x < r.x0 + (r.nx - 2) * r.paso; x += 1.3) {
+    const jx = x + (azar(x * 5.3 + z) - 0.5) * 1.2, jz = z + (azar(x + z * 4.7) - 0.5) * 1.2, k = (Math.round((jz - r.z0) / r.paso) * r.nx + Math.round((jx - r.x0) / r.paso)) * 3;
+    if (oc[k + 1] - (oc[k] + oc[k + 2]) / 2 < 3 || azar(jx * 3.1 + jz * 8.3) > 0.6) continue;
+    const l = alLecho(jx, jz); if (l < 4.5 || l > 24 || ocupa.has(Math.floor(jx / C) * 100003 + Math.floor(jz / C)) || enZona(jx, jz)) continue;
+    out.push([jx, jz, 1]);
+  }
+  // Broza al pie de las arboledas del río.
+  for (const [x, z, r, , h] of d.arboles ?? []) if (h >= 8 && alLecho(x, z) < 45) for (let k = 0; k < 3; k++) {
+    const a = azar(x * 3 + z + k * 7) * 6.283, q = 0.6 + r * (0.4 + azar(x + z * 5 + k)), jx = x + Math.cos(a) * q, jz = z + Math.sin(a) * q;
+    if (!ocupa.has(Math.floor(jx / C) * 100003 + Math.floor(jz / C)) && !enZona(jx, jz) && alLecho(jx, jz) > 5) out.push([jx, jz, 1]);
   }
   // Solares cerrados con hierba seca a la vista en la foto aérea: matas más juntas, siempre a más de un metro de muros y casas.
   for (const q of d.maleza ?? []) {

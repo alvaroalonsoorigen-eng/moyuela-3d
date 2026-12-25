@@ -19,8 +19,9 @@ const ASFALTO = 0, HORMIGON = 1, TIERRA = 2;
 const SOBRE = [0.13, 0.13, 0.05], COLOR = ['#6f6d6a', '#8c8377', '#bfa780'], ARCEN = ['#80766a', '#80766a'];
 const grupoDe = (c: Calle) => { const f = estiloFirme(c).mat; return f === MAT.asfalto ? ASFALTO : f === MAT.tierra ? TIERRA : HORMIGON; };
 
-/** Explanadas pavimentadas que se ven en la foto aérea y que ningún eje de calle cubre: la de delante del bar. */
-const RELLENOS = [[-79, 14, -71, 12.5, -60, 21, -50, 31, -55, 39.6, -77, 17.4]];
+/** Explanadas pavimentadas que se ven en la foto aérea y que ningún eje de calle cubre: la de delante del bar y el pie de la nave 4652608. */
+const RELLENOS = [[-79, 14, -71, 12.5, -60, 21, -50, 31, -55, 39.6, -77, 17.4],
+  [255.4, 50.2, 258, 49.4, 259.6, 55, 256.6, 55]];
 
 /** Distancia con signo al borde de cada firme (negativa dentro). Un solo campo por grupo: los encuentros se funden solos. */
 function campos(d: Datos) {
@@ -33,19 +34,31 @@ function campos(d: Datos) {
   const seg = (x: number, z: number, ax: number, az: number, bx: number, bz: number) => { const ex = bx - ax, ez = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(ax + ex * t - x, az + ez * t - z); };
   const muros = new Map<string, [number, number, number, number][]>();
   for (const e of d.edificios) if (e.plantas) for (let k = 0, n = e.p.length; k < n; k += 2) { const w: [number, number, number, number] = [e.p[k], e.p[k + 1], e.p[(k + 2) % n], e.p[(k + 3) % n]]; mete(muros, Math.min(w[0], w[2]) + ALC - 2, Math.min(w[1], w[3]) + ALC - 2, Math.max(w[0], w[2]) - ALC + 2, Math.max(w[1], w[3]) - ALC + 2, w); }
-  /** Rendija de tierra que queda entre firme y fachada: por debajo de este ancho se pavimenta. */
-  const RENDIJA = 1.4;
+  const cercas = new Map<string, [number, number, number, number][]>();
+  for (const t of d.tapias ?? []) for (let k = 0; k + 3 < t.length; k += 2) { const w: [number, number, number, number] = [t[k], t[k + 1], t[k + 2], t[k + 3]]; mete(cercas, Math.min(w[0], w[2]) + ALC - 2, Math.min(w[1], w[3]) + ALC - 2, Math.max(w[0], w[2]) - ALC + 2, Math.max(w[1], w[3]) - ALC + 2, w); }
+  /** Rendija de tierra que queda entre firme y fachada o tapia: por debajo de este ancho se pavimenta (era una zanja al pie de la pared). */
+  const RENDIJA = 1.9;
+  const corta = (ax: number, az: number, bx: number, bz: number, w: number[]) => { const o = (px: number, pz: number, qx: number, qz: number, rx: number, rz: number) => (qx - px) * (rz - pz) - (qz - pz) * (rx - px); return o(ax, az, bx, bz, w[0], w[1]) > 0 !== o(ax, az, bx, bz, w[2], w[3]) > 0 && o(w[0], w[1], w[2], w[3], ax, az) > 0 !== o(w[0], w[1], w[2], w[3], bx, bz) > 0; };
   /** Borde de cada calle por separado. */
   const porCalle = (x: number, z: number) => { const m = new Map<number, number>(); for (const t of rej.get(Math.floor(x / C) + ',' + Math.floor(z / C)) ?? []) { const v = seg(x, z, t.ax, t.az, t.bx, t.bz) - t.r; if (v < (m.get(t.c) ?? LEJOS)) m.set(t.c, v); } return m; };
   const K = 1.1, funde = (a: number, b: number) => { const h = Math.max(K - Math.abs(a - b), 0) / K; return Math.min(a, b) - (h * h * K) / 4; };
   const onda = (x: number, z: number) => 0.1 * Math.sin(x * 0.62 + 1.4 * Math.sin(z * 0.31)) + 0.05 * Math.sin(z * 0.83 + x * 0.4);
-  const S0 = (x: number, z: number): [number, number, number] => {
+  const base = (x: number, z: number): [number, number, number] => {
     const s: [number, number, number] = [LEJOS, LEJOS, LEJOS];
     for (const [n, v] of porCalle(x, z)) s[grupos[n]] = funde(s[grupos[n]], v);
     // Las franjas se inflan un poco: así no queda rendija entre trozos vecinos.
     for (const q of pol.get(Math.floor(x / C) + ',' + Math.floor(z / C)) ?? []) { let D = LEJOS, den = false; for (let a = 0, b = q.p.length - 1; a < q.p.length; b = a++) { const [xa, za] = q.p[a], [xb, zb] = q.p[b]; D = Math.min(D, seg(x, z, xa, za, xb, zb)); if (za > z !== zb > z && x < ((xb - xa) * (z - za)) / (zb - za) + xa) den = !den; } s[q.g] = funde(s[q.g], (den ? -D : D) - 0.18); }
-    const b = Math.min(s[0], s[1]);
-    if (b > -0.3 && b < RENDIJA) { let D = 2; for (const w of muros.get(Math.floor(x / C) + ',' + Math.floor(z / C)) ?? []) D = Math.min(D, seg(x, z, ...w)); s[1] = Math.min(s[1], Math.max(b + D - RENDIJA, b - RENDIJA)); }
+    return s;
+  };
+  const S0 = (x: number, z: number): [number, number, number] => {
+    const s = base(x, z), b = Math.min(s[0], s[1]);
+    if (b > -0.3 && b < RENDIJA) {
+      const q = Math.floor(x / C) + ',' + Math.floor(z / C); let D = 2; for (const w of muros.get(q) ?? []) D = Math.min(D, seg(x, z, ...w));
+      // Contra una tapia solo se rellena el lado de la calle: el huerto de detrás se queda como está.
+      const l = (cercas.get(q) ?? []).filter((w) => seg(x, z, ...w) < Math.min(D, RENDIJA - b));
+      if (l.length) { const e = 0.3, B = (u: number, v: number) => { const f = base(u, v); return Math.min(f[0], f[1]); }, gx = B(x + e, z) - B(x - e, z), gz = B(x, z + e) - B(x, z - e), n = Math.hypot(gx, gz) || 1, h = Math.max(0, b) + 0.1; if (!l.some((w) => corta(x, z, x - (gx / n) * h, z - (gz / n) * h, w))) for (const w of l) D = Math.min(D, seg(x, z, ...w)); }
+      s[1] = Math.min(s[1], Math.max(b + D - RENDIJA, b - RENDIJA));
+    }
     return s;
   };
   // Un agujero de menos de metro y medio rodeado de firme no es un alcorque: era una estrella de tierra suelta. Se rellena.
@@ -53,6 +66,8 @@ function campos(d: Datos) {
   const S = (x: number, z: number): [number, number, number] => {
     const s = S0(x, z), b = Math.min(s[0], s[1]);
     if (b > -0.1 && b < 0.9) { let q = -LEJOS; for (const [i, j] of OCHO) { const v = S0(x + i, z + j); q = Math.max(q, Math.min(v[0], v[1])); if (q > 0.3) break; } s[1] = Math.min(s[1], q); }
+    // Lo mismo con una lengua de tierra estrecha entre dos firmes: quedaba un pico claro en medio de la calle.
+    if (b > 0 && b < 1.1) for (let k = 0; k < 4; k++) { const [i, j] = OCHO[k], u = S0(x + i * 1.25, z + j * 1.25), v = S0(x - i * 1.25, z - j * 1.25); s[1] = Math.min(s[1], Math.max(Math.min(u[0], u[1]), Math.min(v[0], v[1])) + 0.05); }
     const o = onda(x, z); s[1] += o; s[2] += o * 1.8;
     return s;
   };
@@ -74,11 +89,11 @@ export function mallaCalles(d: Datos): Malla {
   const memo = new Map<string, [number, number, number]>();
   const s = (p: P2) => { const k = p[0] + ',' + p[1]; let v = memo.get(k); if (!v) memo.set(k, v = S(p[0], p[1])); return v; };
   const alza = (p: P2, g: number, mas = 0): V3 => [p[0], y(p[0], p[1]) + SOBRE[g] + mas, p[1]];
-  const normal = (p: P2, g: number): P2 => { const e = 0.15, gx = S(p[0] + e, p[1])[g] - S(p[0] - e, p[1])[g], gz = S(p[0], p[1] + e)[g] - S(p[0], p[1] - e)[g], l = Math.hypot(gx, gz) || 1; return [gx / l, gz / l]; };
+  const normal = (p: P2, g: number): P2 => { const e = 0.7, gx = S(p[0] + e, p[1])[g] - S(p[0] - e, p[1])[g], gz = S(p[0], p[1] + e)[g] - S(p[0], p[1] - e)[g], l = Math.hypot(gx, gz) || 1; return [gx / l, gz / l]; };
   const arcen = (a: P2, b: P2, g: number) => {
-    let caida = 0; // ladera abajo el arcén se tiende y toma el tono de la tierra: corto y oscuro parecía un escalón
-    const q = [a, b].map((p) => { const n = normal(p, g), cae = Math.min(0.8, Math.max(0, (y(p[0], p[1]) - y(p[0] + n[0] * 0.5, p[1] + n[1] * 0.5)) * 2)), w = 0.34 + 0.13 * Math.sin(p[0] * 1.9 + p[1] * 1.3) + cae * 1.1, x = p[0] + n[0] * w, z = p[1] + n[1] * w; caida += cae / 2; return { p: alza(p, g), pie: [x, y(x, z) - 0.03, z] as V3 }; });
-    m.con(MAT.tierra, () => m.quad(q[0].p, q[1].p, q[1].pie, q[0].pie, caida > 0.12 ? '#a3937c' : ARCEN[g], ARRIBA));
+    // ladera abajo el arcén se tiende y toma el tono de la tierra: corto y oscuro parecía un escalón
+    const q = [a, b].map((p) => { const n = normal(p, g), cae = Math.min(0.8, Math.max(0, (y(p[0] - n[0] * 0.6, p[1] - n[1] * 0.6) - y(p[0] + n[0] * 1.2, p[1] + n[1] * 1.2)) / 1.8)), w = 0.4 + 0.05 * Math.sin(p[0] * 0.7 + p[1] * 0.5) + cae * 0.6, x = p[0] + n[0] * w, z = p[1] + n[1] * w; return { p: alza(p, g), pie: [x, y(x, z) - 0.03, z] as V3 }; });
+    m.con(MAT.tierra, () => m.quad(q[0].p, q[1].p, q[1].pie, q[0].pie, ARCEN[g], ARRIBA));
   };
   type Pt = { p: P2; s: [number, number, number] };
   /** Recorta un polígono por el campo `g`: `signo` 1 se queda dentro del firme y -1 fuera. */
@@ -120,12 +135,12 @@ export function mallaCalles(d: Datos): Malla {
   });
 
   // ---- Juntas y líneas: se parten por los triángulos del terreno para ir siempre pegadas al firme ----
-  const tira = (a: P2, b: P2, w: number, color: string, alto: number, g: number) => {
+  const tira = (a: P2, b: P2, w: number, color: string, alto: number, g: number, na?: P2, nb?: P2) => {
     const ex = b[0] - a[0], ez = b[1] - a[1], L = Math.hypot(ex, ez); if (L < 0.02) return;
-    const nx = (-ez / L) * w * 0.5, nz = (ex / L) * w * 0.5, T = [0, 1];
+    const T = [0, 1], u0: P2 = [-ez / L, ex / L], A = na ?? u0, Z = nb ?? u0; // con la normal compartida entre tramos la raya no se corta en las curvas
     for (const [v0, dv] of [[a[0], ex], [a[1], ez], [a[0] + a[1], ex + ez]]) if (Math.abs(dv) > 1e-6) for (let q = Math.ceil(Math.min(v0, v0 + dv) / PASO); q * PASO < Math.max(v0, v0 + dv); q++) { const t = (q * PASO - v0) / dv; if (t > 1e-4 && t < 1 - 1e-4) T.push(t); }
     T.sort((u, v) => u - v);
-    const p = (t: number, f: number) => alza([a[0] + ex * t + nx * f, a[1] + ez * t + nz * f], g, alto);
+    const p = (t: number, f: number) => alza([a[0] + ex * t + (A[0] + (Z[0] - A[0]) * t) * w * 0.5 * f, a[1] + ez * t + (A[1] + (Z[1] - A[1]) * t) * w * 0.5 * f], g, alto);
     m.con(MAT.liso, () => { for (let k = 0; k + 1 < T.length; k++) if (T[k + 1] - T[k] > 1e-4) m.quad(p(T[k], -1), p(T[k], 1), p(T[k + 1], 1), p(T[k + 1], -1), color, ARRIBA); });
   };
   const mia = (n: number, x: number, z: number, hueco = 0.35) => { const q = porCalle(x, z), v = q.get(n) ?? LEJOS; if (v > 0.02) return false; for (const [o, w] of q) if (o !== n && grupos[o] <= grupos[n] && w < hueco) return false; return true; };
@@ -145,9 +160,9 @@ export function mallaCalles(d: Datos): Malla {
       const nor = (k: number): P2 => { const a = l[Math.max(0, k - 1)], b = l[Math.min(l.length - 1, k + 1)], q = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / q, (b[0] - a[0]) / q]; };
       const libre = l.map(([x, z]) => cruces.every(([a, b]) => Math.hypot(x - a, z - b) > c.ancho + 4));
       const en = (t: number): P2 => { let k = 0; while (k + 2 < l.length && acum[k + 1] < t) k++; const e = (t - acum[k]) / (acum[k + 1] - acum[k] || 1); return [l[k][0] + (l[k + 1][0] - l[k][0]) * e, l[k][1] + (l[k + 1][1] - l[k][1]) * e]; };
-      for (let k = 0; k + 1 < l.length; k++) if (libre[k] && libre[k + 1]) for (const o of [semi - 0.35, 0.35 - semi]) { const a = nor(k), b = nor(k + 1); tira([l[k][0] + a[0] * o, l[k][1] + a[1] * o], [l[k + 1][0] + b[0] * o, l[k + 1][1] + b[1] * o], 0.12, '#d5d2c8', 0.012, ASFALTO); }
+      for (let k = 0; k + 1 < l.length; k++) if (libre[k] && libre[k + 1]) for (const o of [semi - 0.35, 0.35 - semi]) { const a = nor(k), b = nor(k + 1); tira([l[k][0] + a[0] * o, l[k][1] + a[1] * o], [l[k + 1][0] + b[0] * o, l[k + 1][1] + b[1] * o], 0.12, '#d5d2c8', 0.012, ASFALTO, a, b); }
       // Los trazos van enteros: si un cruce corta uno, no se pinta el trozo que sobra.
-      for (let t = 0, k = 0; t + 3.5 < acum[acum.length - 1]; t += 7.5) { while (k + 1 < l.length && acum[k + 1] < t) k++; let q = k, bien = true; while (q < l.length && acum[q] < t + 3.5 + 2.5) { if (!libre[q]) bien = false; q++; } if (!bien) continue; const P = [t, t + 1.75, t + 3.5].map(en); tira(P[0], P[1], 0.12, '#d5d2c8', 0.012, ASFALTO); tira(P[1], P[2], 0.12, '#d5d2c8', 0.012, ASFALTO); }
+      for (let t = 0, k = 0; t + 3.5 < acum[acum.length - 1]; t += 7.5) { while (k + 1 < l.length && acum[k + 1] < t) k++; let q = k, bien = true; while (q < l.length && acum[q] < t + 3.5 + 2.5) { if (!libre[q]) bien = false; q++; } if (!bien) continue; const P = [t, t + 1.75, t + 3.5].map(en); { const [u, v] = [P[2][0] - P[0][0], P[2][1] - P[0][1]], h = Math.hypot(u, v) || 1, n: P2 = [-v / h, u / h]; tira(P[0], P[1], 0.12, '#d5d2c8', 0.012, ASFALTO, undefined, n); tira(P[1], P[2], 0.12, '#d5d2c8', 0.012, ASFALTO, n); } }
     }
   });
   return m;

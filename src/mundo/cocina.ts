@@ -1,6 +1,6 @@
 // Construye el pueblo entero fuera del navegador (scripts/cocer.mjs) y lo guarda en trozos compactos.
 import type { BufferGeometry } from 'three';
-import { alturaSuelo, azar, suelosExtra, type Datos } from '../datos';
+import { alturaSuelo, azar, dentro, suelosExtra, type Datos } from '../datos';
 import { mallaCalles } from './calles';
 import { montaAnexos, preparaAnexos } from './anexos';
 import { mallaEdificios } from './edificios';
@@ -12,6 +12,9 @@ import { mallaCasco, mallaEntorno } from './terreno';
 import { pisable } from './pisos';
 import { mallaUrbano } from './urbano';
 import { puestos } from './Matas';
+import { siembra } from './verde/cesped';
+import { SUELOS } from './parcelas26';
+import { MAT } from './malla';
 import type { Malla } from './malla';
 import { comprime, type Tramo } from './codec';
 
@@ -80,7 +83,7 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   const suelo = (x: number, z: number) => alturaSuelo(d, x, z);
   const urb = mallaUrbano(d, suelo), ed = mallaEdificios(d.edificios, suelo, d, pisable([mallaCalles(d), urb.malla], suelo)), tap = mallaTapias(d, suelo), mob = mallaMobiliario(d, suelo);
   const abre = montaAnexos(d, pisable([mallaCalles(d), urb.malla], suelo), mob);
-  const troncos = (d.arboles ?? []).flatMap(([x, z]) => { const r = 0.25; return [x - r, z - r, x + r, z - r, x + r, z - r, x + r, z + r, x + r, z + r, x - r, z + r, x - r, z + r, x - r, z - r]; });
+  const troncos = (d.arboles ?? []).filter((q) => q[3] !== 5).flatMap(([x, z]) => { const r = 0.25; return [x - r, z - r, x + r, z - r, x + r, z - r, x + r, z + r, x + r, z + r, x - r, z + r, x - r, z + r, x - r, z - r]; });
   const segs = new Float32Array([...[...ed.segmentos, ...tap.segmentos, ...urb.segmentos, ...mob.segmentos].flat(), ...troncos]);
   const sacos = new Map<string, Saco>(), finos = new Map<string, Saco>();
   // Fuera del alcance del paseo los caminos ya salen en la foto aérea: allí sobran los arcenes y, muy lejos, el firme entero.
@@ -120,7 +123,11 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   });
   // Ninguna mata a menos de 1,1 m de un muro: sus hojas lo atravesaban.
   const pegada = (x: number, z: number) => { for (let k = 0; k < segs.length; k += 4) { const ax = segs[k], az = segs[k + 1], ex = segs[k + 2] - ax, ez = segs[k + 3] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(ax + ex * t - x, az + ez * t - z) < 1.1) return true; } return false; };
-  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z)).flatMap(([x, z, v]) => [Math.round(x * 32) / 32, Math.round(suelo(x, z) * 64) / 64, Math.round(z * 32) / 32, v]));
+  // Césped en pie sobre los suelos de hierba dibujados (piscinas, jardines, bancales y cunetas), sin pisar vasos, losas ni calvas.
+  const VASOS = [[-55, -127.1, -42.9, -117.1, -58.6, -95.7, -70, -106.4], [-77.5, -124.5, -69.5, -117.5, -76, -110, -83.5, -116.5]];
+  const otros = [...SUELOS.filter((q) => q.mat !== MAT.hierba).map((q) => q.p), ...VASOS];
+  const cesped = SUELOS.filter((q) => q.mat === MAT.hierba).flatMap((q) => siembra(q.p, 'cesped', (x, z) => !otros.some((o) => dentro(x, z, o))).map(([x, z, v]) => [x, suelo(x, z) + (q.sobre ?? 0) - 0.07, z, v]));
+  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z)).flatMap(([x, z, v]) => [Math.round(x * 32) / 32, Math.round(suelo(x, z) * 64) / 64, Math.round(z * 32) / 32, v]).concat(cesped.flat()));
   const celdas: Record<string, { nombre: string; datos: Uint8Array }> = {};
   let tri = 0;
   for (const [k, s] of finos) { const P = new Paquete(), h = envasar(s, P, false); tri += s.p.length / 9; celdas[k] = { nombre: `c_${k.replace(',', '_')}.letux`, datos: P.cerrar({ mallas: [h] }) }; }

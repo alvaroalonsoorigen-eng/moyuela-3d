@@ -2165,5 +2165,39 @@
   "remate": "nada",
   "porton": "no",
   "n": "patio de 4451107: visto en la foto aérea; alto estimado por la sombra"
+ },
+ {
+  "p": [
+   68,
+   -56.15,
+   74.9,
+   -53.6
+  ],
+  "tipo": "encalada",
+  "alto": 1.9,
+  "color": "#b3a692",
+  "remate": "nada",
+  "porton": "azul",
+  "porton_en": [
+   74,
+   -53.95
+  ],
+  "porton_w": 0.9,
+  "n": "tapia revocada con puerta azul a la derecha y parra dentro (Catastro, 4453507, 30-9-2015; línea en la foto aérea)"
+ },
+ {
+  "p": [
+   74.6,
+   -53.9,
+   74.7,
+   -57.8,
+   76.9,
+   -59.1
+  ],
+  "tipo": "encalada",
+  "alto": 1.8,
+  "color": "#b3a692",
+  "remate": "nada",
+  "n": "separación entre el patio de 4453507 y el de la higuera: se ve en la foto aérea; alto estimado"
  }
 ]

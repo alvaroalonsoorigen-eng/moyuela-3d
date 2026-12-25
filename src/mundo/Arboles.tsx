@@ -7,11 +7,19 @@ import { arbol, type Especie, materialFollaje, podado, viento } from './follaje'
 
 const E: (Especie & { escala: number })[] = [
   { alto: 2.0, copa: [1.15, 0.95, 1.15], tronco: 1.0, grueso: 0.1, verde: '#a3b46c', corteza: '#5d4c3c', celda: 1, ramos: 78, tam: 0.42, ramas: 6, escala: 1 },
-  { alto: 3.1, copa: [1.35, 1.15, 1.35], tronco: 1.7, grueso: 0.12, verde: '#86a352', corteza: '#6d5d49', celda: 0, ramos: 100, tam: 0.46, ramas: 7, escala: 1.6 },
-  { alto: 3.4, copa: [0.72, 2.6, 0.72], tronco: 1.0, grueso: 0.09, verde: '#a6bb62', corteza: '#8b8574', celda: 0, ramos: 105, tam: 0.38, ramas: 6, escala: 2 },
+  { alto: 3.1, copa: [1.35, 1.15, 1.35], tronco: 1.5, grueso: 0.1, verde: '#86a352', corteza: '#6b6358', celda: 0, ramos: 100, tam: 0.46, ramas: 7, escala: 1.6 },
+  { alto: 3.4, copa: [0.72, 2.6, 0.72], tronco: 1.0, grueso: 0.09, verde: '#a6bb62', corteza: '#8f8c82', celda: 0, ramos: 105, tam: 0.38, ramas: 6, escala: 2 },
   { alto: 2.7, copa: [0.5, 2.6, 0.5], tronco: 0.5, grueso: 0.09, verde: '#587545', corteza: '#5d4c3c', celda: 2, ramos: 110, tam: 0.33, ramas: 0, escala: 2.1 },
   { alto: 1.9, copa: [1.35, 1.0, 1.35], tronco: 0.8, grueso: 0.13, verde: '#718c4c', corteza: '#5a4736', celda: 2, ramos: 95, tam: 0.42, ramas: 6, escala: 1.5 },
+  // Arbusto sin tronco a la vista
+  { alto: 0.62, copa: [0.8, 0.55, 0.8], tronco: 0.15, grueso: 0.03, verde: '#93a35e', corteza: '#5d4c3c', celda: 1, ramos: 46, tam: 0.36, ramas: 3, escala: 1 },
+  // Árbol alto de ribera, de copa ancha desde abajo
+  { alto: 3.6, copa: [1.45, 2.5, 1.45], tronco: 1.15, grueso: 0.115, verde: '#8fa65c', corteza: '#8a857a', celda: 0, ramos: 135, tam: 0.5, ramas: 8, escala: 2 },
+  // Copa baja y ancha, casi desde el suelo: frutales, higueras y árboles de huerto
+  { alto: 1.6, copa: [1.3, 1.25, 1.3], tronco: 0.6, grueso: 0.085, verde: '#849f54', corteza: '#6a6156', celda: 0, ramos: 105, tam: 0.44, ramas: 7, escala: 1.5 },
 ];
+/** Tono de la copa en la foto aérea: normal, plateado, oscuro y amarillento. */
+const TONO = [[1, 1, 1], [1.02, 1.08, 1.32], [0.76, 0.82, 0.86], [1.14, 1.04, 0.8]];
 // Árboles podados de plaza, situados a mano.
 const PLAZA: [number, number][] = [];
 const MAX = 260;
@@ -19,27 +27,27 @@ const MAX = 260;
 export function Arboles({ datos, suelo }: { datos: Datos; suelo: (x: number, z: number) => number }) {
   const tipos = useMemo(() => {
     const todos = (datos.arboles ?? []).filter((a) => !PLAZA.some(([x, z]) => Math.hypot(a[0] - x, a[1] - z) < 5));
-    return [...E.map((e, t) => ({ e: e.escala, cerca: arbol(e, true, 11 + t), lejos: arbol(e, false, 11 + t), lista: todos.filter((a) => a[3] === t) })),
-      { e: 1, cerca: podado(true), lejos: podado(false), lista: PLAZA.map(([x, z]) => [x, z, 1.6, 5]) }];
+    return [...E.map((e, t) => ({ e: e.escala, w: e.copa[0] + e.tam * 0.35, h: e.alto + e.copa[1] * 0.95 + e.tam * 0.4, cerca: arbol(e, true, 11 + t), lejos: arbol(e, false, 11 + t), lista: todos.filter((a) => a[3] === t) })),
+      { e: 1, w: 1.6, h: 3, cerca: podado(true), lejos: podado(false), lista: PLAZA.map(([x, z]) => [x, z, 1.6, 99]) }];
   }, [datos]);
   useFrame((_, dt) => { viento.value += Math.min(dt, 0.1); });
   return <>{tipos.map((t, i) => t.lista.length > 0 && <Tipo key={i} {...t} suelo={suelo} />)}</>;
 }
 
-function Tipo({ cerca, lejos, e, lista, suelo }: { cerca: BufferGeometry; lejos: BufferGeometry; e: number; lista: number[][]; suelo: (x: number, z: number) => number }) {
+function Tipo({ cerca, lejos, e, w, h, lista, suelo }: { w: number; h: number; cerca: BufferGeometry; lejos: BufferGeometry; e: number; lista: number[][]; suelo: (x: number, z: number) => number }) {
   const a = useRef<InstancedMesh>(null), b = useRef<InstancedMesh>(null), ult = useRef(new Vector3(1e9, 0, 0));
   const { camera } = useThree();
   const R = TACTIL ? 24 : 45, FIN = TACTIL ? 450 : 900;
   const { m, c } = useMemo(() => {
     const m = new Float32Array(lista.length * 16), c = new Float32Array(lista.length * 3), mt = new Matrix4(), q = new Quaternion(), eje = new Vector3(0, 1, 0), k = new Color();
-    lista.forEach(([x, z, r], i) => {
-      const t = azar(x * 31 + z), s = (r / 1.6) * e;
+    lista.forEach(([x, z, r, , alto, tono], i) => {
+      const t = azar(x * 31 + z), s = alto ? r / w : (r / 1.6) * e, sy = alto ? (alto / h) * (0.94 + t * 0.12) : s * (0.88 + t * 0.3), T = TONO[tono ?? 0];
       q.setFromAxisAngle(eje, t * Math.PI * 2);
-      mt.compose(new Vector3(x, suelo(x, z), z), q, new Vector3(s, s * (0.88 + t * 0.3), s)).toArray(m, i * 16);
-      k.setRGB(0.86 + azar(z * 3 + x) * 0.3, 0.88 + t * 0.24, 0.85 + t * 0.15).toArray(c, i * 3);
+      mt.compose(new Vector3(x, suelo(x, z), z), q, new Vector3(s, sy, s * (alto ? 0.9 + azar(z * 7 + x) * 0.2 : 1))).toArray(m, i * 16);
+      k.setRGB((0.86 + azar(z * 3 + x) * 0.3) * T[0], (0.88 + t * 0.24) * T[1], (0.85 + t * 0.15) * T[2]).toArray(c, i * 3);
     });
     return { m, c };
-  }, [lista, suelo, e]);
+  }, [lista, suelo, e, w, h]);
   const reparte = () => {
     const A = a.current, B = b.current;
     if (!A || !B) return;

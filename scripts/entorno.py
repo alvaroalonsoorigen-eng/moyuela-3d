@@ -43,5 +43,7 @@ SC = [[*sc(t, w), r, 1] for t, w, r in ((35.4, 4, 1.15), (45.3, 4.1, 1.05), (49.
 # Copa grande ante la tapia de piedra: en la foto aérea es una sola masa de unos 7 m y no se distingue cuántos troncos tiene; va como un solo árbol, con el pie fuera de la calzada.
 SC.append([-131.5, -109.8, 2.6, 1])
 d['arboles'] = [q for q in vistos if all(math.dist(q[:2], w[:2]) > 2.5 for w in SC)] + SC
+# Desde el repaso verde de diciembre de 2026 manda scripts/arboles.json: copas de la foto aérea y altos del láser del IGN (versiones/verde.md).
+if os.path.exists(R + '/scripts/arboles.json'): d['arboles'] = json.load(open(R + '/scripts/arboles.json'))
 json.dump(d, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(f'entorno: {n} tapias ajustadas de {len(M)}, {len(S["arboles"])} árboles y {len(S["maleza"])} solares con hierba')
