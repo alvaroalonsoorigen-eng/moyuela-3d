@@ -17,15 +17,6 @@ const ARRIBA: V3 = [0, 1, 0], LEJOS = 1e3;
 /** Grupos de firme, por orden de prioridad: donde coinciden dos, el primero corta al segundo. */
 const ASFALTO = 0, HORMIGON = 1, TIERRA = 2;
 const SOBRE = [0.13, 0.13, 0.05], COLOR = ['#6f6d6a', '#8c8377', '#bfa780'], ARCEN = ['#80766a', '#80766a'];
-export const esAcera = (c: Calle) => /San Clemente/.test(c.nombre ?? '');
-/** Franjas que son acera de verdad: grupos de trozos contiguos que en algún punto tocan una fachada. Lo suelto en medio de la plaza es firme corriente. */
-export function franjasAcera(d: Datos): Set<number> {
-  const calle = new Map(d.calles.map((c) => [c.id, c])), l = (d.franjas ?? []).map((q, i) => ({ q, i })).filter(({ q }) => { const c = calle.get(q.c); return c && esAcera(c); }), si = new Set<number>(), pila = l.filter(({ q }) => q.b.includes('0'));
-  const junto = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i += 2) for (let j = 0; j < b.length; j += 2) if (Math.hypot(a[i] - b[j], a[i + 1] - b[j + 1]) < 0.3) return true; return false; };
-  pila.forEach((v) => si.add(v.i));
-  while (pila.length) { const a = pila.pop()!; for (const v of l) if (!si.has(v.i) && junto(a.q.p, v.q.p)) { si.add(v.i); pila.push(v); } }
-  return si;
-}
 const grupoDe = (c: Calle) => { const f = estiloFirme(c).mat; return f === MAT.asfalto ? ASFALTO : f === MAT.tierra ? TIERRA : HORMIGON; };
 
 /** Distancia con signo al borde de cada firme (negativa dentro). Un solo campo por grupo: los encuentros se funden solos. */
@@ -34,7 +25,7 @@ function campos(d: Datos) {
   const mete = <T>(m: Map<string, T[]>, x0: number, z0: number, x1: number, z1: number, v: T) => { for (let i = Math.floor((x0 - ALC) / C); i <= Math.floor((x1 + ALC) / C); i++) for (let j = Math.floor((z0 - ALC) / C); j <= Math.floor((z1 + ALC) / C); j++) { const q = i + ',' + j; (m.get(q) ?? m.set(q, []).get(q)!).push(v); } };
   d.calles.forEach((c, n) => { const r = c.ancho / 2; for (let k = 0; k + 3 < c.p.length; k += 3) { const t = { c: n, ax: c.p[k], az: c.p[k + 2], bx: c.p[k + 3], bz: c.p[k + 5], r }; mete(rej, Math.min(t.ax, t.bx) - r, Math.min(t.az, t.bz) - r, Math.max(t.ax, t.bx) + r, Math.max(t.az, t.bz) + r, t); } });
   const porId = new Map(d.calles.map((c) => [c.id, c]));
-  const aceras = franjasAcera(d); for (const [nq, q] of (d.franjas ?? []).entries()) { const c = porId.get(q.c); if (!c || aceras.has(nq)) continue; const p = pares(q.p) as P2[], g = grupoDe(c) === TIERRA ? TIERRA : HORMIGON; mete(pol, Math.min(...p.map((v) => v[0])), Math.min(...p.map((v) => v[1])), Math.max(...p.map((v) => v[0])), Math.max(...p.map((v) => v[1])), { g, p }); }
+  for (const q of d.franjas ?? []) { const c = porId.get(q.c); if (!c) continue; const p = pares(q.p) as P2[], g = grupoDe(c) === TIERRA ? TIERRA : HORMIGON; mete(pol, Math.min(...p.map((v) => v[0])), Math.min(...p.map((v) => v[1])), Math.max(...p.map((v) => v[0])), Math.max(...p.map((v) => v[1])), { g, p }); }
   const seg = (x: number, z: number, ax: number, az: number, bx: number, bz: number) => { const ex = bx - ax, ez = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(ax + ex * t - x, az + ez * t - z); };
   const muros = new Map<string, [number, number, number, number][]>();
   for (const e of d.edificios) if (e.plantas) for (let k = 0, n = e.p.length; k < n; k += 2) { const w: [number, number, number, number] = [e.p[k], e.p[k + 1], e.p[(k + 2) % n], e.p[(k + 3) % n]]; mete(muros, Math.min(w[0], w[2]) + ALC - 2, Math.min(w[1], w[3]) + ALC - 2, Math.max(w[0], w[2]) - ALC + 2, Math.max(w[1], w[3]) - ALC + 2, w); }

@@ -4,7 +4,7 @@ import { prisma } from './piezas';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
 const PIEDRAS = ['#b49a72', '#a89070', '#b8a07a', '#a8957a', '#b09670'];
-const ENCALADO = '#ebe6dc', TEJA = '#9a5c46', MADERA = '#6a4a32';
+const ENCALADO = '#ebe6dc', TEJA = '#957a6a', MADERA = '#6a4a32';
 const GRUESO = 0.5;
 
 export function mallaTapias(d: Datos, suelo: (x: number, z: number) => number) {
@@ -150,7 +150,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         // Tejas curvas a dos aguas y caballete, cada una con su tono.
         const nT = Math.max(1, Math.round(L / 0.24)), tono = new Color(), en = (t: number, o: number, y: number): V3 => { const q: [number, number] = [ax + ux * L * t, az + uz * L * t]; return [q[0] + nx * o, ya + (yb - ya) * t + y, q[1] + nz * o]; };
         for (let i = 0; i < nT; i++) {
-          matiz('#ab8468', azar(id + k + 'tj' + i), 0.16, tono);
+          matiz(TEJA, azar(id + k + 'tj' + i), 0.16, tono);
           const a = (i + 0.12) / nT, b = (i + 0.35) / nT, e = (i + 0.65) / nT, f = (i + 0.88) / nT;
           for (const s of [1, -1]) for (const [t0, y0, t1, y1, nn] of [[a, 0, b, 0.055, -0.8], [b, 0.055, e, 0.055, 0], [e, 0.055, f, 0, 0.8]]) {
             m.quad(en(t0, s * (v + 0.03), y0 - 0.08), en(t1, s * (v + 0.03), y1 - 0.08), en(t1, 0, y1 + c), en(t0, 0, y0 + c), tono, [nx * s * 0.6 + ux * nn, 1, nz * s * 0.6 + uz * nn]);
@@ -158,7 +158,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         }
         const nC = Math.max(1, Math.round(L / 0.42));
         for (let i = 0; i < nC; i++) {
-          matiz('#ab8468', azar(id + k + 'cb' + i), 0.14, tono); const t0 = i / nC, t1 = (i + 1) / nC;
+          matiz(TEJA, azar(id + k + 'cb' + i), 0.14, tono); const t0 = i / nC, t1 = (i + 1) / nC;
           for (const [o0, y0, o1, y1] of [[-0.12, 0.0, -0.06, 0.09], [-0.06, 0.09, 0.06, 0.09], [0.06, 0.09, 0.12, 0]]) m.quad(en(t0, o0, c + y0), en(t0, o1, c + y1), en(t1, o1, c + y1 + 0.012), en(t1, o0, c + y0 + 0.012), tono, [nx * (o0 + o1) * 5, 1, nz * (o0 + o1) * 5]);
         }
         // Testero bajo el tejadillo.

@@ -741,16 +741,21 @@
  },
  "4453221XL7545C_part5": {
   "frente": [
-   51.3,
-   32.7,
    53.9,
-   35
+   35,
+   54.7,
+   34.2
   ],
-  "m": "r",
-  "c": "#9a938c",
-  "e": "",
-  "h": "",
-  "pt": 4
+  "m": "l",
+  "c": "rgb(190,122,95)",
+  "pt": 4,
+  "h": "_",
+  "n": "Foto Catastro 2015: el ladrillo de la terraza llega hasta la casa vieja",
+  "at": 3.0,
+  "pd": 0.01,
+  "vu": 0.02,
+  "ch": 0,
+  "pl": 1
  },
  "4452622XL7545C_part3": {
   "frente": [
@@ -14441,10 +14446,9 @@
  },
  "4453221XL7545C_part1": {
   "m": "l",
-  "c": "rgb(206,129,106)",
+  "c": "rgb(190,122,95)",
   "kp": "#f0efec",
-  "e": "",
-  "h": ""
+  "n": "mismo ladrillo que la parte 2: es una sola pared (foto Catastro 2015)"
  },
  "4453221XL7545C_part3": {
   "m": "r",
@@ -16580,35 +16584,23 @@
   ]
  },
  "4451111XL7545A_part2": {
-  "e": "",
-  "c2": "",
-  "m2": "",
-  "zc": "#857a68",
-  "zh": 1.0,
-  "rc": "",
-  "q": "",
-  "bc": "",
-  "po": "",
-  "gw": "",
-  "gh": "",
-  "kc": "#6b4a34",
-  "rj": "",
-  "kp": "#c8c8c4",
-  "fj": "",
-  "pt": 3,
-  "at": "",
-  "z": 1,
   "m": "r",
-  "c": "#cfcabf",
-  "k": "#6b4a34",
-  "no": 27,
+  "c": "#c98f80",
+  "k": "#a8896a",
+  "rc": "#c8c4ba",
+  "kp": "#d8d4c8",
   "frente": [
-   -0.1,
-   231.2,
    2.5,
-   225.8
+   225.8,
+   -0.1,
+   231.2
   ],
-  "h": "P@1.1:1.0/V@3.5:1.0"
+  "h": "R@5.35:0.9",
+  "rj": 1,
+  "zc": "piedra",
+  "zh": 0.4,
+  "z": 1,
+  "n": "Street View, enero de 2025: casa reformada, enfoscado rojo con juntas y recercados grises. Lado de Malta: una ventana con reja. La lectura anterior era del frente sur antes de la reforma"
  },
  "4451202XL7545A_part1": {
   "e": "",
@@ -19512,19 +19504,70 @@
   ]
  },
  "4451111XL7545A_part1": {
-  "frente": [
-   -0.1,
-   231.2,
-   -2.5,
-   236.3
-  ],
-  "h": "_",
+  "e": "",
   "m": "r",
-  "c": "#c28570",
+  "c": "#c98f80",
+  "k": "#a8896a",
+  "rc": "#c8c4ba",
+  "kp": "#d8d4c8",
+  "frente": [
+   -2.5,
+   236.3,
+   1.8,
+   238.5
+  ],
+  "h": "R@1.35:1.0::0.6:1.7 P@3.8:0.85 V@2.9:0.9::2.9:3.9",
+  "rj": 1,
+  "no": 27,
+  "n": "Street View, enero de 2025: casa reformada, enfoscado rojo con juntas y recercados grises. Frente sur, a la rampa: reja, puerta y ventana encima; el lado de la calle es ciego en este tramo"
+ },
+ "4451111XL7545A_part3": {
+  "e": "",
+  "m": "r",
+  "c": "#c98f80",
+  "k": "#a9a99f",
+  "rc": "#c8c4ba",
+  "kp": "#d8d4c8",
+  "frente": [
+   3.5,
+   223.7,
+   2.5,
+   225.8
+  ],
+  "h": "P@1.43:0.75",
   "zc": "piedra",
-  "zh": 0.5,
-  "n": "VISTA DE LADO, aproximada: pared roja anaranjada con juntas marcadas, ciega en el tramo sur, con un aplique cuadrado",
-  "z": 1
+  "zh": 0.4,
+  "z": 1,
+  "n": "Street View, enero de 2025: casa reformada, enfoscado rojo con juntas y recercados grises. Puerta gris a Malta"
+ },
+ "50180A01100062_part1": {
+  "m": "r",
+  "c": "#c9b57e",
+  "k": "#8e9296",
+  "po": "metal",
+  "kg": "#8e9296",
+  "gw": 1.9,
+  "gh": 2.3,
+  "rj": 1,
+  "frente": [
+   166.3,
+   -38.8,
+   174.6,
+   -31.4
+  ],
+  "h": "G@1.15:1.9 R@3.75:0.8 R@8.1:0.7 v@10.05:0.35",
+  "otras": [
+   {
+    "h": "R@1.8:0.6",
+    "frente": [
+     168.7,
+     -41.3,
+     166.3,
+     -38.8
+    ]
+   }
+  ],
+  "n": "Local La Peñica. El frente es el largo del suroeste, al camino (Street View 2008 y foto Catastro 2015); estaba puesto en la trasera"
  },
  "4350701XL7545A_part1": {
   "frente": [

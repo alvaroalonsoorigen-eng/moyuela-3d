@@ -6,7 +6,7 @@ import { MAT, type Malla, type V3 } from './malla';
 import type { Segmento } from './edificios';
 import { al, APLANTILLADO, arco, ARRIBA, cuadro, esfera, HIERRO, LABRADA, LADRILLO, obra, type P2, Plano, SILLAR, tono, torno, tubo, vano, voluta } from './obra';
 
-const PIEDRA = '#a08069', CLARO = ['#bfa98d', '#c4ab8a', '#b39a80'], PORTADA = '#a98a71', LISTA = '#9f7f67', BARRO = '#92705c', BARRO_C = '#9d7a65', MAMP = '#c3b298', TEJA_A = '#a58371', TEJA_S = ['#a98a72', '#b4906f', '#9c7d69', '#b79c80'], CAL = '#ddd8cd', OSCURO = '#1d1713', CREMA = '#c9b795';
+const PIEDRA = '#a08069', CLARO = ['#bfa98d', '#c4ab8a', '#b39a80'], PORTADA = '#a98a71', LISTA = '#9f7f67', BARRO = '#92705c', BARRO_C = '#9d7a65', MAMP = '#c3b298', TEJA_A = '#887c8d', TEJA_S = ['#a98a72', '#b4906f', '#9c7d69', '#b79c80'], CAL = '#ddd8cd', OSCURO = '#1d1713', CREMA = '#c9b795';
 const Y = 8.15, CX = -195.8, CZ = -177, Q = Math.SQRT1_2;
 /** Planta girada 45 grados: s hacia la derecha mirando la fachada, t hacia la plaza. */
 const G = (s: number, t: number): P2 => [CX + Q * s + Q * t, CZ - Q * s + Q * t];

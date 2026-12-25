@@ -18,8 +18,23 @@ const ACERAS: { borde: P2[]; muro: P2[] }[] = [
   { borde: [E(1, 8.7, -6.5), E(1, 50, -7.6)], muro: [E(1, 8.7, -15), E(1, 50, -14)] },
   { borde: [[58.9, 67.05], [69.85, 77.5], [78.3, 86.5], [85.3, 93.5], [90.9, 98], [98, 106.5], [100.6, 113], [103.8, 122], [104.5, 129.5]], muro: [[55, 72], [66, 84], [74, 93], [82, 101], [88, 108], [92, 114], [93, 118], [94, 123], [94, 130]] },
 ];
+/** Aceras de la calle San Clemente, trazadas sobre la foto aérea y las fotos del Catastro de 2015. Punto de la calle: metros desde Capitán Godoy y
+ *  separación del eje (positiva, lado de la casa naranja). La calzada pasa por debajo hasta la fachada: no puede quedar rendija de tierra en el bordillo. */
+const EJE_SC: P2[] = [[-54.5, -58.6], [-99.6, -94.5], [-144.4, -124.3]], QUIEBRO = Math.hypot(45.1, 35.9);
+const SC = (t: number, w: number): P2 => { const k = t < QUIEBRO ? 0 : 1, a = EJE_SC[k], b = EJE_SC[k + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], s = t - (k ? QUIEBRO : 0); return [a[0] + u[0] * s - u[1] * w, a[1] + u[1] * s + u[0] * w]; };
+// La foto aérea va corrida 1,5 m en esta calle; el ancho sale de las fotos de fachada: unos 4 m en el lado naranja y 2,6 en el blanco, que se abre hacia la carretera.
+export const ACERAS_SC: { borde: P2[]; muro: P2[] }[] = [
+  { borde: [SC(24, 3.3), SC(56, 3.3), SC(59, 3.3), SC(81.3, 3.3)], muro: [SC(24, 6.35), SC(40.1, 6.45), SC(51.7, 6.55), SC(60.2, 6.85), SC(68.9, 7.85), SC(81.3, 9)] },
+  // pasada la bocacalle, el bordillo se retranquea
+  { borde: [SC(87.8, 6.3), SC(101.2, 6.3)], muro: [SC(87.8, 10.05), SC(93.6, 10.35), SC(99.9, 10.75), SC(101.2, 10.9)] },
+  { borde: [SC(31.2, -3.2), SC(56, -3.2), SC(62, -3.2), SC(76, -2.2), SC(89.5, -2.2)], muro: [SC(31.2, -5.65), SC(40.2, -5.85), SC(52.6, -6.25), SC(82.1, -6.45), SC(89.5, -6.7)] },
+];
+/** Alcorque a la vista en la foto de la casa de la puerta verde, delante del árbol. */
+export const ALCORQUE_SC: P2[] = [SC(66.3, -4), SC(67.1, -4), SC(67.1, -3.2), SC(66.3, -3.2)];
 const cerca = (x: number, z: number, a: P2, b: P2): P2 => { const ex = b[0] - a[0], ez = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / (ex * ex + ez * ez || 1))); return [a[0] + ex * t, a[1] + ez * t]; };
 const dist = (x: number, z: number, a: P2, b: P2) => { const p = cerca(x, z, a, b); return Math.hypot(p[0] - x, p[1] - z); };
+/** Alto de la acera dibujada en ese punto sobre el terreno; 0 si no hay. Los bancos apoyan ahí las patas. */
+export const sobreAcera = (x: number, z: number) => { const en = (l: typeof ACERAS) => l.some(({ borde, muro }) => dentro(x, z, [...borde, ...[...muro].reverse()].flat())); return en(ACERAS_SC) ? 0.25 : en(ACERAS) ? 0.305 : 0; };
 
 export function terreno(d: Datos) {
   const calz: { a: P2; b: P2; r: number; n: string }[] = [], lados: Lado[] = [], tap: [P2, P2][] = [];
@@ -39,7 +54,7 @@ export function terreno(d: Datos) {
     for (let k = 0; k < n; k++) { const a: P2 = [e.p[k * 2], e.p[k * 2 + 1]], b: P2 = [e.p[((k + 1) % n) * 2], e.p[((k + 1) % n) * 2 + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), g = s > 0 ? 1 : -1; if (L > 0.05) lados.push({ a, b, L, n: [((b[1] - a[1]) / L) * g, (-(b[0] - a[0]) / L) * g], ale: (e.h1 ?? 0) + alero(e), vuelo: e.fachada?.vu ?? 0.62 }); }
   }
   for (const p of d.tapias ?? []) for (let k = 0; k + 3 < p.length; k += 2) tap.push([[p[k], p[k + 1]], [p[k + 2], p[k + 3]]]);
-  const enAcera = (x: number, z: number, m = 0.15) => ACERAS.some(({ borde, muro }) => dentro(x, z, [...borde, ...[...muro].reverse()].flat()) && borde.every((a, k) => !k || dist(x, z, borde[k - 1], a) > m));
+  const enAcera = (x: number, z: number, m = 0.15) => [...ACERAS, ...ACERAS_SC].some(({ borde, muro }) => dentro(x, z, [...borde, ...[...muro].reverse()].flat()) && borde.every((a, k) => !k || dist(x, z, borde[k - 1], a) > m));
   /** Metros dentro de la calzada; negativo, fuera. */
   const calzada = (x: number, z: number) => { let m = -9, n = ''; for (const c of calz) { const q = c.r - dist(x, z, c.a, c.b); if (q > m) { m = q; n = c.n; } } return { m: enAcera(x, z) ? -1 : m, n }; };
   const enCasa = (x: number, z: number) => d.edificios.some((e) => !!e.plantas && Math.abs(e.p[0] - x) < 60 && dentro(x, z, e.p));

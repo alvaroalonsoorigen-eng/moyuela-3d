@@ -9,7 +9,7 @@ import { teja } from './carpinteria';
 import { hojas } from './piezas';
 import { al, APLANTILLADO, arco, cuadro, esfera, LABRADA, LADRILLO, type P2, Plano, SILLAR, TABLON, talla, tono, torno, tubo, vano, voluta } from './taller';
 
-const PIEDRA = '#c6a280', PORTADA = '#cba382', CORNISA = '#b88f6b', BARRO = '#a06d4b', BARRO_C = '#b37d56', SOMBRA = '#573624', TEJA_A = '#a58371', TEJA_S = '#b4906f', HIERRO = '#26272a', OSCURO = '#191512', NOGAL = '#855a3c', CAL = '#e6ddce', YESO = '#d3b08f', FIGURA = '#cda27b';
+const PIEDRA = '#c6a280', PORTADA = '#cba382', CORNISA = '#b88f6b', BARRO = '#a06d4b', BARRO_C = '#b37d56', SOMBRA = '#573624', TEJA_A = '#887c8d', TEJA_S = '#9d7e6c', HIERRO = '#26272a', OSCURO = '#191512', NOGAL = '#855a3c', CAL = '#e6ddce', YESO = '#d3b08f', FIGURA = '#cda27b';
 const ARRIBA: V3 = [0, 1, 0];
 /** Punto de la planta. s: de los pies a la cabecera; t: de la calle Cementerio a la plaza. */
 const F = (s: number, t: number): P2 => [77.4 + 0.752 * s + 0.66 * t, 3.9 - 0.66 * s + 0.752 * t];

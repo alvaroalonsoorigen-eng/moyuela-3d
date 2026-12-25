@@ -5,7 +5,7 @@ import type { Segmento } from './edificios';
 import { GLIFOS, glifo } from './detalles';
 import { al, ARRIBA, cuadro, HIERRO, LADRILLO, obra, type P2, Plano, tono, tubo } from './obra';
 
-const LAD = ['#a0573f', '#b0664b', '#93503b', '#a9684e'], GR = '#6b4138', CAL = '#cfcabd', AM = '#bb9a5e', TEJAS = ['#a88a62', '#b89c72', '#8f7355', '#9d7a5b', '#c0aa84', '#7f6a55'], OSC = '#3a2a20';
+const LAD = ['#a0573f', '#b0664b', '#93503b', '#a9684e'], GR = '#6b4138', CAL = '#cfcabd', AM = '#bb9a5e', TEJAS = ['#998275', '#a49084', '#846e62', '#937a6c', '#af9d92', '#7b675b'], OSC = '#3a2a20';
 
 export function mallaLavadero(m: Malla, d: Malla, suelo: (x: number, z: number) => number): Segmento[] {
   const A: P2 = [-23.1, -1.6], B: P2 = [-38.1, -21.5], seg: Segmento[] = [], O = obra(m, d), S0 = new Plano(A, B, 0), L = S0.L, F = 5.5, g = (s: number) => { const p = S0.en(s, 0, 0); return suelo(p[0], p[2]) + 0.12; };
@@ -35,7 +35,7 @@ export function mallaLavadero(m: Malla, d: Malla, suelo: (x: number, z: number) 
   for (let k = 0; k < n; k++) { const s = Math.min(L - 0.35, Math.max(0.35, eje(k))); barra(s, -0.12, AL - 0.06, -F + 0.05, AL - 0.06); barra(s, -0.2, AL, -F / 2, HC - 0.2); barra(s, -F / 2, HC - 0.2, -F + 0.2, AL); barra(s, -F / 2, AL - 0.02, -F / 2 + 0.001, HC - 0.24, 0.06); }
   m.con(MAT.enfoscado, () => { for (const v of [T0 - 0.03, T1 + 0.03]) m.quad(e(-0.1, Hh(v) - 0.07, v), e(L + 0.1, Hh(v) - 0.07, v), e(L + 0.1, HC - 0.07, -F / 2), e(-0.1, HC - 0.07, -F / 2), '#b9b2a5', [0, -1, 0]); });
   d.con(MAT.madera, () => { for (let k = 0; k < 44; k++) { const s = 0.3 + (k * (L - 0.6)) / 43; for (const v of [-0.45, -F + 0.05]) tubo(d, [e(s, Hh(v) - 0.12, v), e(s, HC - 0.13, -F / 2)], 0.045, '#a79f92', 5); } });
-  m.con(MAT.teja, () => { for (const v of [T0, T1]) m.quad(e(-0.15, Hh(v), v), e(L + 0.15, Hh(v), v), e(L + 0.15, HC, -F / 2), e(-0.15, HC, -F / 2), '#957a5e', ARRIBA); });
+  m.con(MAT.teja, () => { for (const v of [T0, T1]) m.quad(e(-0.15, Hh(v), v), e(L + 0.15, Hh(v), v), e(L + 0.15, HC, -F / 2), e(-0.15, HC, -F / 2), '#7f788d', ARRIBA); });
   { const l = Math.hypot(T0 + F / 2, HC - Hh(T0)); O.faldon((s, q) => { const v = T0 - ((T0 + F / 2) * q) / l; return e(s, Hh(v), v); }, -0.15, L + 0.15, l, TEJAS, 0.215, 0.42); m.con(MAT.barro, () => { for (let k = 0; k < 56; k++) { const s = -0.15 + ((L + 0.3) * k) / 56; tubo(m, [e(s, HC + 0.03, -F / 2), e(s + (L + 0.3) / 56 + 0.03, HC + 0.05, -F / 2)], 0.105, tono(TEJAS[k % 6], al(k), 0.16), 6); } }); }
 
   // ==================== balsa, paneles, banderola y cables ====================

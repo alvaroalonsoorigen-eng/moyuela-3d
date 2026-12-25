@@ -141,12 +141,16 @@ function terraza(C: Cara, a: Anexo, Y: number) {
   m.con(MAT.baldosa, () => { for (let i = 2; i + 1 < p.length; i += 2) m.tri([p[0], Y, p[1]], [p[i], Y, p[i + 1]], [p[i + 2], Y, p[i + 3]], '#b98a72', [0, 1, 0]); });
   C.obra(s0, s1, Y - 0.6, Y + h, -0.12, 0.16, c, tipo);
   m.con(MAT.piedra, () => C.caja(s0 - 0.02, s1 + 0.02, Y + h, Y + h + 0.05, -0.14, 0.18, LOSA));
-  for (const s of pil) { const q = Math.max(0.17, Math.min(C.L - 0.17, s)); C.obra(q - 0.17, q + 0.17, Y + h, Y + h + al, -0.16, 0.16, c, tipo); m.con(MAT.piedra, () => C.caja(q - 0.21, q + 0.21, Y + h + al, Y + h + al + 0.07, -0.2, 0.2, '#e4e0d6', true)); }
+  for (const s of pil) { const q = Math.max(0.17, Math.min(C.L - 0.17, s)); C.obra(q - 0.17, q + 0.17, Y + h, Y + h + al, -0.16, 0.16, a.poste_c ?? c, a.poste_c ? 3 : tipo); m.con(MAT.piedra, () => C.caja(q - 0.21, q + 0.21, Y + h + al, Y + h + al + 0.07, -0.2, 0.2, '#e4e0d6', true)); }
   if (a.balaustre) {
     const n = a.balaustre, p0 = (pil[0] ?? s0) + 0.2, p1 = (pil[1] ?? s1) - 0.2, w = (p1 - p0) / n; m.con(MAT.piedra, () => {
-      for (const s of pil) { const q = Math.max(0.17, Math.min(C.L - 0.17, s)), k = Y + h + al + 0.07, r = [[-0.2, -0.2], [0.2, -0.2], [0.2, 0.2], [-0.2, 0.2]]; r.forEach(([u, v], i) => { const [u1, v1] = r[(i + 1) % 4]; m.tri(C.en(q + u, k, v), C.en(q + u1, k, v1), C.en(q, k + 0.22, 0), c, [0, 1, 0]); }); }
-      C.caja(p0 - 0.05, p1 + 0.05, Y + h + al - 0.16, Y + h + al - 0.06, -0.1, 0.1, c, true);
-      for (let i = 0; i < n; i++) { const s = p0 + (i + 0.5) * w; C.caja(s - 0.055, s + 0.055, Y + h + 0.05, Y + h + al - 0.16, -0.055, 0.055, c); }
+      for (const s of pil) { const q = Math.max(0.17, Math.min(C.L - 0.17, s)), k = Y + h + al + 0.07, r = [[-0.2, -0.2], [0.2, -0.2], [0.2, 0.2], [-0.2, 0.2]]; r.forEach(([u, v], i) => { const [u1, v1] = r[(i + 1) % 4]; m.tri(C.en(q + u, k, v), C.en(q + u1, k, v1), C.en(q, k + (a.poste_c ? 0.06 : 0.22), 0), a.poste_c ?? c, [0, 1, 0]); }); }
+      C.caja(p0 - 0.05, p1 + 0.05, Y + h + al - 0.16, Y + h + al - 0.06, -0.1, 0.1, a.barra ?? c, true);
+      for (let i = 0; i < n; i++) { const s = p0 + (i + 0.5) * w, y0 = Y + h + 0.05, y1 = Y + h + al - 0.16, d = y1 - y0, k = a.barra ?? c;
+        if (!a.barra) { C.caja(s - 0.055, s + 0.055, y0, y1, -0.055, 0.055, k); continue; }
+        // Balaustre torneado: basa, panza, cuello y capitel, de ocho caras.
+        const pf = [[0, 0.07], [0.08, 0.07], [0.12, 0.045], [0.34, 0.085], [0.72, 0.04], [0.9, 0.045], [0.93, 0.07], [1, 0.07]];
+        for (let j = 0; j + 1 < pf.length; j++) for (let q = 0; q < 8; q++) { const [f0, r0] = pf[j], [f1, r1] = pf[j + 1], A = (q * Math.PI) / 4, B = A + Math.PI / 4, v = (g: number, r: number, f: number) => C.en(s + Math.cos(g) * r, y0 + f * d, Math.sin(g) * r), M = (A + B) / 2, o = C.en(Math.cos(M), 0, Math.sin(M)), z = C.en(0, 0, 0); m.quad(v(A, r0, f0), v(B, r0, f0), v(B, r1, f1), v(A, r1, f1), k, [o[0] - z[0], 0, o[2] - z[2]]); } }
     }); return;
   }
   const t = [0, ...pil.filter((s) => s > 0.3 && s < C.L - 0.3), C.L]; for (let i = 0; i + 1 < t.length; i++) C.baranda(t[i] + 0.17, t[i + 1] - 0.17, Y + h, Y + h, 0, b, al - 0.08, 0.16);

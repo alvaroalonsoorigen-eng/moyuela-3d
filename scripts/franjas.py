@@ -33,6 +33,8 @@ o = Image.open(R + '/data/raw/orto.jpg').convert('RGB'); ox, oz, an, al = json.l
 foto = o.crop((round((X0 - ox) * kx), round((Z0 - oz) * kz), round((X1 - ox) * kx), round((Z1 - oz) * kz))).resize((W, H), 2).filter(ImageFilter.GaussianBlur(3))
 r_, g_, b_ = foto.split(); verde = ImageChops.subtract(g_, r_, 1, 128).point(lambda v: 255 if v > 126 else 0); luz = foto.convert('L').point(lambda v: 255 if v > 60 else 0)
 gap = y_(gap, no(crece(crece(y_(verde, luz), .5, True), 1)))
+# Coches aparcados, copas y sombras se confunden con vegetación: lo que la foto enseña pavimentado y se ha mirado a mano entra igual.
+for x, z, r in mano.get('firme', []): t = nueva(); ImageDraw.Draw(t).ellipse((*px(x - r, z - r), *px(x + r, z + r)), fill=255); gap = o_(gap, y_(t, no(BC)))
 gap = crece(crece(gap, .25, True), .25)
 # Componentes: solo cuentan las que tocan la calzada.
 pg = gap.load(); toca = y_(gap, crece(C, .5)).load(); visto = bytearray(W * H); comps = []

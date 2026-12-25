@@ -9,6 +9,7 @@ import { Pared } from './pared';
 import LETRAS from './letras.json';
 import { escudo } from './escudo';
 import type { Segmento } from './edificios';
+import { ACERAS_SC, ALCORQUE_SC } from './asiento';
 
 export type P2 = [number, number];
 type Suelo = (x: number, z: number) => number;
@@ -59,15 +60,21 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
   const trazos = (l: P2[], w: number, on: number, off: number) => { const q = parte(l, 0.25); let ini = -1; q.forEach((e, k) => { const den = e.s % (on + off) < on && k + 1 < q.length; if (den && ini < 0) ini = k; if (!den && ini >= 0) { raya(q[ini].p, e.p, w); ini = -1; } }); };
   /** Paso de cebra: cruza de a a b, con bandas de largo `lar`. */
   const cebra = (a: P2, b: P2, lar: number, sobre = PINTURA) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; for (let s = 0.25; s + 0.5 < d; s += 1) { const c: P2 = [a[0] + u[0] * (s + 0.25), a[1] + u[1] * (s + 0.25)]; raya([c[0] - u[1] * lar * 0.5, c[1] + u[0] * lar * 0.5], [c[0] + u[1] * lar * 0.5, c[1] - u[0] * lar * 0.5], 0.5, sobre); } };
-  const ALTO = 0.13;
   /** Acera de losas u hormigón con bordillo por el lado de la calle. borde: línea exterior; muro: línea de fachada en el mismo sentido. */
-  const acera = (borde: P2[], muro: P2[], c = '#8f8a80', mat: number = MAT.hormigon, cb = '#a9a294') => {
+  const acera = (borde: P2[], muro: P2[], c = '#8f8a80', mat: number = MAT.hormigon, cb = '#a9a294', ALTO = 0.13) => {
     firme([...borde, ...[...muro].reverse()], FIRME + ALTO, mat, c, 1.2);
     const [cx, cz] = [muro[0], muro[muro.length - 1]].reduce((s, p) => [s[0] + p[0] / 2, s[1] + p[1] / 2], [0, 0]);
     // El bordillo dobla en los dos extremos, para que la acera no acabe en un corte abierto.
     for (const linea of [borde, [borde[0], muro[0]], [borde[borde.length - 1], muro[muro.length - 1]]] as P2[][]) m.con(MAT.piedra, () => { const f = parte(linea, 1); for (let k = 0; k + 1 < f.length; k++) { const a = f[k].p, b = f[k + 1].p, u = f[k].u; let n: P2 = [-u[1], u[0]]; if ((cx - a[0]) * n[0] + (cz - a[1]) * n[1] > 0) n = [-n[0], -n[1]];
       const j = 0.012, A: P2 = [a[0] + u[0] * j, a[1] + u[1] * j], B: P2 = [b[0] - u[0] * j, b[1] - u[1] * j], v = (p: P2, o: number, h: number): V3 => [p[0] + n[0] * o, suelo(...p) + FIRME + h, p[1] + n[1] * o], t = matiz(cb, azar(k * 3 + a[0]), 0.1);
-      m.quad(v(A, 0, ALTO + 0.01), v(B, 0, ALTO + 0.01), v(B, 0.17, ALTO), v(A, 0.17, ALTO), t, ARRIBA); m.quad(v(A, 0.17, ALTO), v(B, 0.17, ALTO), v(B, 0.19, -0.1), v(A, 0.19, -0.1), t, [n[0], 0, n[1]]); } });
+      m.quad(v(A, 0, ALTO + 0.01), v(B, 0, ALTO + 0.01), v(B, 0.17, ALTO), v(A, 0.17, ALTO), t, ARRIBA); m.quad(v(A, 0.17, ALTO), v(B, 0.17, ALTO), v(B, 0.19, -0.3), v(A, 0.19, -0.3), t, [n[0], 0, n[1]]); } });
+    // Taco de esquina: cierra el hueco entre el bordillo y su vuelta.
+    for (const [p, q, r] of [[borde[0], borde[1], muro[0]], [borde[borde.length - 1], borde[borde.length - 2], muro[muro.length - 1]]] as [P2, P2, P2][]) m.con(MAT.piedra, () => {
+      const uni = (a: P2, b: P2): P2 => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }, a = uni(p, q), b = uni(p, r), sn = Math.abs(a[0] * b[1] - a[1] * b[0]);
+      // k e i: cuánto sale hacia fuera de la vuelta y hacia fuera del bordillo.
+      const v = (k: number, i: number, h: number): V3 => [p[0] - (a[0] * k + b[0] * i) / sn, suelo(...p) + FIRME + h, p[1] - (a[1] * k + b[1] * i) / sn], t = matiz(cb, azar(p[0]), 0.1);
+      m.quad(v(-0.012, -0.012, ALTO + 0.01), v(0.17, -0.012, ALTO), v(0.17, 0.17, ALTO), v(-0.012, 0.17, ALTO), t, ARRIBA);
+      m.quad(v(0.17, -0.012, ALTO), v(0.17, 0.17, ALTO), v(0.19, 0.19, -0.3), v(0.19, -0.012, -0.3), t, [-a[0], 0, -a[1]]); m.quad(v(-0.012, 0.17, ALTO), v(0.17, 0.17, ALTO), v(0.19, 0.19, -0.3), v(-0.012, 0.19, -0.3), t, [-b[0], 0, -b[1]]); });
   };
   const tapa = (x: number, z: number, r = 0.34) => m.con(MAT.metal, () => { const y = suelo(x, z) + PINTURA; for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2, b = ((k + 1) / 24) * Math.PI * 2, e = (t: number, q: number, h = 0): V3 => [x + Math.cos(t) * q, y + h, z + Math.sin(t) * q]; m.quad(e(a, r), e(b, r), e(b, r - 0.05), e(a, r - 0.05), '#6d6a66', ARRIBA); m.tri(e(a, r - 0.05), e(b, r - 0.05), [x, y, z], k % 2 ? '#47474a' : '#525256', ARRIBA); } });
 
@@ -139,11 +146,18 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
   { const eje: P2[] = [[-54.5, -58.6], [-2.3, 11], [44.6, 46.4], [96.8, 91.7]];
     /** Punto de la calle: tramo k, metros desde su inicio y separación del eje (positiva hacia el norte). */
     const E = (k: number, s: number, o: number): P2 => { const [a, b] = [eje[k], eje[k + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return [a[0] + u[0] * s + u[1] * o, a[1] + u[1] * s - u[0] * o]; };
-    cinta([E(0, 6, -1.6), E(0, 85, -1.8), E(1, 2, -1.8), E(1, 57, -3.1), E(2, 2, -3.2), E(2, 40, -3.1), E(2, 66, -2.6)], 0.42, 0.19, MAT.hormigon, '#bdb5a8', 1.2, 0.02);
+    cinta([E(0, 10.5, -1.6), E(0, 85, -1.8), E(1, 2, -1.8), E(1, 57, -3.1), E(2, 2, -3.2), E(2, 40, -3.1), E(2, 61.5, -2.7)], 0.42, 0.19, MAT.hormigon, '#a8a094', 1.2, 0.02);
+    // Los dos extremos se funden con el firme: no se ha visto en ninguna foto dónde acaba la rigola.
+    ['#9f978b', '#958d82', '#8c847a'].forEach((c, i) => { const t = i * 1.5; cinta([E(0, 10.5 - t, -1.6), E(0, 9 - t, -1.6)], 0.42, 0.19, MAT.hormigon, c, 1.2, 0.02); cinta([E(2, 61.5 + t, -2.7), E(2, 63 + t, -2.65)], 0.42, 0.19, MAT.hormigon, c, 1.2, 0.02); });
     const BAL = '#9f9383', BOR = '#b3ab9e';
     acera([E(0, 32, 2.8), E(0, 86, 2.8), E(1, 2, 2.8), E(1, 50, 1.5)], [E(0, 32, 7.5), E(0, 88, 7.5), E(1, 0, 7.5), E(1, 50, 9)], BAL, MAT.baldosa, BOR);
     acera([E(2, 7, 1.4), E(2, 35, 1.4), E(2, 57, 2.4)], [E(2, 7, 10), E(2, 57, 8)], BAL, MAT.baldosa, BOR);
     acera([E(1, 8.7, -6.5), E(1, 50, -7.6)], [E(1, 8.7, -15), E(1, 50, -14)], '#a89d90', MAT.baldosa, BOR);
+    // calle San Clemente: bordillo de unos 12 cm, seguido también ante los portones (las fotos no enseñan ningún vado)
+    for (const { borde, muro } of ACERAS_SC) acera(borde, muro, BAL, MAT.baldosa, BOR, 0.075);
+    firme(ALCORQUE_SC, 0.262, MAT.tierra, '#8d7a5c');
+    // delante del lavadero y de la casa rosa: acera estrecha con la farola en el borde (fotos del Catastro de 2015)
+    acera([E(0, 40, -6.15), E(0, 85, -6.15)], [E(0, 40, -9), E(0, 66, -9), E(0, 80, -7.6), E(0, 85, -7.8)], BAL, MAT.baldosa, BOR);
     acera([[58.9, 67.05], [69.85, 77.5], [78.3, 86.5], [85.3, 93.5], [90.9, 98], [98, 106.5], [100.6, 113], [103.8, 122], [104.5, 129.5]], [[55, 72], [66, 84], [74, 93], [82, 101], [88, 108], [92, 114], [93, 118], [94, 123], [94, 130]], '#a89d90', MAT.baldosa, BOR);
     // recodo: el firme llega hasta el bordillo
     firme([[90.9, 98], [98, 106.5], [100.6, 113], [103.8, 122], [104.5, 129.5], [104.3, 134], [110, 133], [110.5, 118], [105, 104], [96, 92]], 0.125, MAT.hormigon, '#867e74', 2);

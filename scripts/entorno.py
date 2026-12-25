@@ -31,6 +31,12 @@ def fuera(q):
 crudos = [q for q in S['arboles'] if fuera(q) != q]; vistos = []
 for q in [fuera(q) for q in S['arboles']] + d['arboles']:  # manda la ficha nueva
     if q not in crudos and all(math.dist(q[:2], w[:2]) > .5 for w in vistos): vistos.append(q)
-d['arboles'] = vistos
+# Calle San Clemente: árboles de las dos aceras. Metros desde Capitán Godoy, separación del eje y radio de copa: copas de la foto aérea, con su desfase de 1,5 m corregido.
+# Van sobre la acera (ACERAS_SC en asiento.ts), dentro del ancho del mapa: por eso no pasan por fuera().
+def sc(t, w):
+    q = math.hypot(45.1, 35.9); (a, b), (u, v) = ((-54.5, -58.6), (-99.6, -94.5)) if t < q else ((-99.6, -94.5), (-144.4, -124.3)); l = math.dist((a, b), (u, v)); ux, uz = (u - a) / l, (v - b) / l; t -= 0 if t < q else q
+    return [round(a + ux * t - uz * w, 1), round(b + uz * t + ux * w, 1)]
+SC = [[*sc(t, w), r, 1] for t, w, r in ((35.4, 4, 1.15), (45.3, 4.1, 1.05), (49.9, 4.1, 1.1), (55.2, 4.1, 1.05), (69.8, 4.6, 1.1), (75, 5.2, 1.05), (79.2, 5.2, 1.05), (91.1, 6.9, 1.05), (66.7, -3.6, 1), (77.6, -2.9, 1), (82, -3, 1.05), (87.3, -2.8, 1))]
+d['arboles'] = [q for q in vistos if all(math.dist(q[:2], w[:2]) > 2.5 for w in SC)] + SC
 json.dump(d, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(f'entorno: {n} tapias ajustadas de {len(M)}, {len(S["arboles"])} árboles y {len(S["maleza"])} solares con hierba')

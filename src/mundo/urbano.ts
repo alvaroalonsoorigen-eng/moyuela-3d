@@ -1,5 +1,4 @@
 import { PUEBLO } from '../pueblo';
-import { mallaFranjas } from './franjas';
 import { mallaPropia } from './propio';
 import { azar, caja, dentro, pares, type Calle, type Datos } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
@@ -138,7 +137,6 @@ export function mallaUrbano(d: Datos, suelo: (x: number, z: number) => number) {
     for (let k = 0; k < 2; k++) { m.con(ac.mat, () => m.tri(c(N[k], 0), c(N[k], W[k]), c(N[k + 1], W[k + 1]), matiz(ac.color, 0.5, 0.05), ARRIBA)); if (ac.alto > 0.03) m.con(MAT.hormigon, () => { m.quad(c(N[k], W[k]), c(N[k + 1], W[k + 1]), c(N[k + 1], W[k + 1] + 0.13), c(N[k], W[k] + 0.13), '#b9b3a7', ARRIBA); m.quad(c(N[k], W[k] + 0.13), c(N[k + 1], W[k + 1] + 0.13), c(N[k + 1], W[k + 1] + 0.13, ac.alto + 0.24), c(N[k], W[k] + 0.13, ac.alto + 0.24), '#a49d90', [me[0], 0, me[1]]); }); }
   }));
 
-  mallaFranjas(m, d);
   mallaPropia(d, suelo, m, segmentos);
 
   return { malla: m, segmentos, cables };

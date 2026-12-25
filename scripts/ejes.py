@@ -87,6 +87,15 @@ def separa(q, m):
         if best[0] >= m - 1e-3: return
         if dentro(q['x'], q['z']): best = (-best[0], -best[1], -best[2])
         q['x'] = round(q['x'] + best[1] * (m - best[0]), 2); q['z'] = round(q['z'] + best[2] * (m - best[0]), 2)
+# Anchos medidos sobre la foto aérea: en San Clemente la calzada tiene unos 8 m, con acera a los dos lados; en el sur de Malta quedan unos 4,4 m y el eje va más al oeste.
+MALTA = [(-0.75, 274.2, -1.1), (-1.45, 276.26, -1.95), (-1.61, 282.48, -2.2), (-1.62, 286.54, -2.2), (-0.92, 304.79, -1.6), (-0.2, 310.88, -0.5), (-0.2, 327.1, 1.7)]  # las dos últimas, hacia el este: la calle va pegada a la casa del 001503300, no por debajo (foto aérea)
+for c in d['calles']:
+    if c.get('nombre') == 'Calle San Clemente': c['ancho'] = 9  # el bordillo entra medio metro por lado
+    if c.get('nombre') == 'Calle Malta':
+        c['ancho'] = 4.4
+        for k in range(0, len(c['p']), 3):
+            for x, z, n in MALTA:
+                if abs(c['p'][k + 2] - z) < 0.05 and abs(c['p'][k] - x) < 0.05: c['p'][k] = n
 for q in d['mobiliario']:
     if q['t'] == 'farola_pie': separa(q, .42)
 for q in d['viario']['senales']:

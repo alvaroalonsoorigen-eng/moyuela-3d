@@ -11,7 +11,7 @@ def dudosa(f): return any(f.get(k) for k in ('duda', 'dudosa', 'dudoso', 'lado')
 num = lambda f: int(re.search(r'sv-(\d+)', os.path.basename(f))[1])
 zona, cort, fund = {}, set(), {}
 MANDA7 = ('4453504', '4453506', '4453507', '4453508', '4652103', '4255801', '4154501', '4354413', '4354410')  # sv-7 completa: manda siempre
-QUEDA = ('4552516', '4652102XL7545B_part3', '4652404', '4552808', '4552809', '4453602XL7545C_part2', '4453309XL7545C_part1', '4451108XL7545A_part1')  # se queda la ficha anterior
+QUEDA = ('4552516', '4652102XL7545B_part3', '4652404', '4552808', '4552809', '4453602XL7545C_part2', '4453309XL7545C_part1', '4451108XL7545A_part1', '4451111')  # se queda la ficha anterior
 def altas(k, f):
     """Street View no enseñó las plantas altas: se conservan las de la ficha anterior si es la misma pared."""
     v = sv.get(k) or {}; ig = lambda a, b: a and b and (max(abs(p - q) for p, q in zip(a, b)) < .6 or max(abs(p - q) for p, q in zip(a, [*b[2:], *b[:2]])) < .6)
@@ -175,8 +175,8 @@ for s in via['senales']:
     if s.get('soporte') == 'farola' and not any(q['t'] == 'farola_pie' and math.dist((q['x'], q['z']), (s['x'], s['z'])) < 4 for q in out): u, v = libre(s['x'], s['z']); out.append({'t': 'farola_pie', 'x': u, 'z': v})
 # Lecturas con 1 o 2 m de error que caían en mal sitio: dos bancos dentro del abrevadero, una farola en la calzada y un farol sobre un balcón.
 COLOCA = {('banco', 29.3, 49.1): (30.05, 48.23), ('banco', 24.7, 45.0): (25.4, 44.2), ('farola_pie', 50.9, 48.6): (51.85, 49.4), ('farola_pared', 31.5, 91.0): (32.23, 91.62), ('farola_pared', 120.8, 12.6): (118.6, 10.8)}  # la última, entre los dos balcones de la casa de ladrillo rosa
-# Sitios mirados uno a uno sobre la foto aérea y las puertas: (x, z, giro).
-FIJO = {(110.63, 162.17): (108.4, 162.2), (-40.9, -27.6): (-40.2, -26.6), (106.27, -47.4): (105.5, -44.75, 160), (-122.79, -102.06): (-122.1, -102.6, 34), (-40.27, -43.8): (-39.54, -43.99), (-91.14, -96.13): (-91.4, -95.15), (-112.9, -111.9): (-112.9, -111.9),
+# Sitios mirados uno a uno sobre la foto aérea y las puertas: (x, z, giro). San Clemente lleva dos entradas por pieza: el sitio de partida depende del ancho de la calle.
+FIJO = {(110.63, 162.17): (108.4, 162.2), (-40.9, -27.6): (-40.2, -26.6), (106.27, -47.4): (105.5, -44.75, 160), (-122.79, -102.06): (-122.1, -102.6, 34), (-121.82, -103.52): (-122.1, -102.6, 34), (-40.27, -43.8): (-39.54, -43.99), (-91.14, -96.13): (-91.4, -95.15), (-91.8, -95.3): (-91.4, -95.15), (-112.9, -111.9): (-112.9, -111.9),
         (-9.29, 12.84): (-9.1, 12.9), (86.5, 161.9): (90.6, 163.7), (100.7, 188.0): (97.0, 184.5)}  # las dos últimas se habían leído dentro de una casa
 out.append({'t': 'farola_pie', 'x': -165.8, 'z': -153.0, 'fijo': 1})  # San Clemente, delante del 26: vista en dos panorámicas de enero de 2025
 for q in out:

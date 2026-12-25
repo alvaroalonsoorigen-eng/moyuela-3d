@@ -3,7 +3,7 @@ import { MAT, Malla, matiz } from './malla';
 import { Pared } from './pared';
 import { bola, arbusto, poste, prisma, type Suelo } from './piezas';
 import type { Segmento } from './edificios';
-import { clava, pies, PUESTOS } from './asiento';
+import { clava, pies, PUESTOS, sobreAcera } from './asiento';
 import { brazoFarola } from './calle';
 import { remataCalle } from './propio';
 
@@ -68,10 +68,10 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
         break;
       }
       case 'banco': {
-        const P = marco(p.x, p.z, r, 0.45), y = g;
+        const P = marco(p.x, p.z, r, 0.45), y = g + sobreAcera(p.x, p.z);
         P.caja(m, -0.8, 0.8, y + 0.42, y + 0.47, 0.05, 0.48, MADERA);
         P.caja(m, -0.8, 0.8, y + 0.55, y + 0.9, 0.02, 0.07, MADERA);
-        for (const s of [-0.68, 0.68]) P.caja(m, s - 0.03, s + 0.03, y, y + 0.42, 0.1, 0.44, FORJA);
+        for (const s of [-0.68, 0.68]) P.caja(m, s - 0.03, s + 0.03, y - 0.055, y + 0.42, 0.1, 0.44, FORJA); // las patas entran en el suelo: en cuesta una quedaba en el aire
         choca(P, -0.8, 0.8, 0, 0.5);
         break;
       }
