@@ -81,10 +81,12 @@ export class Malla {
   }
 
   /** Triángulo con una normal por vértice, para superficies curvas (bolas, molduras, figuras). */
-  triS(a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3, color: Color | string) {
+  triS(a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3, color: Color | string, cb?: Color, cc?: Color) {
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
-    if ((uy * vz - uz * vy) * (na[0] + nb[0] + nc[0]) + (uz * vx - ux * vz) * (na[1] + nb[1] + nc[1]) + (ux * vy - uy * vx) * (na[2] + nb[2] + nc[2]) < 0) { let t = b; b = c; c = t; t = nb; nb = nc; nc = t; }
+    if ((uy * vz - uz * vy) * (na[0] + nb[0] + nc[0]) + (uz * vx - ux * vz) * (na[1] + nb[1] + nc[1]) + (ux * vy - uy * vx) * (na[2] + nb[2] + nc[2]) < 0) { let t = b; b = c; c = t; t = nb; nb = nc; nc = t; const k = cb; cb = cc; cc = k; }
     const i = this.n; this.tri(a, b, c, color);
+    // Con cb y cc, el color se funde entre los tres vértices.
+    if (cb && cc) [cb, cc].forEach((k, q) => this.col.set([byte(k.r), byte(k.g), byte(k.b)], (i + q + 1) * 4));
     [na, nb, nc].forEach((v, q) => { const l = 127 / (Math.hypot(v[0], v[1], v[2]) || 1), k = (i + q) * 4; this.nor[k] = v[0] * l; this.nor[k + 1] = v[1] * l; this.nor[k + 2] = v[2] * l; });
   }
 

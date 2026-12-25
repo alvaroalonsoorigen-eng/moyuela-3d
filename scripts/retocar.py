@@ -251,6 +251,83 @@ for j in range(CT['nz']):
             k = max(0, min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / (math.dist(a[:2], b[:2]) ** 2 or 1))); m_ = min(m_, (math.dist(q, (a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1]))), a[2] + k * (b[2] - a[2])))
         o_ = V0[j * CT['nx'] + i]; w_ = max(0, min(1, (11 - m_[0]) / 4.5 if m_[1] * 10 < o_ else (7 - m_[0]) / 3.5))
         if w_: VT[j * CT['nx'] + i] = round(o_ * (1 - w_) + m_[1] * 10 * w_)
+# Calles llanas de lado a lado (scripts/retoques.json, "llana": calle y, si no es entera, el recuadro x0, z0, x1, z1). El modelo del terreno tiene un punto cada 5 m y mezcla la calle con
+# la ladera de detrás: la calzada salía volcada hasta un 60 %. Aquí se conserva la cota del eje, y con ella la cuesta a lo largo, y se quita el vuelco; el salto pasa a las casas y taludes.
+def pesos(x, z):
+    u, w = (x - CT['x0']) / CT['paso'], (z - CT['z0']) / CT['paso']; i, j = int(u), int(w); fx, fz = u - i, w - j; k = j * CT['nx'] + i
+    return ((k, 1 - fx - fz), (k + 1, fx), (k + CT['nx'], fz)) if fx + fz <= 1 else ((k + CT['nx'] + 1, fx + fz - 1), (k + CT['nx'], 1 - fx), (k + 1, 1 - fz))
+LL_ = {q['id']: q.get('en') for q in t.get('llana', []) if 'id' in q}; LLANA = set(LL_); REG = []; LADO = []; TOPE = .05; SUJETA, LISO, CURVA, VECINA, TRANS = .15, .3, 2., 2., 1.5
+if LLANA:
+    F = [v / 10 for v in VT]; val = lambda r, F: sum(F[k] * w for k, w in r); lejos = lambda a, b: math.dist(a, b)
+    ejes_ = [(c, [(c['p'][k], c['p'][k + 2]) for k in range(0, len(c['p']), 3)]) for c in d['calles']]
+    zona = [q for c, l in ejes_ if c['id'] in LLANA for q in l]
+    for c, l in ejes_:
+        suya = c['id'] in LLANA; caja_ = LL_.get(c['id'])
+        for a, b in zip(l, l[1:]):
+            L_ = math.dist(a, b); n_ = max(1, round(L_ / 2))
+            if L_ < .3: continue
+            nx_, nz_ = -(b[1] - a[1]) / L_, (b[0] - a[0]) / L_; h = max(1.2, min(2.6, c['ancho'] / 2))
+            for k in range(n_):
+                x, z = a[0] + (b[0] - a[0]) * (k + .5) / n_, a[1] + (b[1] - a[1]) * (k + .5) / n_
+                if not (CT['x0'] + 10 < x < CT['x0'] + (CT['nx'] - 3) * CT['paso'] and CT['z0'] + 10 < z < CT['z0'] + (CT['nz'] - 3) * CT['paso']): continue
+                mia = suya and (not caja_ or caja_[0] <= x <= caja_[2] and caja_[1] <= z <= caja_[3])
+                if not mia and all(abs(x - q[0]) > 60 or abs(z - q[1]) > 60 for q in zona): continue
+                e_ = pesos(x, z); REG.append((e_, val(e_, F)))
+                m_ = {}
+                for s_, (px_, pz_) in ((1, (x + nx_ * h, z + nz_ * h)), (-1, (x - nx_ * h, z - nz_ * h))):
+                    for q, w in pesos(px_, pz_): m_[q] = m_.get(q, 0) + s_ * w
+                if mia:  # detrás del borde, el lado alto no puede quedar más bajo que la calle ni el bajo más alto: haría una zanja o un lomo junto a las casas
+                    for g in (1.6, 3.2, 4.8):
+                        for s_ in (1, -1):
+                            q_ = dict(pesos(x + s_ * nx_ * (h + g), z + s_ * nz_ * (h + g)))
+                            for q, w in pesos(x + s_ * nx_ * h, z + s_ * nz_ * h): q_[q] = q_.get(q, 0) - w
+                            LADO.append((tuple(q_.items()), s_ * (1 if sum(F[q] * w for q, w in m_.items()) > 0 else -1)))
+                # A lo largo, el firme no hace lomos ni badenes: tres puntos seguidos cada 4 m, en el eje y en los dos bordes, siguen la curva que ya tenía el eje.
+                tx_, tz_ = nz_, -nx_; on_ = lambda o, w: {q: w * p for q, p in pesos(x + nx_ * o[0] + tx_ * o[1], z + nz_ * o[0] + tz_ * o[1])}
+                def suma(*l):
+                    o = {}
+                    for u in l:
+                        for q, w in u.items(): o[q] = o.get(q, 0) + w
+                    return tuple(o.items())
+                eje_ = sum(val(tuple(on_((0, g), w).items()), F) for g, w in ((-4, 1), (0, -2), (4, 1)))
+                for o in ((-h, 0, h) if mia else (0,)) if CURVA else (): r_ = suma(on_((o, -4), CURVA), on_((o, 0), -2 * CURVA), on_((o, 4), CURVA)); REG.append((r_, max(-.12, min(.12, eje_)) * CURVA))
+                m_ = tuple(m_.items()); v = val(m_, F); u = TOPE * 2 * h; REG.append((tuple((q, w * TRANS) for q, w in m_), max(-u, min(u, v)) * TRANS) if mia else (tuple((q, w * VECINA) for q, w in m_), v * VECINA))  # las calles que no se tocan pesan el doble: se quedan como están
+    # "fija": línea x, z, x, z... con muro; los puntos a menos de "a" metros no se tocan.
+    FIJ_ = set()
+    for q in t['llana']:
+        l = list(zip(q.get('fija', [])[::2], q.get('fija', [])[1::2]))
+        for (x0_, z0_), (x1_, z1_) in zip(l, l[1:]):
+            for j in range(CT['nz']):
+                for i in range(CT['nx']):
+                    x, z = CT['x0'] + i * CT['paso'], CT['z0'] + j * CT['paso']
+                    if min(x0_, x1_) - 10 < x < max(x0_, x1_) + 10 and min(z0_, z1_) - 10 < z < max(z0_, z1_) + 10:
+                        s_ = max(0, min(1, ((x - x0_) * (x1_ - x0_) + (z - z0_) * (z1_ - z0_)) / lejos((x0_, z0_), (x1_, z1_)) ** 2))
+                        if lejos((x, z), (x0_ + s_ * (x1_ - x0_), z0_ + s_ * (z1_ - z0_))) < q['a']: FIJ_.add(j * CT['nx'] + i)
+    # Mínimos cuadrados (gradiente conjugado): cumple lo anterior moviendo lo menos posible cada punto y sin dejar hoyos entre vecinos.
+    ps = {k for r, _ in REG for k, _ in r}; nx_ = CT['nx']; vec = {k + s_ for k in ps for s_ in (-nx_ - 1, -nx_, -1, 0, 1, nx_, nx_ + 1)}
+    EXTRA_ = set()
+    for vuelta_ in range(8):
+        FI = [(r, o - val(r, F)) for r, o in REG] + [(r, -val(r, F)) for r in EXTRA_] + [(((k, 30. if k in FIJ_ else SUJETA),), 0) for k in vec] + [(((k, LISO), (k + s_, -LISO)), 0) for k in vec for s_ in (1, nx_) if k + s_ in vec]
+        def At(v):
+            o = {}
+            for (r, _), q in zip(FI, v):
+                for k, w in r: o[k] = o.get(k, 0) + w * q
+            return o
+        X = dict.fromkeys(vec, 0.); R_ = At([o for _, o in FI]); D_ = dict(R_); g0 = sum(v * v for v in R_.values())
+        for _ in range(300):
+            q = [sum(D_.get(k, 0) * w for k, w in r) for r, _ in FI]; al = g0 / (sum(v * v for v in q) or 1); Aq = At(q)
+            for k, v in D_.items(): X[k] = X.get(k, 0) + al * v
+            for k in R_: R_[k] -= al * Aq.get(k, 0)
+            g1 = sum(v * v for v in R_.values())
+            if g1 < 1e-8: break
+            for k in R_: D_[k] = R_[k] + g1 / g0 * D_[k]
+            g0 = g1
+        G = list(F)
+        for k, v in X.items(): G[k] += v
+        mal = [r for r, l in LADO if r not in EXTRA_ and l * val(r, G) < -.05 and l * val(r, F) > -.05]
+        if not mal: break
+        EXTRA_ |= set(mal)
+    VT = [VT[k] if k in FIJ_ else round(v * 10) for k, v in enumerate(G)]
 # Nodos sueltos del terreno corregidos a mano (scripts/retoques.json, "cotas": [x, z, cota]).
 for x_, z_, c_ in t.get('cotas', []): VT[round((z_ - CT['z0']) / CT['paso']) * CT['nx'] + round((x_ - CT['x0']) / CT['paso'])] = round(c_ * 10)
 struct.pack_into('<%dh' % len(VT), crudo, CT['offset'], *VT); open(BIN, 'wb').write(crudo)

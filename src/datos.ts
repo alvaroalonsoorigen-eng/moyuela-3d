@@ -12,6 +12,8 @@ export type Fachada = {
   zc?: string; pb?: number; pj?: number; rc?: string; q?: number; al?: string; bc?: number; mi?: number; ch?: number;
   rj?: number; po?: string; pu?: string; te?: number; mp?: number;
  gw?: number; gh?: number;
+  /** agua: lado (x0, z0, x1, z1) que también recibe agua; el tejado da la vuelta a la esquina con su limatesa. */
+  agua?: number[];
   /** tu: nave de arco (túnel de chapa); el valor es el color del zócalo. */
   tu?: string;
   /** c2, m2: color y aparejo de la planta alta. pt: tipo de puerta (0 a 3). pv: 1 si la carpintería es metálica. */
@@ -65,6 +67,8 @@ export type TipoTapia = {
   pilares?: number[];
   /** Aparejo (el mismo número que en las fachadas) y remate, cuando se han visto en la calle. */
   marco?: number; remate?: 'teja' | 'losa' | 'piedras' | 'nada';
+  /** Tapial comido de coronación desigual: [metros desde el principio, alto]. */
+  cimas?: [number, number][];
 };
 export type Datos = Json & { casco: Rejilla; entorno: Rejilla; colorCasco?: Uint8Array };
 

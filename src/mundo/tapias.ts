@@ -1,6 +1,7 @@
 import { Color } from 'three';
 import { azar, caja, dentro, type Datos, type TipoTapia } from '../datos';
 import { prisma } from './piezas';
+import { tapialVivo } from './remates';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
 const PIEDRAS = ['#b49a72', '#a89070', '#b8a07a', '#a8957a', '#b09670'];
@@ -49,6 +50,7 @@ const PORTONES = { madera: MADERA, verde: '#3f6e3e', granate: '#7a2f36', gris: '
 const OSCURO: Partial<Record<keyof typeof PORTONES, string>> = { gris: '#6d7275', verde: '#2f5a33', negro: '#1d1e20', marron: '#3c2821', granate: '#4f2021', azul: '#2e4b68', blanco: '#aaa9a4', crema: '#a89d80', ocre: '#7c5c30' };
 
 function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, number][], tt: TipoTapia, id: string, segs: Seg[]) {
+  if (tt.cimas) { tapialVivo(m, suelo, pts, tt, segs); return; }
   const tipo = tt.tipo ?? (azar(id) < 0.25 ? 'encalada' : 'piedra');
   const largos = pts.slice(1).map((p, k) => Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]));
   const total = largos.reduce((a, b) => a + b, 0);

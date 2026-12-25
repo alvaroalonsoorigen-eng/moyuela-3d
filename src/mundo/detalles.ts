@@ -5,6 +5,7 @@ import { ShapeUtils, Vector2 } from 'three';
 import { azar } from '../datos';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import { arbusto, hojas, poste } from './piezas';
+import { matasPalmera, palmera, PALMERA, troncoPodado } from './remates';
 import { Pared } from './pared';
 import LETRAS from './letras.json';
 import { escudo } from './escudo';
@@ -163,7 +164,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
   /** Aligustre podado de calle: tronco corto, muñones y copa rala. */
   const podado = (x: number, z: number, h = 2.6) => { const y = suelo(x, z) + 0.15;
     m.con(MAT.tierra, () => m.quad([x - 0.5, y + 0.16, z - 0.5], [x + 0.5, y + 0.16, z - 0.5], [x + 0.5, y + 0.16, z + 0.5], [x - 0.5, y + 0.16, z + 0.5], '#6f5b49', ARRIBA));
-    m.con(MAT.madera, () => { poste(m, x, z, y - 0.3, y + h * 0.72, 0.24, '#8a745c'); for (let k = 0; k < 6; k++) { const a = k * 1.05 + azar(x + k), r = 0.75, p: V3 = [x, y + h * 0.66, z], q: V3 = [x + Math.cos(a) * r, y + h * (0.92 + 0.12 * azar(z + k)), z + Math.sin(a) * r], w = 0.05; for (const [dx, dz] of [[w, 0], [0, w]]) for (const g of [1, -1]) m.quad([p[0] - dx, p[1], p[2] - dz], [p[0] + dx, p[1], p[2] + dz], [q[0] + dx * 0.6, q[1], q[2] + dz * 0.6], [q[0] - dx * 0.6, q[1], q[2] - dz * 0.6], '#7d6853', [dz * g, 0, dx * g]); } });
+    troncoPodado(m, x, y, z, h);
     m.con(MAT.hoja, () => hojas(m, 520, x * 5 + z, 0.13, ['#4d6233', '#5c723c', '#6d7f48', '#8a7c50'], (a, b) => { const g = a * 6.283, v = b * 1.5 - 0.5, s = Math.sqrt(Math.max(0, 1 - v * v)), e = 0.75 + 0.3 * azar(a * 77 + b * 31); return { p: [x + Math.cos(g) * s * e, y + h * 0.97 + v * 0.45, z + Math.sin(g) * s * e], n: [Math.cos(g) * s, v, Math.sin(g) * s] }; }));
     choca(x, z, 0.16); };
   for (const [x, z] of [[9.5, 29], [13, 32], [17, 35.5], [21.5, 39], [25, 42], [28.5, 45.5], [31.5, 48.3], [35, 51.3], [57.6, 68.5], [61.1, 72], [65.1, 76], [68.6, 79], [72.6, 83], [77.1, 88], [80.6, 91.5], [84.1, 95], [89.1, 99.2], [95.3, 105.8], [97.5, 109.5], [100.1, 114], [102.4, 121], [102.9, 125.5], [86.3, 95.3], [92.5, 102.1], [103.3, 128.6]]) podado(x, z);
@@ -246,7 +247,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
     m.con(MAT.hoja, () => { for (const [x, z, r] of [[108.4, 98.9, 0.55], [109.2, 101.2, 0.45], [111.8, 101.8, 0.5], [111.9, 103.6, 0.6], [113.6, 104.4, 0.45], [116.9, 110.8, 0.5], [115.9, 112.6, 0.55], [117.6, 113.4, 0.45], [116.6, 115.2, 0.6], [118.3, 116.2, 0.45]]) arbusto(m, x, suelo(x, z) + 0.24, z, r, ['#4d5c34', '#5f6d40', '#6f7848']); });
     const roseta = (x: number, yy: number, z: number, n: number, l: number, cae: number, w: number, tt: string[]) => m.con(MAT.hoja, () => { for (let k = 0; k < n; k++) { const a = k * 2.4, f = (k + 0.5) / n, el = 1.35 - f * 1.5, c = tt[k % tt.length]; let p: V3 = [x, yy, z]; for (let i = 0; i < 3; i++) { const g = el - i * cae, d = l / 3, q: V3 = [p[0] + Math.cos(a) * Math.cos(g) * d, p[1] + Math.sin(g) * d, p[2] + Math.sin(a) * Math.cos(g) * d], u = w * [0.6, 1, 0.7][i], v = w * [1, 0.7, 0.05][i], sx = -Math.sin(a), sz = Math.cos(a); m.quad([p[0] - sx * u, p[1], p[2] - sz * u], [p[0] + sx * u, p[1], p[2] + sz * u], [q[0] + sx * v, q[1], q[2] + sz * v], [q[0] - sx * v, q[1], q[2] - sz * v], matiz(c, azar(k + i), 0.12), [0, 1, 0]); p = q; } } });
     { const g = suelo(110.4, 99.9) + 0.2; m.con(MAT.madera, () => poste(m, 110.4, 99.9, g - 0.2, g + 0.95, 0.16, '#7d6a52')); roseta(110.4, g + 0.95, 99.9, 46, 0.75, 0.12, 0.03, ['#5d7340', '#6f8449', '#4f6438']); choca(110.4, 99.9, 0.15); }
-    { const g = suelo(104.4, 94); m.con(MAT.tierra, () => m.quad([103.8, g + 0.2, 93.4], [105, g + 0.2, 93.4], [105, g + 0.2, 94.6], [103.8, g + 0.2, 94.6], '#6f5b49', ARRIBA)); m.con(MAT.madera, () => { for (let k = 0; k < 13; k++) poste(m, 104.4, 94, g - 0.1 + k * 0.21, g + 0.12 + k * 0.21, (k % 2 ? 0.27 : 0.3) - k * 0.004, k % 2 ? '#75604a' : '#7b664e'); }); roseta(104.4, g + 2.6, 94, 110, 1.15, 0.32, 0.045, ['#4f6a35', '#5f7b3f', '#44592e']); choca(104.4, 94, 0.25); } }
+    { const [px, pz] = PALMERA; palmera(m, px, suelo(px, pz) + 0.2, pz); choca(px, pz, 0.45); matasPalmera(m, suelo); } }
 
   // ==================== peldaños de Horno Bajo hacia el cerro (Street View, enero de 2025) ====================
   // Cinco peldaños anchos y curvos, rampa lisa de hormigón y otros seis; a cada lado queda una franja lisa de medio metro.

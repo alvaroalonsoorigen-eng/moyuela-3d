@@ -289,7 +289,10 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const pendienteTejado = f.pd ?? (nave ? 0.2 : 0.32);
     const sube = Math.min(k.semi * pendienteTejado, nave ? 2.5 : 3.2);
     const dist = (x: number, z: number) => x * k.tx + z * k.tz - k.centro;
-    const alto = (x: number, z: number) => ale + sube * (1 - Math.abs(dist(x, z)) / k.semi);
+    // Lado de esquina que también recibe agua: el faldón de allí corta a los otros dos en limatesa.
+    const ag = f.agua ? (() => { const [x0, z0, x1, z1] = f.agua, l = Math.hypot(x1 - x0, z1 - z0), nx = -(z1 - z0) / l, nz = (x1 - x0) / l, s = Math.sign((cx - x0) * nx + (cz - z0) * nz); return (x: number, z: number) => s * ((x - x0) * nx + (z - z0) * nz); })() : null;
+    const esAgua = (p: P2, q: P2) => !!ag && Math.abs(ag(...p)) < 0.3 && Math.abs(ag(...q)) < 0.3;
+    const alto = (x: number, z: number) => { const y = ale + sube * (1 - Math.abs(dist(x, z)) / k.semi); return ag ? Math.min(y, ale + (ag(x, z) * sube) / k.semi) : y; };
 
     if (f.tu && ext.length === 4) { tunel(m, dm, ext, suelo, ale, f, segmentos); return; }
     tejado(e.color, t, nave, cTeja);
@@ -325,7 +328,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     let abierta: { a: number; s0: number; s1: number; y: number; y0?: number } | null = null;
     // Vuelo de cada lado: en el piñón la teja apenas asoma; el alero solo vuela donde cae el agua.
     const cae = (p: P2, q: P2) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return Math.abs(((q[0] - p[0]) * k.tx + (q[1] - p[1]) * k.tz) / l) < 0.45; };
-    const bordes = ext.map((p, a) => { const q = ext[(a + 1) % ext.length], v = nave || cae(p, q) ? vuelo : Math.min(vuelo, 0.18); return { v, t: tramosDe(idx, p, q, v, ale) }; });
+    const bordes = ext.map((p, a) => { const q = ext[(a + 1) % ext.length], v = nave || cae(p, q) || esAgua(p, q) ? vuelo : Math.min(vuelo, 0.18); return { v, t: tramosDe(idx, p, q, v, ale) }; });
 
     for (const anillo of [ext, ...huecos]) {
       for (let a = 0; a < anillo.length; a++) {
@@ -448,7 +451,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         m.marco = null;
         if (aMedida) { aMedida.alero(dm, P, { ale, vuelo, pendiente: sube / k.semi }); continue; }
         // La cornisa va solo en el tramo sin casa delante: nunca se mete en la pared del vecino.
-        if (anillo === ext && !ruina && al && Math.abs(ux * k.tx + uz * k.tz) < 0.4) for (const { u, w, libre } of bordes[a].t) {
+        if (anillo === ext && !ruina && al && (Math.abs(ux * k.tx + uz * k.tz) < 0.4 || esAgua(p, q))) for (const { u, w, libre } of bordes[a].t) {
           const l = Math.hypot(w[0] - u[0], w[1] - u[1]);
           if (libre && l > (L > 1.5 ? 0.4 : 1.5) && Math.max(Math.abs(alto(...u) - ale), Math.abs(alto(...w) - ale)) < 0.35) cornisa(dm, new Pared(u[0], u[1], ux, uz, l), ale, al, vuelo, sube / k.semi, rnd('c' + a));
         }
@@ -470,8 +473,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     for (const [i0, i1, i2] of ShapeUtils.triangulateShape(contorno, agujeros)) {
       const tri = [todos[i0], todos[i1], todos[i2]];
       for (const lado of [1, -1]) {
-        const poli = cortar(tri, (v) => lado * dist(v.x, v.y));
-        for (let n = 1; n + 1 < poli.length; n++) {
+        const mitad = cortar(tri, (v) => lado * dist(v.x, v.y));
+        for (const poli of ag ? [1, -1].map((w) => cortar(mitad, (v) => w * (k.semi - lado * dist(v.x, v.y) - ag(v.x, v.y)))) : [mitad]) for (let n = 1; n + 1 < poli.length; n++) {
           const [a, b, c] = [poli[0], poli[n], poli[n + 1]].map((v): V3 => [v.x, alto(v.x, v.y), v.y]);
           m.con(nave ? MAT.chapa : MAT.teja, () => m.tri(a, b, c, cPano, [0, 1, 0]));
         }
@@ -502,7 +505,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
       if (nave) continue;
       const lon = Math.hypot(q[0] - p[0], q[1] - p[1]);
       if (lon < 0.6 || llana || clase[a] !== 1 || (medida && ladoDe[a] === principal)) continue;
-      const vx = (q[0] - p[0]) / lon, vz = (q[1] - p[1]) / lon, nx = vz, nz = -vx, cae = Math.abs(vx * k.tx + vz * k.tz) < 0.45;
+      const vx = (q[0] - p[0]) / lon, vz = (q[1] - p[1]) / lon, nx = vz, nz = -vx, cae = Math.abs(vx * k.tx + vz * k.tz) < 0.45 || esAgua(ext[ladoDe[a]], ext[(ladoDe[a] + 1) % ext.length]);
       const tj = new Color();
       dm.con(MAT.barro, () => {
         // Canal entre cobijas: cierra el hueco por el que se veía el cielo en picos.
@@ -522,9 +525,15 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
       const rx = -k.tz, rz = k.tx, px = cx - k.tx * dist(cx, cz), pz = cz - k.tz * dist(cx, cz), anc = ancho.flat(), tj = new Color();
       dm.con(MAT.barro, () => { for (let sv = -16; sv < 16; sv += 0.38) {
         const x0 = px + rx * sv, z0 = pz + rz * sv, x1 = x0 + rx * 0.44, z1 = z0 + rz * 0.44;
-        if (!dentro(x0, z0, anc) || !dentro(x1, z1, anc)) continue;
+        if (!dentro(x0, z0, anc) || !dentro(x1, z1, anc) || (ag && Math.min(ag(x0, z0), ag(x1, z1)) < k.semi - 0.1)) continue;
         teja(dm, [x0, ale + sube + 0.0, z0], [x1, ale + sube - 0.01, z1], 0.13, tj.copy(cTeja).multiplyScalar(0.85 + azar(e.id + sv) * 0.35), 5);
       } });
+      if (ag) {
+        // Limatesas: del fin de la cumbre a cada esquina del lado.
+        const a0 = ag(px, pz), ar = ag(px + rx, pz + rz) - a0, sr = (k.semi - a0) / ar, R: P2 = [px + rx * sr, pz + rz * sr], at = ag(px + k.tx, pz + k.tz) - a0;
+        dm.con(MAT.barro, () => { for (const v of [1, -1]) { const s1 = (-a0 - at * v * k.semi) / ar, C: P2 = [px + rx * s1 + k.tx * v * k.semi, pz + rz * s1 + k.tz * v * k.semi], l = Math.hypot(C[0] - R[0], C[1] - R[1]), n = Math.ceil((l * 1.12) / 0.38);
+          for (let i = 0; i < n; i++) { const q = (t: number): V3 => { const x = R[0] + ((C[0] - R[0]) * t) / l, z = R[1] + ((C[1] - R[1]) * t) / l; return [x, alto(x, z) + 0.02, z]; }, A = q(i * 0.38 + 0.44), B = q(i * 0.38); if (!dentro(A[0], A[2], anc) || !dentro(B[0], B[2], anc)) continue; teja(dm, A, B, 0.13, tj.copy(cTeja).multiplyScalar(0.85 + azar(e.id + 'lim' + v + i) * 0.35), 5); } } });
+      }
       if (!ruina && rnd('ant') < 0.4) antena(dm, px + k.tx * 0.5, ale + sube, pz + k.tz * 0.5, rnd('an'));
     }
   });
