@@ -4,7 +4,9 @@ import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
 import { anotaHueco } from './bordes';
 import { casaPiedad } from './plazapiedad';
+import { casaGodoyImpar } from './godoyimpares';
 import { casaGodoy } from './godoydetalle';
+import { casaGodoySur } from './godoysur';
 import { esMonumento, mallaMonumentos } from './monumentos';
 import { antena, baranda, pintarForja, elegirCochera, balconR, cables, contador, placa, portonR, puertaR, recercado, teja, ventanaR, type Hueco } from './carpinteria';
 
@@ -282,6 +284,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     let dirP: [number, number] | undefined;
     if (!nave && libreP) { const p = ext[principal], q = ext[(principal + 1) % ext.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > 1.5) dirP = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; }
     const k = cumbrera(ext, nave ? undefined : f.gi ? undefined : e.eje ?? dirP);
+    // Tejado a un agua: `un` es un punto del lado alto.
+    if (f.un) { k.centro += Math.sign(f.un[0] * k.tx + f.un[1] * k.tz - k.centro) * k.semi; k.semi *= 2; }
     const pendienteTejado = f.pd ?? (nave ? 0.2 : 0.32);
     const sube = Math.min(k.semi * pendienteTejado, nave ? 2.5 : 3.2);
     const dist = (x: number, z: number) => x * k.tx + z * k.tz - k.centro;
@@ -599,7 +603,9 @@ function fachada(m: Malla, P: Pared, c: Ctx, principal: boolean) {
   const g = (s: number) => { const [x, , z] = P.en(s, 0, 0.6), [u, , v] = P.en(s, 0, 0.25), h = c.suelo(x, z), q = Math.max(c.pisa(u, v), c.pisa(x, z)); return q > h + 0.05 ? q - 0.012 : h; };
 
   if (casaPiedad(c.e.id, P, c.mm, m, c.cortes, g)) return;
+  if (casaGodoyImpar(c.e.id, P, c.mm, m, c.cortes, g)) return;
   if (casaGodoy(c.e.id, P, c.mm, m, c.cortes, g)) return;
+  if (casaGodoySur(c.e.id, P, c.mm, m, c.cortes, g)) return;
   if (f.pu === 'ciega') return;
   if (principal && f.h) { compuesta(m, P, c, f.h, g); return; }
   for (const o of f.otras ?? []) {

@@ -61,6 +61,15 @@ vec3 grano(vec2 uv, float capa, float fuerza) {
   g = 2.5 * pow(g, vec3(2.2));
   return mix(vec3(1.), g, fuerza);
 }
+// Como grano() y relie(), con la derivada dada desde fuera: cada sillar lee un trozo distinto de la foto sin que se marque su canto.
+vec3 granoSillar(vec2 uv, float capa, vec2 dx, vec2 dy) {
+  float k2 = u2k > 0.5 ? fina(capa) : -1.;
+  return 2.5 * pow(k2 >= 0. ? textureGrad(tGrano2, vec3(uv, k2), dx, dy).rgb : textureGrad(tGrano, vec3(uv, capa), dx, dy).rgb, vec3(2.2));
+}
+vec3 relieSillar(vec2 uv, float capa, vec2 dx, vec2 dy) {
+  float k2 = u2k > 0.5 ? fina(capa) : -1.;
+  return k2 >= 0. ? textureGrad(tRelieve2, vec3(uv, k2), dx, dy).rgb : textureGrad(tRelieve, vec3(uv, capa), dx, dy).rgb;
+}
 vec3 relie(vec2 uv, float capa) {
   float k2 = u2k > 0.5 ? fina(capa) : -1.;
   return k2 >= 0. ? texture(tRelieve2, vec3(uv, k2)).rgb : texture(tRelieve, vec3(uv, capa)).rgb;
@@ -176,9 +185,23 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     }
     s.uv = q / t; s.fuerza = rel;
     bool revoco = tipo == 3. || tipo == 7.;
-    vec3 g = revoco ? granoVario(s.uv, capa, 0.5) : grano(s.uv, capa, f);
+    // Reparto de sillares: hiladas de alto variable y piezas de ancho distinto. Va antes de leer la foto porque cada pieza lee su propio trozo.
+    float fila = 0., hf = 1., y = 0., an = 1., x = 0.; vec2 id = vec2(0.), gx = vec2(0.), gy = vec2(0.), us = s.uv, vuelta = vec2(1.);
+    if (sillar) {
+      float par = floor(v / 0.72), alt = 0.3 + 0.12 * h21(vec2(par, 5.)), vv = v - par * 0.72, arriba = step(alt, vv);
+      fila = par * 2. + arriba; hf = arriba > 0.5 ? 0.72 - alt : alt; y = arriba > 0.5 ? vv - alt : vv;
+      an = 0.46 + 0.42 * h21(vec2(fila, 3.)); float uu = u + an * h21(vec2(fila, 7.)); id = vec2(floor(uu / an), fila); x = fract(uu / an) * an;
+      // Trozo, vuelta y tamaño propios de cada pieza: los desconchones de la foto ya no caen en fila.
+      float az = h21(id + 5.3), tam = 0.88 + 0.26 * h21(id + 2.9);
+      vuelta = vec2(az > 0.5 ? 1. : -1., fract(az * 2.) > 0.5 ? 1. : -1.);
+      gx = dFdx(s.uv) * tam; gy = dFdy(s.uv) * tam; us = s.uv * tam * vuelta + vec2(h21(id + 13.1), h21(id + 27.7));
+    }
+    vec3 g = sillar ? granoSillar(us, capa, gx, gy) : revoco ? granoVario(s.uv, capa, 0.5) : grano(s.uv, capa, f);
+    // Los agujeros negros de la foto (un 0,5 % de ella) se quedan en picaduras del tono de la piedra.
+    if (tipo == 1.) g = max(g, vec3(0.3));
     s.c = c * g;
-    s.rel = relie(s.uv, capa).rgb;
+    s.rel = sillar ? relieSillar(us, capa, gx, gy) : relie(s.uv, capa).rgb;
+    if (sillar) s.rel.xy = 0.5 + (s.rel.xy - 0.5) * vuelta;
     if (revoco) {
       s.c *= 0.93 + 0.13 * nubes(q * 0.7);
       if (tipo == 7.) {
@@ -201,11 +224,8 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
       s.c *= 1. - 0.15 * smoothstep(0.35, 0.75, ch);
     }
     if (sillar) {
-      // Sillares: hiladas de alto variable, piezas de ancho distinto y tono propio, con junta rehundida.
-      float par = floor(v / 0.72), alt = 0.3 + 0.12 * h21(vec2(par, 5.)), vv = v - par * 0.72, arriba = step(alt, vv);
-      float fila = par * 2. + arriba, hf = arriba > 0.5 ? 0.72 - alt : alt, y = arriba > 0.5 ? vv - alt : vv;
-      float an = 0.46 + 0.42 * h21(vec2(fila, 3.)), uu = u + an * h21(vec2(fila, 7.)); vec2 id = vec2(floor(uu / an), fila);
-      float x = fract(uu / an) * an; vec2 bo = min(vec2(x, y), vec2(an, hf) - vec2(x, y));
+      // Tono propio de cada sillar y junta rehundida.
+      vec2 bo = min(vec2(x, y), vec2(an, hf) - vec2(x, y));
       float irr = 0.004 * (ruido(q * 14.) - 0.5), fb = max(fwidth(u), fwidth(v)) * 0.7, dj = min(bo.x, bo.y) + irr, nit = smoothstep(0.12, 0.02, fb);
       float pz = smoothstep(0.005 - fb, 0.013 + fb, dj), r1 = h21(id + 1.7), r2 = h21(id + 9.3);
       vec3 to = mix(vec3(0.86, 0.8, 0.72), vec3(1.16, 1.1, 1.0), r1); to = mix(to, vec3(1.12, 0.86, 0.68), step(0.84, r2)); to = mix(to, vec3(0.8, 0.82, 0.84), step(r2, 0.1));
@@ -415,7 +435,7 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   }
   else if (m == 14) { capa = 8.; t = 0.9; f = 0.75; rel = 0.5; }
   s.uv = plano / t;
-  s.c *= m == 1 || m == 2 || m == 7 ? grano(s.uv, capa, f) : granoVario(s.uv, capa, f);
+  s.c *= m == 1 || m == 2 || m == 7 ? grano(s.uv, capa, f) : max(granoVario(s.uv, capa, f), vec3(capa == 0. ? 0.44 : 0.));
   s.rel = relie(s.uv, capa).rgb;
   s.fuerza = rel; s.rug = s.rel.b;
   return s;

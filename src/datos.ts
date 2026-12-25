@@ -17,6 +17,8 @@ export type Fachada = {
   /** c2, m2: color y aparejo de la planta alta. pt: tipo de puerta (0 a 3). pv: 1 si la carpintería es metálica. */
   c2?: string; m2?: string; pt?: number; pv?: number; zh?: number; kp?: string;
   /** at: altura del alero sobre la rasante; vu: vuelo; pd: pendiente del tejado. */
+  /** un: punto del lado alto cuando el tejado es a un agua. */
+  un?: number[];
   cb?: number; no?: number; gi?: number; at?: number; vu?: number; pd?: number;
  ac?: number; fj?: string; sol?: number[][]; kc?: string; 
   /** Otros lados del edificio. Cada uno puede llevar su material y color (m, c, m2, c2, z, zc, zh) y su carpintería (k, kg, kp, pt, rc, po, fj...). */

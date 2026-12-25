@@ -11,13 +11,15 @@ type Suelo = (x: number, z: number) => number;
 const ARRIBA: V3 = [0, 1, 0], CEMENTO = '#b9b2a6', CLARO = '#c9c3b8';
 
 /** Borde irregular de la hierba: hasta 35 cm hacia dentro, para que un prado no parezca una alfombra (de Huerta de Arriba 3D). */
+/** Redondea las esquinas de un contorno (dos cortes de Chaikin). */
+const redondea = (r: P2[], n = 2): P2[] => n ? redondea(r.flatMap((a, k): P2[] => { const b = r[(k + 1) % r.length]; return [[a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]]; }), n - 1) : r;
 function deshilacha(r: P2[]): P2[] {
   let area = 0; r.forEach((a, k) => { const b = r[(k + 1) % r.length]; area += a[0] * b[1] - b[0] * a[1]; });
   const g = area > 0 ? 1 : -1;
   return r.flatMap((a, k) => { const b = r[(k + 1) % r.length], ex = b[0] - a[0], ez = b[1] - a[1], L = Math.hypot(ex, ez) || 1, n = Math.max(1, Math.round(L / 0.8)); return Array.from({ length: n }, (_, i): P2 => { const o = i ? 0.35 * azar(a[0] * 7 + i * 3 + a[1]) : 0; return [a[0] + (ex * i) / n - (ez / L) * g * o, a[1] + (ez * i) / n + (ex / L) * g * o]; }); });
 }
 /** Suelos de obra: también quitan las matas de encima (Matas.tsx). */
-export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordillo?: boolean; junta?: number; prado?: boolean }[] = [
+export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordillo?: boolean; junta?: number; prado?: boolean; suave?: boolean }[] = [
   // Patio de 4453507, tras la tapia de la puerta azul
   { p: [68, -56, 70.95, -59.9, 73.4, -62.9, 77.4, -59.8, 74.6, -58, 74.5, -54.1], c: CEMENTO, mat: MAT.hormigon, sobre: 0.13, junta: 2.5 },
   // Terraza de 4451105, entre la nave y la cochera
@@ -77,8 +79,8 @@ export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordi
   // Suelo de la pérgola del parque y pavimento rojo entre los dos vasos y el bar de las piscinas
   { p: [-16.7, -168.6, -12.6, -168.6, -12.6, -147.6, -16.7, -147.6], c: '#b9a08c', mat: MAT.baldosa, sobre: 0.17 },
   { p: [-69.5, -117.5, -66.3, -111.5, -70, -106.4, -66, -102.7, -71.5, -99.5, -73.9, -98.3, -77.3, -94.3, -85.8, -101.6, -82.4, -105.5, -79.8, -108.6, -76, -110], c: '#b0776b', mat: MAT.adoquin, sobre: 0.13 },
-  // Plazoleta clara donde la pista cruza la rambla: contorno de la foto aérea; en la imagen parece hormigón
-  { p: [-126, 68.9, -123.5, 68, -119.8, 69.4, -117.6, 74.4, -115, 81, -112, 87.6, -115.6, 89.4, -119.2, 90, -121.6, 86.4, -124.8, 84.6, -129.4, 85.2, -131.6, 83.2, -127, 80.4, -126, 77.6, -127, 76.4, -126.2, 74], c: CLARO, mat: MAT.hormigon, sobre: 0.14, junta: 6 },
+  // Plazoleta clara donde la pista cruza la rambla: contorno de la foto aérea, en curva suave; en la imagen parece hormigón
+  { p: [-126, 68.9, -123.5, 68, -119.8, 69.4, -117.6, 74.4, -115, 81, -112, 87.6, -115.6, 89.4, -119.2, 90, -121.6, 86.4, -124.8, 84.6, -129.4, 85.2, -131.6, 83.2, -127, 80.4, -126, 77.6, -127, 76.4, -126.2, 74], c: CLARO, mat: MAT.hormigon, sobre: 0.14, suave: true },
   // Losa de hormigón al este de la nave 2200082
   { p: [-357.4, 5.6, -352.8, 3.2, -349.6, 8.8, -353.6, 11.4], c: CLARO, mat: MAT.hormigon, sobre: 0.13 },
 ];
@@ -161,7 +163,7 @@ function prado(m: Malla, suelo: Suelo, r: P2[], sobre: number, c: string) {
 }
 
 export function parcelas26(suelo: Suelo, m: Malla) {
-  for (const s of SUELOS) if (s.prado) prado(m, suelo, pares(s.p) as P2[], s.sobre, s.c); else firme(m, suelo, s.mat === MAT.hierba || (s.mat === MAT.enfoscado && s.sobre >= 0.15) ? deshilacha(pares(s.p) as P2[]) : pares(s.p), s.sobre, s.mat, s.c, !!s.bordillo, s.junta);
+  for (const s of SUELOS) if (s.prado) prado(m, suelo, pares(s.p) as P2[], s.sobre, s.c); else firme(m, suelo, s.mat === MAT.hierba || (s.mat === MAT.enfoscado && s.sobre >= 0.15) ? deshilacha(pares(s.p) as P2[]) : s.suave ? deshilacha(redondea(pares(s.p) as P2[])) : pares(s.p), s.sobre, s.mat, s.c, !!s.bordillo, s.junta);
   // Plantas de la isleta de Las Liebres
   m.con(MAT.tierra, () => { const q = (x: number, z: number): V3 => [x, suelo(x, z) + 0.33, z]; m.quad(q(177.8, 1.6), q(178.8, 0.8), q(183.7, 7.2), q(182.7, 8), '#8a7252', ARRIBA); });
   roca(m, suelo);

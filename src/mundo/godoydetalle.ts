@@ -12,7 +12,7 @@ import { Pared } from './pared';
 import { antepecho, balcon, cajita, letras, linea, rejilla, ventana, type Ctx } from './plazapiedad';
 
 type Suelo = (x: number, z: number) => number;
-type Cuatro = [number, number, number, number];
+export type Cuatro = [number, number, number, number];
 type Zona = { a: number; b: number; y0: number; y1: number };
 export type Pz = { s: number; h?: Cuatro; puerta?: 1; f?: (k: Ctx, y: number) => void };
 export type Casa = { ids: string[]; a: P2; b: P2; extra?: 1; p: Pz[] };
@@ -20,12 +20,12 @@ const ARRIBA: V3 = [0, 1, 0], HIERRO = '#26272a', CABLE = '#1f1d1d', ALU = '#dcd
 
 const atras = (P: Pared, v: number) => { const q = new Pared(P.x + P.nx * v, P.z + P.nz * v, P.ux, P.uz, P.L); q.nx = P.nx; q.nz = P.nz; return q; };
 /** Parte un paño en rectángulos que dejan libres los huecos. */
-const libres = (a: number, b: number, y0: number, y1: number, v: Cuatro[]): Zona[] => { let l: Zona[] = [{ a, b, y0, y1 }];
+export const libres = (a: number, b: number, y0: number, y1: number, v: Cuatro[]): Zona[] => { let l: Zona[] = [{ a, b, y0, y1 }];
   for (const [p, q, r, t] of v) l = l.flatMap((z) => (q <= z.a || p >= z.b || t <= z.y0 || r >= z.y1 ? [z] : [{ ...z, b: p }, { ...z, a: q }, { a: Math.max(z.a, p), b: Math.min(z.b, q), y0: z.y0, y1: r }, { a: Math.max(z.a, p), b: Math.min(z.b, q), y0: t, y1: z.y1 }].filter((c) => c.b - c.a > 0.004 && c.y1 - c.y0 > 0.004)));
   return l; };
 /** Paño con el aparejo del pueblo (48 ladrillo de junta clara, 8 ladrillo) a `v` metros de la fachada, abierto en los huecos. */
-const lienzo = (P: Pared, M: Malla, tipo: number, z: Zona, v: number, c: string, vanos: Cuatro[] = []) => { const q = atras(P, v); M.marco = { ox: q.x, oz: q.z, ux: q.ux, uz: q.uz, tipo, L: q.L, g: undefined as unknown as number }; for (const r of libres(z.a, z.b, z.y0, z.y1, vanos)) q.plano(M, r.a, r.b, r.y0, r.y1, 0, c); M.marco = null; };
-const pz = (s: number, f: (k: Ctx, y: number) => void): Pz => ({ s, f });
+export const lienzo = (P: Pared, M: Malla, tipo: number, z: Zona, v: number, c: string, vanos: Cuatro[] = []) => { const q = atras(P, v); M.marco = { ox: q.x, oz: q.z, ux: q.ux, uz: q.uz, tipo, L: q.L, g: undefined as unknown as number }; for (const r of libres(z.a, z.b, z.y0, z.y1, vanos)) q.plano(M, r.a, r.b, r.y0, r.y1, 0, c); M.marco = null; };
+export const pz = (s: number, f: (k: Ctx, y: number) => void): Pz => ({ s, f });
 const en = (h: Cuatro, y: number): Cuatro => [h[0], h[1], h[2] + y, h[3] + y];
 const hueco = (h: Cuatro): Hueco => ({ a: h[0], b: h[1], y0: h[2], y1: h[3] });
 
@@ -63,13 +63,13 @@ export const caja = (s: number, h: number, w: number, a: number, v: number, c: s
 /** Buzón de chapa con su tejadillo. */
 export const buzon = (s: number, h: number, c: string): Pz => pz(s, ({ P, d }, y) => d.con(MAT.metal, () => { P.caja(d, s - 0.14, s + 0.14, y + h - 0.17, y + h + 0.14, 0, 0.1, c); P.caja(d, s - 0.16, s + 0.16, y + h + 0.14, y + h + 0.165, 0, 0.13, tono(c, 0.2, 0.1)); P.plano(d, s - 0.09, s + 0.09, y + h + 0.06, y + h + 0.085, 0.107, '#1d1c1b'); }));
 /** Rosetón de abanico de una reja: radios desde el centro de abajo. */
-const abanico = (sb: number) => (P: Pared, d: Malla, q: Hueco) => { const c = '#5b534c', v = 0.05, R = Math.max(q.b - q.a, q.y1 - q.y0), cy = q.y0 + 0.16; d.con(MAT.metal, () => { for (const [a, b, i, j] of [[q.a, q.b, q.y0 + 0.02, q.y0 + 0.045], [q.a, q.b, q.y1 - 0.045, q.y1 - 0.02], [q.a, q.a + 0.025, q.y0, q.y1], [q.b - 0.025, q.b, q.y0, q.y1]]) P.caja(d, a, b, i, j, v - 0.012, v + 0.012, c);
+export const abanico = (sb: number) => (P: Pared, d: Malla, q: Hueco) => { const c = '#5b534c', v = 0.05, R = Math.max(q.b - q.a, q.y1 - q.y0), cy = q.y0 + 0.16; d.con(MAT.metal, () => { for (const [a, b, i, j] of [[q.a, q.b, q.y0 + 0.02, q.y0 + 0.045], [q.a, q.b, q.y1 - 0.045, q.y1 - 0.02], [q.a, q.a + 0.025, q.y0, q.y1], [q.b - 0.025, q.b, q.y0, q.y1]]) P.caja(d, a, b, i, j, v - 0.012, v + 0.012, c);
   for (let k = 0; k <= 18; k++) { const t = (Math.PI * k) / 18, x = Math.cos(t), z = Math.sin(t), l = Math.min(R, x > 0.01 ? (q.b - sb) / x : x < -0.01 ? (sb - q.a) / -x : 9, z > 0.01 ? (q.y1 - 0.03 - cy) / z : 9); if (l > 0.25) tubo(d, [P.en(sb + x * 0.13, cy + z * 0.13, v), P.en(sb + x * l, cy + z * l, v)], 0.0075, c, 4); }
   for (const r of [0.08, 0.13]) tubo(d, Array.from({ length: 13 }, (_, i) => P.en(sb + Math.cos((Math.PI * i) / 12) * r, cy + Math.sin((Math.PI * i) / 12) * r, v)), 0.0075, c, 4); }); };
 /** Reja de barrotes con rizos: `n` parejas de volutas a media altura. */
 const rizada = (c: string, n: number, paso = 0.11) => (P: Pared, d: Malla, q: Hueco) => { rejilla(P, d, q, 0.055, c, paso, false, 0.03); d.con(MAT.metal, () => { const my = (q.y0 + q.y1) / 2; for (let k = 0; k < n; k++) for (const [e, f] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { const s = q.a + ((q.b - q.a) * (k + 0.5)) / n; tubo(d, Array.from({ length: 11 }, (_, i) => { const t = (i / 10) * 4.6, r = 0.085 * (1 - i / 13); return P.en(s + e * (0.09 + Math.cos(t + 3.14) * r), my + f * (0.17 + Math.sin(t) * r), 0.066); }), 0.006, c, 4); } }); };
 /** Reja de cuadros con rombos en la faja de en medio. */
-const rombos = (c: string) => (P: Pared, d: Malla, q: Hueco) => { rejilla(P, d, q, 0.055, c, 0.13, false, 0.02); d.con(MAT.metal, () => { const my = (q.y0 + q.y1) / 2; for (const f of [0.35, 0.65]) { const s = q.a + (q.b - q.a) * f; tubo(d, [[0, 0.13], [0.13, 0], [0, -0.13], [-0.13, 0], [0, 0.13]].map(([x, z]) => P.en(s + x, my + z, 0.07)), 0.007, c, 4); } }); };
+export const rombos = (c: string) => (P: Pared, d: Malla, q: Hueco) => { rejilla(P, d, q, 0.055, c, 0.13, false, 0.02); d.con(MAT.metal, () => { const my = (q.y0 + q.y1) / 2; for (const f of [0.35, 0.65]) { const s = q.a + (q.b - q.a) * f; tubo(d, [[0, 0.13], [0.13, 0], [0, -0.13], [-0.13, 0], [0, 0.13]].map(([x, z]) => P.en(s + x, my + z, 0.07)), 0.007, c, 4); } }); };
 /** Balcón o antepecho de barrotes abombados. */
 export const abombado = (P: Pared, d: Malla, a: number, b: number, y: number, alto: number, v: number, costados: boolean) => d.con(MAT.metal, () => { const p = (t: number) => 0.13 * Math.sin(Math.PI * Math.min(1, (1 - t) * 1.45)) * (t < 0.98 ? 1 : 0), H = [0, 0.12, 0.25, 0.4, 0.6, 0.8, 1]; const una = (s: number, w: number, dir: [number, number]) => tubo(d, H.map((t) => P.en(s + dir[0] * p(t), y + 0.05 + t * (alto - 0.08), w + dir[1] * p(t))), 0.0085, HIERRO, 4);
   const n = Math.round((b - a) / 0.135); for (let k = 0; k <= n; k++) { const s = a + ((b - a) * k) / n; una(s, v, [0, 1]); if (k < n) tubo(d, [P.en(s + 0.012, y + 0.05 + alto * 0.42, v + 0.13), P.en(s + (b - a) / n / 2, y + 0.05 + alto * 0.5, v + 0.12), P.en(s + (b - a) / n - 0.012, y + 0.05 + alto * 0.42, v + 0.13)], 0.006, HIERRO, 3); }
@@ -80,16 +80,16 @@ export const plaquetas = (a: number, b: number, h: number, cs: string[], junta: 
 /** Zócalo de losas irregulares. */
 export const losas = (a: number, b: number, h: number, cs: string[], junta: string, tam = 0.36): Pz => pz((a + b) / 2, ({ Q, m, d, pie }, y) => { const y0 = Math.min(pie(a + 0.05), pie(b - 0.05)) - 0.12; obra(m, d).losas(Q, a, b, y0 - Q.y, y + h - Q.y, 0.006, cs, tam, 0.012, junta); });
 /** Aparato de aire acondicionado sobre palomillas. */
-const aire = (s: number, h: number): Pz => pz(s, ({ P, m, d }, y) => { const q = y + h; m.con(MAT.plastico, () => P.caja(m, s - 0.42, s + 0.42, q, q + 0.58, 0.1, 0.4, '#e2e0da')); d.con(MAT.plastico, () => { for (let k = 0; k < 8; k++) { const r = 0.05 + k * 0.024; tubo(d, Array.from({ length: 17 }, (_, i) => P.en(s - 0.1 + Math.cos(i * 0.3927) * r, q + 0.29 + Math.sin(i * 0.3927) * r, 0.407)), 0.004, '#8c8c88', 3); } }); d.con(MAT.metal, () => { for (const t of [s - 0.3, s + 0.3]) { P.caja(d, t - 0.018, t + 0.018, q - 0.04, q, 0, 0.42, '#b9b8b2'); tubo(d, [P.en(t, q - 0.02, 0.4), P.en(t, q - 0.3, 0.01)], 0.012, '#b9b8b2', 4); } }); });
+export const aire = (s: number, h: number): Pz => pz(s, ({ P, m, d }, y) => { const q = y + h; m.con(MAT.plastico, () => P.caja(m, s - 0.42, s + 0.42, q, q + 0.58, 0.1, 0.4, '#e2e0da')); d.con(MAT.plastico, () => { for (let k = 0; k < 8; k++) { const r = 0.05 + k * 0.024; tubo(d, Array.from({ length: 17 }, (_, i) => P.en(s - 0.1 + Math.cos(i * 0.3927) * r, q + 0.29 + Math.sin(i * 0.3927) * r, 0.407)), 0.004, '#8c8c88', 3); } }); d.con(MAT.metal, () => { for (const t of [s - 0.3, s + 0.3]) { P.caja(d, t - 0.018, t + 0.018, q - 0.04, q, 0, 0.42, '#b9b8b2'); tubo(d, [P.en(t, q - 0.02, 0.4), P.en(t, q - 0.3, 0.01)], 0.012, '#b9b8b2', 4); } }); });
 /** Desconchón o remiendo de contorno irregular. */
-const roto = (s: number, h: number, rx: number, ry: number, c: string, n: number): Pz => pz(s, ({ P, m, vanos }, y) => { const p = (k: number): P2 => { const t = (k / 18) * 6.2832, r = 0.72 + 0.4 * azar((k % 18) * 3.7 + n); return [s + Math.cos(t) * rx * r, y + h + Math.sin(t) * ry * r]; }; if ((vanos as Cuatro[]).some((v) => v[0] < s + rx && v[1] > s - rx && v[2] < y + h + ry && v[3] > y + h - ry)) return; m.con(MAT.enfoscado, () => { for (let k = 0; k < 18; k++) { const [a, b] = p(k), [e, f] = p(k + 1); m.tri(P.en(s, y + h, 0.004 + (n % 5) * 0.0012), P.en(a, b, 0.004 + (n % 5) * 0.0012), P.en(e, f, 0.004 + (n % 5) * 0.0012), c, [P.nx, 0, P.nz]); } }); });
+export const roto = (s: number, h: number, rx: number, ry: number, c: string, n: number): Pz => pz(s, ({ P, m, vanos }, y) => { const p = (k: number): P2 => { const t = (k / 18) * 6.2832, r = 0.72 + 0.4 * azar((k % 18) * 3.7 + n); return [s + Math.cos(t) * rx * r, y + h + Math.sin(t) * ry * r]; }; if ((vanos as Cuatro[]).some((v) => v[0] < s + rx && v[1] > s - rx && v[2] < y + h + ry && v[3] > y + h - ry)) return; m.con(MAT.enfoscado, () => { for (let k = 0; k < 18; k++) { const [a, b] = p(k), [e, f] = p(k + 1); m.tri(P.en(s, y + h, 0.004 + (n % 5) * 0.0012), P.en(a, b, 0.004 + (n % 5) * 0.0012), P.en(e, f, 0.004 + (n % 5) * 0.0012), c, [P.nx, 0, P.nz]); } }); });
 export const balc = (a: number, b: number, h: number, v: number, alto: number, losa: string, centro = false): Pz => pz((a + b) / 2, ({ P, m, d }, y) => balcon(P, m, d, a, b, y + h, v, alto, losa, centro));
 /** Marco pintado alrededor de una ventana solo en parte: dintel y jambas cortas. */
 const franja = placa;
 
 // ---------- las casas ----------
 const PIED = ['#cbb79a', '#bfa484', '#d8cbb2', '#b88f66', '#c9ad8a', '#a8977f'], PLAQ = ['#e0cfab', '#d3b98f', '#c9a877', '#e6dac0', '#bf9a6a', '#d8c6a4'], AZUL = ['#8d949c', '#9c9a90', '#7f8891', '#a89f8f', '#949083'];
-const VERDE = '#a7b292', ROJO = '#da9890', CREMA = '#e9d7a6', BLANCO = '#efede7', GRANA = '#b7625e', NARANJA = '#d69f86';
+const VERDE = '#a7b292', ROJO = '#da9890', CREMA = '#f3e9cf', BLANCO = '#f7f5f1', GRANA = '#b7625e', NARANJA = '#d69f86';
 let CASAS: Casa[] | null = null;
 const casas = (): Casa[] => (CASAS ??= [
   // 58: planta alta verde con tableros de ladrillo claro y balcón corrido; portón verde liso
@@ -254,9 +254,9 @@ const casas = (): Casa[] => (CASAS ??= [
 ]);
 
 /** Lo llama edificios.ts en cada pared, detrás de casaPiedad: abre los huecos y dibuja las piezas que caen en ella. */
-export function casaGodoy(id: string, W: Pared, m: Malla, d: Malla, cortes: Hueco[], g: (s: number) => number): boolean {
+export function casaGodoy(id: string, W: Pared, m: Malla, d: Malla, cortes: Hueco[], g: (s: number) => number, lista: Casa[] = casas()): boolean {
   let hecha = false;
-  for (const c of casas()) { if (!c.ids.includes(id)) continue;
+  for (const c of lista) { if (!c.ids.includes(id)) continue;
     const P = linea(c.a, c.b), s = (x: number, z: number) => (x - P.x) * P.ux + (z - P.z) * P.uz, v = (x: number, z: number) => (x - P.x) * P.nx + (z - P.z) * P.nz, fin = W.en(W.L, 0, 0);
     if (Math.abs(v(W.x, W.z)) > 0.35 || Math.abs(v(fin[0], fin[2])) > 0.35 || W.nx * P.nx + W.nz * P.nz < 0.95) continue;
     const s1 = s(W.x, W.z), s0 = s(fin[0], fin[2]); if (s1 - s0 < 0.5) continue;
@@ -286,7 +286,7 @@ const PARTERRES: P2[][] = [
 /** Lo llama monumentos.ts. Los árboles y las farolas de la calle ya están en pueblo.json; aquí va lo que les falta alrededor. */
 export function mallaGodoy(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
   const cota = (x: number, z: number) => suelo(x, z) + ACERA, segs: Segmento[] = [];
-  PARTERRES.forEach((q, i) => { const cota = (x: number, z: number) => suelo(x, z) + (i === 3 ? 0.178 : ACERA); // el cuarto está en la isleta de la calle Moyuela, a ras de calzada
+  PARTERRES.forEach((q) => {
 
     m.con(MAT.tierra, () => { const c: P2 = [q.reduce((s, p) => s + p[0], 0) / q.length, q.reduce((s, p) => s + p[1], 0) / q.length]; q.forEach((p, k) => { const o = q[(k + 1) % q.length]; m.tri([c[0], cota(...c) + 0.05, c[1]], [p[0], cota(...p) + 0.022, p[1]], [o[0], cota(...o) + 0.022, o[1]], '#6e5441', ARRIBA); }); });
     d.con(MAT.metal, () => q.forEach((p, k) => { const o = q[(k + 1) % q.length], L = Math.hypot(o[0] - p[0], o[1] - p[1]), n = Math.max(1, Math.round(L / 0.36)); for (let i = 0; i < n; i++) { const e = (t: number): P2 => [p[0] + ((o[0] - p[0]) * (i + t)) / n, p[1] + ((o[1] - p[1]) * (i + t)) / n], a = e(0.06), b = e(0.94), ya = cota(...a), yb = cota(...b), l: V3[] = [[a[0], ya - 0.05, a[1]], [a[0], ya + 0.36, a[1]]]; for (let j = 1; j < 8; j++) { const t = (j / 8) * Math.PI, r = e(0.5 - 0.44 * Math.cos(t)); l.push([r[0], (ya + yb) / 2 + 0.36 + 0.17 * Math.sin(t), r[1]]); } l.push([b[0], yb + 0.36, b[1]], [b[0], yb - 0.05, b[1]]); tubo(d, l, 0.012, '#e9e8e3', 5); } }));

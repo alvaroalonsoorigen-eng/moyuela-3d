@@ -147,21 +147,21 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
     // Los dos extremos se funden con el firme: no se ha visto en ninguna foto dónde acaba la rigola.
     ['#9f978b', '#958d82', '#8c847a'].forEach((c, i) => { const t = i * 1.5; cinta([E(0, 10.5 - t, -1.6), E(0, 9 - t, -1.6)], 0.42, 0.19, MAT.hormigon, c, 1.2, 0.02); cinta([E(2, 61.5 + t, -2.7), E(2, 63 + t, -2.65)], 0.42, 0.19, MAT.hormigon, c, 1.2, 0.02); });
     const BAL = '#9f9383', BOR = '#b3ab9e';
-    acera([E(0, 32, 2.8), E(0, 86, 2.8), E(1, 2, 2.8), E(1, 50, 1.5)], [E(0, 32, 7.5), E(0, 88, 7.5), E(1, 0, 7.5), E(1, 50, 9)], BAL, MAT.baldosa, BOR);
+    acera([E(0, 32, 2.8), E(0, 86, 2.8), E(1, 2, 2.8), E(1, 50, 1.5), [39.6, 40.9], [41, 41.9], [42.5, 42.55], [44.1, 42.9], [45.7, 42.75], [47.2, 42], [48.6, 40.9], [49.9, 39.7]], [E(0, 32, 7.5), E(0, 88, 7.5), E(1, 0, 7.5), E(1, 50, 9), [43.4, 32.9], [45.8, 34.8], [48, 36.8], [50.1, 39]], BAL, MAT.baldosa, BOR);
     acera([E(2, 7, 1.4), E(2, 35, 1.4), E(2, 57, 2.4)], [E(2, 7, 10), E(2, 57, 8)], BAL, MAT.baldosa, BOR);
-    acera([E(1, 8.7, -6.5), E(1, 50, -7.6)], [E(1, 8.7, -15), E(1, 50, -14)], '#a89d90', MAT.baldosa, BOR);
+    acera([[-8.42, 13.09], E(1, 8.7, -6.5), E(1, 50, -7.6), [35.4, 49.6], [37.7, 51.6], [39.4, 52.5], [40.8, 53.6], [41.9, 55], [42.6, 56.8], [42.9, 58.8], [42.6, 60.7], [41.6, 62.2], [40.1, 63.5], [38.6, 64.4], [28.4, 71.1], [22.9, 74.7]], [[-9.74, 14.08], [-8.4, 21], E(1, 8.7, -15), E(1, 50, -14), [34.2, 54.3], [35.85, 55.29], [37.37, 53.53], [40.47, 56.21], [38.3, 58.73], [36.2, 61.3], [37.3, 64], [21.9, 73.4]], '#a89d90', MAT.baldosa, BOR);
     // calle San Clemente: bordillo de unos 12 cm, seguido también ante los portones (las fotos no enseñan ningún vado)
     for (const { borde, muro } of ACERAS_SC) acera(borde, muro, BAL, MAT.baldosa, BOR, 0.075);
     firme(ALCORQUE_SC, 0.262, MAT.tierra, '#8d7a5c');
     // delante del lavadero y de la casa rosa: acera estrecha con la farola en el borde (fotos del Catastro de 2015)
     acera([E(0, 40, -6.15), E(0, 85, -6.15)], [E(0, 40, -9), E(0, 66, -9), E(0, 80, -7.6), E(0, 85, -7.8)], BAL, MAT.baldosa, BOR);
-    acera([[58.9, 67.05], [69.85, 77.5], [78.3, 86.5], [85.3, 93.5], [90.9, 98], [98, 106.5], [100.6, 113], [103.8, 122], [104.5, 129.5]], [[55, 72], [66, 84], [74, 93], [82, 101], [88, 108], [92, 114], [93, 118], [94, 123], [94, 130]], '#a89d90', MAT.baldosa, BOR);
+    acera([[29.9, 73.2], [37.4, 69.5], [45.2, 65.8], [47, 65.2], [48.7, 64.85], [50.6, 64.65], [52.4, 64.65], [54.2, 64.9], [56, 65.4], [57.6, 66.1], [58.9, 67.05], [69.85, 77.5], [78.3, 86.5], [85.3, 93.5], [90.9, 98], [98, 106.5], [100.6, 113], [103.8, 122], [104.5, 129.5]], [[30.5, 74.4], [38.1, 70.7], [46, 67], [50.5, 67.8], [53, 70], [55, 72], [66, 84], [74, 93], [82, 101], [88, 108], [92, 114], [93, 118], [94, 123], [94, 130]], '#a89d90', MAT.baldosa, BOR);
     // recodo: el firme llega hasta el bordillo
     firme([[90.9, 98], [98, 106.5], [100.6, 113], [103.8, 122], [104.5, 129.5], [104.3, 134], [110, 133], [110.5, 118], [105, 104], [96, 92]], 0.125, MAT.hormigon, '#867e74', 2);
     // parterre corrido de tierra bajo los árboles
     cinta([[58.1, 68.9], [68.6, 79], [77.1, 88], [84.1, 95], [89.4, 99.6], [96, 108]], 1.3, 0.3, MAT.tierra, '#7d6754', 1.2, 0.05); }
   /** Aligustre podado de calle: tronco corto, muñones y copa rala. */
-  const podado = (x: number, z: number, h = 2.6) => { const y = suelo(x, z) + (z === 51.3 ? -0.03 : 0.15); // el de la fuente nace del firme, no de la acera
+  const podado = (x: number, z: number, h = 2.6) => { const y = suelo(x, z) + 0.15;
     m.con(MAT.tierra, () => m.quad([x - 0.5, y + 0.16, z - 0.5], [x + 0.5, y + 0.16, z - 0.5], [x + 0.5, y + 0.16, z + 0.5], [x - 0.5, y + 0.16, z + 0.5], '#6f5b49', ARRIBA));
     m.con(MAT.madera, () => { poste(m, x, z, y - 0.3, y + h * 0.72, 0.24, '#8a745c'); for (let k = 0; k < 6; k++) { const a = k * 1.05 + azar(x + k), r = 0.75, p: V3 = [x, y + h * 0.66, z], q: V3 = [x + Math.cos(a) * r, y + h * (0.92 + 0.12 * azar(z + k)), z + Math.sin(a) * r], w = 0.05; for (const [dx, dz] of [[w, 0], [0, w]]) for (const g of [1, -1]) m.quad([p[0] - dx, p[1], p[2] - dz], [p[0] + dx, p[1], p[2] + dz], [q[0] + dx * 0.6, q[1], q[2] + dz * 0.6], [q[0] - dx * 0.6, q[1], q[2] - dz * 0.6], '#7d6853', [dz * g, 0, dx * g]); } });
     m.con(MAT.hoja, () => hojas(m, 520, x * 5 + z, 0.13, ['#4d6233', '#5c723c', '#6d7f48', '#8a7c50'], (a, b) => { const g = a * 6.283, v = b * 1.5 - 0.5, s = Math.sqrt(Math.max(0, 1 - v * v)), e = 0.75 + 0.3 * azar(a * 77 + b * 31); return { p: [x + Math.cos(g) * s * e, y + h * 0.97 + v * 0.45, z + Math.sin(g) * s * e], n: [Math.cos(g) * s, v, Math.sin(g) * s] }; }));

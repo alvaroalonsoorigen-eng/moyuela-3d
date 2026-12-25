@@ -1,7 +1,7 @@
 // Construye el pueblo entero fuera del navegador (scripts/cocer.mjs) y lo guarda en trozos compactos.
 import type { BufferGeometry } from 'three';
 import { alturaSuelo, azar, dentro, suelosExtra, type Datos, type SueloExtra } from '../datos';
-import { RAMPA } from './clementedetalle';
+import { BANCALES, RAMPA } from './clementedetalle';
 import { RELLENOS, mallaCalles } from './calles';
 import { montaAnexos, preparaAnexos } from './anexos';
 import { mallaEdificios } from './edificios';
@@ -126,9 +126,8 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   const B = new Paquete(), mallas = [...sacos.values()].filter((s) => !aparte(s)).map((s) => envasar(s, B, s.capa === 'suelo' || s.capa === 'lejos'));
   const A = new Paquete(), lejanas = [...sacos.values()].filter(aparte).map((s) => envasar(s, A, false));
   // Los suelos especiales (plaza, aceras, vasos) se guardan como una rejilla de alturas de 12 cm.
-  // La rampa de tierra de la ermita de San Clemente se sube andando: su cota sale de lo ya dibujado, menos los 10 cm que el firme de la calle levanta sobre el terreno, para entrar sin escalón.
-  const xs = RAMPA.filter((_, k) => k % 2 === 0), zs = RAMPA.filter((_, k) => k % 2 === 1);
-  const rampa: SueloExtra[] = RAMPA.length ? [{ x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), dentro: (x, z) => dentro(x, z, RAMPA), y: (x, z) => Math.max(suelo(x, z), sube(x, z) - 0.1) }] : [];
+  // La rampa de tierra y los bancales de la ermita de San Clemente se suben andando: su cota sale de lo ya dibujado, menos los 10 cm que el firme de la calle levanta sobre el terreno, para entrar sin escalón.
+  const rampa: SueloExtra[] = [RAMPA, ...BANCALES].filter((p) => p.length).map((p) => { const xs = p.filter((_, k) => k % 2 === 0), zs = p.filter((_, k) => k % 2 === 1); return { x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), dentro: (x, z) => dentro(x, z, p), y: (x, z) => Math.max(suelo(x, z), sube(x, z) - 0.1) }; });
   const suelos = [...rampa, ...suelosExtra(d)].map((s) => {
     const paso = 0.125, nx = Math.ceil((s.x1 - s.x0) / paso) + 1, nz = Math.ceil((s.z1 - s.z0) / paso) + 1, v = new Int16Array(nx * nz);
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = s.x0 + i * paso, z = s.z0 + j * paso; v[j * nx + i] = s.dentro(x, z) ? Math.round(s.y(x, z) * 200) : -32768; }
