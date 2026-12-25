@@ -33,6 +33,12 @@ export class Malla {
   /** Dibuja `f` con otro material y deja el anterior como estaba. */
   con(mat: number, f: () => void) { const a = this.mat; this.mat = mat; f(); this.mat = a; }
 
+  /** Dibuja `f` y le da normales de cilindro alrededor de (cx, cz): un muro curvo hecho a tramos se ve liso. */
+  curvo(cx: number, cz: number, f: () => void) {
+    const a = this.n; f();
+    for (let k = a; k < this.n; k++) { if (Math.abs(this.nor[k * 4 + 1]) > 20) continue; const x = this.pos[k * 3] - cx, z = this.pos[k * 3 + 2] - cz, l = 127 / (Math.hypot(x, z) || 1); this.nor[k * 4] = x * l; this.nor[k * 4 + 2] = z * l; }
+  }
+
   private crece() {
     this.cabe *= 2;
     const mas = <T extends Float32Array | Uint8Array | Int8Array>(v: T, t: T): T => { t.set(v); return t; };

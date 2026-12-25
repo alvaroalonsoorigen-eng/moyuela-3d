@@ -19,3 +19,8 @@ Hecho a partir de [pueblo-3d, de noentiendox](https://github.com/noentiendox/pue
 - Datos: Dirección General del Catastro; Instituto Geográfico Nacional, CC BY 4.0; OpenStreetMap, ODbL.
 - Texturas y cielo: Poly Haven, CC0.
 - Escudo de Moyuela: Anenja, Wikimedia Commons, CC BY-SA 3.0, con el tamaño y el formato adaptados.
+- Fotos consultadas para modelar los monumentos (no se incluyen en el proyecto), todas en Wikimedia Commons:
+  - «Moyuela - Fuente», Ecelan, 2011, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Moyuela_-_Fuente.JPG
+  - «Moyuela - Abrevadero», Ecelan, 2011, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Moyuela_-_Abrevadero.JPG
+  - «Moyuela - Gallo monumental», Ecelan, 2011, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Moyuela_-_Gallo_monumental.JPG
+  - «Ermita de San Jorge, municipio de Moyuela, provincia Zaragoza, España», Juan Emilio Prades Bel, 2026, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Ermita_de_San_Jorge,_municipio_de_Moyuela,_provincia_Zaragoza,_Espa%C3%B1a.jpg

@@ -31,7 +31,11 @@
   ["Turismo Campo de Belchite: San Clemente", "https://turismocampodebelchite.es/ermita-de-san-clemente/l.77"],
   ["Turismo Campo de Belchite: Santa María de Allende", "https://turismocampodebelchite.es/ermita-de-sta-maria-allende/l.83"],
   ["Comarca Campo de Belchite: municipios", "https://campodebelchite.com/la-comarca/municipios/"],
-  ["Wikipedia: Moyuela", "https://es.wikipedia.org/wiki/Moyuela"]
+  ["Wikipedia: Moyuela", "https://es.wikipedia.org/wiki/Moyuela"],
+  ["Foto de referencia para el modelo: «Moyuela - Fuente», de Ecelan, Wikimedia Commons, CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Moyuela_-_Fuente.JPG"],
+  ["Foto de referencia para el modelo: «Moyuela - Abrevadero», de Ecelan, Wikimedia Commons, CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Moyuela_-_Abrevadero.JPG"],
+  ["Foto de referencia para el modelo: «Moyuela - Gallo monumental», de Ecelan, Wikimedia Commons, CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Moyuela_-_Gallo_monumental.JPG"],
+  ["Foto de referencia para el modelo: «Ermita de San Jorge, municipio de Moyuela, provincia Zaragoza, España», de Juan Emilio Prades Bel, Wikimedia Commons, CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Jorge,_municipio_de_Moyuela,_provincia_Zaragoza,_Espa%C3%B1a.jpg"]
  ],
  "geo": [41.1285, -0.9235], "region": "Zaragoza", "mismo": ["https://es.wikipedia.org/wiki/Moyuela", "https://www.wikidata.org/wiki/Q1640188"]
 }

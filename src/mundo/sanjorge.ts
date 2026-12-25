@@ -5,19 +5,21 @@ import { MAT, type Malla, type V3 } from './malla';
 import type { Segmento } from './edificios';
 import { al, arco, ARRIBA, cuadro, LABRADA, LADRILLO, obra, type P2, Plano, SILLAR, tono, torno, tubo, vano } from './obra';
 
-const FRENTE = '#94806a', LADO = '#bf9c78', YESO = ['#a89a86', '#b3a48d', '#9f917d'], BARRO = ['#96523c', '#a55f46', '#8a4a37'], TEJAS = ['#a87c5f', '#b8926f', '#94694f', '#b69c78'], TEJA_A = '#957663';
+const FRENTE = '#a68a6c', LADO = '#bf9c78', YESO = ['#a89a86', '#b3a48d', '#9f917d'], BARRO = ['#96523c', '#a55f46', '#8a4a37'], TEJAS = ['#a87c5f', '#b8926f', '#94694f', '#b69c78'], TEJA_A = '#957663';
 
 export function mallaJorge(m: Malla, d: Malla, suelo: (x: number, z: number) => number): Segmento[] {
   const seg: Segmento[] = [], O = obra(m, d), r: P2[] = [[0.5, 175.4], [-5.7, 171.7], [-9.2, 177.5], [-3.2, 181.9]], Y = Math.max(suelo(...r[0]), suelo(...r[1])) + 0.05, AL = 4.7, HC = 6.3;
   const W = r.map((a, k) => { const b = r[(k + 1) % 4]; return new Plano(a, b, Y, suelo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)); }), [S, D, T, I] = W, L = S.L, c = L / 2; r.forEach((a, k) => seg.push([...a, ...r[(k + 1) % 4]]));
   const pie = (k: number) => Math.min(suelo(...r[k]), suelo(...r[(k + 1) % 4])) - Y - 0.2, hr = (s: number, l: number) => HC - ((HC - AL) * Math.abs(s - l / 2)) / (l / 2);
-  O.comun(S, 2, [[0, pie(0)], [L, pie(0)], [L, AL], [c, HC], [0, AL]], [vano(c, 1.24, 0, 2.1, 20)], FRENTE, 0.3); O.comun(T, 3, [[0, pie(2)], [T.L, pie(2)], [T.L, AL], [T.L / 2, HC], [0, AL]], [], LADO); O.comun(D, 3, cuadro(0, D.L, pie(1), AL + 0.1), [], LADO); O.comun(I, 3, cuadro(0, I.L, pie(3), AL + 0.1), [], '#ad8c6c');
+  O.comun(S, 3, [[0, pie(0)], [L, pie(0)], [L, AL], [c, HC], [0, AL]], [vano(c, 1.24, 0, 2.1, 20)], FRENTE, 0.3); O.comun(T, 3, [[0, pie(2)], [T.L, pie(2)], [T.L, AL], [T.L / 2, HC], [0, AL]], [], LADO); O.comun(D, 3, cuadro(0, D.L, pie(1), AL + 0.1), [], LADO); O.comun(I, 3, cuadro(0, I.L, pie(3), AL + 0.1), [], '#ad8c6c');
   // cadenas de las esquinas, muy gastadas
-  S.con(d, SILLAR, () => { for (const e of [0, 1]) for (let k = 0; k < 8; k++) { const h0 = 0.05 + k * 0.56, w = 0.5 + 0.35 * al(k * 3 + e); S.caja(d, e ? L - w : -0.01, e ? L + 0.01 : w, h0, h0 + 0.5, 0, 0.012, tono('#8d7a65', al(k + e * 7), 0.08), 0.004); } });
+  S.con(d, SILLAR, () => { for (const e of [0, 1]) for (let k = 0; k < 8; k++) { const h0 = 0.05 + k * 0.56, w = 0.5 + 0.35 * al(k * 3 + e); S.caja(d, e ? L - w : -0.01, e ? L + 0.01 : w, h0, h0 + 0.5, 0, 0.012, tono('#9a8067', al(k + e * 7), 0.07), 0.004); } });
   // enfoscado gris que queda en el hastial y desconchones sueltos
   m.con(MAT.enfoscado, () => { S.fondo(m, [[0.25, AL - 0.02], [0.6, AL - 0.35], [1.15, AL - 0.18], [1.5, AL + 0.1], [1.75, AL + 0.55], [2.6, AL + 0.72], [3.05, AL + 0.5], [2.95, AL - 0.05], [2.2, AL - 0.28], [1.6, AL - 0.4], [1.75, AL - 0.62], [2.9, AL - 0.5], [3.6, AL - 0.78], [4.3, AL - 0.5], [5.2, AL - 0.62], [5.8, AL - 0.3], [6.6, AL - 0.42], [L - 0.12, AL - 0.06], [c, HC - 0.1]], 0.012, YESO[0]); [[1.0, 3.35, 0.2], [5.35, 3.7, 0.17], [6.1, 3.2, 0.12], [6.35, 2.6, 0.16], [2.0, 2.9, 0.13], [0.8, 2.3, 0.12], [5.9, 2.1, 0.1]].forEach(([s, h, a], i) => S.fondo(m, Array.from({ length: 8 }, (_, k): P2 => { const q = (k / 8) * 6.28319, R = a * (0.6 + 0.6 * al(k * 3 + s)); return [s + Math.cos(q) * R * 1.3, h + Math.sin(q) * R]; }), 0.012, YESO[i % 3])); });
+  // hiladas largas y gastadas que se marcan en la foto de 2015, cortadas donde el muro está más comido
+  S.con(d, MAT.liso, () => { for (let k = 0; k < 15; k++) { const h = 0.32 + k * 0.27; for (let i = 0; i < 9; i++) { const a = 0.05 + ((L - 0.1) * (i + 0.3 * al(k * 2.7 + i))) / 9, b = a + ((L - 0.1) / 9) * (0.55 + 0.45 * al(k * 5.3 + i * 1.9)), g = 0.006 + 0.008 * al(k + i * 3.1); if (al(k * 7.1 + i * 4.3) < 0.28 || b > L - 0.03 || (b > c - 1.5 && a < c + 1.5 && h < 3.1)) continue; S.rect(d, a, b, h - g, h + g, 0.004, tono('#7d6344', al(k * 3 + i), 0.16)); } } });
   // piedras que asoman del tapial
-  S.con(d, LABRADA, () => { for (let k = 0; k < 60; k++) { const s = 0.7 + (L - 1.4) * al(k * 3.3), h = 0.3 + 3.6 * al(k * 7.9), w = 0.09 + 0.12 * al(k * 1.7), g = 0.035 + 0.04 * al(k * 2.9); if (Math.abs(s - c) < 1.55 && h < 3.15) continue; S.caja(d, s - w, s + w, h - g, h + g, -0.01, 0.022, tono('#a58a69', al(k), 0.25), 0.014); } });
+  S.con(d, LABRADA, () => { for (let k = 0; k < 44; k++) { const s = 0.7 + (L - 1.4) * al(k * 3.3), h = 0.3 + 3.6 * al(k * 7.9), w = 0.09 + 0.12 * al(k * 1.7), g = 0.035 + 0.04 * al(k * 2.9); if (Math.abs(s - c) < 1.55 && h < 3.15) continue; S.caja(d, s - w, s + w, h - g, h + g, -0.01, 0.022, tono('#a1846a', al(k), 0.14), 0.014); } });
 
   // ==================== puerta y rosca doble de ladrillo ====================
   { const IM = 1.48, R = 0.62; m.con(MAT.enfoscado, () => S.pano(m, [...arco(c, IM, 1.42, 0, Math.PI, 20), [c - 1.42, 0.95], [c - R, 0.95], ...arco(c, IM, R, 0, Math.PI, 20).reverse(), [c + R, 0.95], [c + 1.42, 0.95]], [], 0.01, '#a08265'));

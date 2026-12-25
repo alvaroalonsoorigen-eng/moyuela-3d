@@ -4,6 +4,8 @@ import { Pared } from './pared';
 import { bola, arbusto, poste, prisma, type Suelo } from './piezas';
 import type { Segmento } from './edificios';
 import { clava, pies, PUESTOS } from './asiento';
+import { brazoFarola } from './calle';
+import { remataCalle } from './propio';
 
 const FORJA = '#1f1d1b', MADERA = '#7a5a3c', TIERRA = '#b0603c', GRIS = '#8f969a';
 
@@ -46,6 +48,7 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
         // Clavada en la fachada más próxima; sin pared a la que sujetarse no se dibuja.
         const w = clava(d, p.x, p.z, 3.7); if (!w) { console.warn('farol sin pared', p.x, p.z); break; }
         const P = new Pared(w.x, w.z, -w.n[1], w.n[0], 1), y = w.y; PUESTOS.set('m' + i, { t: p.t, x: w.x, z: w.z, y, de: [p.x, p.z], alto: 0, r: 0 });
+        if ((p as { brazo?: number }).brazo) { brazoFarola(m, P, y); break; }
         P.caja(m, -0.06, 0.06, y - 0.12, y + 0.12, 0, 0.05, FORJA);
         P.caja(m, -0.025, 0.025, y - 0.025, y + 0.025, 0, 0.62, FORJA, false);
         P.caja(m, -0.02, 0.02, y - 0.32, y, 0.02, 0.06, FORJA, false);
@@ -190,5 +193,7 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
       }
     }
   });
+  // Piezas de calle sacadas de las fotos: van aquí, detrás de las fachadas, para conocer sus huecos.
+  remataCalle();
   return { malla: m, segmentos };
 }

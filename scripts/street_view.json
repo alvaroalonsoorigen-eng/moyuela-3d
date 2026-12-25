@@ -726,8 +726,18 @@
   "m": "l",
   "c": "rgb(190,122,95)",
   "kp": "#f0efec",
-  "e": "",
-  "al": ""
+  "otras": [
+   {
+    "h": "V@1.9:1.0",
+    "frente": [
+     49.8,
+     39.2,
+     52.7,
+     36.2
+    ]
+   }
+  ],
+  "n": "Foto Catastro 2015: ventana mediana en la cara larga."
  },
  "4453221XL7545C_part5": {
   "frente": [
@@ -7412,7 +7422,19 @@
   "zh": 0.6,
   "k": "#3f7fb0",
   "rj": 1,
-  "z": 1
+  "z": 1,
+  "otras": [
+   {
+    "h": "v@3.5:0.45/R@3.35:0.95",
+    "frente": [
+     26.2,
+     207.8,
+     22.8,
+     205.6
+    ]
+   }
+  ],
+  "n": "Costado, foto Catastro 2015."
  },
  "4451201XL7545A_part1": {
   "e": "",
@@ -7743,8 +7765,15 @@
    209.7
   ],
   "m": "r",
-  "c": "#b5a07e",
-  "h": "_"
+  "c": "#b5a181",
+  "h": "G@1.6:2.2 R@4.7:1.0",
+  "po": "metal",
+  "k": "#8d7f68",
+  "kp": "#a99a80",
+  "kg": "#1f6b4f",
+  "gw": 2.2,
+  "gh": 2.6,
+  "n": "Foto Catastro 2015: portón verde de chapa ondulada y hueco con reja de tablas."
  },
  "4551903XL7545B_part1": {
   "frente": [
@@ -9331,7 +9360,7 @@
  },
  "50180A02000003_part1": {
   "m": "l",
-  "c": "#aaa39b",
+  "c": "#aaa19b",
   "k": "#6a5a48",
   "frente": [
    -119.1,
@@ -9339,7 +9368,19 @@
    -113.3,
    188.7
   ],
-  "h": "v v"
+  "h": "v v",
+  "otras": [
+   {
+    "h": "v@3.3:0.7 v@5.6:0.7",
+    "frente": [
+     -113.3,
+     188.7,
+     -114.3,
+     179.4
+    ]
+   }
+  ],
+  "n": "Costado, foto Catastro 2015."
  },
  "50180A02000031_part1": {
   "m": "m",
@@ -14406,18 +14447,23 @@
   "h": ""
  },
  "4453221XL7545C_part3": {
-  "m": "l",
-  "c": "rgb(206,129,106)",
+  "m": "r",
+  "c": "#a3a19b",
   "kp": "#f0efec",
-  "e": "",
-  "h": ""
+  "frente": [
+   54.7,
+   34.2,
+   60.2,
+   28.4
+  ],
+  "h": "V@2.8:1.6 P@6.0:1.0/V@2.0:1.2 V@5.4:1.0",
+  "n": "Street View 2025: enfoscada en cemento gris, dos ventanas arriba, ventana grande con persiana abajo y puerta a su derecha; posiciones medidas en la foto del Catastro de 2015, en escorzo."
  },
  "4453221XL7545C_part4": {
-  "m": "l",
-  "c": "rgb(206,129,106)",
+  "m": "r",
+  "c": "#cfc3a0",
   "kp": "#f0efec",
-  "e": "",
-  "h": ""
+  "n": "Foto Catastro 2015: revoco, no ladrillo visto; los huecos no se pueden situar."
  },
  "4552407XL7545D_part1": {
   "m": "r",
@@ -15509,64 +15555,47 @@
   "h": "R@1.0:1.3 R@2.9:0.8 P@6.1:0.8/v@4.0:0.6"
  },
  "001501200XL75E_part2": {
-  "e": "",
-  "c2": "",
-  "m2": "",
-  "zc": "",
-  "zh": "",
   "rc": "#d9cfb0",
-  "q": "",
-  "bc": "",
-  "po": "",
-  "gw": "",
-  "gh": "",
-  "kc": "",
-  "rj": "",
   "kp": "#d8d8d6",
-  "fj": "",
   "pt": 1,
   "at": 2.9,
-  "z": "",
   "m": "r",
   "c": "#bdb9b0",
   "k": "#4a4440",
   "frente": [
-   -23.9,
-   281.4,
-   -23.8,
+   -21.7,
+   281.5,
+   -21.5,
    275.6
   ],
-  "h": "P@2.6:0.9 V@4.5:1.3"
+  "h": "P@2.6:0.9 V@4.5:1.3",
+  "n": "Foto Catastro 2015: puerta y ventana en la cara este."
  },
  "001501200XL75E_part1": {
   "e": "mal",
-  "c2": "",
-  "m2": "",
-  "zc": "",
-  "zh": "",
-  "rc": "",
-  "q": "",
-  "bc": "",
-  "po": "",
-  "gw": "",
-  "gh": "",
-  "kc": "",
-  "rj": "",
-  "kp": "",
-  "fj": "",
-  "pt": "",
-  "at": "",
-  "z": "",
   "m": "r",
   "c": "#d9d2c6",
   "k": "#4a4440",
   "frente": [
-   -18,
-   281.5,
    -18.1,
-   286.4
+   286.4,
+   -18,
+   281.5
   ],
-  "h": "_"
+  "h": "V@1.4:0.9/V@1.4:0.8",
+  "kp": "#cbb592",
+  "otras": [
+   {
+    "h": "_/v@5.0:0.5",
+    "frente": [
+     -18,
+     281.5,
+     -23.9,
+     281.4
+    ]
+   }
+  ],
+  "n": "Foto Catastro 2015: dos huecos, uno sobre otro, en la cara este y ventanuco alto en la norte."
  },
  "001501300XL75E_part2": {
   "e": "",
@@ -16533,10 +16562,22 @@
   ],
   "h": "v@2.6:0.9",
   "m": "r",
-  "c": "#d0b18d",
+  "c": "#d0b493",
   "k": "#3a3a34",
   "e": "mal",
-  "n": "VISTA DE FRENTE: construcción baja de revoco ocre con faldón de teja vieja; el hueco va casi desde el suelo y está cerrado con malla"
+  "n": "VISTA DE FRENTE: construcción baja de revoco ocre con faldón de teja vieja; el hueco va casi desde el suelo y está cerrado con malla. Lado alto: puerta verde pequeña al fondo, foto Catastro 2015.",
+  "otras": [
+   {
+    "h": "P@3.4:0.9",
+    "frente": [
+     10.3,
+     209.9,
+     14.4,
+     211.8
+    ],
+    "k": "#4a6a48"
+   }
+  ]
  },
  "4451111XL7545A_part2": {
   "e": "",
@@ -16751,14 +16792,25 @@
   ],
   "h": "R@4.2:1.1/V@3.5:0.9/v@3.5:0.6",
   "m": "r",
-  "c": "#a97f71",
+  "c": "#a98477",
   "zc": "piedra",
   "zh": 1.0,
   "k": "#d8d6d2",
   "rj": 1,
   "no": 22,
-  "n": "VISTA DE FRENTE: reformada: revoco rosa teja, zócalo de lajas y machón de lajas de arriba abajo en la esquina derecha; no tiene puerta en este lado",
-  "z": 1
+  "n": "VISTA DE FRENTE: reformada: revoco rosa teja, zócalo de lajas y machón de lajas de arriba abajo en la esquina derecha; no tiene puerta en este lado. Costado: huecos de la foto del Catastro de 2015, confirmados tras la reforma en Street View de 2025.",
+  "z": 1,
+  "otras": [
+   {
+    "h": "R@3.1:1.0 P@5.0:0.95/V@2.55:1.4 V@4.65:1.0/v@2.95:0.6",
+    "frente": [
+     30.8,
+     -31.1,
+     35.7,
+     -34.6
+    ]
+   }
+  ]
  },
  "4453309XL7545C_part2": {
   "frente": [
@@ -19337,7 +19389,7 @@
   "m": "r",
   "c": "#e4e2dc",
   "k": "#4a3a32",
-  "h": "R P G G/V R",
+  "h": "_",
   "rc": "#4a5060",
   "al": "ladrillo",
   "frente": [
@@ -19345,22 +19397,119 @@
    -153.4,
    65.7,
    -147.8
-  ]
+  ],
+  "n": "La lectura que tenía era de las partes 3 y 4."
  },
  "50180A01100060_part3": {
   "m": "r",
-  "c": "#d3c3a6",
-  "vu": 0.3
+  "c": "#e4e2dc",
+  "vu": 0.3,
+  "frente": [
+   71,
+   -117.6,
+   72,
+   -113.1
+  ],
+  "h": "R@2.35:1.5/V@2.3:1.4",
+  "kp": "#d9dad8",
+  "zc": "piedra",
+  "zh": 0.4,
+  "otras": [
+   {
+    "h": "_/R@6.3:1.5",
+    "frente": [
+     72,
+     -113.1,
+     82.7,
+     -114.9
+    ]
+   }
+  ],
+  "n": "Cara a la calle: reja abajo y ventana con persiana encima; ventana con reja en el hastial sur (foto Catastro 2015 y Street View 2008).",
+  "z": 1
  },
  "50180A01100060_part4": {
   "m": "r",
-  "c": "#d3c3a6",
-  "vu": 0.3
+  "c": "#e4e2dc",
+  "vu": 0.3,
+  "frente": [
+   72,
+   -113.1,
+   73.9,
+   -104.6
+  ],
+  "h": "P@0.8:0.8 G@4.2:2.4 G@7.35:2.4",
+  "po": "metal",
+  "kg": "#98a0a2",
+  "gw": 2.4,
+  "gh": 2.5,
+  "otras": [
+   {
+    "h": "R@8.8:0.7",
+    "frente": [
+     73.9,
+     -104.6,
+     84.4,
+     -106.8
+    ]
+   }
+  ],
+  "n": "Cara a la calle: puerta y dos portones grises seguidos; reja pequeña en la cara sur (foto Catastro 2015 y Street View 2008)."
  },
  "50180A01100060_part5": {
   "m": "r",
   "c": "#cbb899",
   "vu": 0.2
+ },
+ "001503200XL75E_part2": {
+  "m": "r",
+  "c": "#dcd8cc",
+  "k": "#6a4a24",
+  "kp": "#6a3a20",
+  "n": "Contraventanas de madera y tejadillo de pizarra sobre la puerta. Foto Catastro 2015: portón claro de chapa; borde derecho a 1 m de la esquina, ancho estimado porque el borde izquierdo se sale de la foto.",
+  "zc": "#8a8c90",
+  "zh": 0.6,
+  "z": 1,
+  "frente": [
+   56.3,
+   134.5,
+   52.7,
+   130.4
+  ],
+  "h": "G@3.2:2.4",
+  "po": "metal",
+  "kg": "#cdcdc2",
+  "gw": 2.4,
+  "gh": 2.5
+ },
+ "50180A01100067_part1": {
+  "m": "m",
+  "c": "#b7ae9a",
+  "k": "#6e4a32",
+  "n": "chalé de piedra con tejadillo de vigas azules entre plantas. Costado, foto Catastro 2015.",
+  "kp": "#7a5232",
+  "frente": [
+   222.5,
+   -8.2,
+   229.5,
+   0.3
+  ],
+  "al": "madera",
+  "zc": "piedra",
+  "rc": "#d0c4a4",
+  "z": 1,
+  "h": "R R/V V V",
+  "otras": [
+   {
+    "h": "R@2.6:1.3/V@2.9:0.9",
+    "frente": [
+     228.8,
+     -12.5,
+     222.5,
+     -8.2
+    ]
+   }
+  ]
  },
  "4451111XL7545A_part1": {
   "frente": [

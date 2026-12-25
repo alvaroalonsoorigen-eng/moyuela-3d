@@ -227,82 +227,98 @@
   {
    "t": "farola_pared",
    "x": 32.23,
-   "z": 91.62
+   "z": 91.62,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
-   "x": 120.8,
-   "z": 12.6
+   "x": 118.6,
+   "z": 10.8,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 136.4,
-   "z": 25.6
+   "z": 25.6,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 160.9,
-   "z": 52.3
+   "z": 52.3,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 178.5,
-   "z": 73.5
+   "z": 73.5,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 192.0,
-   "z": 91.2
+   "z": 91.2,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 219.1,
-   "z": 115.2
+   "z": 115.2,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 195.8,
-   "z": 64.2
+   "z": 64.2,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 170.1,
-   "z": 59.7
+   "z": 59.7,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 143.4,
-   "z": 72.4
+   "z": 72.4,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 122.7,
-   "z": 79.4
+   "z": 79.4,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 105.6,
-   "z": 88.3
+   "z": 88.3,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 211.2,
-   "z": 48.0
+   "z": 48.0,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 131.5,
-   "z": 68.3
+   "z": 68.3,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 118.9,
-   "z": 54.0
+   "z": 54.0,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 104.9,
-   "z": 39.5
+   "z": 39.5,
+   "brazo": 1
   },
   {
    "t": "farola_pie",
@@ -323,22 +339,26 @@
   {
    "t": "farola_pared",
    "x": 178.6,
-   "z": 132.1
+   "z": 132.1,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 236.7,
-   "z": 76.9
+   "z": 76.9,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 207.4,
-   "z": 109.6
+   "z": 109.6,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 149.5,
-   "z": 160.3
+   "z": 160.3,
+   "brazo": 1
   },
   {
    "t": "farola_pie",
@@ -413,17 +433,20 @@
   {
    "t": "farola_pared",
    "x": 30.7,
-   "z": -22.5
+   "z": -22.5,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": 2.0,
-   "z": -54.2
+   "z": -54.2,
+   "brazo": 1
   },
   {
    "t": "farola_pared",
    "x": -12.7,
-   "z": -67.8
+   "z": -67.8,
+   "brazo": 1
   },
   {
    "t": "farola_pie",
@@ -440,6 +463,26 @@
    "x": -165.8,
    "z": -153.0,
    "fijo": 1
+  },
+  {
+   "t": "farola_pie",
+   "x": 53.8,
+   "z": 66.8
+  },
+  {
+   "t": "bolardo",
+   "x": 147.4,
+   "z": 71.3
+  },
+  {
+   "t": "bolardo",
+   "x": 149.8,
+   "z": 70.1
+  },
+  {
+   "t": "farola_pie",
+   "x": 5.3,
+   "z": 70.7
   }
  ],
  "nombres": {},
@@ -935,8 +978,8 @@
     "soporte": "poste metálico"
    },
    {
-    "x": 121.1,
-    "z": 23.8,
+    "x": 117.6,
+    "z": 21.8,
     "tipo": "R-308",
     "dibujo": "círculo azul con borde y barra rojos",
     "texto": "",

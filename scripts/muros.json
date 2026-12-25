@@ -1578,6 +1578,24 @@
  },
  {
   "p": [
+   -18,
+   281.3,
+   -17.9,
+   276,
+   -21.3,
+   275.9
+  ],
+  "tipo": "verja",
+  "murete": 0.95,
+  "color": "#d3ad60",
+  "marco": 4,
+  "reja_h": 0.75,
+  "reja_color": "#222326",
+  "porton": "no",
+  "n": "patio delantero de ladrillo amarillo con reja negra, foto Catastro 2015"
+ },
+ {
+  "p": [
    111.8,
    213.5,
    117.1,

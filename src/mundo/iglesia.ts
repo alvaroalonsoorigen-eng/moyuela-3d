@@ -36,6 +36,8 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
   const ladrillo = (P: Plano, s0: number, s1: number, h: number, e0 = 0, e1 = 0) => {
     const pf: P2[] = [[0, 0], [0.06, 0], [0.06, 0.06], [0, 0.06]], a = (v: number) => s0 - e0 * v, b = (v: number) => s1 + e1 * v;
     P.con(m, LADRILLO, () => { P.moldura(m, [[s0, h], [s1, h]], pf, BARRO_C, { esq0: e0, esq1: e1 }); P.moldura(m, [[s0, h], [s1, h]], [[0, 0.2], [0.13, 0.2], [0.13, 0.27], [0.13, 0.27], [0.13, 0.27]], BARRO_C, { esq0: e0, esq1: e1 }); P.moldura(m, [[s0, h], [s1, h]], [[0.13, 0.42], [0.3, 0.42], [0.3, 0.48], [0.33, 0.48], [0.35, 0.56], [0.42, 0.63], [0.5, 0.65], [0.5, 0.72], [0.1, 0.74]], BARRO_C, { esq0: e0, esq1: e1 }); });
+    // muro que cierra por detrás los huecos entre ladrillos y canecillos
+    P.con(m, LADRILLO, () => P.rect(m, s0, s1, h, h + 0.78, 0, BARRO));
     P.con(m, LADRILLO, () => { const n = Math.round((b(0.13) - a(0.13)) / 0.2), p = (b(0.13) - a(0.13)) / n; for (let k = 0; k < n; k++) { const s = a(0.13) + (k + 0.5) * p; esquinilla(P, s, h + 0.07, 0.12, 0.09, p * 0.46); } });
     P.con(m, LADRILLO, () => { const n = Math.round((b(0.28) - a(0.28)) / 0.34), p = (b(0.28) - a(0.28)) / n; for (let k = 0; k < n; k++) { const s = a(0.28) + (k + 0.5) * p; P.caja(m, s - 0.08, s + 0.08, h + 0.34, h + 0.42, 0, 0.28, BARRO_C); P.caja(m, s - 0.08, s + 0.08, h + 0.27, h + 0.34, 0, 0.2, BARRO); } });
     canto(P, a(0.6), b(0.6), h + 0.8, 0.62); tejas(P, a(0.6), b(0.6), h + 0.82, 0.64);
