@@ -76,11 +76,11 @@ Sup iglesia(vec3 c, vec4 a, vec3 w, vec3 n, float tipo) {
   float u = a.x, v = a.y, fb = max(fwidth(u), fwidth(v)) * 0.7; vec2 q = a.xy;
   if (tipo > 45.5) {
     // Ladrillo cara vista del Ayuntamiento (46, a soga; 47, a sardinel): 24 x 5 cm, esmaltado, con llaga clara rehundida.
-    bool de = tipo > 46.5; float hil = 0.06, fila = de ? 0. : floor(v / hil), lar = de ? hil : 0.25, uu = u + mod(fila, 2.) * 0.125;
+    bool de = tipo > 46.5 && tipo < 47.5; float hil = 0.06, fila = de ? 0. : floor(v / hil), lar = de ? hil : 0.25, uu = u + mod(fila, 2.) * 0.125;
     vec2 id = vec2(floor(uu / lar), fila), f2 = vec2(fract(uu / lar) * lar, de ? 0.03 : fract(v / hil) * hil), bo = min(f2, vec2(lar, hil) - f2);
     float nit = smoothstep(0.024, 0.006, fb), lad = smoothstep(0.0035 - fb, 0.0065 + fb, min(bo.x, bo.y) + 0.0015 * (ruido(q * 60.) - 0.5)), r1 = h21(id + 3.), r2 = h21(id + 17.);
     vec3 cl = c * mix(vec3(0.72, 0.7, 0.72), vec3(1.2, 1.16, 1.1), r1) * mix(vec3(1.), vec3(0.62, 0.6, 0.66), step(0.94, r2)) * (0.92 + 0.16 * ruido(q * vec2(22., 60.)));
-    vec3 mo = vec3(0.42, 0.33, 0.23) * (0.85 + 0.3 * ruido(q * 24.));
+    vec3 mo = (tipo > 47.5 ? vec3(0.62, 0.52, 0.44) : vec3(0.42, 0.33, 0.23)) * (0.85 + 0.3 * ruido(q * 24.));
     s.c = mix(mix(c, mo, 0.24), mix(mo, cl, lad), nit) * (0.86 + 0.26 * nubes(q * 0.45));
     s.rel = vec3(0.5 + 0.34 * nit * (f2.x < 0.0095 ? -1. : f2.x > lar - 0.0095 ? 1. : 0.) + nit * 0.05 * (r1 - 0.5), 0.5 + (de ? 0. : 0.34 * nit * (f2.y < 0.0095 ? -1. : f2.y > hil - 0.0095 ? 1. : 0.)) + nit * 0.05 * (r2 - 0.5), 0.9); s.fuerza = 0.9; s.rug = mix(0.6, mix(0.95, 0.46, lad), nit);
     return s;
@@ -290,6 +290,25 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     vec3 rr = relie(s.uv, 8.).rgb;
     s.rel = vec3(0.5 + (rr.xy - 0.5) * 0.8 + 0.4 * sign(g) * smoothstep(bo, vec2(1.), abs(g)), rr.b);
     s.fuerza = 0.75 * smoothstep(40., 8., dis); s.rug = 0.88; return s;
+  }
+  if (m == 25 || m == 26) {
+    // Hormigón impreso de la plaza de la Piedad: abanicos de adoquín (cola de pavo) y, junto a la iglesia, ladrillo a rompejuntas.
+    vec2 p = gira(w.xz, gir); float an = max(fwidth(p.x), fwidth(p.y)), ju, id, nit = smoothstep(0.075, 0.018, an);
+    if (m == 25) {
+      const float R = 0.7; float j = floor(p.x / R), i0 = floor(p.y / (2. * R) - 0.5 * mod(j, 2.) + 0.5); vec2 ce = vec2(j * R, (i0 + 0.5 * mod(j, 2.)) * 2. * R), q = p - ce;
+      if (length(q) > R) { j += 1.; i0 = floor(p.y / (2. * R) - 0.5 * mod(j, 2.) + 0.5); ce = vec2(j * R, (i0 + 0.5 * mod(j, 2.)) * 2. * R); q = p - ce; }
+      // Las hiladas son arcos con centro en la punta del abanico, todos hacia el mismo lado.
+      q.x += R; float ro = length(q), k = floor(ro / 0.14), n = max(3., floor(3.2 * (k + 0.5))), t = (atan(q.y, q.x) / 3.1416 + 0.5) * n + 0.5 * mod(k, 2.);
+      float dr = min(ro - k * 0.14, (k + 1.) * 0.14 - ro), dt = min(fract(t), 1. - fract(t)) / n * 3.1416 * ro, bo = abs(length(p - ce) - R);
+      ju = min(min(dr, dt), bo); id = h21(vec2(floor(t) + k * 31., j * 7. + i0 * 13.));
+    } else { float fi = floor(p.y / 0.155), x = p.x / 0.32 + 0.5 * mod(fi, 2.); vec2 f2 = vec2(fract(x) * 0.32, fract(p.y / 0.155) * 0.155), bo = min(f2, vec2(0.32, 0.155) - f2); ju = min(bo.x, bo.y); id = h21(vec2(floor(x), fi)); }
+    ju += 0.0035 * (ruido(p * 23.) - 0.5);
+    float pz = smoothstep(0.003 - an * 0.5, 0.0105 + an * 0.7, ju), usa = nubes(w.xz * 0.35 + 4.);
+    vec3 cl = c * (0.9 + 0.17 * id * nit) * grano(w.xz / 1.4, 8., 0.75) * (0.8 + 0.34 * usa);
+    // Donde más se pisa, el color se ha ido y asoma el cemento.
+    cl = mix(cl, vec3(dot(cl, vec3(0.3, 0.59, 0.11))) * vec3(1.16, 1.04, 0.95), smoothstep(0.42, 0.72, nubes(w.xz * 0.6 + 17.)) * 0.5);
+    s.c = mix(cl * 0.94, mix(cl * vec3(0.72, 0.66, 0.64), cl, pz), nit); s.uv = w.xz / 1.4; vec3 rr = relie(s.uv, 8.);
+    s.rel = vec3(rr.xy, 0.92); s.fuerza = 0.55 * smoothstep(35., 8., dis); s.rug = 0.9; return s;
   }
   if (m == 20) {
     // Agua: fondo claro de gresite, reflejos que se mueven y superficie rizada.

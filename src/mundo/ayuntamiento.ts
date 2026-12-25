@@ -5,11 +5,12 @@
 import { MAT, type Malla, type V3 } from './malla';
 import type { Segmento } from './edificios';
 import { escudo } from './escudo';
+import { buzonCorreos, PASTEL, placaGlorieta, puertaAyto, tapasFerial } from './aytodetalle';
 import { GLIFOS, glifo } from './detalles';
 import { kit } from './kit';
 import { al, arco, ARRIBA, cuadro, esfera, HIERRO, LADRILLO, obra, type P2, Plano, tono, torno, tubo, voluta } from './obra';
 
-const CARA = 46, SARDINEL = 47, ROJO = '#97523c', ROJO_C = '#9c573f', DERRAME = '#8a4836', BLANCO = '#dcd8cf', PERSIANA = '#c9c8c3', LOSA = ['#b4aea2', '#a7a298', '#c2b8a4', '#b59c78', '#9c9890', '#c9bfab', '#ab9b83', '#b0aba1'], JUNTA = '#958b79', MIEL = '#a06b38';
+const CARA = 46, SARDINEL = 47, ROJO = '#97523c', ROJO_C = '#9c573f', DERRAME = '#8a4836', BLANCO = '#dcd8cf', PERSIANA = '#c9c8c3', LOSA = ['#b4aea2', '#a7a298', '#c2b8a4', '#b59c78', '#9c9890', '#c9bfab', '#ab9b83', '#b0aba1'], JUNTA = '#958b79';
 
 export function mallaAyuntamiento(m: Malla, d: Malla, suelo: (x: number, z: number) => number): Segmento[] {
   const seg: Segmento[] = [], O = obra(m, d), K = kit(m, d, []);
@@ -69,9 +70,7 @@ export function mallaAyuntamiento(m: Malla, d: Malla, suelo: (x: number, z: numb
   const P = P0; reja(P, 1.24, 2.16, 1.1, 2.4, -0.1); reja(P, 9.08, 9.64, 0.9, 2.24, -0.1); for (const s of [2.7, 5.6]) O.reja(P2_, s - 0.6, s + 0.6, 1.52, 2.3, -0.1, 0.12); for (const s of [1.55, 3.5]) reja(W[5], s - 0.42, s + 0.42, 3.92, 5.18, -0.1);
 
   // ---------- puerta de cuarterones ----------
-  { const v = -0.31, a = 5.86, b = 6.8, MAD = '#6f4527'; m.con(MAT.madera, () => { P.rect(m, a, b, 0, 2.42, v - 0.01, '#3a2415'); for (const [p, q] of [[a, a + 0.07], [b - 0.07, b]]) P.caja(m, p, q, 0, 2.42, v, v + 0.09, MIEL, 0.008); P.caja(m, a, b, 2.35, 2.42, v, v + 0.06, MIEL, 0.008); P.caja(m, a + 0.075, b - 0.075, 0.03, 2.34, v, v + 0.03, MAD, 0.004); });
-    d.con(MAT.madera, () => { const x0 = a + 0.13, w = b - a - 0.26; for (let k = 0; k < 6; k++) for (let j = 0; j < 3; j++) { const s0 = x0 + (j * w) / 3 + 0.018, s1 = x0 + ((j + 1) * w) / 3 - 0.018, h0 = 0.14 + k * 0.36, h1 = h0 + 0.3, c = tono(MAD, al(k * 3 + j), 0.12); P.moldura(d, [[s0, h0], [s1, h0], [s1, h1], [s0, h1]], [[v + 0.03, 0], [v + 0.044, 0.006], [v + 0.044, 0.016], [v + 0.033, 0.024]], '#6b3f21', { cerrado: true }); const t = (s: number, h: number, z: number) => P.en(s, h, z), i = 0.036, e = 0.075; const A = [[s0 + i, h0 + i], [s1 - i, h0 + i], [s1 - i, h1 - i], [s0 + i, h1 - i]], B = [[s0 + e, h0 + e], [s1 - e, h0 + e], [s1 - e, h1 - e], [s0 + e, h1 - e]], N = [[0, -1], [1, 0], [0, 1], [-1, 0]]; for (let q = 0; q < 4; q++) { const z = (q + 1) % 4; d.quad(t(A[q][0], A[q][1], v + 0.032), t(A[z][0], A[z][1], v + 0.032), t(B[z][0], B[z][1], v + 0.052), t(B[q][0], B[q][1], v + 0.052), c, P.dir(N[q][0], N[q][1], 2)); } d.quad(t(B[0][0], B[0][1], v + 0.052), t(B[1][0], B[1][1], v + 0.052), t(B[2][0], B[2][1], v + 0.052), t(B[3][0], B[3][1], v + 0.052), c, P.n); } });
-    m.con(MAT.metal, () => { P.caja(m, b - 0.17, b - 0.125, 0.98, 1.2, v + 0.03, v + 0.04, '#8d7a4c', 0.004); esfera(m, P.en(b - 0.148, 1.12, v + 0.07), 0.026, '#a28d59', 10); P.caja(m, a + 0.3, b - 0.3, 1.32, 1.37, v + 0.05, v + 0.06, '#8d7a4c'); });
+  { const a = 5.86, b = 6.8; puertaAyto(m, d, P, a, b);
     m.con(MAT.piedra, () => { P.caja(m, a - 0.1, b + 0.1, 2.408, 2.465, -0.31, 0.05, BLANCO, 0.008); m.quad(P.en(a - 0.1, 2.408, -0.31), P.en(b + 0.1, 2.408, -0.31), P.en(b + 0.1, 2.408, 0.045), P.en(a - 0.1, 2.408, 0.045), BLANCO, [0, -1, 0]); P.caja(m, a - 0.02, b + 0.02, -0.2, 0.012, -0.36, 0.2, '#a9a49a', 0.012); }); }
 
   // el chapado de losas dobla en las jambas de la puerta
@@ -98,7 +97,7 @@ export function mallaAyuntamiento(m: Malla, d: Malla, suelo: (x: number, z: numb
   { const a = 6.2, b = 8.12, h = 5.68, AZ = '#2e4f9c'; m.con(MAT.baldosa, () => { for (let k = 0; k < 13; k++) P.caja(m, a + ((b - a) * k) / 13 + 0.002, a + ((b - a) * (k + 1)) / 13 - 0.002, h, h + 0.2, 0, 0.018, tono('#e8ebee', al(k * 3), 0.04), 0.003); });
     m.con(MAT.plastico, () => { for (const s of [a + 0.02, b - 0.17]) { for (const q of [0.03, 0.142]) P.rect(m, s, s + 0.15, h + q, h + q + 0.028, 0.02, AZ); P.rect(m, s, s + 0.15, h + 0.092, h + 0.108, 0.02, '#c2413a'); for (const q of [0.058, 0.108]) P.rect(m, s + 0.067, s + 0.083, h + q, h + q + 0.034, 0.02, '#c2413a'); } const T = 'AYUNTAMIENTO MOYUELA', an = (c: string) => GLIFOS[c]?.[0] ?? 0.4, e = 1.5 / [...T].reduce((s, c) => s + an(c), 0); let x = a + 0.21; for (const ch of T) { for (const f of glifo(ch)) m.tri(...(f.map(([p, q]) => P.en(x + p * e, h + 0.05 + q * 0.1, 0.0205)) as [V3, V3, V3]), AZ, P.n); x += an(ch) * e; } });
     const c = 7.2, h0 = 4.5; m.con(MAT.baldosa, () => { for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) P.caja(m, c - 0.38 + i * 0.19 + 0.0015, c - 0.38 + (i + 1) * 0.19 - 0.0015, h0 + j * 0.19 + 0.0015, h0 + (j + 1) * 0.19 - 0.0015, 0, 0.018, tono('#eceae3', al(i * 3 + j * 5), 0.04), 0.003); });
-    m.con(MAT.plastico, () => escudo((q, capa, col) => P.fondo(m, q.map(([p, z]): P2 => [c + p * 0.56, h0 + 0.03 + z * 0.555]), 0.0195 + capa * 0.0012, col)));
+    m.con(MAT.plastico, () => escudo((q, capa, col) => P.fondo(m, q.map(([p, z]): P2 => [c + p * 0.56, h0 + 0.03 + z * 0.555]), 0.0195 + capa * 0.0012, PASTEL[col] ?? col)));
     for (const [s, w] of [[4.42, 0.2], [9.34, 0.2]] as [number, number][]) { m.con(MAT.plastico, () => { P.caja(m, s - w / 2, s + w / 2, 2.62, 2.86, 0, 0.012, '#e6e4dc', 0.003); }); d.con(MAT.plastico, () => { for (let k = 0; k < 2; k++) P.rect(d, s - 0.07, s + 0.07, 2.8 - k * 0.035, 2.815 - k * 0.035, 0.013, '#4b4b4b'); for (const [p, q] of [[-0.05, 2.7], [-0.02, 2.7], [-0.035, 2.675]]) P.fondo(d, arco(s + p, q, 0.012, 0, 5.6, 8), 0.0135, '#2e4f9c'); P.rect(d, s + 0.02, s + 0.08, 2.67, 2.71, 0.013, '#7d7d7d'); }); } }
   // cenefa azul de los azulejos y cable de la farola a su caja
   d.con(MAT.baldosa, () => { const AZ = '#8ea3c4'; for (const [a, b, h0, h1] of [[6.2, 8.12, 5.68, 5.88], [6.82, 7.58, 4.5, 5.64]]) { for (const h of [h0, h1 - 0.008]) P.rect(d, a, b, h, h + 0.008, 0.0192, AZ); for (const q of [a, b - 0.008]) P.rect(d, q, q + 0.008, h0, h1, 0.0192, AZ); } });
@@ -118,11 +117,10 @@ export function mallaAyuntamiento(m: Malla, d: Malla, suelo: (x: number, z: numb
   // ---------- rótulos y piezas pequeñas ----------
   const letra = (Q: Plano, T: string, s: number, h: number, alto: number, ancho: number, v: number, c: string) => { const an = (x: string) => GLIFOS[x]?.[0] ?? 0.4, W_ = [...T].reduce((t, x) => t + an(x), 0), e = Math.min(alto, ancho / W_); let x = s - (W_ * e) / 2; m.con(MAT.plastico, () => { for (const ch of T) { for (const f of glifo(ch)) m.tri(...(f.map(([p, q]) => Q.en(x + p * e, h + q * alto, v)) as [V3, V3, V3]), c, Q.n); x += an(ch) * e; } }); };
   { const Q = P2_, c = 1.1; m.con(MAT.baldosa, () => { for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) Q.caja(m, c - 0.5 + i * 0.2 + 0.0015, c - 0.3 + i * 0.2 - 0.0015, 4.25 + j * 0.2 + 0.0015, 4.45 + j * 0.2 - 0.0015, 0, 0.018, tono('#eceae3', al(i * 3 + j * 5), 0.04), 0.003); });
-    letra(Q, 'AYUNTAMIENTO', c, 5.09, 0.1, 0.88, 0.0195, '#2e4f9c'); letra(Q, 'MOYUELA', c, 4.31, 0.1, 0.7, 0.0195, '#2e4f9c'); m.con(MAT.plastico, () => escudo((q, capa, col) => Q.fondo(m, q.map(([a, b]): P2 => [c + a * 0.34, 4.45 + b * 0.335]), 0.0195 + capa * 0.0012, col)));
-    m.con(MAT.baldosa, () => Q.caja(m, 0.4, 1, 2.7, 3, 0, 0.02, '#e9e8e2', 0.004)); letra(Q, 'GLORIETA', 0.7, 2.87, 0.075, 0.4, 0.0215, '#2e4f9c'); letra(Q, 'LÁZARO IBARRA', 0.7, 2.76, 0.075, 0.52, 0.0215, '#2e4f9c');
+    letra(Q, 'AYUNTAMIENTO', c, 5.09, 0.1, 0.88, 0.0195, '#2e4f9c'); letra(Q, 'MOYUELA', c, 4.31, 0.1, 0.7, 0.0195, '#2e4f9c'); m.con(MAT.plastico, () => escudo((q, capa, col) => Q.fondo(m, q.map(([a, b]): P2 => [c + a * 0.34, 4.45 + b * 0.335]), 0.0195 + capa * 0.0012, PASTEL[col] ?? col)));
+    m.con(MAT.baldosa, () => Q.caja(m, 0.4, 1, 2.7, 3, 0, 0.02, '#e9e8e2', 0.004)); placaGlorieta(m, d, Q);
     // buzón amarillo de Correos
-    const b0 = Q.cota - y - 0.12 + 1; m.con(MAT.metal, () => { Q.caja(m, 0.14, 0.54, b0, b0 + 0.56, 0, 0.26, '#e2b21c', 0.015); Q.moldura(m, [[0.12, b0 + 0.56], [0.56, b0 + 0.56]], [[0, 0], [0.29, 0], [0.29, 0.02], [0, 0.06]], '#e2b21c', { tapas: true }); Q.rect(m, 0.2, 0.48, b0 + 0.44, b0 + 0.465, 0.262, '#1d1d1f'); }); letra(Q, 'CORREOS', 0.34, b0 + 0.3, 0.06, 0.26, 0.262, '#24407c'); }
-  // cartel verde del desfibrilador en la puerta y portero con pantalla en la jamba izquierda
-  m.con(MAT.plastico, () => { P0.caja(m, 6.22, 6.44, 1.42, 1.7, -0.27, -0.245, '#2f8f4e', 0.003); P0.caja(m, 5.872, 5.928, 1.32, 1.5, -0.22, -0.19, '#c9cbcc', 0.004); P0.rect(m, 5.88, 5.92, 1.42, 1.48, -0.189, '#20262c'); }); letra(P0, 'DEA', 6.33, 1.5, 0.1, 0.16, -0.244, '#f2f4ee');
+    buzonCorreos(m, d, Q, 0.34, Q.cota - y - 0.12 + 1); }
+  tapasFerial(m, suelo, [[163.9, 59.8], [161.6, 60.3]]);
   return seg;
 }

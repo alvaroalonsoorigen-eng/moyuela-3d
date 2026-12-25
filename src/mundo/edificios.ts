@@ -3,6 +3,7 @@ import { azar, caja, dentro, registrarSuelo, type Datos, type Edificio, type Fac
 import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
 import { anotaHueco } from './bordes';
+import { casaPiedad } from './plazapiedad';
 import { esMonumento, mallaMonumentos } from './monumentos';
 import { antena, baranda, pintarForja, elegirCochera, balconR, cables, contador, placa, portonR, puertaR, recercado, teja, ventanaR, type Hueco } from './carpinteria';
 
@@ -159,7 +160,7 @@ function fichas(eds: Edificio[]): Fachada[] {
   });
 }
 
-const TIPO: Record<string, number> = { s: 1, m: 2, r: 3, l: 8, L: 4, b: 5, x: 3 };
+const TIPO: Record<string, number> = { s: 1, m: 2, r: 3, l: 8, L: 4, b: 5, x: 3, p: 48 };
 
 type Ctx = {
   e: Edificio; f: Fachada; ale: number; vuelo: number; rnd: (k: string) => number;
@@ -596,6 +597,7 @@ function fachada(m: Malla, P: Pared, c: Ctx, principal: boolean) {
   // Con acera o firme delante, la fachada arranca de ese piso; sin él, del terreno.
   const g = (s: number) => { const [x, , z] = P.en(s, 0, 0.6), [u, , v] = P.en(s, 0, 0.25), h = c.suelo(x, z), q = Math.max(c.pisa(u, v), c.pisa(x, z)); return q > h + 0.05 ? q - 0.012 : h; };
 
+  if (casaPiedad(c.e.id, P, c.mm, m, c.cortes, g)) return;
   if (f.pu === 'ciega') return;
   if (principal && f.h) { compuesta(m, P, c, f.h, g); return; }
   for (const o of f.otras ?? []) {

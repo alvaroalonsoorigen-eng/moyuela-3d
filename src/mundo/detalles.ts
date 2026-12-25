@@ -10,6 +10,7 @@ import LETRAS from './letras.json';
 import { escudo } from './escudo';
 import type { Segmento } from './edificios';
 import { ACERAS_SC, ALCORQUE_SC } from './asiento';
+import { sueloPiedad } from './plazapiedad';
 
 export type P2 = [number, number];
 type Suelo = (x: number, z: number) => number;
@@ -124,12 +125,8 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
       m.con(MAT.piedra, () => { for (const v of [1, -1]) { m.marco = { ox: a[0], oz: a[1], ux: P.ux, uz: P.uz, tipo: 2, L: P.L }; m.quad(P.en(s0, y0, (v * g) / 2), P.en(s1, y0, (v * g) / 2), P.en(s1, y1, (v * g) / 2), P.en(s0, y1, (v * g) / 2), c, [P.nx * v, 0, P.nz * v]); } m.marco = null; P.caja(m, s0 + 0.008, s1 - 0.008, y1, y1 + 0.12, -g / 2 - 0.06, g / 2 + 0.06, matiz(rem, azar(i * 7 + a[0]), 0.1).getStyle()); if (i === 0 || i === n - 1) { P.caja(m, i ? s1 - 0.05 : 0, i ? s1 : 0.05, y0, y1, -g / 2, g / 2, c); } }); } } };
 
   // ==================== plaza de la iglesia ====================
-  { const T: P2[] = [[97.9, 18.4], [112.9, 5.4], [116, 9.6], [122.5, 17.2], [113.5, 25.5], [106.5, 31.5], [101.8, 29]]; firme(T, 0.19, MAT.hormigon, '#c3a593', 1.6);
-    // bandas grises en estrella que se cruzan en el centro
-    const c: P2 = [109.3, 18.2]; for (const q of [[100.6, 19.6], [107.2, 11.4], [113, 7.4], [118.5, 13.2], [120.8, 17.6], [113.6, 24.4], [107.6, 29.4], [102.6, 28]] as P2[]) cinta([c, q], 0.55, 0.205, MAT.hormigon, '#807b77', 1, 0.02);
-    cinta([[98.4, 18.9], [113.1, 5.9]], 1.1, 0.2, MAT.hormigon, '#b98672', 1, 0.02); }
-  // banco de piedra adosado al muro de la iglesia
-  { const P = frente([106.2, 12.3], [108.4, 10.4]), Q = frente([108.4, 10.4], [106.2, 12.3]), y = suelo(107.3, 11.35) + 0.15; for (const R of [P, Q]) { caja(R, 0, R.L, y - 0.3, y + 0.42, 0, 0.24, '#c9ad9b', MAT.piedra); caja(R, -0.05, R.L + 0.05, y + 0.42, y + 0.5, 0, 0.28, '#d8c0b0', MAT.piedra); } segs.push([106.2, 12.3, 108.4, 10.4]); }
+  // Suelo impreso, aceras, banco, farola y papelera: plazapiedad.ts
+  sueloPiedad(m, suelo, firme, cinta, (x, z, r) => choca(x, z, r));
   // explanada de la fuente
   firme([[37.5, 58.5], [40.8, 53], [42.6, 50], [51.5, 57.6], [60.5, 65.2], [54.6, 71.5], [47, 67.5], [41, 63]], 0.122, MAT.hormigon, '#867e74', 2);
   // paso pavimentado entre la acera y la fuente: la foto aérea enseña el mismo hormigón, no tierra

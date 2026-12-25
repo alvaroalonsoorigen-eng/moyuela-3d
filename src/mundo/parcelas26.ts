@@ -70,6 +70,13 @@ export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordi
   // Alcorques de tierra al pie de dos árboles que la foto aérea sitúa en la zona pavimentada (medida estimada)
   { p: [45.5, 40.1, 46.5, 40.1, 46.5, 41.1, 45.5, 41.1], c: '#8a7355', mat: MAT.tierra, sobre: 0.17 },
   { p: [-130.3, -110.8, -129.1, -110.8, -129.1, -109.6, -130.3, -109.6], c: '#8a7355', mat: MAT.tierra, sobre: 0.17 },
+  { p: [49.1, 153.8, 50.7, 153.8, 50.7, 155.4, 49.1, 155.4], c: '#8a7355', mat: MAT.tierra, sobre: 0.17 },
+  // Rodales de tierra bajo dos grupos de árboles que la foto aérea muestra y el pavimento del mapa pisaba
+  { p: [-34, 156.6, -30.6, 151.6, -26.4, 149.4, -23.6, 150.6, -26.2, 156, -27.4, 158.6, -30, 160.4, -33, 159.6], c: '#94805f', mat: MAT.tierra, sobre: 0.17 },
+  { p: [156.2, -8, 160.5, -8.8, 164.5, -6.8, 161.2, -3.6, 158.5, -5], c: '#94805f', mat: MAT.tierra, sobre: 0.17 },
+  // Suelo de la pérgola del parque y pavimento rojo entre los dos vasos y el bar de las piscinas
+  { p: [-16.7, -168.6, -12.6, -168.6, -12.6, -147.6, -16.7, -147.6], c: '#b9a08c', mat: MAT.baldosa, sobre: 0.17 },
+  { p: [-69.5, -117.5, -66.3, -111.5, -70, -106.4, -66, -102.7, -71.5, -99.5, -73.9, -98.3, -77.3, -94.3, -85.8, -101.6, -82.4, -105.5, -79.8, -108.6, -76, -110], c: '#b0776b', mat: MAT.adoquin, sobre: 0.13 },
   // Losa de hormigón al este de la nave 2200082
   { p: [-357.4, 5.6, -352.8, 3.2, -349.6, 8.8, -353.6, 11.4], c: CLARO, mat: MAT.hormigon, sobre: 0.13 },
 ];

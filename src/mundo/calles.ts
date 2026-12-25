@@ -20,7 +20,7 @@ const SOBRE = [0.13, 0.13, 0.05], COLOR = ['#6f6d6a', '#8c8377', '#bfa780'], ARC
 const grupoDe = (c: Calle) => { const f = estiloFirme(c).mat; return f === MAT.asfalto ? ASFALTO : f === MAT.tierra ? TIERRA : HORMIGON; };
 
 /** Explanadas pavimentadas que se ven en la foto aérea y que ningún eje de calle cubre: la de delante del bar y el pie de la nave 4652608. */
-const RELLENOS = [[-79, 14, -71, 12.5, -60, 21, -50, 31, -55, 39.6, -77, 17.4],
+export const RELLENOS = [[-79, 14, -71, 12.5, -60, 21, -50, 31, -55, 39.6, -77, 17.4],
   [255.4, 50.2, 258, 49.4, 259.6, 55, 256.6, 55],
   // rincón ante la puerta verde de 0015021: quedaba un triángulo de tierra más bajo que el umbral
   [0.2, 202, 2.1, 199, 5.9, 201.6, 4.4, 203.2],
@@ -169,7 +169,17 @@ export function mallaCalles(d: Datos): Malla {
   };
   const mia = (n: number, x: number, z: number, hueco = 0.35) => { const q = porCalle(x, z), v = q.get(n) ?? LEJOS; if (v > 0.02) return false; for (const [o, w] of q) if (o !== n && grupos[o] <= grupos[n] && w < hueco) return false; return true; };
   const carreteras = d.calles.filter((c) => c.tipo === 'primary' || c.tipo === 'tertiary'), cruces: P2[] = [];
-  for (const c of carreteras) for (const k of [0, c.p.length - 3]) { const x = c.p[k], z = c.p[k + 2]; if (carreteras.some((o) => o !== c && cercaDe(o, x, z, o.ancho / 2 + 3))) cruces.push([x, z]); }
+  // Una carretera partida en tramos sigue siendo la misma: donde solo se juntan dos cabos no hay cruce, y la raya pasa entera por la unión.
+  const cabos = (x: number, z: number) => carreteras.flatMap((o) => [0, o.p.length - 3].filter((k) => Math.hypot(o.p[k] - x, o.p[k + 2] - z) < 0.6).map((k) => ({ o, k })));
+  const sigue = (x: number, z: number) => { const v = cabos(x, z); return v.length === 2 && v[0].o !== v[1].o && !carreteras.some((o) => v.every((w) => w.o !== o) && cercaDe(o, x, z, o.ancho / 2 + 3)); };
+  for (const c of carreteras) for (const k of [0, c.p.length - 3]) { const x = c.p[k], z = c.p[k + 2]; if (!sigue(x, z) && carreteras.some((o) => o !== c && cercaDe(o, x, z, o.ancho / 2 + 3))) cruces.push([x, z]); }
+  const vuelta = (p: number[]) => { const o: number[] = []; for (let k = p.length - 3; k >= 0; k -= 3) o.push(p[k], p[k + 1], p[k + 2]); return o; }, unidas = new Set<Calle>();
+  /** Carretera sin nombre con todos sus tramos seguidos; nada si ya entró en otra. */
+  const entera = (c: Calle): Calle | null => {
+    if (unidas.has(c)) return null; unidas.add(c); let p = [...c.p];
+    for (let lado = 0; lado < 2; lado++) { p = vuelta(p); for (;;) { const x = p[p.length - 3], z = p[p.length - 1]; if (!sigue(x, z)) break; const w = cabos(x, z).find((v) => !unidas.has(v.o) && !v.o.nombre && v.o.ancho === c.ancho); if (!w) break; unidas.add(w.o); p = [...p, ...(w.k ? vuelta(w.o.p) : w.o.p).slice(3)]; } }
+    return { ...c, p };
+  };
   d.calles.forEach((c, n) => {
     const semi = c.ancho / 2;
     if (grupos[n] === HORMIGON && c.tipo !== 'service') {
@@ -179,8 +189,9 @@ export function mallaCalles(d: Datos): Malla {
       for (let k = 5; k + 1 < l.length; k += 5) { const a = l[k - 1], b = l[k + 1], q = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / q, nz = (b[0] - a[0]) / q, R = semi - 0.25, f = (t: number): P2 => [l[k][0] + nx * t, l[k][1] + nz * t]; if ([-1, -0.5, 0, 0.5, 1].every((t) => mia(n, ...f(t * R)))) tira(f(-R), f(R), 0.024, J, 0.004, HORMIGON); }
     }
     // Dentro del pueblo la carretera no lleva líneas pintadas (comprobado en Street View).
-    if ((c.tipo === 'primary' || c.tipo === 'tertiary') && !c.nombre) {
-      const l = muestra(c, 2.5), acum = [0]; for (let k = 1; k < l.length; k++) acum.push(acum[k - 1] + Math.hypot(l[k][0] - l[k - 1][0], l[k][1] - l[k - 1][1]));
+    const via = (c.tipo === 'primary' || c.tipo === 'tertiary') && !c.nombre ? entera(c) : null;
+    if (via) {
+      const l = muestra(via, 2.5), acum = [0]; for (let k = 1; k < l.length; k++) acum.push(acum[k - 1] + Math.hypot(l[k][0] - l[k - 1][0], l[k][1] - l[k - 1][1]));
       const nor = (k: number): P2 => { const a = l[Math.max(0, k - 1)], b = l[Math.min(l.length - 1, k + 1)], q = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / q, (b[0] - a[0]) / q]; };
       const libre = l.map(([x, z]) => cruces.every(([a, b]) => Math.hypot(x - a, z - b) > c.ancho + 4));
       const en = (t: number): P2 => { let k = 0; while (k + 2 < l.length && acum[k + 1] < t) k++; const e = (t - acum[k]) / (acum[k + 1] - acum[k] || 1); return [l[k][0] + (l[k + 1][0] - l[k][0]) * e, l[k][1] + (l[k + 1][1] - l[k][1]) * e]; };
