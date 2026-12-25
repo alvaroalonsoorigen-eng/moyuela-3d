@@ -77,6 +77,7 @@ addEventListener('touchstart', () => { if (!ui.tactil) setUi({ tactil: true }); 
  * en una pantalla de 390: todo sale a menos de la mitad, y se agranda en esa proporción. En tableta el mando crece algo.
  */
 export function medir() {
+  if (typeof innerWidth === 'undefined') return;
   const h = document.documentElement, a = innerWidth, b = innerHeight, l = [screen.width || a, screen.height || b].sort((p, q) => p - q);
   let f = ui.tactil ? Math.min(3.2, a / (a > b ? l[1] : l[0])) : 1;
   if (!(f > 1.15)) f = 1;
@@ -84,7 +85,7 @@ export function medir() {
   h.style.setProperty('--joy', Math.round(d) + 'px'); h.style.setProperty('--f', f.toFixed(3));
   h.classList.toggle('con-dedos', ui.tactil); h.classList.toggle('ampliada', f > 1);
 }
-addEventListener('resize', medir); oyentes.add(medir); medir();
+addEventListener('resize', medir); oyentes.add(medir); if (typeof innerWidth !== 'undefined') medir(); // al precocinar la geometría no hay pantalla
 
 const MOVIMIENTO = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight']);
 addEventListener('keydown', (e) => {
