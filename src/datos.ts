@@ -59,6 +59,8 @@ export type TipoTapia = {
   onda?: number; palets?: number;
   /** Alto del zócalo en el otro extremo, y cota del zuncho de hormigón de un muro de obra sin terminar. */
   zoc1?: number; obra?: number;
+  /** Machones de una verja, en metros desde el principio. */
+  pilares?: number[];
   /** Aparejo (el mismo número que en las fachadas) y remate, cuando se han visto en la calle. */
   marco?: number; remate?: 'teja' | 'losa' | 'piedras' | 'nada';
 };

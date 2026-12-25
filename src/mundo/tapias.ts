@@ -22,6 +22,17 @@ export function mallaTapias(d: Datos, suelo: (x: number, z: number) => number) {
 
 type Seg = [number, number, number, number];
 
+/** Larguero entre dos puntos con cotas distintas: sigue la cuesta, igual que los barrotes. h0 y h1 se cuentan desde cada cota. */
+function larguero(m: Malla, a: [number, number], b: [number, number], ya: number, yb: number, ancho: number, h0: number, h1: number, c: Color | string) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, w = ancho / 2;
+  const A = (s: number, h: number): V3 => [a[0] - uz * s, ya + h, a[1] + ux * s], B = (s: number, h: number): V3 => [b[0] - uz * s, yb + h, b[1] + ux * s];
+  for (const s of [w, -w]) m.quad(A(s, h0), B(s, h0), B(s, h1), A(s, h1), c, [-uz * Math.sign(s), 0, ux * Math.sign(s)]);
+  m.quad(A(w, h1), A(-w, h1), B(-w, h1), B(w, h1), c, [0, 1, 0]);
+  m.quad(A(w, h0), A(-w, h0), B(-w, h0), B(w, h0), c, [0, -1, 0]);
+  m.quad(A(w, h0), A(-w, h0), A(-w, h1), A(w, h1), c, [-ux, 0, -uz]);
+  m.quad(B(w, h0), B(-w, h0), B(-w, h1), B(w, h1), c, [ux, 0, uz]);
+}
+
 function simplificar(pts: [number, number][], tol: number): [number, number][] {
   if (pts.length < 3) return pts;
   const [a, b] = [pts[0], pts[pts.length - 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
@@ -214,16 +225,16 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         const f = i / nPost, x = ax + ux * L * f, z = az + uz * L * f, y = base0 + (base1 - base0) * f;
         prisma(m, x, z, ux, uz, reja.tablas ? 0.09 : 0.05, reja.tablas ? 0.09 : 0.05, y - (reja.malla ? 0.2 : 0), y + H + (reja.malla ? 0.2 : 0), reja.color);
       }
-      if (tt.chapa) m.con(MAT.metal, () => prisma(m, (ax + bx) / 2, (az + bz) / 2, ux, uz, L, 0.04, (base0 + base1) / 2 + 0.06, (base0 + base1) / 2 + tt.chapa!, '#8f979c'));
-      const mx = (ax + bx) / 2, mz = (az + bz) / 2, ym = (base0 + base1) / 2;
+      if (tt.chapa) m.con(MAT.metal, () => larguero(m, [ax, az], [bx, bz], base0, base1, 0.04, 0.06, tt.chapa!, '#8f979c'));
+      const barra = (ancho: number, h0: number, h1: number, c: string) => larguero(m, [ax, az], [bx, bz], base0, base1, ancho, h0, h1, c);
       if (reja.tablas) {
-        for (const hh of [0.12, 0.42, 0.72]) prisma(m, mx, mz, ux, uz, L, 0.03, ym + hh, ym + hh + 0.2, reja.color);
+        for (const hh of [0.12, 0.42, 0.72]) barra(0.03, hh, hh + 0.2, reja.color);
       } else if (reja.malla) {
-        prisma(m, mx, mz, ux, uz, L, 0.05, ym + H + 0.15, ym + H + 0.2, GRIS);
-        if (tt.opaca) prisma(m, mx, mz, ux, uz, L, 0.02, ym + 0.05, ym + H + 0.1, '#2f5a3c');
+        barra(0.05, H + 0.15, H + 0.2, GRIS);
+        if (tt.opaca) barra(0.02, 0.05, H + 0.1, '#2f5a3c');
         else {
           // Malla de simple torsión: hilos en diagonal en los dos sentidos, y los tres alambres tensores.
-          for (const hh of [0.1, 0.75, 1.4]) prisma(m, mx, mz, ux, uz, L, 0.012, ym + hh, ym + hh + 0.012, '#9ea5a9');
+          for (const hh of [0.1, 0.75, 1.4]) barra(0.012, hh, hh + 0.012, '#9ea5a9');
           const Hm = H + 0.12, en = (s: number, h: number): V3 => [ax + ux * s, base0 + ((base1 - base0) * s) / L + 0.05 + h, az + uz * s], g = 0.008;
           for (let s = -Hm; s < L; s += 0.13) for (const v of [1, -1]) {
             const s0 = Math.max(0, s), s1 = Math.min(L, s + Hm); if (s1 - s0 < 0.02) continue;
@@ -237,14 +248,26 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
           m.con(MAT.madera, () => { for (const e of [-0.52, 0, 0.52]) prisma(m, x + ux * e, z + uz * e, ux, uz, 0.1, 0.09, y - 0.03, y + 0.98, '#8d7454'); for (let h = 0; h < 6; h++) prisma(m, x + nx * 0.055, z + nz * 0.055, ux, uz, w, 0.02, y + 0.02 + h * 0.17, y + 0.12 + h * 0.17, h % 2 ? '#a58a66' : '#977c5a'); });
         }
       } else {
-        prisma(m, mx, mz, ux, uz, L + 0.04, 0.05, ym + H - 0.05, ym + H, reja.color);
-        prisma(m, mx, mz, ux, uz, L, 0.03, ym + 0.08, ym + 0.11, reja.color);
+        barra(0.05, H - 0.05, H, reja.color);
+        barra(0.03, 0.08, 0.11, reja.color);
         const nb = Math.max(1, Math.round(L / reja.paso));
         for (let i = 1; i < nb; i++) {
           const f = i / nb;
           prisma(m, ax + ux * L * f, az + uz * L * f, ux, uz, 0.018, 0.018, base0 + (base1 - base0) * f, base0 + (base1 - base0) * f + H, reja.color);
         }
       }
+    }
+    // Machones del mismo aparejo que el murete, con su losa encima (metros desde el principio de la tapia).
+    for (const s of tt.pilares ?? []) {
+      if (s < acum || (s >= acum + L && k + 2 < pts.length)) continue;
+      const f = Math.min(1, (s - acum) / L), x = ax + ux * L * f, z = az + uz * L * f, g = g0 + (g1 - g0) * f, y = ya + (yb - ya) * f + (reja?.h ?? 0) + 0.16, w = 0.21;
+      for (const [px, pz, qx, qz] of [[ux, uz, nx, nz], [-ux, -uz, nx, nz], [nx, nz, ux, uz], [-nx, -nz, ux, uz]]) {
+        const cx = x + px * w, cz = z + pz * w;
+        m.marco = marco ? { ox: cx - qx * w, oz: cz - qz * w, ux: qx, uz: qz, tipo: marco, L: 2 * w, g: g + pie } : null;
+        m.quad([cx - qx * w, g - 0.6, cz - qz * w], [cx + qx * w, g - 0.6, cz + qz * w], [cx + qx * w, y, cz + qz * w], [cx - qx * w, y, cz - qz * w], cMuro, [px, 0, pz]);
+      }
+      m.marco = null;
+      m.con(MAT.hormigon, () => prisma(m, x, z, ux, uz, 2 * w + 0.08, 2 * w + 0.08, y, y + 0.07, '#a39c8c'));
     }
     if (porton >= acum && porton < acum + L - Math.min(1.4, tt.porton_w ?? 9) && alto > 1.5) {
       const s0 = Math.max(0.2, porton - acum), w = Math.min(tt.porton_w ?? (tt.porton ? 2.3 : 2.6), L - s0 - 0.2);

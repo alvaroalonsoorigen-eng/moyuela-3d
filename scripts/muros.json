@@ -1592,7 +1592,12 @@
   "reja_h": 0.75,
   "reja_color": "#222326",
   "porton": "no",
-  "n": "patio delantero de ladrillo amarillo con reja negra, foto Catastro 2015"
+  "n": "patio delantero de ladrillo amarillo con reja negra, foto Catastro 2015",
+  "pilares": [
+   2.25,
+   5.3,
+   6.5
+  ]
  },
  {
   "p": [

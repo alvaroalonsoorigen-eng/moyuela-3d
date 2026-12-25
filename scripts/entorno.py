@@ -37,6 +37,8 @@ def sc(t, w):
     q = math.hypot(45.1, 35.9); (a, b), (u, v) = ((-54.5, -58.6), (-99.6, -94.5)) if t < q else ((-99.6, -94.5), (-144.4, -124.3)); l = math.dist((a, b), (u, v)); ux, uz = (u - a) / l, (v - b) / l; t -= 0 if t < q else q
     return [round(a + ux * t - uz * w, 1), round(b + uz * t + ux * w, 1)]
 SC = [[*sc(t, w), r, 1] for t, w, r in ((35.4, 4, 1.15), (45.3, 4.1, 1.05), (49.9, 4.1, 1.1), (55.2, 4.1, 1.05), (69.8, 4.6, 1.1), (75, 5.2, 1.05), (79.2, 5.2, 1.05), (91.1, 6.9, 1.05), (66.7, -3.6, 1), (77.6, -2.9, 1), (82, -3, 1.05), (87.3, -2.8, 1))]
+# Copa grande ante la tapia de piedra: en la foto aérea es una sola masa de unos 7 m y no se distingue cuántos troncos tiene; va como un solo árbol, con el pie fuera de la calzada.
+SC.append([-131.5, -109.8, 2.6, 1])
 d['arboles'] = [q for q in vistos if all(math.dist(q[:2], w[:2]) > 2.5 for w in SC)] + SC
 json.dump(d, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(f'entorno: {n} tapias ajustadas de {len(M)}, {len(S["arboles"])} árboles y {len(S["maleza"])} solares con hierba')

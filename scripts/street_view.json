@@ -7430,13 +7430,13 @@
   "z": 1,
   "otras": [
    {
-    "h": "v@3.5:0.45/R@3.35:0.95",
     "frente": [
      26.2,
      207.8,
      22.8,
      205.6
-    ]
+    ],
+    "h": "v@3.5:0.45::0.62:1.1/R@3.35:0.95"
    }
   ],
   "n": "Costado, foto Catastro 2015."
@@ -9373,19 +9373,19 @@
    -113.3,
    188.7
   ],
-  "h": "v v",
+  "h": "v@1.35:0.8::0.9:1.4 v@4.1:0.8::0.9:1.4",
   "otras": [
    {
-    "h": "v@3.3:0.7 v@5.6:0.7",
     "frente": [
      -113.3,
      188.7,
      -114.3,
      179.4
-    ]
+    ],
+    "h": "v@3.4:0.7::2.13:2.63 v@5.8:0.7::2.74:3.24"
    }
   ],
-  "n": "Costado, foto Catastro 2015."
+  "n": "Foto Catastro 2015: dos ventanas en el frente y dos en el costado, todas a la misma altura."
  },
  "50180A02000031_part1": {
   "m": "m",
@@ -14299,11 +14299,21 @@
  },
  "4453220XL7545C_part3": {
   "m": "r",
-  "c": "#e2dacb",
-  "k": "#7f8487",
-  "pt": 2,
+  "c": "#e6dfc2",
+  "k": "#5a3a26",
+  "pt": 3,
   "e": "",
-  "h": ""
+  "h": "P@1.95:1.1/B@1.85:1.1",
+  "kp": "#4a2e22",
+  "kc": "#8a7a5a",
+  "rc": "#6a3a30",
+  "frente": [
+   64.7,
+   23.5,
+   67,
+   21.2
+  ],
+  "n": "Foto Catastro 2015 de 4453219: puerta con recercado marrón y cortina, y balcón encima, junto a la casa de ladrillo."
  },
  "4453220XL7545C_part4": {
   "m": "r",
@@ -14331,11 +14341,22 @@
  },
  "4453220XL7545C_part7": {
   "m": "r",
-  "c": "#e2dacb",
-  "k": "#7f8487",
+  "c": "#e6dfc2",
+  "k": "#5a3a26",
   "pt": 2,
   "e": "",
-  "h": ""
+  "h": "V@1.0:0.9",
+  "kp": "#4a2e22",
+  "frente": [
+   62.9,
+   25.5,
+   64.7,
+   23.5
+  ],
+  "zc": "#6a3a30",
+  "zh": 0.9,
+  "z": 1,
+  "n": "Foto Catastro 2015 de 4453221: ventana de contraventanas oscuras y zócalo marrón; sitio calculado corrigiendo el escorzo."
  },
  "4452622XL7545C_part1": {
   "m": "r",
@@ -14465,9 +14486,12 @@
  },
  "4453221XL7545C_part4": {
   "m": "r",
-  "c": "#cfc3a0",
+  "c": "#e6dfc2",
   "kp": "#f0efec",
-  "n": "Foto Catastro 2015: revoco, no ladrillo visto; los huecos no se pueden situar."
+  "n": "Fotos Catastro 2015 de 4453221 y 4453219: tramo ciego de la casa crema que sigue; su ventana, su puerta y su balcón quedan más a la derecha.",
+  "zc": "#6a3a30",
+  "zh": 0.9,
+  "z": 1
  },
  "4552407XL7545D_part1": {
   "m": "r",
