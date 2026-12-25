@@ -30,10 +30,12 @@ export type Calle = { id: number; tipo: string; nombre?: string; ancho: number; 
 export type Zona = { id?: number; tipo: string; nombre?: string; p: number[]; huecos?: number[][] };
 export type Poi = { nombre: string; tipo: string; x: number; y: number; z: number };
 type MetaRejilla = { x0: number; z0: number; paso: number; nx: number; nz: number; offset: number };
-export type Rejilla = MetaRejilla & { v: Int16Array };
+export type Rejilla = MetaRejilla & { v: Int16Array; salto?: Salto };
+/** Muro de contención que parte el terreno: línea y, en los nodos cercanos, la cota del lado alto y la del bajo (dm). El lado alto queda a la derecha de la línea, vista desde arriba con el norte arriba. */
+type Salto = { p: number[]; nodos: Map<number, [number, number]>; b: { x0: number; x1: number; z0: number; z1: number } };
 type Json = {
   origen: { lat: number; lon: number; alt: number };
-  terreno: { casco: MetaRejilla; entorno: MetaRejilla; colorCasco?: number };
+  terreno: { casco: MetaRejilla; entorno: MetaRejilla; colorCasco?: number; muro?: { p: number[]; nodos: [number, number, number][] } };
   edificios: Edificio[]; calles: Calle[]; cauces: Calle[]; zonas: Zona[]; pois: Poi[];
   arboles?: number[][];
   /** Contornos de solares con hierba vista en la foto aérea (scripts/entorno.py). */
@@ -82,16 +84,46 @@ export async function cargarDatos(): Promise<Datos> {
     baja(`${base}data/terreno.bin${import.meta.env.SSR ? '' : import.meta.env.MARCA}`),
   ]);
   const rejilla = (m: MetaRejilla): Rejilla => ({ ...m, v: new Int16Array(bin, m.offset, m.nx * m.nz) });
-  const c = json.terreno.casco, oc = json.terreno.colorCasco;
+  const c = json.terreno.casco, oc = json.terreno.colorCasco, mu = json.terreno.muro, casco = rejilla(c);
+  if (mu) { const q = caja(mu.p); casco.salto = { p: mu.p, nodos: new Map(mu.nodos.map(([k, a, b]) => [k, [a, b]])), b: { x0: q.x0 - 15, x1: q.x1 + 15, z0: q.z0 - 15, z1: q.z1 + 15 } }; }
   return {
-    ...json, casco: rejilla(c), entorno: rejilla(json.terreno.entorno),
+    ...json, casco, entorno: rejilla(json.terreno.entorno),
     colorCasco: oc !== undefined ? new Uint8Array(bin, oc, c.nx * c.nz * 3) : undefined,
   };
+}
+
+/** Verdadero en el lado alto del muro. */
+export function ladoAlto(p: number[], x: number, z: number): boolean {
+  let m = Infinity, alto = false;
+  for (let k = 0; k + 3 < p.length; k += 2) {
+    const dx = p[k + 2] - p[k], dz = p[k + 3] - p[k + 1], ux = x - p[k], uz = z - p[k + 1], t = Math.max(0, Math.min(1, (ux * dx + uz * dz) / (dx * dx + dz * dz)));
+    const q = Math.hypot(ux - t * dx, uz - t * dz), s = dx * uz - dz * ux;
+    // En un quiebro los dos tramos quedan a la misma distancia: manda el que ve el punto más de frente.
+    const f = Math.abs(s) / Math.hypot(dx, dz), w = q - f * 1e-4;
+    if (w < m) { m = w; alto = s > 0; }
+  }
+  return alto;
+}
+/** Parte un polígono convexo por la línea del muro: cada trozo queda entero a un lado. */
+export function parteMuro(d: Datos, l: [number, number][]): [number, number][][] {
+  const S = d.casco.salto; if (!S || l.every((q) => q[0] < S.b.x0 || q[0] > S.b.x1 || q[1] < S.b.z0 || q[1] > S.b.z1)) return [l];
+  let out = [l];
+  for (let k = 0; k + 3 < S.p.length; k += 2) {
+    const ax = S.p[k], az = S.p[k + 1], dx = S.p[k + 2] - ax, dz = S.p[k + 3] - az, L = Math.hypot(dx, dz), f = (q: [number, number]) => ((q[0] - ax) * -dz + (q[1] - az) * dx) / L, g = (q: [number, number]) => ((q[0] - ax) * dx + (q[1] - az) * dz) / L;
+    out = out.flatMap((c) => {
+      const s = c.map(f); if (Math.max(...s) < 1e-3 || Math.min(...s) > -1e-3) return [c];
+      const u: [number, number][] = [], v: [number, number][] = [], corte: number[] = [];
+      c.forEach((a, i) => { const j = (i + 1) % c.length, b = c[j]; if (s[i] >= 0) u.push(a); if (s[i] <= 0) v.push(a); if (s[i] * s[j] < 0) { const t = s[i] / (s[i] - s[j]), q: [number, number] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; u.push(q); v.push(q); corte.push(g(q)); } else if (s[i] === 0) corte.push(g(a)); });
+      return corte.length < 2 || Math.max(...corte) < 0 || Math.min(...corte) > L ? [c] : [u, v]; // el tramo no pasa por este trozo
+    });
+  }
+  return out;
 }
 
 export const cota = (r: Rejilla, i: number, j: number) => r.v[j * r.nx + i] / 10;
 
 export function alturaRejilla(r: Rejilla, x: number, z: number, salto = 1): number | null {
+  if (r.salto && salto === 1 && x > r.salto.b.x0 && x < r.salto.b.x1 && z > r.salto.b.z0 && z < r.salto.b.z1) return alturaPartida(r, r.salto, x, z, ladoAlto(r.salto.p, x, z));
   const paso = r.paso * salto;
   const u = (x - r.x0) / paso, w = (z - r.z0) / paso;
   const ni = Math.floor((r.nx - 1) / salto), nj = Math.floor((r.nz - 1) / salto);
@@ -100,6 +132,14 @@ export function alturaRejilla(r: Rejilla, x: number, z: number, salto = 1): numb
   const fx = u - i, fz = w - j;
   const a = cota(r, i * salto, j * salto), b = cota(r, (i + 1) * salto, j * salto);
   const c = cota(r, i * salto, (j + 1) * salto), d = cota(r, (i + 1) * salto, (j + 1) * salto);
+  return fx + fz <= 1 ? a + (b - a) * fx + (c - a) * fz : d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
+}
+
+/** Altura junto al muro, con las cotas de uno de sus dos lados. */
+export function alturaPartida(r: Rejilla, s: Salto, x: number, z: number, alto: boolean): number {
+  const u = (x - r.x0) / r.paso, w = (z - r.z0) / r.paso, i = Math.floor(u), j = Math.floor(w), fx = u - i, fz = w - j;
+  const q = (n: number, m: number) => { const k = m * r.nx + n, e = s.nodos.get(k); return (e ? e[alto ? 0 : 1] : r.v[k]) / 10; };
+  const a = q(i, j), b = q(i + 1, j), c = q(i, j + 1), d = q(i + 1, j + 1);
   return fx + fz <= 1 ? a + (b - a) * fx + (c - a) * fz : d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
 }
 

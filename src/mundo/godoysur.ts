@@ -8,6 +8,7 @@ import type { Hueco } from './carpinteria';
 import { abanico, aire, balc, caja, casaGodoy, chapa, hilo, libres, lienzo, losas, mazo, placa, plaquetas, portal, pta, pz, rombos, roto, sardinel, tubería, vana, type Casa, type Cuatro, type Pz } from './godoydetalle';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import { CORRO, PALMERA } from './remates';
+import { CEPAS, YUCAS, juntoABanco } from './isleta';
 import { tubo, type P2 } from './obra';
 import type { Pared } from './pared';
 import { antepecho, letras, rejilla as reja } from './plazapiedad';
@@ -162,7 +163,7 @@ export const casaGodoySur: typeof casaGodoy = (id, W, m, d, cortes, g) => casaGo
 
 /** Contornos de los parterres de la isleta (los de detalles.ts) y corro de la palmera. */
 const ISLETA: P2[][] = [
-  [[109, 97.6], [115.4, 104.9], [114.8, 106.1], [111.5, 105.1], [106.9, 99.5]], [[116.9, 109.2], [118.1, 110.3], [119.8, 116.8], [116.2, 117.8], [114.2, 113]],
+  YUCAS, CEPAS,
   CORRO,
 ];
 /** (Acabado de barro y no MAT.tierra, que toma el color de la foto aérea y salía casi blanco.) Franja de tierra entre la acera de baldosa y el bordillo de los impares: borde de fuera y de dentro, a partir del bordillo de detalles.ts. */
@@ -187,10 +188,11 @@ const ACERA = 0.305;
 /** Lo llama monumentos.ts: franja de tierra de los impares y arquillos blancos de alambre alrededor de los parterres. */
 export function mallaGodoySur(m: Malla, d: Malla, suelo: (x: number, z: number) => number): [] {
   franja(m, suelo);
-  ISLETA.forEach((q, i) => { const alto = i === 2 ? 0.16 : 0.3;
-    if (i === 2) m.con(MAT.barro, () => q.forEach((p, k) => { const o = q[(k + 1) % q.length]; m.tri([PALMERA[0], suelo(...PALMERA) + 0.26, PALMERA[1]], [p[0], suelo(...p) + 0.18, p[1]], [o[0], suelo(...o) + 0.18, o[1]], '#6b5a48', [0, 1, 0]); }));
+  ISLETA.forEach((q, i) => { const alto = 0.31;
+    if (i === 2) m.con(MAT.barro, () => q.forEach((p, k) => { const o = q[(k + 1) % q.length]; m.tri([PALMERA[0], suelo(...PALMERA) + 0.4, PALMERA[1]], [p[0], suelo(...p) + 0.317, p[1]], [o[0], suelo(...o) + 0.317, o[1]], '#6b5a48', [0, 1, 0]); }));
     d.con(MAT.metal, () => q.forEach((p, k) => { const o = q[(k + 1) % q.length], n = Math.max(1, Math.round(Math.hypot(o[0] - p[0], o[1] - p[1]) / 0.36));
       for (let j = 0; j < n; j++) { const e = (t: number, h: number): V3 => { const x = p[0] + ((o[0] - p[0]) * (j + t)) / n, z = p[1] + ((o[1] - p[1]) * (j + t)) / n; return [x, suelo(x, z) + alto + h, z]; };
+        { const c = e(0.5, 0); if (juntoABanco(c[0], c[2])) continue; }
         tubo(d, [e(0.06, -0.06), e(0.06, 0.24), e(0.18, 0.36), e(0.36, 0.42), e(0.64, 0.42), e(0.82, 0.36), e(0.94, 0.24), e(0.94, -0.06)], 0.011, '#eeede9', 4); } })); });
   return [];
 }

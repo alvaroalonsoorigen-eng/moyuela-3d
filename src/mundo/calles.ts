@@ -1,4 +1,4 @@
-import { alturaTerreno, pares, type Calle, type Datos } from '../datos';
+import { alturaPartida, alturaTerreno, ladoAlto, pares, parteMuro, type Calle, type Datos } from '../datos';
 import { PUEBLO } from '../pueblo';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
@@ -33,7 +33,11 @@ export const RELLENOS = [[-79, 14, -71, 12.5, -60, 21, -50, 31, -55, 39.6, -77, 
   // calleja pavimentada entre la carretera y la calle de 0025003 (parcela de calle A109007 del Catastro): no estaba en el mapa de calles
   [-55, 39.4, -47, 41, -48.3, 46, -48.6, 56, -46.8, 66, -44.8, 76, -42.3, 87.5, -47.4, 87.5, -49.5, 76, -51.5, 66, -53, 55, -53.6, 45],
   // cuña pavimentada en la esquina de la nave blanca, enfrente de esa calleja
-  [-46, 90, -38.8, 91.8, -39.8, 95.8, -41.4, 98.6, -44, 94.6, -45.6, 91.6]];
+  [-46, 90, -38.8, 91.8, -39.8, 95.8, -41.4, 98.6, -44, 94.6, -45.6, 91.6],
+  // Calle alta, final sur: el firme llega al pretil del muro de la A-2306; quedaba una lengua de tierra en sierra
+  [35.87, 202.73, 30.87, 212.4, 27.47, 219.2, 27.3, 219.6, 24.5, 218.2, 27.9, 211.2, 33.2, 201.3],
+  // explanada ante la portada de San Clemente (la misma de detalles.ts): el arcén de la calle asomaba en medio como una raya clara
+  [-190.6, -160.2, -179.6, -171.2, -176.6, -168.4, -172.4, -160.2, -172.8, -156.4, -181, -157.6, -190, -161.6]];
 
 /** Distancia con signo al borde de cada firme (negativa dentro). Un solo campo por grupo: los encuentros se funden solos. */
 function campos(d: Datos) {
@@ -114,6 +118,7 @@ export function mallaCalles(d: Datos): Malla {
   const arcen = (a: P2, b: P2, g: number) => {
     // ladera abajo el arcén se tiende y toma el tono de la tierra: corto y oscuro parecía un escalón
     const q = [a, b].map((p) => { const n = normal(p, g), cae = Math.min(0.8, Math.max(0, (y(p[0] - n[0] * 0.6, p[1] - n[1] * 0.6) - y(p[0] + n[0] * 1.2, p[1] + n[1] * 1.2)) / 1.8)), w = 0.4 + 0.05 * Math.sin(p[0] * 0.7 + p[1] * 0.5) + cae * 0.6, x = p[0] + n[0] * w, z = p[1] + n[1] * w; return { p: alza(p, g), pie: [x, y(x, z) - 0.03, z] as V3 }; });
+    if (salto && junto(a) && new Set([a, b, ...q.map((e): P2 => [e.pie[0], e.pie[2]])].map((e) => ladoAlto(salto.p, e[0], e[1]))).size > 1) return; // el arcén no cruza el muro de contención
     m.con(MAT.tierra, () => m.quad(q[0].p, q[1].p, q[1].pie, q[0].pie, ARCEN[g], ARRIBA));
   };
   type Pt = { p: P2; s: [number, number, number] };
@@ -121,7 +126,17 @@ export function mallaCalles(d: Datos): Malla {
   const recorta = (l: Pt[], g: number, signo: number) => { const o: Pt[] = []; l.forEach((a, k) => { const b = l[(k + 1) % l.length], u = a.s[g] * signo, v = b.s[g] * signo; if (u <= 0) o.push(a); if ((u < 0 && v > 0) || (u > 0 && v < 0)) { const t = u / (u - v), mz = (f: number, h: number) => f + (h - f) * t, q: [number, number, number] = [mz(a.s[0], b.s[0]), mz(a.s[1], b.s[1]), mz(a.s[2], b.s[2])]; q[g] = 0; o.push({ p: [mz(a.p[0], b.p[0]), mz(a.p[1], b.p[1])], s: q }); } }); return o; };
   // Luz continua: con la normal de cada triángulo, los quiebros del terreno (uno cada 5 m) parecían paños de pavimento superpuestos.
   const luz = (p: P2): V3 => { const e = 2.5; return [(y(p[0] - e, p[1]) - y(p[0] + e, p[1])) / (2 * e), 1, (y(p[0], p[1] - e) - y(p[0], p[1] + e)) / (2 * e)]; };
-  const pinta = (a: P2, b: P2, c: P2, g: number) => m.con(mats[g], () => m.triS(alza(a, g), alza(b, g), alza(c, g), luz(a), luz(b), luz(c), COLOR[g]));
+  const salto = d.casco.salto, junto = (p: P2) => !!salto && p[0] > salto.b.x0 && p[0] < salto.b.x1 && p[1] > salto.b.z0 && p[1] < salto.b.z1;
+  const pinta = (a: P2, b: P2, c: P2, g: number) => {
+    if (!salto || !junto(a)) { lamina(a, b, c, g); return; }
+    // Junto al muro de contención el firme se corta en su línea: arriba la calle y abajo la carretera, sin telón entre las dos.
+    for (const l of parteMuro(d, [a, b, c])) {
+      const gx = l.reduce((o, q) => o + q[0], 0) / l.length, gz = l.reduce((o, q) => o + q[1], 0) / l.length, alto = ladoAlto(salto.p, gx, gz), h = (x: number, z: number) => alturaPartida(d.casco, salto, x, z, alto), e = 1.2;
+      const v = (q: P2): V3 => [q[0], h(q[0] + (gx - q[0]) * 1e-4, q[1] + (gz - q[1]) * 1e-4) + SOBRE[g], q[1]], n = (q: P2): V3 => [(h(q[0] - e, q[1]) - h(q[0] + e, q[1])) / (2 * e), 1, (h(q[0], q[1] - e) - h(q[0], q[1] + e)) / (2 * e)];
+      m.con(mats[g], () => { for (let k = 1; k + 1 < l.length; k++) m.triS(v(l[0]), v(l[k]), v(l[k + 1]), n(l[0]), n(l[k]), n(l[k + 1]), COLOR[g]); });
+    }
+  };
+  const lamina = (a: P2, b: P2, c: P2, g: number) => m.con(mats[g], () => m.triS(alza(a, g), alza(b, g), alza(c, g), luz(a), luz(b), luz(c), COLOR[g]));
   const parte = (a: P2, b: P2, c: P2, L: number) => {
     const ce: P2 = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2], R = L * 0.95, v = s(ce); // `a` es el ángulo recto; el centro de la hipotenusa equidista de los tres
     let g = 0; while (g < 3 && v[g] > R) g++;

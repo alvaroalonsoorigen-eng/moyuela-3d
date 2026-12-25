@@ -41,8 +41,11 @@ export function tapialVivo(m: Malla, suelo: Suelo, pts: P2[], tt: TipoTapia, seg
     const Q = S.map((s) => { const { p, n } = pie(s), y = cota(s), H = cima(s); return Array.from({ length: filas + 1 }, (_, j) => { const h = mezcla(-0.5, H, j / filas), d = lado * (fondo(s, h) - 0.07 * suave(H - 0.16, H, h)); const b = lado * G + (d - lado * G) * 1.7; return { v: [p[0] + n[0] * d, y + h, p[1] + n[1] * d] as V3, w: [p[0] + n[0] * b, y + h, p[1] + n[1] * b] as V3, q: c(s, h) }; }); });
     // Cara a cara, sin suavizar: los terrones quedan con el canto vivo.
     const N = (a: V3, b: V3, e: V3, i: number): V3 => { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [e[0] - a[0], e[1] - a[1], e[2] - a[2]], r: V3 = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], { n } = pie(S[i]); return (r[0] * n[0] + r[2] * n[1]) * lado < 0 ? [-r[0], -r[1], -r[2]] : r; };
+    // y a medias con la normal del vértice, para que de cerca no se vean los triángulos.
+    const un = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }, NV = Q.map((_, i) => Array.from({ length: filas + 1 }, (_, j) => { const i0 = Math.max(0, i - 1), i1 = Math.min(S.length - 1, i + 1), a = Q[i0][j].w, b = Q[i1][j].w, e = Q[i][Math.max(0, j - 1)].w, h = Q[i][Math.min(filas, j + 1)].w; return un(N(a, b, [a[0] + h[0] - e[0], a[1] + h[1] - e[1], a[2] + h[2] - e[2]], i)); }));
+    const mz = (c: V3, i: number, j: number): V3 => { const q = un(c), v = NV[i][j]; return [q[0] * 0.48 + v[0] * 0.52, q[1] * 0.48 + v[1] * 0.52, q[2] * 0.48 + v[2] * 0.52]; };
     for (let i = 0; i + 1 < S.length; i++) { const { k } = pie((S[i] + S[i + 1]) / 2), u: P2 = [(pts[k + 1][0] - pts[k][0]) / larg[k], (pts[k + 1][1] - pts[k][1]) / larg[k]]; marco(k, u);
-      for (let j = 0; j < filas; j++) { const A = Q[i][j], B = Q[i + 1][j], C = Q[i + 1][j + 1], D = Q[i][j + 1], a = N(A.w, B.w, C.w, i), b = N(A.w, C.w, D.w, i); m.triS(A.v, B.v, C.v, a, a, a, A.q, B.q, C.q); m.triS(A.v, C.v, D.v, b, b, b, A.q, C.q, D.q); } }
+      for (let j = 0; j < filas; j++) { const A = Q[i][j], B = Q[i + 1][j], C = Q[i + 1][j + 1], D = Q[i][j + 1], a = N(A.w, B.w, C.w, i), b = N(A.w, C.w, D.w, i); m.triS(A.v, B.v, C.v, mz(a, i, j), mz(a, i + 1, j), mz(a, i + 1, j + 1), A.q, B.q, C.q); m.triS(A.v, C.v, D.v, mz(b, i, j), mz(b, i + 1, j + 1), mz(b, i, j + 1), A.q, C.q, D.q); } }
     m.marco = null; return Q;
   };
   let aparejo = 0; const marco = (k: number, u: P2) => { m.marco = aparejo ? { ox: pts[k][0], oz: pts[k][1], ux: u[0], uz: u[1], tipo: aparejo, L: larg[k], g: g[k] - 1.6, g1: g[k + 1] - 1.6 } : null; };
@@ -82,7 +85,7 @@ export function palmera(m: Malla, x: number, y: number, z: number) {
 export const CORRO: P2[] = [[101.9, 91.3], [100.45, 92.35], [99.9, 93.3], [100.05, 94.4], [100.8, 95.4], [101.75, 95.95], [102.6, 95.6], [103.6, 94.85], [104.6, 93.8], [103.5, 92.4]];
 export const PALMERA: P2 = [102.36, 94.02];
 export function matasPalmera(m: Malla, suelo: Suelo) {
-  m.con(MAT.hoja, () => CORRO.slice(1, 8).forEach(([x, z], k) => { for (let j = 0; j < 3; j++) { const t = 0.12 + 0.14 * j + 0.06 * azar('mp' + k + j), [bx, bz] = CORRO[k + 2], u = azar('mq' + k + j), cx = mezcla(mezcla(x, bx, u), PALMERA[0], t), cz = mezcla(mezcla(z, bz, u), PALMERA[1], t), y = suelo(cx, cz) + 0.2; hojas(m, 46, k * 31 + j * 7, 0.085, ['#4f6636', '#617a42', '#76894e'], (a, b) => { const g = a * 6.283, q = Math.sqrt(b) * 0.3; return { p: [cx + Math.cos(g) * q, y + 0.12 * (1 - b), cz + Math.sin(g) * q], n: [Math.cos(g) * b * 0.7, 1, Math.sin(g) * b * 0.7] }; }); } }));
+  m.con(MAT.hoja, () => CORRO.slice(1, 8).forEach(([x, z], k) => { for (let j = 0; j < 3; j++) { const t = 0.12 + 0.14 * j + 0.06 * azar('mp' + k + j), [bx, bz] = CORRO[k + 2], u = azar('mq' + k + j), cx = mezcla(mezcla(x, bx, u), PALMERA[0], t), cz = mezcla(mezcla(z, bz, u), PALMERA[1], t), y = suelo(cx, cz) + 0.34; hojas(m, 46, k * 31 + j * 7, 0.085, ['#4f6636', '#617a42', '#76894e'], (a, b) => { const g = a * 6.283, q = Math.sqrt(b) * 0.3; return { p: [cx + Math.cos(g) * q, y + 0.12 * (1 - b), cz + Math.sin(g) * q], n: [Math.cos(g) * b * 0.7, 1, Math.sin(g) * b * 0.7] }; }); } }));
 }
 
 /** Tronco de árbol podado a la catalana: base ancha con raíces, fuste redondo algo torcido y cabeza de nudos con muñones y varetas. */

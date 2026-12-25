@@ -4,6 +4,7 @@
  *  ESTIMADO: los fondos de los huecos, los vuelos de balcones, el reparto del n.º 46 (dos vistas difieren hasta 0,4 m), la mitad izquierda del n.º 58 y los dibujos menudos de la forja. */
 import { azar } from '../datos';
 import { anotaHueco } from './bordes';
+import { juntoABanco } from './isleta';
 import { barra, caja_, pintarForja, puertaR, recercado, type Hueco } from './carpinteria';
 import type { Segmento } from './edificios';
 import { MAT, matiz, type Malla, type V3 } from './malla';
@@ -289,7 +290,7 @@ export function mallaGodoy(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
   PARTERRES.forEach((q) => {
 
     m.con(MAT.tierra, () => { const c: P2 = [q.reduce((s, p) => s + p[0], 0) / q.length, q.reduce((s, p) => s + p[1], 0) / q.length]; q.forEach((p, k) => { const o = q[(k + 1) % q.length]; m.tri([c[0], cota(...c) + 0.05, c[1]], [p[0], cota(...p) + 0.022, p[1]], [o[0], cota(...o) + 0.022, o[1]], '#6e5441', ARRIBA); }); });
-    d.con(MAT.metal, () => q.forEach((p, k) => { const o = q[(k + 1) % q.length], L = Math.hypot(o[0] - p[0], o[1] - p[1]), n = Math.max(1, Math.round(L / 0.36)); for (let i = 0; i < n; i++) { const e = (t: number): P2 => [p[0] + ((o[0] - p[0]) * (i + t)) / n, p[1] + ((o[1] - p[1]) * (i + t)) / n], a = e(0.06), b = e(0.94), ya = cota(...a), yb = cota(...b), l: V3[] = [[a[0], ya - 0.05, a[1]], [a[0], ya + 0.36, a[1]]]; for (let j = 1; j < 8; j++) { const t = (j / 8) * Math.PI, r = e(0.5 - 0.44 * Math.cos(t)); l.push([r[0], (ya + yb) / 2 + 0.36 + 0.17 * Math.sin(t), r[1]]); } l.push([b[0], yb + 0.36, b[1]], [b[0], yb - 0.05, b[1]]); tubo(d, l, 0.012, '#e9e8e3', 5); } }));
+    d.con(MAT.metal, () => q.forEach((p, k) => { const o = q[(k + 1) % q.length], L = Math.hypot(o[0] - p[0], o[1] - p[1]), n = Math.max(1, Math.round(L / 0.36)); for (let i = 0; i < n; i++) { const e = (t: number): P2 => [p[0] + ((o[0] - p[0]) * (i + t)) / n, p[1] + ((o[1] - p[1]) * (i + t)) / n], a = e(0.06), b = e(0.94), h = e(0.5); if (juntoABanco(...h)) continue; const ya = cota(...a), yb = cota(...b), l: V3[] = [[a[0], ya - 0.05, a[1]], [a[0], ya + 0.36, a[1]]]; for (let j = 1; j < 8; j++) { const t = (j / 8) * Math.PI, r = e(0.5 - 0.44 * Math.cos(t)); l.push([r[0], (ya + yb) / 2 + 0.36 + 0.17 * Math.sin(t), r[1]]); } l.push([b[0], yb + 0.36, b[1]], [b[0], yb - 0.05, b[1]]); tubo(d, l, 0.012, '#e9e8e3', 5); } }));
   });
   // tapas de registro oxidadas, donde se ven junto a las farolas
   for (const [x, z, r] of [[-22.1, -21.05, 0.93], [-10.65, -6.2, 0.83], [9.6, 13.9, 0.75]] as V3[]) { const u: P2 = [Math.cos(r), Math.sin(r)], e = (a: number, b: number, h: number): V3 => { const p: P2 = [x + u[0] * a - u[1] * b, z + u[1] * a + u[0] * b]; return [p[0], cota(...p) + h, p[1]]; }; m.con(MAT.metal, () => { m.quad(e(-0.42, -0.36, 0.012), e(0.42, -0.36, 0.012), e(0.42, 0.36, 0.012), e(-0.42, 0.36, 0.012), '#8a6450', ARRIBA); }); d.con(MAT.metal, () => { for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) d.quad(e(-0.38 + i * 0.086, -0.32 + j * 0.094, 0.019), e(-0.33 + i * 0.086, -0.32 + j * 0.094, 0.019), e(-0.33 + i * 0.086, -0.28 + j * 0.094, 0.019), e(-0.38 + i * 0.086, -0.28 + j * 0.094, 0.019), '#7a5747', ARRIBA); }); }

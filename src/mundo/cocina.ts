@@ -2,6 +2,7 @@
 import type { BufferGeometry } from 'three';
 import { alturaSuelo, azar, dentro, suelosExtra, type Datos, type SueloExtra } from '../datos';
 import { BANCALES, RAMPA } from './clementedetalle';
+import { mallaMuro, preparaMuro } from './muromalta';
 import { RELLENOS, mallaCalles } from './calles';
 import { montaAnexos, preparaAnexos } from './anexos';
 import { mallaEdificios } from './edificios';
@@ -83,10 +84,10 @@ function envasar(s: Saco, P: Paquete, suave: boolean) {
 }
 
 export function cocer(d: Datos, aviso: (t: string) => void) {
-  suelosPropios(d); preparaAnexos(d);
+  suelosPropios(d); preparaMuro(d); preparaAnexos(d);
   const suelo = (x: number, z: number) => alturaSuelo(d, x, z);
   const urb = mallaUrbano(d, suelo), ed = mallaEdificios(d.edificios, suelo, d, pisable([mallaCalles(d), urb.malla], suelo)), tap = mallaTapias(d, suelo), mob = mallaMobiliario(d, suelo);
-  mob.segmentos.push(...mallaSitios(mob.malla, suelo));
+  mob.segmentos.push(...mallaSitios(mob.malla, suelo), ...mallaMuro(d, mob.malla, mob.malla));
   const abre = montaAnexos(d, pisable([mallaCalles(d), urb.malla], suelo), mob);
   const troncos = (d.arboles ?? []).filter((q) => q[3] !== 5).flatMap(([x, z]) => { const r = 0.25; return [x - r, z - r, x + r, z - r, x + r, z - r, x + r, z + r, x + r, z + r, x - r, z + r, x - r, z + r, x - r, z - r]; });
   const segs = new Float32Array([...[...ed.segmentos, ...tap.segmentos, ...urb.segmentos, ...mob.segmentos].flat(), ...troncos]);

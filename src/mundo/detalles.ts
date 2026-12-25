@@ -6,11 +6,13 @@ import { azar } from '../datos';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import { arbusto, hojas, poste } from './piezas';
 import { matasPalmera, palmera, PALMERA, troncoPodado } from './remates';
+import { copaPodada } from './godoyverde';
 import { Pared } from './pared';
 import LETRAS from './letras.json';
 import { escudo } from './escudo';
 import type { Segmento } from './edificios';
-import { ACERAS_SC, ALCORQUE_SC } from './asiento';
+import { ACERA_ISLA, ACERAS_SC, ALCORQUE_SC } from './asiento';
+import { isleta } from './isleta';
 import { sueloPiedad } from './plazapiedad';
 import { sueloClemente } from './clementedetalle';
 
@@ -150,7 +152,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
     const BAL = '#9f9383', BOR = '#b3ab9e';
     acera([E(0, 32, 2.8), E(0, 86, 2.8), E(1, 2, 2.8), E(1, 50, 1.5), [39.6, 40.9], [41, 41.9], [42.5, 42.55], [44.1, 42.9], [45.7, 42.75], [47.2, 42], [48.6, 40.9], [49.9, 39.7]], [E(0, 32, 7.5), E(0, 88, 7.5), E(1, 0, 7.5), E(1, 50, 9), [43.4, 32.9], [45.8, 34.8], [48, 36.8], [50.1, 39]], BAL, MAT.baldosa, BOR);
     acera([E(2, 7, 1.4), E(2, 35, 1.4), E(2, 57, 2.4)], [E(2, 7, 10), E(2, 57, 8)], BAL, MAT.baldosa, BOR);
-    acera([[-8.42, 13.09], E(1, 8.7, -6.5), E(1, 50, -7.6), [35.4, 49.6], [37.7, 51.6], [39.4, 52.5], [40.8, 53.6], [41.9, 55], [42.6, 56.8], [42.9, 58.8], [42.6, 60.7], [41.6, 62.2], [40.1, 63.5], [38.6, 64.4], [28.4, 71.1], [22.9, 74.7]], [[-9.74, 14.08], [-8.4, 21], E(1, 8.7, -15), E(1, 50, -14), [34.2, 54.3], [35.85, 55.29], [37.37, 53.53], [40.47, 56.21], [38.3, 58.73], [36.2, 61.3], [37.3, 64], [21.9, 73.4]], '#a89d90', MAT.baldosa, BOR);
+    acera([[-8.42, 13.09], E(1, 8.7, -6.5), E(1, 50, -7.6), [35.4, 49.6], [37.7, 51.6], [39.4, 52.5], [40.8, 53.6], [41.9, 55], [42.6, 56.8], [42.9, 58.8], [42.6, 60.7], [41.6, 62.2], [40.1, 63.5], [38.6, 64.4], [28.4, 71.1], [22.9, 74.7]], [[-9.74, 14.08], [-8.4, 21], E(1, 8.7, -15), [15.2, 44.1], [18.4, 41.5], [24.1, 46.7], [27.9, 50.4], E(1, 50, -14), [34.2, 54.3], [35.85, 55.29], [37.37, 53.53], [40.47, 56.21], [38.3, 58.73], [36.2, 61.3], [37.3, 64], [21.9, 73.4]], '#a89d90', MAT.baldosa, BOR);
     // calle San Clemente: bordillo de unos 12 cm, seguido también ante los portones (las fotos no enseñan ningún vado)
     for (const { borde, muro } of ACERAS_SC) acera(borde, muro, BAL, MAT.baldosa, BOR, 0.075);
     firme(ALCORQUE_SC, 0.262, MAT.tierra, '#8d7a5c');
@@ -165,7 +167,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
   const podado = (x: number, z: number, h = 2.6) => { const y = suelo(x, z) + 0.15;
     m.con(MAT.tierra, () => m.quad([x - 0.5, y + 0.16, z - 0.5], [x + 0.5, y + 0.16, z - 0.5], [x + 0.5, y + 0.16, z + 0.5], [x - 0.5, y + 0.16, z + 0.5], '#6f5b49', ARRIBA));
     troncoPodado(m, x, y, z, h);
-    m.con(MAT.hoja, () => hojas(m, 520, x * 5 + z, 0.13, ['#4d6233', '#5c723c', '#6d7f48', '#8a7c50'], (a, b) => { const g = a * 6.283, v = b * 1.5 - 0.5, s = Math.sqrt(Math.max(0, 1 - v * v)), e = 0.75 + 0.3 * azar(a * 77 + b * 31); return { p: [x + Math.cos(g) * s * e, y + h * 0.97 + v * 0.45, z + Math.sin(g) * s * e], n: [Math.cos(g) * s, v, Math.sin(g) * s] }; }));
+    copaPodada(m, x, y, z, h);
     choca(x, z, 0.16); };
   for (const [x, z] of [[9.5, 29], [13, 32], [17, 35.5], [21.5, 39], [25, 42], [28.5, 45.5], [31.5, 48.3], [35, 51.3], [57.6, 68.5], [61.1, 72], [65.1, 76], [68.6, 79], [72.6, 83], [77.1, 88], [80.6, 91.5], [84.1, 95], [89.1, 99.2], [95.3, 105.8], [97.5, 109.5], [100.1, 114], [102.4, 121], [102.9, 125.5], [86.3, 95.3], [92.5, 102.1], [103.3, 128.6]]) podado(x, z);
   for (const [x, z, r] of [[54, 48.5, 0.75], [58.5, 52.5, 0.6]]) m.con(MAT.hoja, () => arbusto(m, x, suelo(x, z) + 0.2 + r * 0.7, z, r, ['#4a5f34', '#5d7340', '#6f8449']));
@@ -227,11 +229,9 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
   }
   void caja3; void raya;  void tapa; void barandilla; void farola; void fernandina; void cerca; void grande;
   // ==================== jardinera triangular con el letrero del pueblo y sus dos parterres ====================
-  { firme([[106.4, 97.4], [109, 95.6], [114.6, 101.2], [118.3, 108.4], [120.6, 117], [116, 118.6], [113.4, 113.4], [110, 107.2]], 0.14, MAT.hormigon, '#8f8579', 2);
-    // parterres de tierra con encintado, vistos en la foto aérea
-    const bordillo = (r: P2[]) => { const h = (x: number, z: number) => suelo(x, z) + 0.3; firme(r, 0.24, MAT.tierra, '#7d6754', 1.5); r.forEach((a, k) => { const b = r[(k + 1) % r.length], P = frente(a, b), n = Math.max(1, Math.round(P.L / 1.2)); m.con(MAT.piedra, () => { for (let i = 0; i < n; i++) { const s0 = (P.L * i) / n, s1 = (P.L * (i + 1)) / n, p = (s: number, d: number, y?: number): V3 => { const [x, , z] = P.en(s, 0, d), [cx, , cz] = P.en(s, 0, 0); return [x, y ?? h(cx, cz), z]; }, c = matiz('#b3ab9e', azar(i * 5 + a[0] + k), 0.1); m.quad(p(s0, -0.07), p(s1, -0.07), p(s1, 0.07), p(s0, 0.07), c, ARRIBA); for (const g of [1, -1]) { const A = p(s0, 0.07 * g), B = p(s1, 0.07 * g); m.quad(A, B, [B[0], B[1] - 0.4, B[2]], [A[0], A[1] - 0.4, A[2]], c, [P.nx * g, 0, P.nz * g]); } } }); }); };
-    bordillo([[109, 97.6], [115.4, 104.9], [114.8, 106.1], [111.5, 105.1], [106.9, 99.5]]); bordillo([[116.9, 109.2], [118.1, 110.3], [119.8, 116.8], [116.2, 117.8], [114.2, 113]]);
-    const T: P2[] = [[110.7, 106.4], [115.2, 107.2], [113.4, 110]], y = Math.max(...T.map((p) => suelo(...p))) + 0.62, cx = 113.3, cz = 107.75;
+  { acera(ACERA_ISLA.borde, ACERA_ISLA.muro, '#a89d8c', MAT.baldosa, '#b3ab9e');
+    isleta(m, suelo, choca, segs);
+    const T: P2[] = [[108.8, 107.2], [113.5, 106.9], [110.7, 110.1]], y = Math.max(...T.map((p) => suelo(...p))) + 0.72, cx = 111.4, cz = 107.9;
     T.forEach((a, k) => { const b = T[(k + 1) % 3]; for (const P of [frente(a, b), frente(b, a)]) { caja(P, -0.08, P.L + 0.08, y - 1.3, y, 0, 0.1, '#ece9e1', MAT.enfoscado); caja(P, -0.1, P.L + 0.1, y, y + 0.05, 0, 0.14, '#d8d3c8', MAT.piedra); } segs.push([...a, ...b]); });
     m.con(MAT.tierra, () => m.tri([T[0][0], y - 0.08, T[0][1]], [T[1][0], y - 0.08, T[1][1]], [T[2][0], y - 0.08, T[2][1]], '#7b6350', ARRIBA));
     // pedestal: zócalo, fuste con aristas vivas, imposta moldurada y losa de remate
@@ -242,12 +242,8 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
     // gallo de forja: silueta plana vista por las dos caras
     m.con(MAT.metal, () => { const G: P2[] = [[-0.36, 0.7], [-0.33, 0.52], [-0.2, 0.34], [-0.06, 0.24], [0.1, 0.24], [0.2, 0.36], [0.25, 0.56], [0.27, 0.66], [0.38, 0.69], [0.28, 0.74], [0.3, 0.82], [0.25, 0.79], [0.23, 0.87], [0.18, 0.81], [0.13, 0.85], [0.12, 0.74], [0.07, 0.56], [-0.08, 0.5], [-0.14, 0.62], [-0.16, 0.8], [-0.25, 0.9], [-0.38, 0.88], [-0.44, 0.76]], R = hacia(cx, cz, [cx * 2 - 106, cz * 2 - 104]); poli(P, G.map(([a, b]): P2 => [a, y + 1.9 + b]), 0.01, NEGRO); poli(R, G.map(([a, b]): P2 => [-a, y + 1.9 + b]), 0.01, NEGRO); for (const s of [-0.03, 0.07]) { P.caja(m, s - 0.012, s + 0.012, y + 1.92, y + 2.17, -0.01, 0.01, NEGRO); P.caja(m, s - 0.02, s + 0.09, y + 1.92, y + 1.94, -0.012, 0.012, NEGRO); } });
     // plantas vistas: arbusto en la jardinera, yuca en el parterre norte y palmera en la acera
-    m.con(MAT.hoja, () => { arbusto(m, 111.9, y + 0.42, 107.15, 0.62, ['#46592f', '#5a6f3b', '#6d8347']); });
-    // arbustos bajos de los dos parterres (fotos de fachada del Catastro de 2015 y aérea de 2024); el punto de cada uno es aproximado
-    m.con(MAT.hoja, () => { for (const [x, z, r] of [[108.4, 98.9, 0.55], [109.2, 101.2, 0.45], [111.8, 101.8, 0.5], [111.9, 103.6, 0.6], [113.6, 104.4, 0.45], [116.9, 110.8, 0.5], [115.9, 112.6, 0.55], [117.6, 113.4, 0.45], [116.6, 115.2, 0.6], [118.3, 116.2, 0.45]]) arbusto(m, x, suelo(x, z) + 0.24, z, r, ['#4d5c34', '#5f6d40', '#6f7848']); });
-    const roseta = (x: number, yy: number, z: number, n: number, l: number, cae: number, w: number, tt: string[]) => m.con(MAT.hoja, () => { for (let k = 0; k < n; k++) { const a = k * 2.4, f = (k + 0.5) / n, el = 1.35 - f * 1.5, c = tt[k % tt.length]; let p: V3 = [x, yy, z]; for (let i = 0; i < 3; i++) { const g = el - i * cae, d = l / 3, q: V3 = [p[0] + Math.cos(a) * Math.cos(g) * d, p[1] + Math.sin(g) * d, p[2] + Math.sin(a) * Math.cos(g) * d], u = w * [0.6, 1, 0.7][i], v = w * [1, 0.7, 0.05][i], sx = -Math.sin(a), sz = Math.cos(a); m.quad([p[0] - sx * u, p[1], p[2] - sz * u], [p[0] + sx * u, p[1], p[2] + sz * u], [q[0] + sx * v, q[1], q[2] + sz * v], [q[0] - sx * v, q[1], q[2] - sz * v], matiz(c, azar(k + i), 0.12), [0, 1, 0]); p = q; } } });
-    { const g = suelo(110.4, 99.9) + 0.2; m.con(MAT.madera, () => poste(m, 110.4, 99.9, g - 0.2, g + 0.95, 0.16, '#7d6a52')); roseta(110.4, g + 0.95, 99.9, 46, 0.75, 0.12, 0.03, ['#5d7340', '#6f8449', '#4f6438']); choca(110.4, 99.9, 0.15); }
-    { const [px, pz] = PALMERA; palmera(m, px, suelo(px, pz) + 0.2, pz); choca(px, pz, 0.45); matasPalmera(m, suelo); } }
+    m.con(MAT.hoja, () => { arbusto(m, 110, y + 0.42, 107.55, 0.62, ['#46592f', '#5a6f3b', '#6d8347']); });
+    { const [px, pz] = PALMERA; palmera(m, px, suelo(px, pz) + 0.34, pz); choca(px, pz, 0.45); matasPalmera(m, suelo); } }
 
   // ==================== peldaños de Horno Bajo hacia el cerro (Street View, enero de 2025) ====================
   // Cinco peldaños anchos y curvos, rampa lisa de hormigón y otros seis; a cada lado queda una franja lisa de medio metro.

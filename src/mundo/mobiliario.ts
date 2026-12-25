@@ -5,6 +5,7 @@ import { bola, arbusto, poste, prisma, type Suelo } from './piezas';
 import type { Segmento } from './edificios';
 import { clava, pies, PUESTOS, sobreAcera } from './asiento';
 import { brazoFarola } from './calle';
+import { enParterre, farolaGodoy, ladoGodoy } from './isleta';
 import { remataCalle } from './propio';
 
 const FORJA = '#1f1d1b', MADERA = '#7a5a3c', TIERRA = '#b0603c', GRIS = '#8f969a';
@@ -59,7 +60,8 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
       }
       case 'farola_pie':
       case 'farola_pie_muro': {
-        const P = marco(p.x, p.z, r, 0), alto = p.t === 'farola_pie' ? 7 : 6;
+        const P = marco(p.x, p.z, r, 0), alto = p.t === 'farola_pie' ? 7 : 6, lado = p.t === 'farola_pie' && !p.c ? ladoGodoy(p.x, p.z) : 0;
+        if (lado) { farolaGodoy(m, p.x, g, p.z, [P.nx, P.nz], lado); segmentos.push([p.x - 0.1, p.z, p.x + 0.1, p.z], [p.x, p.z - 0.1, p.x, p.z + 0.1]); break; }
         poste(m, p.x, p.z, g - 0.3, g + alto, 0.14, (p.c ?? GRIS));
         P.caja(m, -0.04, 0.04, g + alto - 0.1, g + alto, 0, 1.4, (p.c ?? GRIS));
         P.caja(m, -0.16, 0.16, g + alto - 0.16, g + alto - 0.02, 1.1, 1.75, (p.c ?? '#6d7478'));
@@ -68,6 +70,7 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
         break;
       }
       case 'banco': {
+        if (enParterre(p.x, p.z)) break; // los de la isleta los pone isleta.ts
         const P = marco(p.x, p.z, r, 0.45), y = g + sobreAcera(p.x, p.z);
         P.caja(m, -0.8, 0.8, y + 0.42, y + 0.47, 0.05, 0.48, MADERA);
         P.caja(m, -0.8, 0.8, y + 0.55, y + 0.9, 0.02, 0.07, MADERA);

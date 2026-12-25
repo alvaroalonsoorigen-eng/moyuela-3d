@@ -330,6 +330,46 @@ if LLANA:
     VT = [VT[k] if k in FIJ_ else round(v * 10) for k, v in enumerate(G)]
 # Nodos sueltos del terreno corregidos a mano (scripts/retoques.json, "cotas": [x, z, cota]).
 for x_, z_, c_ in t.get('cotas', []): VT[round((z_ - CT['z0']) / CT['paso']) * CT['nx'] + round((x_ - CT['x0']) / CT['paso'])] = round(c_ * 10)
+# Muro de contención que parte el terreno (scripts/retoques.json, "muro": puntos [x, z, desnivel, ancho llano por detrás si no son 5 m], con el lado alto a la derecha). La malla de 5 m convierte el salto en una ladera que se come
+# la calle de arriba y la carretera. Las cotas buenas son las de los dos bordes de esa ladera: la del pie de las casas (ARR_ m por detrás) y la del borde lejano de la carretera (ABA_ m por delante).
+d['terreno'].pop('muro', None)
+def parte_muro(MU):
+    ARR_, ABA_, FIN_, LLANO_ = 9., 8., 3., 5.; V1 = list(VT); LM = [math.dist(a[:2], b[:2]) for a, b in zip(MU, MU[1:])]
+    def alt1(x, z):
+        u, w = (x - CT['x0']) / CT['paso'], (z - CT['z0']) / CT['paso']; i, j = int(u), int(w); fx, fz = u - i, w - j; q = lambda i, j: V1[j * CT['nx'] + i]
+        a, b, c, e = q(i, j), q(i + 1, j), q(i, j + 1), q(i + 1, j + 1); return a + (b - a) * fx + (c - a) * fz if fx + fz <= 1 else e + (c - e) * (1 - fx) + (b - e) * (1 - fz)
+    def norm(k): dx, dz = MU[k + 1][0] - MU[k][0], MU[k + 1][1] - MU[k][1]; return (-dz / LM[k], dx / LM[k])
+    def en_(s):
+        s = max(0, min(sum(LM), s))
+        for k, l in enumerate(LM):
+            if s <= l or k == len(LM) - 1: f = min(1, s / l); return (MU[k][0] + f * (MU[k + 1][0] - MU[k][0]), MU[k][1] + f * (MU[k + 1][1] - MU[k][1]))
+            s -= l
+    nodos_ = []; xs_, zs_ = [q[0] for q in MU], [q[1] for q in MU]
+    for j in range(CT['nz']):
+        for i in range(CT['nx']):
+            q = (CT['x0'] + i * CT['paso'], CT['z0'] + j * CT['paso'])
+            if not (min(xs_) - 14 < q[0] < max(xs_) + 14 and min(zs_) - 14 < q[1] < max(zs_) + 14): continue
+            m_ = None
+            for k in range(len(LM)):
+                a, b = MU[k], MU[k + 1]; f = ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / LM[k] ** 2; g_ = max(0, min(1, f)); c = (a[0] + g_ * (b[0] - a[0]), a[1] + g_ * (b[1] - a[1])); n = norm(k)
+                o = math.dist(q, c); h_ = (q[0] - a[0]) * n[0] + (q[1] - a[1]) * n[1]
+                if m_ is None or o - abs(h_) * 1e-4 < m_[0]: m_ = (o - abs(h_) * 1e-4, o, h_ > 0, k, g_, c, f)
+            _, o, alto_, k, g_, c, f = m_
+            LL2 = [q[3] if len(q) > 3 else LLANO_ for q in (MU[k], MU[k + 1])]; ll_ = LL2[0] + g_ * (LL2[1] - LL2[0])  # ancho llano detrás del muro: hasta el pie de las casas
+            if o > ll_ + 4: continue
+            # Fuera de los extremos no hay salto: ahí las dos cotas son la misma.
+            fuera = (k == 0 and f < 0) or (k == len(LM) - 1 and f > 1); s_ = sum(LM[:k]) + g_ * LM[k]; n = norm(k)
+            # Dirección general del muro, de 7 m antes a 7 m después: en los quiebros cortos la de cada tramo apunta a otro sitio.
+            u_, v_ = en_(s_ - 7), en_(s_ + 7); h_ = math.dist(u_, v_); n = (-(v_[1] - u_[1]) / h_, (v_[0] - u_[0]) / h_)
+            de = MU[k][2] + g_ * (MU[k + 1][2] - MU[k][2]); w_ = 0 if fuera else min(1, s_ / FIN_, (sum(LM) - s_) / FIN_)
+            L_ = alt1(c[0] - n[0] * ABA_, c[1] - n[1] * ABA_); H_ = alt1(c[0] + n[0] * ARR_, c[1] + n[1] * ARR_); b0 = V1[j * CT['nx'] + i]; p0 = min(H_, L_ + de * 10)
+            arr = p0 + ((b0 - p0) * max(0, (o - ll_) / 4) if alto_ else 0); aba = L_  # calle llana de lado a lado y, detrás, la ladera de siempre
+            arr, aba = b0 + (arr - b0) * w_, b0 + (aba - b0) * w_
+            if not alto_ and o > ABA_: continue
+            VT[j * CT['nx'] + i] = round(arr if alto_ else aba)
+            if o < 7.2: nodos_.append([j * CT['nx'] + i, round(arr), round(aba)])
+    d['terreno']['muro'] = {'p': [round(v, 2) for q in MU for v in q[:2]], 'nodos': nodos_}
+if t.get('muro'): parte_muro(t['muro'])
 struct.pack_into('<%dh' % len(VT), crudo, CT['offset'], *VT); open(BIN, 'wb').write(crudo)
 def terr(x, z, VT=VT):
     u, w = (x - CT['x0']) / CT['paso'], (z - CT['z0']) / CT['paso']

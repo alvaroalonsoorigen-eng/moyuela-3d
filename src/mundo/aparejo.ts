@@ -157,9 +157,33 @@ Sup iglesia(vec3 c, vec4 a, vec3 w, vec3 n, float tipo) {
   s.rel = vec3(0.5 + 0.3 * nit * (x < 0.011 ? -1. : x > ps - 0.011 ? 1. : 0.), 0.5, 0.9); s.fuerza = 0.8;
   return s;
 }
+vec2 h22(vec2 p) { return vec2(h21(p + 1.3), h21(p + 7.9)); }
+/** Mampostería irregular de un muro de contención largo: cada piedra tiene su forma, su tono y su trozo de foto, así que no se repite. a.w es la cota del pie. */
+Sup mampuesto(vec3 c, vec4 a, vec3 w) {
+  Sup s; s.met = 0.; s.rug = 0.94; /* el largo llega a tramos de 60 m: se recompone con la z para que no haya costura */ float u = a.x + 60. * floor(((w.z - 92.6) * 1.25 - a.x) / 60. + 0.5), v = a.y, h = v - a.w; vec2 q = vec2(u, v); s.uv = q / 1.7;
+  float fb = max(fwidth(u), fwidth(v)), zona = nubes(q * 0.17 + 3.), nit = smoothstep(0.28, 0.09, fb);
+  // Algo tumbadas, con el contorno roto y el tamaño estirado por zonas.
+  vec2 e = vec2(0.36, 0.25);
+  vec2 p = q / e + 0.34 * vec2(ruido(q * 1.9), ruido(q * 1.9 + 31.)) + 1.1 * vec2(ruido(q * 0.42 + 17.), ruido(q * 0.42 + 53.)) + 0.1 * vec2(ruido(q * 7.), ruido(q * 7. + 9.)), b = floor(p), f = p - b, mg = vec2(0.), mr = vec2(0.); float md = 9.;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = vec2(float(i), float(j)), r = g + 0.12 + 0.76 * h22(b + g) - f; float d = dot(r, r); if (d < md) { md = d; mr = r; mg = g; } }
+  float bo = 9.; for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = vec2(float(i), float(j)), r = g + 0.12 + 0.76 * h22(b + g) - f, k = r - mr; if (dot(k, k) > 1e-4) bo = min(bo, dot(0.5 * (mr + r), normalize(k))); }
+  vec2 id = b + mg; float r1 = h21(id + 1.7), r2 = h21(id + 9.3), r3 = h21(id + 4.1), dj = bo * 0.27 + 0.012 * (ruido(q * 19.) - 0.5), ju = 0.008 + 0.014 * r3, pz = smoothstep(ju - fb * 0.6, ju + 0.012 + fb * 0.6, dj);
+  vec2 dx = dFdx(q) / 1.7, dy = dFdy(q) / 1.7; vec3 g = max(granoSillar(q / 1.7 + vec2(r2, r1) * 7., 0., dx, dy), vec3(0.35));
+  // Tonos leídos de la foto: beige rosado, pardo arena, una de cada cinco casi crema y una de cada siete más teja; hacia el norte (u menor), más teja.
+  float teja = 0.14 + 0.12 * smoothstep(125., 100., w.z);
+  vec3 to = mix(vec3(0.84, 0.82, 0.8), vec3(1.04, 1.03, 1.02), r1); to = mix(to, vec3(1.16, 1.17, 1.18), step(0.8, r2)); to = mix(to, vec3(0.93, 0.76, 0.66), step(r2, teja)); to = mix(to, vec3(0.86, 0.9, 0.95), step(0.965, r3));
+  vec3 cl = c * to * mix(vec3(1.), g, 0.8) * (0.82 + 0.36 * ruido(q * 5. + r2 * 30.)), mo = mix(c, vec3(0.258, 0.202, 0.159), 0.75) * (0.74 + 0.36 * ruido(q * 9.)) * mix(vec3(1.), g, 0.3);
+  s.c = mix(mix(c * vec3(0.82, 0.77, 0.72), mo, 0.25), mix(mo, cl * (0.86 + 0.14 * smoothstep(0., 0.09, dj)), pz), nit) * (0.78 + 0.44 * zona);
+  // Liquen negro en juntas y caras, marcado en el tramo de la escalera y sobre todo en la mitad alta; el tramo sur sale casi limpio. En la foto no hay chorretones ni franja húmeda.
+  float zl = 0.12 + 0.88 * smoothstep(150., 128., w.z), li = smoothstep(0.42, 0.62, nubes(q * 0.9 + 21.) * 0.75 + 0.25 * ruido(q * 7. + 4.)) * mix(0.45, 1., smoothstep(1.2, 3.6, h)) * zl;
+  s.c *= mix(vec3(1.), vec3(0.42, 0.4, 0.39), li * (0.5 + 0.45 * ruido(q * 23.))); s.c *= 1. - 0.18 * smoothstep(0.35, 0., h);
+  s.rel = vec3(0.5 - 0.32 * normalize(mr + 1e-4) * (1. - smoothstep(0.01, 0.07, dj)) * nit * vec2(-1.) * pz, 0.7 + 0.25 * pz); s.fuerza = 1.1;
+  return s;
+}
 Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   Sup s; s.c = c; s.rel = vec3(0.5, 0.5, 0.9); s.fuerza = 0.; s.rug = 0.9; s.met = 0.; s.uv = vec2(0.);
   float tipo = floor(a.z + 0.5);
+  if (tipo > 51.5) return mampuesto(c, a, w);
   if (tipo > 40.5) return iglesia(c, a, w, n, tipo);
   if (tipo > 0.5) {
     float u = a.x, v = a.y, pie = a.w, L = 1e3;

@@ -1,5 +1,5 @@
 import { Color, SRGBColorSpace } from 'three';
-import { SALTO_ENTORNO, alturaRejilla, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
+import { SALTO_ENTORNO, alturaPartida, alturaRejilla, ladoAlto, parteMuro, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
 const SUELO: Record<string, string> = {
@@ -99,6 +99,17 @@ export function mallaCasco(d: Datos): Malla {
     for (let i = 0; i < r.nx - 1; i++) {
       const a = v(i, j), b = v(i + 1, j), c = v(i, j + 1), e = v(i + 1, j + 1);
       const k = (ii: number, jj: number) => jj * r.nx + ii;
+      const S = r.salto;
+      if (S && [k(i, j), k(i + 1, j), k(i, j + 1), k(i + 1, j + 1)].some((n) => S.nodos.has(n))) {
+        // Celda junto al muro de contención: se corta por su línea y cada trozo toma las cotas de su lado.
+        for (const [t, ks] of [[[a, b, c], [k(i, j), k(i + 1, j), k(i, j + 1)]], [[b, e, c], [k(i + 1, j), k(i + 1, j + 1), k(i, j + 1)]]] as [V3[], number[]][]) for (const l of parteMuro(d, t.map((q) => [q[0], q[2]]))) {
+          const gx = l.reduce((o, q) => o + q[0], 0) / l.length, gz = l.reduce((o, q) => o + q[1], 0) / l.length, alto = ladoAlto(S.p, gx, gz);
+          // El plano se toma con puntos metidos en el triángulo, para no caer en el de la celda vecina.
+          const v3 = (q: [number, number]): V3 => { const n = 1e-4, x = q[0] + (gx - q[0]) * n, z = q[1] + (gz - q[1]) * n; return [q[0], alturaPartida(r, S, x, z, alto), q[1]]; }, w = l.map(v3), col = color(w[0], w[1], w[2], ks).clone();
+          for (let n = 1; n + 1 < w.length; n++) m.tri(w[0], w[n], w[n + 1], col, ARRIBA);
+        }
+        continue;
+      }
       m.tri(a, b, c, color(a, b, c, [k(i, j), k(i + 1, j), k(i, j + 1)]), ARRIBA);
       m.tri(b, e, c, color(b, e, c, [k(i + 1, j), k(i + 1, j + 1), k(i, j + 1)]), ARRIBA);
     }
