@@ -1,6 +1,7 @@
 // Construye el pueblo entero fuera del navegador (scripts/cocer.mjs) y lo guarda en trozos compactos.
 import type { BufferGeometry } from 'three';
-import { alturaSuelo, azar, dentro, suelosExtra, type Datos } from '../datos';
+import { alturaSuelo, azar, dentro, suelosExtra, type Datos, type SueloExtra } from '../datos';
+import { RAMPA } from './clementedetalle';
 import { RELLENOS, mallaCalles } from './calles';
 import { montaAnexos, preparaAnexos } from './anexos';
 import { mallaEdificios } from './edificios';
@@ -19,6 +20,7 @@ import { plantas, SUELOS } from './parcelas26';
 import { MAT } from './malla';
 import type { Malla } from './malla';
 import { comprime, type Tramo } from './codec';
+import { LUGARES } from '../entrada';
 
 /** Lado de los trozos: los grandes van siempre cargados; los finos (ventanas, rejas...) solo cerca. */
 export const LADO = 96, FINO = 32;
@@ -112,14 +114,22 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
       }
     }
   };
+  // Antes de envasar: `geometria` vacía cada malla al entregarla.
+  const sube = pisable([ed.malla, urb.malla, mob.malla], suelo, 1), firmes = pisable([mallaCalles(d), urb.malla, mob.malla], suelo);
   const g = (m: Malla, suave = false) => m.geometria(suave);
   echa(g(mallaCasco(d), true), 'suelo', 'todo', 160); echa(g(mallaEntorno(d), true), 'lejos', 'todo', 1600); echa(g(mallaRio(d)), 'rio', 'todo', 400);
   echa(g(mallaCalles(d)), 'calle', 'reparte'); echa(abre(g(ed.malla)), 'muros', 'todo'); echa(g(tap.malla), 'muros', 'reparte');
   echa(g(urb.malla), 'urbano', 'reparte'); echa(g(mob.malla), 'urbano', 'reparte');
   ed.detalles.forEach((q) => echa(abre(g(q.malla)), 'fino', 'fino'));
-  const B = new Paquete(), mallas = [...sacos.values()].map((s) => envasar(s, B, s.capa === 'suelo' || s.capa === 'lejos'));
+  // Las carreteras y los caminos que caen lejos de todos los sitios con botón van en otro archivo, que baja cuando ya se puede entrar.
+  const aparte = (s: Saco) => s.capa === 'calle' && LUGARES.every((l) => Math.hypot(Math.max(0, Math.abs(l.x - (s.i + 0.5) * LADO) - LADO / 2), Math.max(0, Math.abs(l.z - (s.j + 0.5) * LADO) - LADO / 2)) > 150);
+  const B = new Paquete(), mallas = [...sacos.values()].filter((s) => !aparte(s)).map((s) => envasar(s, B, s.capa === 'suelo' || s.capa === 'lejos'));
+  const A = new Paquete(), lejanas = [...sacos.values()].filter(aparte).map((s) => envasar(s, A, false));
   // Los suelos especiales (plaza, aceras, vasos) se guardan como una rejilla de alturas de 12 cm.
-  const suelos = suelosExtra(d).map((s) => {
+  // La rampa de tierra de la ermita de San Clemente se sube andando: su cota sale de lo ya dibujado, menos los 10 cm que el firme de la calle levanta sobre el terreno, para entrar sin escalón.
+  const xs = RAMPA.filter((_, k) => k % 2 === 0), zs = RAMPA.filter((_, k) => k % 2 === 1);
+  const rampa: SueloExtra[] = RAMPA.length ? [{ x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), dentro: (x, z) => dentro(x, z, RAMPA), y: (x, z) => Math.max(suelo(x, z), sube(x, z) - 0.1) }] : [];
+  const suelos = [...rampa, ...suelosExtra(d)].map((s) => {
     const paso = 0.125, nx = Math.ceil((s.x1 - s.x0) / paso) + 1, nz = Math.ceil((s.z1 - s.z0) / paso) + 1, v = new Int16Array(nx * nz);
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = s.x0 + i * paso, z = s.z0 + j * paso; v[j * nx + i] = s.dentro(x, z) ? Math.round(s.y(x, z) * 200) : -32768; }
     return { x0: s.x0, z0: s.z0, paso, nx, nz, v: B.lista(v, 1) };
@@ -128,15 +138,17 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   const pegada = (x: number, z: number) => { for (let k = 0; k < segs.length; k += 4) { const ax = segs[k], az = segs[k + 1], ex = segs[k + 2] - ax, ez = segs[k + 3] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(ax + ex * t - x, az + ez * t - z) < 1.1) return true; } return false; };
   // Ni bajo un ribazo o una piedra del río: asomaba media mata y el resto quedaba enterrado.
   const R = mallaRio(d).posiciones(), tapada = (x: number, z: number) => { for (let o = 0; o < R.length; o += 9) { const ax = R[o] - x, az = R[o + 2] - z, bx = R[o + 3] - x, bz = R[o + 5] - z, cx = R[o + 6] - x, cz = R[o + 8] - z; if (Math.abs(ax) > 9 || Math.abs(az) > 9) continue; const u = bx * cz - cx * bz, v = cx * az - ax * cz, w = ax * bz - bx * az, k = u + v + w; if (Math.abs(k) < 1e-6 || Math.min(u / k, v / k, w / k) < -0.35) continue; if ((u * R[o + 1] + v * R[o + 4] + w * R[o + 7]) / k > suelo(x, z) + 0.1) return true; } return false; };
+  // Ni sobre un firme dibujado aparte (explanadas, caminos de las ermitas) o a menos de 80 cm de su borde.
+  const pisa = (x: number, z: number) => [[0, 0], [0.8, 0], [-0.8, 0], [0, 0.8], [0, -0.8], [0.4, 0.4], [-0.4, -0.4], [0.4, -0.4], [-0.4, 0.4]].some(([a, b]) => firmes(x + a, z + b) > suelo(x + a, z + b) + 0.09);
   // Césped en pie sobre los suelos de hierba dibujados (piscinas, jardines, bancales y cunetas), sin pisar vasos, losas ni calvas.
   const VASOS = [[-55, -127.1, -42.9, -117.1, -58.6, -95.7, -70, -106.4], [-77.5, -124.5, -69.5, -117.5, -76, -110, -83.5, -116.5]];
   const otros = [...SUELOS.filter((q) => q.mat !== MAT.hierba).map((q) => q.p), ...VASOS];
   const cesped = SUELOS.filter((q) => q.mat === MAT.hierba).flatMap((q) => siembra(q.p, 'cesped', (x, z) => !otros.some((o) => dentro(x, z, o)) && aTapiaPiscina(x, z) > 0.9).map(([x, z, v]) => [x, suelo(x, z) + (q.sobre ?? 0) - 0.07, z, v]));
-  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z) && !tapada(x, z) && !RELLENOS.some((q) => dentro(x, z, q))).flatMap(([x, z, v]) => [Math.round(x * 32) / 32, Math.round(suelo(x, z) * 64) / 64, Math.round(z * 32) / 32, v]).concat(cesped.flat(), plantas().flatMap(([x, z, v, a]) => [x, suelo(x, z) + 0.08 + a, z, v])));
+  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z) && !tapada(x, z) && !pisa(x, z) && !RELLENOS.some((q) => dentro(x, z, q))).flatMap(([x, z, v]) => [Math.round(x * 32) / 32, Math.round(suelo(x, z) * 64) / 64, Math.round(z * 32) / 32, v]).concat(cesped.flat(), plantas().flatMap(([x, z, v, a]) => [x, suelo(x, z) + 0.08 + a, z, v])));
   const celdas: Record<string, { nombre: string; datos: Uint8Array }> = {};
   let tri = 0;
   for (const [k, s] of finos) { const P = new Paquete(), h = envasar(s, P, false); tri += s.p.length / 9; celdas[k] = { nombre: `c_${k.replace(',', '_')}.letux`, datos: P.cerrar({ mallas: [h] }) }; }
   aviso(`fijo: ${mallas.reduce((a, q) => a + q.x[1] / 3, 0)} triángulos en ${mallas.length} trozos; fino: ${tri} en ${finos.size}`);
   const base = B.cerrar({ mallas, suelos, segs: B.meter(segs), cables: B.meter(new Float32Array(urb.cables)), matas: B.meter(matas), celdas: Object.keys(celdas) });
-  return { base, celdas: Object.values(celdas) };
+  return { base, lejana: A.cerrar({ mallas: lejanas }), celdas: Object.values(celdas) };
 }

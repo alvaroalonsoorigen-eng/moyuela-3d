@@ -168,11 +168,12 @@ export function mallaCalles(d: Datos): Malla {
     m.con(MAT.liso, () => { for (let k = 0; k + 1 < T.length; k++) if (T[k + 1] - T[k] > 1e-4) m.quad(p(T[k], -1), p(T[k], 1), p(T[k + 1], 1), p(T[k + 1], -1), color, ARRIBA); });
   };
   const mia = (n: number, x: number, z: number, hueco = 0.35) => { const q = porCalle(x, z), v = q.get(n) ?? LEJOS; if (v > 0.02) return false; for (const [o, w] of q) if (o !== n && grupos[o] <= grupos[n] && w < hueco) return false; return true; };
-  const carreteras = d.calles.filter((c) => c.tipo === 'primary' || c.tipo === 'tertiary'), cruces: P2[] = [];
+  const carreteras = d.calles.filter((c) => c.tipo === 'primary' || c.tipo === 'tertiary'), cruces: [number, number, number, number, boolean][] = [];
   // Una carretera partida en tramos sigue siendo la misma: donde solo se juntan dos cabos no hay cruce, y la raya pasa entera por la unión.
   const cabos = (x: number, z: number) => carreteras.flatMap((o) => [0, o.p.length - 3].filter((k) => Math.hypot(o.p[k] - x, o.p[k + 2] - z) < 0.6).map((k) => ({ o, k })));
   const sigue = (x: number, z: number) => { const v = cabos(x, z); return v.length === 2 && v[0].o !== v[1].o && !carreteras.some((o) => v.every((w) => w.o !== o) && cercaDe(o, x, z, o.ancho / 2 + 3)); };
-  for (const c of carreteras) for (const k of [0, c.p.length - 3]) { const x = c.p[k], z = c.p[k + 2]; if (!sigue(x, z) && carreteras.some((o) => o !== c && cercaDe(o, x, z, o.ancho / 2 + 3))) cruces.push([x, z]); }
+  const sale = (o: Calle, k: number): P2 => { const j = k ? k - 3 : 3, x = o.p[j] - o.p[k], z = o.p[j + 2] - o.p[k + 2], l = Math.hypot(x, z) || 1; return [x / l, z / l]; };
+  for (const c of carreteras) for (const k of [0, c.p.length - 3]) { const x = c.p[k], z = c.p[k + 2]; if (!sigue(x, z) && carreteras.some((o) => o !== c && cercaDe(o, x, z, o.ancho / 2 + 3))) { const v = sale(c, k); cruces.push([x, z, v[0], v[1], cabos(x, z).some(({ o, k: q }) => { const w = sale(o, q); return o !== c && v[0] * w[0] + v[1] * w[1] < -0.85; })]); } }
   const vuelta = (p: number[]) => { const o: number[] = []; for (let k = p.length - 3; k >= 0; k -= 3) o.push(p[k], p[k + 1], p[k + 2]); return o; }, unidas = new Set<Calle>();
   /** Carretera sin nombre con todos sus tramos seguidos; nada si ya entró en otra. */
   const entera = (c: Calle): Calle | null => {
@@ -194,10 +195,12 @@ export function mallaCalles(d: Datos): Malla {
       const l = muestra(via, 2.5), acum = [0]; for (let k = 1; k < l.length; k++) acum.push(acum[k - 1] + Math.hypot(l[k][0] - l[k - 1][0], l[k][1] - l[k - 1][1]));
       const nor = (k: number): P2 => { const a = l[Math.max(0, k - 1)], b = l[Math.min(l.length - 1, k + 1)], q = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / q, (b[0] - a[0]) / q]; };
       const libre = l.map(([x, z]) => cruces.every(([a, b]) => Math.hypot(x - a, z - b) > c.ancho + 4));
+      // La línea del borde solo se abre por el lado por el que entra la otra carretera; por el de enfrente sigue (foto aérea).
+      const abierto = (k: number, o: number) => { const n = nor(k), g = Math.sign(o); return !cruces.some(([a, b, u, v, recta]) => !recta && Math.hypot(l[k][0] - a, l[k][1] - b) <= c.ancho + 4 && (u * n[0] + v * n[1]) * g > -0.25); };
       const en = (t: number): P2 => { let k = 0; while (k + 2 < l.length && acum[k + 1] < t) k++; const e = (t - acum[k]) / (acum[k + 1] - acum[k] || 1); return [l[k][0] + (l[k + 1][0] - l[k][0]) * e, l[k][1] + (l[k + 1][1] - l[k][1]) * e]; };
-      for (let k = 0; k + 1 < l.length; k++) if (libre[k] && libre[k + 1]) for (const o of [semi - 0.35, 0.35 - semi]) { const a = nor(k), b = nor(k + 1); tira([l[k][0] + a[0] * o, l[k][1] + a[1] * o], [l[k + 1][0] + b[0] * o, l[k + 1][1] + b[1] * o], 0.12, '#d5d2c8', 0.012, ASFALTO, a, b); }
+      for (let k = 0; k + 1 < l.length; k++) for (const o of [semi - 0.35, 0.35 - semi]) if (abierto(k, o) && abierto(k + 1, o)) { const a = nor(k), b = nor(k + 1); tira([l[k][0] + a[0] * o, l[k][1] + a[1] * o], [l[k + 1][0] + b[0] * o, l[k + 1][1] + b[1] * o], 0.12, '#d5d2c8', 0.012, ASFALTO, a, b); }
       // Los trazos van enteros: si un cruce corta uno, no se pinta el trozo que sobra.
-      for (let t = 0, k = 0; t + 3.5 < acum[acum.length - 1]; t += 7.5) { while (k + 1 < l.length && acum[k + 1] < t) k++; let q = k, bien = true; while (q < l.length && acum[q] < t + 3.5 + 2.5) { if (!libre[q]) bien = false; q++; } if (!bien) continue; const P = [t, t + 1.75, t + 3.5].map(en); { const [u, v] = [P[2][0] - P[0][0], P[2][1] - P[0][1]], h = Math.hypot(u, v) || 1, n: P2 = [-v / h, u / h]; tira(P[0], P[1], 0.12, '#d5d2c8', 0.012, ASFALTO, undefined, n); tira(P[1], P[2], 0.12, '#d5d2c8', 0.012, ASFALTO, n); } }
+      for (let t = 0, k = 0; t + 3.5 < acum[acum.length - 1]; t += 7.5) { while (k + 1 < l.length && acum[k + 1] < t) k++; let q = k, bien = true; while (q < l.length && acum[q] < t + 3.5 + 2.5) { if (!libre[q]) bien = false; q++; } if (!bien) continue; tira(en(t), en(t + 3.5), 0.12, '#d5d2c8', 0.012, ASFALTO); }
     }
   });
   return m;

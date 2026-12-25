@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { cargarDatos, type Datos } from './datos';
+import { avance } from './baja';
 import { LUGARES, type Lugar, SENS_RATON, TACTIL, URL_, abrirAyuda, abrirMenu, arrastrar, capturarRaton, entrada, getUi, girar, invertirGiro, irA, setUi, useUi, ventanaAbierta } from './entrada';
 import type { Pueblo } from './mundo/cocido';
 import type { Materiales } from './mundo/aparejo';
@@ -26,7 +27,7 @@ export default function App() {
   const reintentar = () => { if (!motorListo) { location.reload(); return; } setUi({ error: null }); setIntento((n) => n + 1); };
   useEffect(() => {
     const datosYa = cargarDatos();
-    motor.then(({ Escena: E, cargarPueblo, cargarMateriales }) => { motorListo = true; setEscena(() => E); return Promise.all([datosYa.then(async (d) => ({ d, p: await cargarPueblo(d) })), cargarMateriales(TACTIL)]); }).then(([{ d, p }, mt]) => { setMats(mt); setPueblo(p); setDatos(d); setUi({ cargado: true }); }, (e) => setUi({ error: String(e) }));
+    motor.then(({ Escena: E, cargarPueblo, cargarMateriales }) => { motorListo = true; setEscena(() => E); return Promise.all([datosYa, cargarPueblo(datosYa), cargarMateriales(TACTIL)]); }).then(([d, p, mt]) => { setMats(mt); setPueblo(p); setDatos(d); setUi({ cargado: true }); }, (e) => setUi({ error: String(e) }));
   }, [intento]);
   return (
     <>
@@ -57,7 +58,8 @@ function Fallo({ reintentar }: { reintentar: () => void }) {
 function Entrada({ reintentar }: { reintentar: () => void }) {
   const tactil = useUi((u) => u.tactil);
   const dentro = useUi((u) => u.dentro), cargado = useUi((u) => u.cargado), error = useUi((u) => u.error);
-  const [yaEntro, setYaEntro] = useState(false);
+  const [yaEntro, setYaEntro] = useState(false), [parte, setParte] = useState(0);
+  useEffect(() => avance.oye(setParte), []);
   if (dentro) return null;
   const entrar = (l?: Lugar) => {
     if (!cargado) return;
@@ -75,7 +77,7 @@ function Entrada({ reintentar }: { reintentar: () => void }) {
         <p className="sub">{PUEBLO.sub}</p>
         <p className="intro">Pasea por las calles de {PUEBLO.nombre} desde el navegador, sin instalar nada.</p>
         <button className="principal" disabled={!cargado && !error} onClick={() => (error ? reintentar() : entrar())} aria-live="polite">
-          {error ? 'Reintentar' : !cargado ? 'Preparando el pueblo…' : yaEntro ? 'Seguir paseando' : 'Entrar en el pueblo'}
+          {error ? 'Reintentar' : !cargado ? <>Preparando el pueblo…{parte > 0 && <span aria-hidden="true"> {parte} %</span>}</> : yaEntro ? 'Seguir paseando' : 'Entrar en el pueblo'}
         </button>
         {error && <p className="fallo">No se ha podido cargar el pueblo. Comprueba la cobertura y vuelve a intentarlo. Si sigue igual, prueba con otro navegador actualizado.</p>}
         {!error && <>

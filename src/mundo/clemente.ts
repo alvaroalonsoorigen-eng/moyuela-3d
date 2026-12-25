@@ -4,6 +4,7 @@
  *  La cuarta esquina no lleva linterna: en la foto aérea se ve solo su tambor con cubierta clara. */
 import { MAT, type Malla, type V3 } from './malla';
 import type { Segmento } from './edificios';
+import { atrio } from './clementedetalle';
 import { al, APLANTILLADO, arco, ARRIBA, cuadro, esfera, HIERRO, LABRADA, LADRILLO, obra, type P2, Plano, SILLAR, tono, torno, tubo, vano, voluta } from './obra';
 
 const PIEDRA = '#a08069', CLARO = ['#bfa98d', '#c4ab8a', '#b39a80'], PORTADA = '#a98a71', LISTA = '#9f7f67', BARRO = '#92705c', BARRO_C = '#9d7a65', MAMP = '#c3b298', TEJA_A = '#887c8d', TEJA_S = ['#a98a72', '#b4906f', '#9c7d69', '#b79c80'], CAL = '#ddd8cd', OSCURO = '#1d1713', CREMA = '#c9b795';
@@ -178,15 +179,7 @@ export function mallaClemente(m: Malla, d: Malla, suelo: (x: number, z: number) 
       S.imposta(m, [[c - 0.11, 0], [c - 0.11, 0.34], [c + 0.11, 0.34], [c + 0.11, 0]], [[0.05, 0], [0.02, 0.1], [0, 0.2], [0, 0.42], [0.06, 0.5], [0.06, 0.56], [0, 0.58]], hb, PORTADA); const bola = (s: number, h: number, r: number) => { const o = S.en(s, h, 0.2); torno(m, o, [[r * 0.55, 0], [r * 0.6, 0.03], [r * 0.3, 0.07], [r * 0.3, 0.1]], 12, PORTADA); esfera(m, [o[0], o[1] + 0.09 + r, o[2]], r, PORTADA, 14); }; bola(c, hb + 0.58, 0.135);
       for (const e of [-1, 1]) { S.imposta(m, [[c + e * 0.86 - 0.1, 0], [c + e * 0.86 - 0.1, 0.3], [c + e * 0.86 + 0.1, 0.3], [c + e * 0.86 + 0.1, 0]], [[0, 0], [0, 0.34], [0.03, 0.36], [0.03, 0.42], [0, 0.43]], hb + 0.1, PORTADA); bola(c + e * 0.86, hb + 0.53, 0.105); } }); }
 
-  // ==================== al pie: gradas, andén, placas y atril ====================
-  { const pie = (s: number, v: number) => { const q = S.en(s, 0, v); return suelo(q[0], q[2]) + 0.1 - Y; };
-    m.con(MAT.hormigon, () => { S.caja(m, c - 1.45, c + 1.45, -0.5, -0.005, 0, 1.15, '#a9a196', 0.02); S.caja(m, c - 1.9, c + 1.9, -0.6, -0.16, 0, 1.55, '#a39b90', 0.02); S.caja(m, -0.1, W + 0.1, -0.7, -0.27, 0, 2.3, '#9c9388', 0.02); });
-    O.comun(new Plano(((q) => [q[0], q[2]] as P2)(S.en(-0.1, 0, 2.31)), ((q) => [q[0], q[2]] as P2)(S.en(W + 0.1, 0, 2.31)), Y, S.cota), 2, cuadro(0, W + 0.2, Math.min(pie(0, 2.4), pie(W, 2.4)) - 0.25, -0.29), [], '#b3a58d');
-    m.con(MAT.plastico, () => { S.caja(m, 2.36, 2.68, 1.94, 2.26, 0, 0.014, '#dfe4e6', 0.004); S.caja(m, 1.38, 1.56, 2.4, 2.56, 0, 0.012, '#d9d4c8', 0.004); }); d.con(MAT.plastico, () => { for (const [h, w_] of [[2.17, 0.06], [2.1, 0.1], [2.03, 0.12]]) S.rect(d, 2.52 - w_, 2.52 + w_, h, h + 0.025, 0.016, '#3f6fa0'); });
-    // atril informativo de dos postes con cabecera curva
-    const h = pie(1.8, 1.7) + 0.02, V = 1.7, a = 1.35, b = 2.3, cab = Array.from({ length: 9 }, (_, k): P2 => { const f = k / 8; return [a + (b - a) * f, h + 1.78 + 0.13 * Math.sin(f * Math.PI)]; });
-    m.con(MAT.metal, () => { for (const s of [a, b - 0.07]) S.caja(m, s, s + 0.07, h - 0.45, h + 1.8, V - 0.035, V + 0.035, '#e9ecee', 0.006); for (const [v, g] of [[V + 0.03, 1], [V - 0.03, -1]]) { const P: P2[] = [[a, h + 0.62], [b, h + 0.62], ...[...cab].reverse()]; for (let k = 1; k + 1 < P.length; k++) m.tri(S.en(...P[0], v), S.en(...P[k], v), S.en(...P[k + 1], v), '#e9ecee', S.dir(0, 0, g)); } });
-    m.con(MAT.plastico, () => { S.rect(m, a + 0.09, b - 0.09, h + 0.7, h + 1.72, V + 0.034, '#6f5a76'); S.rect(m, a + 0.32, b - 0.14, h + 0.95, h + 1.35, V + 0.037, '#cfe0e2'); S.rect(m, a + 0.09, b - 0.09, h + 0.7, h + 0.85, V + 0.037, '#3e3a52'); }); d.con(MAT.plastico, () => { for (let k = 0; k < 4; k++) S.rect(d, a + 0.14, a + 0.14 + 0.5 * (0.6 + 0.4 * al(k)), h + 1.42 + k * 0.06, h + 1.44 + k * 0.06, V + 0.037, '#d8d0dc'); });
-    const p = S.en(a, 0, V), q = S.en(b, 0, V); seg.push([p[0], p[2], q[0], q[2]]); }
+  // Al pie: atrio de mampostería, rampa de tierra y carteles, en clementedetalle.ts
+  seg.push(...(atrio(m, d, S, c, suelo) as Segmento[]));
   return seg;
 }

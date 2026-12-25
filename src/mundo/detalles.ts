@@ -11,6 +11,7 @@ import { escudo } from './escudo';
 import type { Segmento } from './edificios';
 import { ACERAS_SC, ALCORQUE_SC } from './asiento';
 import { sueloPiedad } from './plazapiedad';
+import { sueloClemente } from './clementedetalle';
 
 export type P2 = [number, number];
 type Suelo = (x: number, z: number) => number;
@@ -136,6 +137,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
   firme([[-235.4, -111.4], [-229.3, -107.1], [-225, -102.1], [-220, -97.1], [-214.3, -90], [-207.9, -82.1], [-204.3, -80.4], [-200, -77.1], [-193.6, -70.7], [-188.6, -67.9], [-188.6, -73.6], [-194.3, -78.6], [-198.9, -82.9], [-200, -85], [-197.1, -89.3], [-196.8, -92.9], [-192.9, -97.9], [-187.1, -101.4], [-182.9, -105.7], [-172.5, -120.4], [-178.6, -121.4], [-187.1, -110.7], [-192.6, -103.6], [-197.2, -98.4], [-199.6, -94.9], [-208.7, -89.3], [-214.6, -96.8], [-215.7, -102.1], [-221.4, -108.6], [-224.6, -108.2], [-229.3, -113.6], [-234, -116]], 0.12, MAT.asfalto, '#8a837a', 2);
   // explanada de hormigón ante la portada de San Clemente
   firme([[-190.6, -160.2], [-179.6, -171.2], [-176.6, -168.4], [-172.4, -160.2], [-172.8, -156.4], [-181, -157.6], [-190, -161.6]], 0.115, MAT.hormigon, '#8f8579', 2);
+  sueloClemente(m, suelo, firme, cinta, acera, cable, choca, segs);
   // ==================== calle Capitán Godoy ====================
   // calzada de unos 9 m, rigola central y acera de baldosa con bordillo a cada lado (foto aérea y Street View)
   { const eje: P2[] = [[-54.5, -58.6], [-2.3, 11], [44.6, 46.4], [96.8, 91.7]];
@@ -173,7 +175,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
     // cinco franjas que bajan al nivel del terreno en los bordes, para que no se vea el canto
     m.con(MAT.tierra, () => { const fila = (k: number): V3[] => { const { p, u } = f[k], w = ANCHO * (0.88 + 0.2 * azar(Math.round(k / 3))); return [-1, -0.62, -0.2, 0.2, 0.62, 1].map((t, i): V3 => { const x = p[0] - u[1] * t * w * 0.5, z = p[1] + u[0] * t * w * 0.5; return [x, suelo(x, z) + [-0.06, 0.13, 0.1, 0.1, 0.13, -0.06][i], z]; }); };
       for (let k = 0; k + 1 < f.length; k++) { if (enCalle(...f[k].p) || enCalle(...f[k + 1].p)) continue; const a = fila(k), b = fila(k + 1); for (let i = 0; i < 5; i++) m.quad(a[i], a[i + 1], b[i + 1], b[i], tono[(k * 7 + i) % 3], ARRIBA); } });
-    for (let k = 0; k < 170; k++) { const q = f[Math.floor(azar(k * 3 + 1) * f.length)], t = (azar(k * 5 + 2) - 0.5) * 7, x = q.p[0] - q.u[1] * t, z = q.p[1] + q.u[0] * t; if (Math.abs(t) > 1.2 && !enCalle(x, z)) roca(x, suelo(x, z) + 0.13, z, 0.07 + 0.13 * azar(k), ['#b9a08c', '#a98f7d', '#c4b3a1'][k % 3], 0.6); } }
+    for (let k = 0; k < 170; k++) { const q = f[Math.floor(azar(k * 3 + 1) * f.length)], t = (azar(k * 5 + 2) - 0.5) * 7, x = q.p[0] - q.u[1] * t, z = q.p[1] + q.u[0] * t; if (Math.abs(t) > 1.2 && !enCalle(x, z)) roca(x, suelo(x, z) + 0.1, z, 0.04 + 0.055 * azar(k), ['#a3937a', '#94866f', '#b0a188'][k % 3], 0.6); } }
 
   // ==================== pista cubierta y frontón, junto al cauce ====================
   // planta de la foto aérea y alturas del láser; el frontón, según la foto del Catastro (2015)
@@ -218,12 +220,10 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
     vaso([[-55, -127.1], [-42.9, -117.1], [-58.6, -95.7], [-70, -106.4]], [[-55.7, -121.7], [-48.1, -115.7], [-60, -100.5], [-67.1, -107.1]]);
     vaso([[-77.5, -124.5], [-69.5, -117.5], [-76, -110], [-83.5, -116.5]], [[-77.8, -119.7], [-73.2, -117], [-76, -113.2], [-80.3, -116]]);
     // tapia blanca con valla hacia el cauce
-    const l: P2[] = [[-62.5, -84.5], [-55, -93.4], [-47.5, -102.7], [-40, -112], [-34, -119.6]]; for (let k = 0; k + 1 < l.length; k++) for (const P of [frente(l[k], l[k + 1]), frente(l[k + 1], l[k])]) { const g = suelo(...l[k]) + 1.55; caja(P, 0, P.L, g - 2.4, g, 0, 0.11, '#ece8df', MAT.enfoscado); caja(P, 0, P.L, g, g + 0.07, 0, 0.15, '#d9d3c7', MAT.hormigon); } for (let k = 0; k + 1 < l.length; k++) segs.push([...l[k], ...l[k + 1]]);
+    const l: P2[] = [[-62.5, -84.5], [-55, -93.4], [-47.5, -102.7], [-40, -112], [-33.5, -120.55]]; for (let k = 0; k + 1 < l.length; k++) for (const P of [frente(l[k], l[k + 1]), frente(l[k + 1], l[k])]) { const g = suelo(...l[k]) + 1.55; caja(P, 0, P.L, g - 2.4, g, 0, 0.11, '#ece8df', MAT.enfoscado); caja(P, 0, P.L, g, g + 0.07, 0, 0.15, '#d9d3c7', MAT.hormigon); } for (let k = 0; k + 1 < l.length; k++) segs.push([...l[k], ...l[k + 1]]);
     for (let k = 0; k + 1 < l.length; k++) { const P = frente(l[k], l[k + 1]), g = suelo(...l[k]) + 1.55; m.con(MAT.metal, () => { for (let s = 0; s < P.L; s += 2.4) { const [x, , z] = P.en(s, 0, 0); poste(m, x, z, g, g + 1.1, 0.05, '#8c9290'); } for (const h of [0.3, 0.7, 1.05]) for (const v of [1, -1]) P.caja(m, 0, P.L, g + h, g + h + 0.015, v * 0.005, v * 0.01, '#9aa09d'); }); }
-    // cipreses por parejas; el abeto de 2018 ya no está en la aérea de 2024
-    const cipres = (x: number, z: number, h: number) => { const y = suelo(x, z); m.con(MAT.hoja, () => hojas(m, 2600, x * 7 + z, 0.24, ['#3c4c2c', '#4a5a34', '#5b6538', '#35442a'], (a, b) => { const g = a * 6.283 * 5, r = 0.95 * Math.pow(Math.sin(Math.min(1, b * 0.93 + 0.07) * 3.05), 0.55); return { p: [x + Math.cos(g) * r, y + 0.2 + b * h, z + Math.sin(g) * r], n: [Math.cos(g), 0.35, Math.sin(g)] }; })); m.con(MAT.madera, () => poste(m, x, z, y - 0.2, y + h * 0.8, 0.5, '#33402a')); choca(x, z, 0.3); };
-    // cinco parejas junto al vaso (foto aérea de agosto de 2024)
-    for (const [x, z, h] of [[-59.2, -95.3, 5], [-56, -100.1, 5], [-51.5, -106.1, 5], [-48.8, -109.4, 6], [-45.8, -113.6, 6]]) { cipres(x, z, h + 0.3 * azar(x)); cipres(x + 1.05, z - 1.4, h - 0.3 * azar(z)); } }
+    // Los cipreses por parejas van en scripts/arboles.json, con la vegetación común: así tronco y copa salen a la vez.
+  }
   void caja3; void raya;  void tapa; void barandilla; void farola; void fernandina; void cerca; void grande;
   // ==================== jardinera triangular con el letrero del pueblo y sus dos parterres ====================
   { firme([[106.4, 97.4], [109, 95.6], [114.6, 101.2], [118.3, 108.4], [120.6, 117], [116, 118.6], [113.4, 113.4], [110, 107.2]], 0.14, MAT.hormigon, '#8f8579', 2);

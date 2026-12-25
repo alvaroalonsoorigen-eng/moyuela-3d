@@ -28,5 +28,5 @@ const ABETOS_H: Fila[] = [[-143.9, 275.3, 2.5, 5], [35.6, -86.3, 1.75, 5]];
 export const deHuerta = (l: Fila[], platanos: readonly (readonly number[])[]): Arbol[] => [...platanos.map(([x, z]) => [x, z, 1.6, 6]), ...ABETOS_H, ...sin(l, platanos as Fila[])].map(([x, z, s, t, f]) => { const [porte, kr, tono, kh] = HUERTA[t]; return { x, z, r: s * kr, h: s * kh * (f || 0.95 + 0.1 * Math.abs(Math.sin(x * 12.9 + z * 78.2))), porte, tono }; });
 
 /** Inventario de S/rep2/verde/<pueblo>.json: {x, z, copa_m (diámetro), alto_m, tipo}. Sin altura, la proporción corriente del porte. */
-const PROPORCION: Record<Porte, number> = { chopo: 5.5, platano: 2.1, podado: 2.1, cipres: 8, pino: 2.5, encina: 1.9, frutal: 2, generico: 2.4, olivo: 1.9, abeto: 3.7, arbusto: 1.2 };
+const PROPORCION: Record<Porte, number> = { chopo: 5.5, platano: 2.1, podado: 2.1, cipres: 8, pino: 2.5, encina: 1.9, frutal: 2, generico: 2.4, olivo: 1.9, abeto: 3.7, arbusto: 1.2, cedro: 3.5 };
 export const deInventario = (l: { x: number; z: number; copa_m: number; alto_m: number | null; tipo: Porte }[]): Arbol[] => l.map((a) => ({ x: a.x, z: a.z, r: a.copa_m / 2, h: a.alto_m ?? (a.copa_m / 2) * PROPORCION[a.tipo], porte: a.tipo }));

@@ -4,6 +4,7 @@ import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
 import { anotaHueco } from './bordes';
 import { casaPiedad } from './plazapiedad';
+import { casaGodoy } from './godoydetalle';
 import { esMonumento, mallaMonumentos } from './monumentos';
 import { antena, baranda, pintarForja, elegirCochera, balconR, cables, contador, placa, portonR, puertaR, recercado, teja, ventanaR, type Hueco } from './carpinteria';
 
@@ -598,6 +599,7 @@ function fachada(m: Malla, P: Pared, c: Ctx, principal: boolean) {
   const g = (s: number) => { const [x, , z] = P.en(s, 0, 0.6), [u, , v] = P.en(s, 0, 0.25), h = c.suelo(x, z), q = Math.max(c.pisa(u, v), c.pisa(x, z)); return q > h + 0.05 ? q - 0.012 : h; };
 
   if (casaPiedad(c.e.id, P, c.mm, m, c.cortes, g)) return;
+  if (casaGodoy(c.e.id, P, c.mm, m, c.cortes, g)) return;
   if (f.pu === 'ciega') return;
   if (principal && f.h) { compuesta(m, P, c, f.h, g); return; }
   for (const o of f.otras ?? []) {

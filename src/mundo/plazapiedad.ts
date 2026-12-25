@@ -4,6 +4,7 @@
 import { azar } from '../datos';
 import { anotaHueco } from './bordes';
 import { barra, caja_, pintarForja, recercado, teja, ventanaR, type Hueco } from './carpinteria';
+import { casasClemente } from './clementedetalle';
 import type { Segmento } from './edificios';
 import { GLIFOS, glifo } from './detalles';
 import { MAT, matiz, type Malla, type V3 } from './malla';
@@ -14,12 +15,12 @@ type Suelo = (x: number, z: number) => number;
 const ARRIBA: V3 = [0, 1, 0], HIERRO = '#26272a', CAL = '#e9e6df';
 
 /** Una fachada: `m` se ve siempre, `d` solo de cerca, y `pie(s)` es la cota de la acera. */
-type Ctx = { P: Pared; Q: Plano; m: Malla; d: Malla; pie: (s: number) => number; vanos: [number, number, number, number][] };
-type Pieza = { s: number; h?: [number, number, number, number]; puerta?: 1; f?: (k: Ctx) => void };
-type Cara = { ids: string[]; a: P2; b: P2; extra?: 1; piezas: Pieza[] };
+export type Ctx = { P: Pared; Q: Plano; m: Malla; d: Malla; pie: (s: number) => number; vanos: [number, number, number, number][] };
+export type Pieza = { s: number; h?: [number, number, number, number]; puerta?: 1; f?: (k: Ctx) => void };
+export type Cara = { ids: string[]; a: P2; b: P2; extra?: 1; piezas: Pieza[] };
 
-const linea = (a: P2, b: P2) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), p = new Pared(a[0], a[1], (b[0] - a[0]) / L, (b[1] - a[1]) / L, L); p.nx = -p.uz; p.nz = p.ux; return p; };
-const H = (h: [number, number, number, number]): Hueco => ({ a: h[0], b: h[1], y0: h[2], y1: h[3] });
+export const linea = (a: P2, b: P2) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), p = new Pared(a[0], a[1], (b[0] - a[0]) / L, (b[1] - a[1]) / L, L); p.nx = -p.uz; p.nz = p.ux; return p; };
+export const H = (h: [number, number, number, number]): Hueco => ({ a: h[0], b: h[1], y0: h[2], y1: h[3] });
 const sombra = (c: string, k: number) => matiz(c, 0.5, 0).multiplyScalar(k);
 
 // ---------- piezas de fachada ----------
@@ -31,15 +32,15 @@ const mancha = (s: number, y: number, rx: number, ry: number, c: string, n = 0, 
   for (let k = 0; k + 1 < xs.length; k++) { const a = xs[k], b = xs[k + 1]; if (b - a < 1e-4) continue; let l: [number, number, number, number][] = [[alto(a, 0), alto(b, 0), alto(a, 1), alto(b, 1)]];
     for (const h of hu) if (h[0] < (a + b) / 2 && h[1] > (a + b) / 2) l = l.flatMap(([p, q, r, t]): [number, number, number, number][] => [[p, q, Math.min(r, h[2]), Math.min(t, h[2])], [Math.max(p, h[3]), Math.max(q, h[3]), r, t]]);
     for (const [p, q, r, t] of l) if (r > p + 0.005 && t > q + 0.005) m.quad(P.en(a, p, v), P.en(b, q, v), P.en(b, t, v), P.en(a, r, v), c, [P.nx, 0, P.nz]); } }) });
-const plancha = (a: number, b: number, y0: number, y1: number, v: number, c: string, mat: number = MAT.enfoscado, detalle = false): Pieza => ({ s: (a + b) / 2, f: ({ P, m, d }) => { const M = detalle ? d : m; M.con(mat, () => P.caja(M, a, b, y0, y1, 0, v, c)); } });
-const letras = (M: Malla, P: Pared, t: string, s: number, y: number, h: number, w: number, v: number, c: string) => { const e = w / [...t].reduce((q, x) => q + (GLIFOS[x]?.[0] ?? 0.4), 0); let x = s - w / 2; M.con(MAT.plastico, () => { for (const ch of t) { for (const f of glifo(ch)) { const [a, b, q] = f.map(([p, r]) => P.en(x + p * e, y + r * h, v)); M.tri(a, b, q, c, [P.nx, 0, P.nz]); } x += (GLIFOS[ch]?.[0] ?? 0.4) * e; } }); };
+export const plancha = (a: number, b: number, y0: number, y1: number, v: number, c: string, mat: number = MAT.enfoscado, detalle = false): Pieza => ({ s: (a + b) / 2, f: ({ P, m, d }) => { const M = detalle ? d : m; M.con(mat, () => P.caja(M, a, b, y0, y1, 0, v, c)); } });
+export const letras = (M: Malla, P: Pared, t: string, s: number, y: number, h: number, w: number, v: number, c: string) => { const e = w / [...t].reduce((q, x) => q + (GLIFOS[x]?.[0] ?? 0.4), 0); let x = s - w / 2; M.con(MAT.plastico, () => { for (const ch of t) { for (const f of glifo(ch)) { const [a, b, q] = f.map(([p, r]) => P.en(x + p * e, y + r * h, v)); M.tri(a, b, q, c, [P.nx, 0, P.nz]); } x += (GLIFOS[ch]?.[0] ?? 0.4) * e; } }); };
 /** Azulejo de portal blanco con cifras azules. */
-const numero = (s: number, y: number, n: string, w = 0.15): Pieza => ({ s, f: ({ P, d }) => { d.con(MAT.plastico, () => { P.caja(d, s - w / 2, s + w / 2, y - 0.075, y + 0.075, 0, 0.012, '#3d5a8f'); P.plano(d, s - w / 2 + 0.01, s + w / 2 - 0.01, y - 0.065, y + 0.065, 0.014, '#eeece4'); }); letras(d, P, n, s, y - 0.04, 0.08, 0.05 * n.length, 0.017, '#2c4a86'); } });
-const cajita = (s: number, y: number, w: number, h: number, v: number, c: string): Pieza => ({ s, f: ({ P, d }) => d.con(MAT.plastico, () => { P.caja(d, s - w / 2, s + w / 2, y - h / 2, y + h / 2, 0, v, c); P.caja(d, s - w / 2 + 0.03, s + w / 2 - 0.03, y + h * 0.05, y + h * 0.38, v, v + 0.006, '#6b6e70'); }) });
+export const numero = (s: number, y: number, n: string, w = 0.15): Pieza => ({ s, f: ({ P, d }) => { d.con(MAT.plastico, () => { P.caja(d, s - w / 2, s + w / 2, y - 0.075, y + 0.075, 0, 0.012, '#3d5a8f'); P.plano(d, s - w / 2 + 0.01, s + w / 2 - 0.01, y - 0.065, y + 0.065, 0.014, '#eeece4'); }); letras(d, P, n, s, y - 0.04, 0.08, 0.05 * n.length, 0.017, '#2c4a86'); } });
+export const cajita = (s: number, y: number, w: number, h: number, v: number, c: string): Pieza => ({ s, f: ({ P, d }) => d.con(MAT.plastico, () => { P.caja(d, s - w / 2, s + w / 2, y - h / 2, y + h / 2, 0, v, c); P.caja(d, s - w / 2 + 0.03, s + w / 2 - 0.03, y + h * 0.05, y + h * 0.38, v, v + 0.006, '#6b6e70'); }) });
 const bajante = (s: number, y0: number, y1: number, c: string): Pieza => ({ s, f: ({ P, m, d }) => { m.con(MAT.metal, () => tubo(m, [P.en(s, y1, 0.07), P.en(s, y0 + 0.12, 0.07), P.en(s, y0, 0.16)], 0.042, c, 8)); d.con(MAT.metal, () => { for (let y = y0 + 0.7; y < y1; y += 1.6) P.caja(d, s - 0.055, s + 0.055, y, y + 0.03, 0, 0.118, tono(c, 0.2, 0.3)); }); } });
 const hilo = (l: P2[], r = 0.011, c = '#1c1b1b'): Pieza => ({ s: l.reduce((q, p) => q + p[0], 0) / l.length, f: ({ P, d }) => d.con(MAT.plastico, () => tubo(d, l.map(([s, y]) => P.en(s, y, 0.03)), r, c, 5)) });
 /** Barandilla a paño: pasamanos, pletinas y barrotes; con cenefa abajo si la lleva. */
-const antepecho = (P: Pared, M: Malla, a: number, b: number, y: number, alto: number, c: string, cenefa = false, v = 0.05) => M.con(MAT.metal, () => {
+export const antepecho = (P: Pared, M: Malla, a: number, b: number, y: number, alto: number, c: string, cenefa = false, v = 0.05) => M.con(MAT.metal, () => {
   const n = Math.max(4, Math.round((b - a) / 0.115)); for (const [h, g] of [[0.03, 0.01], [alto - 0.02, 0.016], ...(cenefa ? [[0.24, 0.008]] : [])]) P.caja(M, a - 0.03, b + 0.03, y + h, y + h + g * 1.6, v - 0.014, v + 0.014, c);
   for (const s of [a - 0.03, b + 0.01]) for (const h of [0.04, alto - 0.03]) P.caja(M, s, s + 0.02, y + h, y + h + 0.02, 0, v, c);
   for (let k = 0; k <= n; k++) barra(M, P, a + ((b - a) * k) / n, y + 0.03, y + alto, v, 0.0065, c);
@@ -47,19 +48,19 @@ const antepecho = (P: Pared, M: Malla, a: number, b: number, y: number, alto: nu
 });
 /** Hueco con persiana, carpintería y vierteaguas; el derrame toma el color `jamba`. */
 type OpV = { jamba: string; carp?: string; per?: number; cPer?: string; prof?: number; reja?: string; alf?: string; dintel?: string; cenefa?: boolean; bar?: [number, string]; rec?: [number, string]; metal?: boolean; sem?: number };
-const ventana = (h: [number, number, number, number], o: OpV): Pieza => ({ s: (h[0] + h[1]) / 2, h, f: ({ P, m, d }) => {
+export const ventana = (h: [number, number, number, number], o: OpV): Pieza => ({ s: (h[0] + h[1]) / 2, h, f: ({ P, m, d }) => {
   const q = H(h); if (o.rec) recercado(d, P, q, o.rec[0], o.rec[1], false, 0.02);
   ventanaR(m, d, P, q, { carp: o.carp ?? '#dedbd3', pared: o.jamba, prof: o.prof ?? 0.2, persiana: o.per ?? 0, colorPersiana: o.cPer, alfeizar: o.alf, metal: o.metal ?? true, sem: o.sem ?? 5.5 });
   if (o.dintel) d.con(MAT.piedra, () => P.caja(d, q.a - 0.12, q.b + 0.12, q.y1, q.y1 + 0.06, -0.02, 0.035, o.dintel!));
   if (o.reja) rejilla(P, d, q, 0.06, o.reja);
   if (o.bar) antepecho(P, d, q.a, q.b, q.y0, o.bar[0], o.bar[1], o.cenefa); } });
 /** Reja de barrotes con travesaños; `cuadros` la hace de cuadrícula. */
-const rejilla = (P: Pared, M: Malla, h: Hueco, v: number, c: string, paso = 0.12, cuadros = false, sale = 0.05) => M.con(MAT.metal, () => {
+export const rejilla = (P: Pared, M: Malla, h: Hueco, v: number, c: string, paso = 0.12, cuadros = false, sale = 0.05) => M.con(MAT.metal, () => {
   const a = h.a - sale, b = h.b + sale, y0 = h.y0 - sale, y1 = h.y1 + sale, n = Math.max(3, Math.round((b - a) / paso)), f = cuadros ? Math.round((y1 - y0) / 0.16) : 2;
   for (let k = 0; k <= n; k++) barra(M, P, a + ((b - a) * k) / n, y0, y1, v, 0.0072, c);
   for (let k = 0; k <= f; k++) { const y = y0 + 0.02 + ((y1 - y0 - 0.05) * k) / f; P.caja(M, a, b, y, y + 0.013, v - 0.013, v + 0.013, c); if (k % 3 === 0 || k === f) for (const s of [a, b - 0.015]) P.caja(M, s, s + 0.015, y, y + 0.015, 0, v, c); } });
 /** Balcón de losa fina con barandilla de forja que vuela; `centro` añade el adorno de volutas. */
-const balcon = (P: Pared, m: Malla, d: Malla, a: number, b: number, y: number, v: number, alto: number, losa: string, centro = false) => {
+export const balcon = (P: Pared, m: Malla, d: Malla, a: number, b: number, y: number, v: number, alto: number, losa: string, centro = false) => {
   m.con(MAT.piedra, () => { P.caja(m, a - 0.03, b + 0.03, y - 0.07, y, 0, v + 0.03, losa); P.caja(m, a + 0.03, b - 0.03, y - 0.12, y - 0.07, 0, v - 0.04, losa); });
   d.con(MAT.metal, () => { for (const [h, g] of [[alto, 0.028], [0.07, 0.014]]) { P.caja(d, a, b, y + h - g, y + h, v - 0.018, v + 0.018, HIERRO); for (const s of [a, b - 0.028]) P.caja(d, s, s + 0.028, y + h - g, y + h, 0, v, HIERRO); }
     const n = Math.round((b - a) / 0.125), medio = (a + b) / 2; for (let k = 0; k <= n; k++) { const s = a + 0.014 + ((b - a - 0.028) * k) / n; if (centro && Math.abs(s - medio) < 0.2) continue; barra(d, P, s, y + 0.01, y + alto, v, k % n ? 0.007 : 0.012, HIERRO); }
@@ -171,8 +172,8 @@ function arcoLadrillo(s: number, y: number, r: number, g: number): Pieza { retur
 
 /** Lo llama edificios.ts en cada pared: abre los huecos y dibuja las piezas que caen en ella. Devuelve true si la fachada ya no necesita la ficha. */
 export function casaPiedad(id: string, W: Pared, m: Malla, d: Malla, cortes: Hueco[], g: (s: number) => number): boolean {
-  let hecha = false; if (!CASAS.some((c) => c.ids.includes(id))) return false;
-  for (const c of CASAS) {
+  let hecha = false; const LISTA = [...CASAS, ...casasClemente()]; if (!LISTA.some((c) => c.ids.includes(id))) return false;
+  for (const c of LISTA) {
     if (!c.ids.includes(id)) continue; const P = linea(c.a, c.b), s = (x: number, z: number) => (x - P.x) * P.ux + (z - P.z) * P.uz, v = (x: number, z: number) => (x - P.x) * P.nx + (z - P.z) * P.nz, fin = W.en(W.L, 0, 0);
     if (Math.abs(v(W.x, W.z)) > 0.35 || Math.abs(v(fin[0], fin[2])) > 0.35 || W.nx * P.nx + W.nz * P.nz < 0.95) continue;
     // La pared del edificio corre de derecha a izquierda: s1 es su principio visto desde la calle.

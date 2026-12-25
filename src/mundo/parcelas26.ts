@@ -77,6 +77,8 @@ export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordi
   // Suelo de la pérgola del parque y pavimento rojo entre los dos vasos y el bar de las piscinas
   { p: [-16.7, -168.6, -12.6, -168.6, -12.6, -147.6, -16.7, -147.6], c: '#b9a08c', mat: MAT.baldosa, sobre: 0.17 },
   { p: [-69.5, -117.5, -66.3, -111.5, -70, -106.4, -66, -102.7, -71.5, -99.5, -73.9, -98.3, -77.3, -94.3, -85.8, -101.6, -82.4, -105.5, -79.8, -108.6, -76, -110], c: '#b0776b', mat: MAT.adoquin, sobre: 0.13 },
+  // Plazoleta clara donde la pista cruza la rambla: contorno de la foto aérea; en la imagen parece hormigón
+  { p: [-126, 68.9, -123.5, 68, -119.8, 69.4, -117.6, 74.4, -115, 81, -112, 87.6, -115.6, 89.4, -119.2, 90, -121.6, 86.4, -124.8, 84.6, -129.4, 85.2, -131.6, 83.2, -127, 80.4, -126, 77.6, -127, 76.4, -126.2, 74], c: CLARO, mat: MAT.hormigon, sobre: 0.14, junta: 6 },
   // Losa de hormigón al este de la nave 2200082
   { p: [-357.4, 5.6, -352.8, 3.2, -349.6, 8.8, -353.6, 11.4], c: CLARO, mat: MAT.hormigon, sobre: 0.13 },
 ];
@@ -149,7 +151,7 @@ export function plantas(): number[][] {
 
 /** Prado suelto en el campo: la hierba se funde con la tierra en un borde irregular, sin canto ni línea recta. */
 function prado(m: Malla, suelo: Suelo, r: P2[], sobre: number, c: string) {
-  const T = '#b9a583', C = 0.8, xs = r.map((p) => p[0]), zs = r.map((p) => p[1]);
+  const T = '#6f6b54', C = 0.8, xs = r.map((p) => p[0]), zs = r.map((p) => p[1]);
   const orilla = (x: number, z: number) => { let o = 1e9; r.forEach((a, k) => { const b = r[(k + 1) % r.length], ex = b[0] - a[0], ez = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / (ex * ex + ez * ez || 1))); o = Math.min(o, Math.hypot(a[0] + ex * t - x, a[1] + ez * t - z)); }); return dentro(x, z, r.flat()) ? o : -o; };
   // De 0 (tierra, hundido) a 1 (hierba): el ancho del borde cambia con ondas cortas.
   const f = (x: number, z: number) => { const q = (orilla(x, z) + 0.55 * Math.sin(x * 1.9 + Math.sin(z * 1.3) * 1.7) + 0.4 * Math.sin(z * 2.7 + x * 0.8)) / 1.5, t = Math.max(0, Math.min(1, q)); return t * t * (3 - 2 * t); };
@@ -159,7 +161,7 @@ function prado(m: Malla, suelo: Suelo, r: P2[], sobre: number, c: string) {
 }
 
 export function parcelas26(suelo: Suelo, m: Malla) {
-  for (const s of SUELOS) if (s.prado) prado(m, suelo, pares(s.p) as P2[], s.sobre, s.c); else firme(m, suelo, s.mat === MAT.hierba ? deshilacha(pares(s.p) as P2[]) : pares(s.p), s.sobre, s.mat, s.c, !!s.bordillo, s.junta);
+  for (const s of SUELOS) if (s.prado) prado(m, suelo, pares(s.p) as P2[], s.sobre, s.c); else firme(m, suelo, s.mat === MAT.hierba || (s.mat === MAT.enfoscado && s.sobre >= 0.15) ? deshilacha(pares(s.p) as P2[]) : pares(s.p), s.sobre, s.mat, s.c, !!s.bordillo, s.junta);
   // Plantas de la isleta de Las Liebres
   m.con(MAT.tierra, () => { const q = (x: number, z: number): V3 => [x, suelo(x, z) + 0.33, z]; m.quad(q(177.8, 1.6), q(178.8, 0.8), q(183.7, 7.2), q(182.7, 8), '#8a7252', ARRIBA); });
   roca(m, suelo);
