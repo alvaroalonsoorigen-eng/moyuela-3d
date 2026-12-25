@@ -1,7 +1,7 @@
 /** Parcelas sin casa del repaso de diciembre de 2026: suelos, huertos, setos y la boca de bodega de Malta.
  *  Contornos de la foto aérea del IGN y del Catastro; la boca de cueva y el jardín, de las fotos del Catastro de 2015 (versiones/lecturas-26.md). */
-import { ShapeUtils, Vector2 } from 'three';
-import { azar } from '../datos';
+import { Color, ShapeUtils, Vector2 } from 'three';
+import { azar, dentro } from '../datos';
 import { faldonCerrado } from './bordes';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import { hojas } from './piezas';
@@ -17,7 +17,7 @@ function deshilacha(r: P2[]): P2[] {
   return r.flatMap((a, k) => { const b = r[(k + 1) % r.length], ex = b[0] - a[0], ez = b[1] - a[1], L = Math.hypot(ex, ez) || 1, n = Math.max(1, Math.round(L / 0.8)); return Array.from({ length: n }, (_, i): P2 => { const o = i ? 0.35 * azar(a[0] * 7 + i * 3 + a[1]) : 0; return [a[0] + (ex * i) / n - (ez / L) * g * o, a[1] + (ez * i) / n + (ex / L) * g * o]; }); });
 }
 /** Suelos de obra: también quitan las matas de encima (Matas.tsx). */
-export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordillo?: boolean; junta?: number }[] = [
+export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordillo?: boolean; junta?: number; prado?: boolean }[] = [
   // Patio de 4453507, tras la tapia de la puerta azul
   { p: [68, -56, 70.95, -59.9, 73.4, -62.9, 77.4, -59.8, 74.6, -58, 74.5, -54.1], c: CEMENTO, mat: MAT.hormigon, sobre: 0.13, junta: 2.5 },
   // Terraza de 4451105, entre la nave y la cochera
@@ -39,7 +39,7 @@ export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordi
   // Cementerio: andador central y paso ante los bloques del oeste
   { p: [78.2, 589, 79.9, 588.4, 90.6, 613.2, 99.4, 634.4, 109.6, 654.2, 108, 655, 97.8, 635.2, 89, 614], c: '#cfc7b9', mat: MAT.hormigon, sobre: 0.12 },
   // Huerto de 4353701: tierra labrada
-  { p: [-73, -13.5, -61.5, -19.8, -54.6, -13.2, -64.8, 0, -73.8, -4], c: '#8f7555', mat: MAT.enfoscado, sobre: 0.17 },
+  { p: [-73, -13.5, -61.5, -19.8, -54.6, -13.2, -64.8, 0, -73.8, -4], c: '#8f7555', mat: MAT.enfoscado, sobre: 0.155 },
   // Huerto de 4353720: las dos hojas labradas, a los lados de la nave
   { p: [-67.5, -0.6, -61.5, -8, -56, -14, -52, -8, -54.8, -1.2, -58, 1.6, -62.5, 1.6], c: '#94795a', mat: MAT.enfoscado, sobre: 0.15 },
   { p: [-57, 6.4, -52, 3.4, -49.6, 4.4, -42.2, -3.4, -38.6, -2.4, -36.6, 4, -38.8, 9.4, -44.6, 18.4, -51, 12.8, -57.4, 9], c: '#947757', mat: MAT.enfoscado, sobre: 0.15 },
@@ -57,16 +57,19 @@ export const SUELOS: { p: number[]; c: string; mat: number; sobre: number; bordi
   { p: [-70.2, -148.6, -66.5, -145.3, -61.5, -140.8, -50, -133, -38.8, -124.8, -36.2, -121.4, -41, -114.6, -48, -106.3, -55.6, -97, -62.4, -88.6, -67.5, -92.8, -73.6, -98.4, -72, -103.2, -77.4, -109, -82, -107.4, -84, -106.4, -90.6, -113.6, -93.4, -118, -87.6, -126, -82, -133.6, -78, -139.6, -75, -145.6], c: '#464f2f', mat: MAT.hierba, sobre: 0.07 },
   { p: [-73.6, -135.4, -72, -137.4, -69.4, -138.4, -66, -138, -63.6, -137, -63, -134.2, -64.2, -131.4, -66, -129.8, -69, -127.6, -71, -129, -72, -132], c: '#a5815d', mat: MAT.enfoscado, sobre: 0.1 },
   // Bancales y cuadros verdes del huerto del río, y cunetas de hierba de la carretera (foto aérea de agosto de 2024)
-  { p: [12.4, -157.6, 15, -157.9, 19.2, -156.8, 24.6, -151.8, 21.8, -149, 11.2, -151.6, 10.8, -153.6], c: '#33451f', mat: MAT.hierba, sobre: 0.12 },
-  { p: [9.6, -150.2, 20.6, -147.6, 20, -143.6, 9.8, -147.8], c: '#364822', mat: MAT.hierba, sobre: 0.12 },
-  { p: [3.6, -137.4, 5.4, -139.8, 14.4, -136.2, 12.8, -132.6], c: '#3f4a2a', mat: MAT.hierba, sobre: 0.12 },
-  { p: [-3.4, -123.8, -1, -127, 0.6, -126.4, 4, -120.6, 2.6, -118.8, -1.8, -119.6], c: '#3b4727', mat: MAT.hierba, sobre: 0.12 },
-  { p: [6.2, -119.6, 8.4, -120.8, 14.6, -117, 13.6, -115.6, 8.2, -116.4], c: '#31431f', mat: MAT.hierba, sobre: 0.12 },
-  { p: [-144.3, -231, -141.2, -231, -140.8, -211.8, -143.9, -211.4], c: '#434d2c', mat: MAT.hierba, sobre: 0.07 },
-  { p: [-150.2, -65, -146.2, -65, -144.4, -53.4, -150.3, -52.4], c: '#404b2a', mat: MAT.hierba, sobre: 0.07 },
+  { p: [12.4, -157.6, 15, -157.9, 19.2, -156.8, 24.6, -151.8, 21.8, -149, 11.2, -151.6, 10.8, -153.6], c: '#33451f', mat: MAT.hierba, sobre: 0.12, prado: true },
+  { p: [9.6, -150.2, 20.6, -147.6, 20, -143.6, 9.8, -147.8], c: '#364822', mat: MAT.hierba, sobre: 0.12, prado: true },
+  { p: [3.6, -137.4, 5.4, -139.8, 14.4, -136.2, 12.8, -132.6], c: '#3f4a2a', mat: MAT.hierba, sobre: 0.12, prado: true },
+  { p: [-3.4, -123.8, -1, -127, 0.6, -126.4, 4, -120.6, 2.6, -118.8, -1.8, -119.6], c: '#3b4727', mat: MAT.hierba, sobre: 0.12, prado: true },
+  { p: [6.2, -119.6, 8.4, -120.8, 14.6, -117, 13.6, -115.6, 8.2, -116.4], c: '#31431f', mat: MAT.hierba, sobre: 0.12, prado: true },
+  { p: [-144.3, -231, -141.2, -231, -140.8, -211.8, -143.9, -211.4], c: '#434d2c', mat: MAT.hierba, sobre: 0.07, prado: true },
+  { p: [-150.2, -65, -146.2, -65, -144.4, -53.4, -150.3, -52.4], c: '#404b2a', mat: MAT.hierba, sobre: 0.07, prado: true },
   // Tierra de los dos macizos entre la carretera y 4450201
   { p: [26.5, 240.2, 29.1, 240.2, 28.8, 244.3, 26.3, 244.3], c: '#7d6a50', mat: MAT.tierra, sobre: 0.2 },
   { p: [25.9, 245.9, 28.4, 245.9, 29.4, 256.4, 27, 256.4], c: '#7d6a50', mat: MAT.tierra, sobre: 0.2 },
+  // Alcorques de tierra al pie de dos árboles que la foto aérea sitúa en la zona pavimentada (medida estimada)
+  { p: [45.5, 40.1, 46.5, 40.1, 46.5, 41.1, 45.5, 41.1], c: '#8a7355', mat: MAT.tierra, sobre: 0.17 },
+  { p: [-130.3, -110.8, -129.1, -110.8, -129.1, -109.6, -130.3, -109.6], c: '#8a7355', mat: MAT.tierra, sobre: 0.17 },
   // Losa de hormigón al este de la nave 2200082
   { p: [-357.4, 5.6, -352.8, 3.2, -349.6, 8.8, -353.6, 11.4], c: CLARO, mat: MAT.hormigon, sobre: 0.13 },
 ];
@@ -82,15 +85,6 @@ function firme(m: Malla, suelo: Suelo, r: P2[], sobre: number, mat: number, c: s
     for (let i = Math.floor(Math.min(...xs) / C); i * C < Math.max(...xs); i++) { const q0 = corta(corta(T, 0, i * C, true), 0, (i + 1) * C, false); if (q0.length < 3) continue;
       for (let j = Math.floor(Math.min(...zs) / C); j * C < Math.max(...zs); j++) { const q = corta(corta(q0, 1, j * C, true), 1, (j + 1) * C, false), tono = matiz(c, junta ? azar(i * 7 + j * 31) : 0.5, 0.05);
         for (let k = 1; k + 1 < q.length; k++) m.tri(...([q[0], q[k], q[k + 1]].map(([x, z]): V3 => [x, suelo(x, z) + sobre, z]) as [V3, V3, V3]), tono, ARRIBA); } } } });
-}
-
-/** Seto o hilera de hortaliza: hojas a lo largo de una línea, desde el suelo. */
-function seto(m: Malla, suelo: Suelo, a: P2, b: P2, ancho: number, alto: number, n: number, tonos: string[], tam: number) {
-  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L;
-  m.con(MAT.hoja, () => hojas(m, Math.round(L * n), a[0] * 7 + a[1], tam, tonos, (p, q) => {
-    const g = q * Math.PI, o = Math.cos(g) * ancho * 0.5, x = a[0] + ux * L * p - uz * o, z = a[1] + uz * L * p + ux * o, h = Math.pow(Math.sin(g), 0.4) * alto * (0.85 + 0.25 * azar(Math.floor(p * L * 2) + a[0]));
-    return { p: [x, suelo(x, z) + 0.12 + h * (0.35 + 0.65 * azar(p * 91 + q * 17)), z], n: [-uz * Math.cos(g), 0.5 + Math.sin(g), ux * Math.cos(g)] };
-  }));
 }
 
 /** Roca de la bodega de Malta (0015088): sale de la boca encalada y se hunde en la ladera. */
@@ -135,30 +129,31 @@ const HILERAS = [
     // 4451701
     [87.6, 191.4, 91, 188.8, 1, 0.7], [88.8, 192.6, 92, 190.2, 1, 0.7],
   ];
-/** Macizos bajos entre la carretera y 4450201: [x0, z0, x1, z1, ancho]. */
-const MACIZOS = [[27.8, 240.4, 27.6, 244.2, 2.4], [27.2, 246, 28.2, 256, 2.4]];
-/** Plantas bajas en matas de hoja menuda: [x, z, valor]. 0,6 más la talla en centésimas para hortaliza; 0,8 para macizo (las lee matasMoyuela.ts). */
+/** Macizos bajos entre la carretera y 4450201: [x0, z0, x1, z1, ancho, alza sobre el suelo]; el tercero es la isleta de Las Liebres. */
+const MACIZOS = [[27.8, 240.4, 27.6, 244.2, 2.4], [27.2, 246, 28.2, 256, 2.4], [178.3, 1.2, 183.2, 7.6, 0.9, 0.25]];
+/** Plantas bajas en matas de hoja menuda: [x, z, valor, alza]. 0,6 más la talla en centésimas para hortaliza; 0,8 para macizo (las lee matasMoyuela.ts). */
 export function plantas(): number[][] {
   const o: number[][] = [];
-  const fila = (a: number[], sep: number, v: (t: number) => number) => { const L = Math.hypot(a[2] - a[0], a[3] - a[1]), ux = (a[2] - a[0]) / L, uz = (a[3] - a[1]) / L, n = Math.max(1, Math.round(a[4] / 0.6)); for (let j = 0; j < n; j++) for (let s = sep / 2; s < L; s += sep) { const t = azar(s * 7.7 + a[0] + j * 3.1), q = n > 1 ? ((j + 0.5) / n - 0.5) * a[4] : 0, w = s + (t - 0.5) * sep * 0.5, k = q + (azar(s * 3.3 + a[1] + j) - 0.5) * 0.14; if (t > 0.07) o.push([a[0] + ux * w - uz * k, a[1] + uz * w + ux * k, v(t)]); } };
+  const fila = (a: number[], sep: number, v: (t: number) => number, alza = 0) => { const L = Math.hypot(a[2] - a[0], a[3] - a[1]), ux = (a[2] - a[0]) / L, uz = (a[3] - a[1]) / L, n = Math.max(1, Math.round(a[4] / 0.6)); for (let j = 0; j < n; j++) for (let s = sep / 2; s < L; s += sep) { const t = azar(s * 7.7 + a[0] + j * 3.1), q = n > 1 ? ((j + 0.5) / n - 0.5) * a[4] : 0, w = s + (t - 0.5) * sep * 0.5, k = q + (azar(s * 3.3 + a[1] + j) - 0.5) * 0.14; if (t > 0.07) o.push([a[0] + ux * w - uz * k, a[1] + uz * w + ux * k, v(t), alza]); } };
   for (const h of HILERAS) fila(h, 0.42, () => 0.6 + h[5] * 0.1);
-  for (const h of MACIZOS) fila(h, 0.5, () => 0.8);
+  for (const h of MACIZOS) fila(h, 0.5, () => 0.8, h[5] ?? 0);
   return o;
 }
 
+/** Prado suelto en el campo: la hierba se funde con la tierra en un borde irregular, sin canto ni línea recta. */
+function prado(m: Malla, suelo: Suelo, r: P2[], sobre: number, c: string) {
+  const T = '#b9a583', C = 0.8, xs = r.map((p) => p[0]), zs = r.map((p) => p[1]);
+  const orilla = (x: number, z: number) => { let o = 1e9; r.forEach((a, k) => { const b = r[(k + 1) % r.length], ex = b[0] - a[0], ez = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / (ex * ex + ez * ez || 1))); o = Math.min(o, Math.hypot(a[0] + ex * t - x, a[1] + ez * t - z)); }); return dentro(x, z, r.flat()) ? o : -o; };
+  // De 0 (tierra, hundido) a 1 (hierba): el ancho del borde cambia con ondas cortas.
+  const f = (x: number, z: number) => { const q = (orilla(x, z) + 0.55 * Math.sin(x * 1.9 + Math.sin(z * 1.3) * 1.7) + 0.4 * Math.sin(z * 2.7 + x * 0.8)) / 1.5, t = Math.max(0, Math.min(1, q)); return t * t * (3 - 2 * t); };
+  const x0 = Math.min(...xs) - C, z0 = Math.min(...zs) - C, nx = Math.ceil((Math.max(...xs) + C - x0) / C), nz = Math.ceil((Math.max(...zs) + C - z0) / C);
+  const v = (i: number, j: number) => { const x = x0 + i * C, z = z0 + j * C, k = f(x, z); return { k, p: [x, suelo(x, z) - 0.08 + (sobre + 0.08) * Math.min(1, k * 2.2), z] as V3, c: '#' + new Color(T).lerp(new Color(c), k * (0.86 + 0.14 * azar(i * 7 + j * 13))).getHexString() }; };
+  m.con(MAT.hierba, () => { for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = v(i, j), b = v(i + 1, j), e = v(i + 1, j + 1), g = v(i, j + 1); if (!(a.k || b.k || e.k || g.k)) continue; m.triC(a.p, b.p, e.p, a.c, b.c, e.c, ARRIBA); m.triC(a.p, e.p, g.p, a.c, e.c, g.c, ARRIBA); } });
+}
+
 export function parcelas26(suelo: Suelo, m: Malla) {
-  for (const s of SUELOS) firme(m, suelo, s.mat === MAT.hierba ? deshilacha(pares(s.p) as P2[]) : pares(s.p), s.sobre, s.mat, s.c, !!s.bordillo, s.junta);
-  // Macizo verde del patio de 4354409, detrás de la tapia
-  seto(m, suelo, [-93.4, -154.2], [-85.8, -150.6], 3.4, 1.9, 150, ['#34502a', '#3f5c2c', '#4a6a34'], 0.24);
+  for (const s of SUELOS) if (s.prado) prado(m, suelo, pares(s.p) as P2[], s.sobre, s.c); else firme(m, suelo, s.mat === MAT.hierba ? deshilacha(pares(s.p) as P2[]) : pares(s.p), s.sobre, s.mat, s.c, !!s.bordillo, s.junta);
   // Plantas de la isleta de Las Liebres
   m.con(MAT.tierra, () => { const q = (x: number, z: number): V3 => [x, suelo(x, z) + 0.33, z]; m.quad(q(177.8, 1.6), q(178.8, 0.8), q(183.7, 7.2), q(182.7, 8), '#8a7252', ARRIBA); });
-  seto(m, suelo, [178.3, 1.2], [183.2, 7.6], 0.9, 0.6, 130, ['#46582a', '#536433', '#3b4d26'], 0.2);
-  // Setos en tira del huerto del oeste del río; el alto es estimado, el largo y el ancho salen de la foto aérea
-  const TIRA = ['#2f4726', '#39532c', '#435f33', '#2a3f22'];
-  for (const [a, b, c, e] of [[-185, 6.6, -170.4, 14.8], [-170.4, 14.8, -163.4, 22.8], [-179.4, 16.2, -165, 25.8], [-181.8, 19.4, -164.8, 30.4], [-203.4, 13.2, -186, 22.4], [-186, 22.4, -169.8, 31.2]]) seto(m, suelo, [a, b], [c, e], 1.6, 1.8, 190, TIRA, 0.15);
-  // Setos del jardín de 2100149
-  const SETO = ['#3f5c2c', '#4d6d34', '#5a7a3c', '#36502a'];
-  seto(m, suelo, [-237.8, 45.6], [-229.2, 38.3], 1.1, 1.7, 90, SETO, 0.2);
-  seto(m, suelo, [-219.4, 45.4], [-225, 53.4], 1.1, 1.7, 90, SETO, 0.2);
   roca(m, suelo);
 }

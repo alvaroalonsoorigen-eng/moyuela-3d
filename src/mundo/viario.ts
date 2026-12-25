@@ -43,15 +43,15 @@ export function mallaViario(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[], 
 
   // ---- tendidos ----
   /** Lleva el extremo leído a su apoyo: el poste con el que coincide o, si no, la fachada más próxima, por debajo del alero. */
-  const ata = ([x, h, z]: V3, otro: V3): V3 | null => {
+  const ata = ([x, h, z]: V3, otro: V3, dos = false): V3 | null => {
     const q = puntas.map((p) => ({ p, D: Math.hypot(p.ox - x, p.oz - z) })).sort((a, b) => a.D - b.D)[0];
     if (q && q.D < 0.6) return [q.p.x, q.p.g + Math.min(h, q.p.alto - 0.2), q.p.z];
     const w = pared(x, z, [otro[0], otro[2]]); if (w.D > 3.5) return null;
     const px = w.p[0] + w.n[0] * 0.08, pz = w.p[1] + w.n[1] * 0.08, y = suelo(px, pz) + Math.min(h, w.tope - 0.15);
-    const P = hacia(w.p[0], w.p[1], [w.p[0] + w.n[0], w.p[1] + w.n[1]]); m.con(MAT.metal, () => P.caja(m, -0.025, 0.025, y - 0.06, y + 0.03, -0.03, 0.12, '#55585a'));
+    const P = hacia(w.p[0], w.p[1], [w.p[0] + w.n[0], w.p[1] + w.n[1]]); m.con(MAT.metal, () => { for (const b of dos ? [0, 0.25] : [0]) P.caja(m, -0.025, 0.025, y - b - 0.06, y - b + 0.03, -0.1, 0.12, '#55585a'); });
     return [px, y, pz];
   };
-  for (const c of V.cables) { const a = ata(c.de, c.a), b = ata(c.a, c.de); if (!a || !b) { console.warn('cable sin apoyo', c); continue; } const l = Math.hypot(b[0] - a[0], b[2] - a[2]); cable(a, b, Math.min(0.55, l * 0.018)); if (c.dos) cable([a[0], a[1] - 0.25, a[2]], [b[0], b[1] - 0.25, b[2]], Math.min(0.6, l * 0.022), 0.012); }
+  for (const c of V.cables) { const a = ata(c.de, c.a, !!c.dos), b = ata(c.a, c.de, !!c.dos); if (!a || !b) { console.warn('cable sin apoyo', c); continue; } const l = Math.hypot(b[0] - a[0], b[2] - a[2]); cable(a, b, Math.min(0.55, l * 0.018)); if (c.dos) cable([a[0], a[1] - 0.25, a[2]], [b[0], b[1] - 0.25, b[2]], Math.min(0.6, l * 0.022), 0.012); }
 
   // ---- señales ----
   const reves = (P: Pared) => { const q = new Pared(P.x, P.z, P.ux, P.uz, 1); q.nx = -P.nx; q.nz = -P.nz; return q; };

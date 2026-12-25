@@ -318,6 +318,14 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   if (m == 1) { capa = 6.; t = 2.2; f = 0.95; rel = 1.6; s.c *= 0.8 + 0.4 * nubes(w.xz * 0.5); }
   else if (m == 2) { capa = 7.; t = 1.6; f = 0.75; rel = 0.7; }
   else if (m == 3) { s.rug = 0.42; s.met = 0.35; s.c *= 0.9 + 0.2 * ruido(w.xz * 6. + w.y * 9.); return s; }
+  else if (m == 23) {
+    // Cubierta de chapa: grecas de 25 cm en la dirección de la caída, planchas de un metro con su tono y lluvia escurrida. Mate, para que no se queme al sol.
+    vec2 cae = length(n.xz) > 0.02 ? normalize(n.xz) : vec2(1., 0.); float a0 = dot(w.xz, vec2(-cae.y, cae.x)), b0 = dot(w.xz, cae), g = fract(a0 / 0.25), nit = smoothstep(0.7, 0.2, fwidth(a0 / 0.25));
+    float sube = smoothstep(0.08, 0.2, g) - smoothstep(0.42, 0.54, g), canto = max(1. - abs(g - 0.14) / 0.07, 0.) - max(1. - abs(g - 0.48) / 0.07, 0.);
+    s.c *= mix(0.93, 0.84 + 0.18 * sube, nit) * (0.94 + 0.12 * h21(vec2(floor(a0), 3.))) * (0.9 + 0.2 * nubes(vec2(a0 * 1.4, b0 * 0.16)));
+    if (fract(a0) < 0.02) s.c *= mix(1., 0.72, nit);
+    s.uv = vec2(a0, b0); s.rel = vec3(0.5 - 0.3 * canto * nit, 0.5, 0.75); s.fuerza = nit; s.rug = 0.75; return s;
+  }
   else if (m == 4) { s.rug = 0.06; s.met = 0.; s.c *= 0.7 + 0.6 * nubes(plano * 0.8); return s; }
   else if (m == 5) { capa = 0.; t = 2.4; }
   else if (m == 6) { vec2 h6 = ny > 0.6 ? w.xz : plano; // en los cantos, el dibujo sigue la cara: con la planta salían rayas verticales

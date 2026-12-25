@@ -12,9 +12,9 @@ export function enCalle(d: Datos, x: number, z: number, margen = 0.6) {
 }
 
 /** Metros hasta el borde de la calle más próxima; negativo dentro. */
-function aCalle(d: Datos, x: number, z: number) {
+function aCalle(d: Datos, x: number, z: number, solo?: string) {
   let r = 1e9;
-  for (const c of d.calles) for (let k = 0; k + 3 < c.p.length; k += 3) {
+  for (const c of d.calles) if (!solo || c.tipo === solo) for (let k = 0; k + 3 < c.p.length; k += 3) {
     const ax = c.p[k], az = c.p[k + 2], ex = c.p[k + 3] - ax, ez = c.p[k + 5] - az; if (Math.abs(ax - x) > 200 && Math.abs(ax + ex - x) > 200) continue;
     const t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); r = Math.min(r, Math.hypot(ax + ex * t - x, az + ez * t - z) - c.ancho / 2);
   }
@@ -37,11 +37,13 @@ export function mallaRio(d: Datos): Malla {
     const F = [-1.75, -1.15, -0.6, 0, 0.6, 1.15, 1.75], SOBRE = [-0.05, 0.14, 0.165, 0.17, 0.165, 0.14, -0.05], TONO = ['#ffffff', '#c8c0b4', '#87796a', '#565349', '#87796a', '#c8c0b4', '#ffffff'];
     // Al llegar a un camino el agua y su grava se estrechan hasta cerrarse: cortadas en recto parecían retales.
     // En el lecho ancho del centro se cierra antes: junto a la carretera quedaban cuñas de agua sueltas sobre la grava.
-    const cierra = pts.map(([x, z]) => Math.max(0, Math.min(1, (aCalle(d, x, z) - (alLecho(x, z) < 7 ? 9 : 0.7)) / 7)));
+    const cierra = pts.map(([x, z]) => Math.max(0, Math.min(1, (aCalle(d, x, z) - 0.7) / 7, alLecho(x, z) < 7 ? (aCalle(d, x, z, 'tertiary') - 9) / 7 : 1)));
+    // En la punta también baja: si no, el borde quedaba en alto como una tabla suelta.
+    const alza = (k: number, h: number) => { const e = Math.min(1, cierra[k] * 1.7); return h * e - 0.07 * (1 - e); };
     const FG = [-3.4, -2.3, 0, 2.3, 3.4], SG = [-0.08, 0.05, 0.07, 0.05, -0.08], TG = ['#c9b592', '#a99478', '#948370', '#a99478', '#c9b592'];
     const grava = pts.map(([x, z], k): V3[] => {
       const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, an = cierra[k] * (1 + 0.16 * Math.sin(k * 0.37) + 0.1 * Math.sin(k * 0.91));
-      return FG.map((f, i): V3 => { const px = x + nx * f * an, pz = z + nz * f * an; return [px, alturaTerreno(d, px, pz) + SG[i], pz]; });
+      return FG.map((f, i): V3 => { const px = x + nx * f * an, pz = z + nz * f * an; return [px, alturaTerreno(d, px, pz) + alza(k, SG[i]), pz]; });
     });
     m.con(MAT.tierra, () => { for (let k = 0; k + 1 < pts.length; k++) {
       if (!dentroCasco(...pts[k]) || !dentroCasco(...pts[k + 1]) || !(cierra[k] || cierra[k + 1]) || alLecho(...pts[k]) < 7) continue;
@@ -50,7 +52,7 @@ export function mallaRio(d: Datos): Malla {
     const filas = pts.map(([x, z], k): V3[] => {
       const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       const nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, s = 1.5 * (0.85 + 0.38 * Math.sin(k * 0.31) + 0.22 * Math.sin(k * 0.83 + 1.7)) * cierra[k], giro = (0.55 * Math.sin(k * 0.17 + 0.6) + 0.25 * Math.sin(k * 0.47)) * cierra[k];
-      return F.map((f, i): V3 => { const px = x + nx * (s * f + giro), pz = z + nz * (s * f + giro); return [px, alturaTerreno(d, px, pz) + SOBRE[i], pz]; });
+      return F.map((f, i): V3 => { const px = x + nx * (s * f + giro), pz = z + nz * (s * f + giro); return [px, alturaTerreno(d, px, pz) + alza(k, SOBRE[i]), pz]; });
     });
     for (let k = 0; k + 1 < filas.length; k++) {
       if (!dentroCasco(...pts[k]) || !dentroCasco(...pts[k + 1]) || !(cierra[k] || cierra[k + 1])) continue;
@@ -65,6 +67,13 @@ export function mallaRio(d: Datos): Malla {
 const LECHO: [number, number][] = [[-132, 40], [-129, 24], [-111, -10], [-104, -22], [-95, -37], [-79, -58], [-15, -129], [-6, -137], [4, -154]];
 /** Tapia de las piscinas hacia el cauce (detalles.ts): el ribazo muere contra ella. */
 const TAPIA_PISCINA = [-62.5, -84.5, -55, -93.4, -47.5, -102.7, -40, -112, -34, -119.6];
+
+/** Metros hasta esa tapia: el césped de dentro no debe asomar por la cara del cauce. */
+export function aTapiaPiscina(x: number, z: number) {
+  let r = 1e9; const p = TAPIA_PISCINA;
+  for (let k = 0; k + 3 < p.length; k += 2) { const ex = p[k + 2] - p[k], ez = p[k + 3] - p[k + 1], t = Math.max(0, Math.min(1, ((x - p[k]) * ex + (z - p[k + 1]) * ez) / (ex * ex + ez * ez))); r = Math.min(r, Math.hypot(p[k] + ex * t - x, p[k + 1] + ez * t - z)); }
+  return r;
+}
 
 /** Distancia del eje del lecho en el centro, para que las matas no salgan de dentro del agua ni queden medio enterradas en el ribazo. */
 export function alLecho(x: number, z: number) {
@@ -81,7 +90,7 @@ function ribazos(d: Datos, m: Malla) {
   for (let k = 0; k + 1 < LECHO.length; k++) { const [ax, az] = LECHO[k], [bx, bz] = LECHO[k + 1], L = Math.hypot(bx - ax, bz - az), n = Math.ceil(L / 1.5); for (let i = 0; i < n; i++) pts.push({ x: ax + ((bx - ax) * i) / n, z: az + ((bz - az) * i) / n, ux: (bx - ax) / L, uz: (bz - az) / L }); }
   // La dirección se suaviza para que en los quiebros las filas no se crucen.
   const dir = pts.map((_, k) => { let x = 0, z = 0; for (let j = Math.max(0, k - 4); j <= Math.min(pts.length - 1, k + 4); j++) { x += pts[j].ux; z += pts[j].uz; } const l = Math.hypot(x, z) || 1; return [x / l, z / l]; });
-  const O = [3.5, 4.1, 4.55, 5.1, 6.4, 8.2], H = [-0.06, 0.16, 0.4, 0.46, 0.26, -0.06], TONO = ['#a88d72', '#a08366', '#a98e6c', '#b9a27c', '#c2ad88', '#c9b592'];
+  const O = [3.5, 4.1, 4.55, 5.1, 6.4, 8.2], H = [-0.06, 0.12, 0.28, 0.33, 0.2, -0.06], TONO = ['#b8a182', '#b39b7a', '#b9a27f', '#c0aa85', '#c5b08b', '#c9b592'];
   for (const s of [1, -1]) {
     const ok = pts.map((p, k) => { const [ux, uz] = dir[k], a = (o: number): [number, number] => [p.x - uz * s * o, p.z + ux * s * o]; return !O.some((o) => enCalle(d, ...a(o), 0.4)) && libre(...a(4.4)) > 1.5; });
     const alto = pts.map((_, k) => { let r = 5; for (let j = -5; j <= 5; j++) if (!ok[k + j]) r = Math.min(r, Math.abs(j)); return r / 5; });

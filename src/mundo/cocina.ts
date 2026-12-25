@@ -12,6 +12,7 @@ import { mallaCasco, mallaEntorno } from './terreno';
 import { pisable } from './pisos';
 import { mallaUrbano } from './urbano';
 import { puestos } from './Matas';
+import { aTapiaPiscina } from './rio';
 import { siembra } from './verde/cesped';
 import { plantas, SUELOS } from './parcelas26';
 import { MAT } from './malla';
@@ -126,8 +127,8 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   // Césped en pie sobre los suelos de hierba dibujados (piscinas, jardines, bancales y cunetas), sin pisar vasos, losas ni calvas.
   const VASOS = [[-55, -127.1, -42.9, -117.1, -58.6, -95.7, -70, -106.4], [-77.5, -124.5, -69.5, -117.5, -76, -110, -83.5, -116.5]];
   const otros = [...SUELOS.filter((q) => q.mat !== MAT.hierba).map((q) => q.p), ...VASOS];
-  const cesped = SUELOS.filter((q) => q.mat === MAT.hierba).flatMap((q) => siembra(q.p, 'cesped', (x, z) => !otros.some((o) => dentro(x, z, o))).map(([x, z, v]) => [x, suelo(x, z) + (q.sobre ?? 0) - 0.07, z, v]));
-  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z)).flatMap(([x, z, v]) => [Math.round(x * 32) / 32, Math.round(suelo(x, z) * 64) / 64, Math.round(z * 32) / 32, v]).concat(cesped.flat(), plantas().flatMap(([x, z, v]) => [x, suelo(x, z) + 0.08, z, v])));
+  const cesped = SUELOS.filter((q) => q.mat === MAT.hierba).flatMap((q) => siembra(q.p, 'cesped', (x, z) => !otros.some((o) => dentro(x, z, o)) && aTapiaPiscina(x, z) > 0.9).map(([x, z, v]) => [x, suelo(x, z) + (q.sobre ?? 0) - 0.07, z, v]));
+  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z)).flatMap(([x, z, v]) => [Math.round(x * 32) / 32, Math.round(suelo(x, z) * 64) / 64, Math.round(z * 32) / 32, v]).concat(cesped.flat(), plantas().flatMap(([x, z, v, a]) => [x, suelo(x, z) + 0.08 + a, z, v])));
   const celdas: Record<string, { nombre: string; datos: Uint8Array }> = {};
   let tri = 0;
   for (const [k, s] of finos) { const P = new Paquete(), h = envasar(s, P, false); tri += s.p.length / 9; celdas[k] = { nombre: `c_${k.replace(',', '_')}.letux`, datos: P.cerrar({ mallas: [h] }) }; }

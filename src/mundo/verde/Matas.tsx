@@ -13,13 +13,13 @@ export type Traductor = (v: number, t: number, t2: number) => Mata;
 /** Valor: 0 seca baja, 0,4 a 0,6 césped, 0,9 hierba alta, 1 verde suelta, más de 1 zarza de esa talla, 3 o más carrizo. Vale para Almazul y Letux; Moyuela solo usa 0 y 1. */
 export const comunes: Traductor = (v, t, t2) =>
   v >= 3 ? { forma: 'carrizo', r: 0.8 + t * 0.3, h: 0.95 + (v - 3) * 0.6 + t * 0.35, seca: false }
-    : v > 1 ? { forma: 'zarza', r: v * 0.62, h: v * 0.62 * (0.85 + t * 0.4), seca: false }
+    : v > 1 ? { forma: 'zarza', r: v * 0.62, h: v * 0.62 * (0.72 + t * 0.62), seca: false }
       : v >= 0.4 && v <= 0.6 ? { forma: 'cesped', r: 0.75 + t * 0.35, h: 0.2 + t2 * 0.16, seca: t < 0.12 }
         : v === 1 && t2 < 0.3 ? { forma: 'zarza', r: 0.4 + t * 0.3, h: 0.35 + t * 0.25, seca: false }
           : v > 0 ? { forma: 'hierba', r: 0.5 + t * 0.35, h: 0.4 + t * 0.4, seca: v < 1 && t2 < 0.4 }
             : { forma: 'hierba', r: 0.38 + t * 0.3, h: 0.26 + t * 0.26, seca: true };
 /** Huerta: la talla de las zarzas lleva 0,6 sumado. */
-export const deHuerta: Traductor = (v, t, t2) => (v > 1 ? { forma: 'zarza', r: v - 0.6, h: (v - 0.6) * (0.75 + t * 0.4), seca: false } : comunes(v, t, t2));
+export const deHuerta: Traductor = (v, t, t2) => (v > 1 ? { forma: 'zarza', r: v - 0.6, h: (v - 0.6) * (0.66 + t * 0.58), seca: false } : comunes(v, t, t2));
 
 const TROZO = 20, CERCA = TACTIL ? 11 : 24, LEJOS = TACTIL ? 46 : 88;
 const SECO = ['#c9b982', '#d2c492', '#b8ab74', '#b0aa70', '#c2b07c'].map((h) => new Color(h)), VERDE = ['#84915a', '#76854f', '#949a64', '#9c9a68', '#6e7d4a'].map((h) => new Color(h));

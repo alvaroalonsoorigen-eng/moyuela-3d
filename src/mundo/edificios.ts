@@ -128,7 +128,9 @@ function medianeras(eds: Edificio[]) {
     }
     return r;
   };
-  return { pegado, tramos };
+  /** Hay otra casa igual de alta justo en ese punto: la fachada sigue y ahí no hay esquina. */
+  const sigue = (b: number, x: number, z: number, ale: number) => [...cercanos(b, [x - 0.5, z - 0.5], [x + 0.5, z + 0.5])].some((c) => altos[c] > ale - 1 && dentro(x, z, eds[c].p));
+  return { pegado, tramos, sigue };
 }
 
 const SILLAR = '#bfa172', SILLAR_CLARO = '#cdb791', CRISTAL = '#2a2724';
@@ -224,7 +226,7 @@ export function abrirSala(d: Datos | undefined, segs: Segmento[], sala: [number,
 export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) => number, datos?: Datos, pisa = suelo) {
   const m = new Malla();
   const segmentos: Segmento[] = [];
-  const { pegado: esMedianera, tramos: tramosDe } = medianeras(eds);
+  const { pegado: esMedianera, tramos: tramosDe, sigue } = medianeras(eds);
   const fs = fichas(eds);
   const trozos = new Map<string, Detalle>();
   const detalle = (x: number, z: number) => {
@@ -385,7 +387,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
           trozos = corte(corte(trozos, hq.s0), hq.s1);
         }
         const fuera: V3 = [uz, 0, -ux];
-        const qq = anillo === ext && esquinas ? (esq(anillo, a) ? 10 : 0) + (esq(anillo, (a + 1) % anillo.length) ? 20 : 0) : 0;
+        const qq = anillo === ext && esquinas ? (esq(anillo, a) && !sigue(idx, p[0] - ux * 0.4 - uz * 0.25, p[1] - uz * 0.4 + ux * 0.25, ale) ? 10 : 0) + (esq(anillo, (a + 1) % anillo.length) && !sigue(idx, q[0] + ux * 0.4 - uz * 0.25, q[1] + uz * 0.4 + ux * 0.25, ale) ? 20 : 0) : 0;
         const gPie = suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6) + 0.15;
         const banda = (u: P2, w: P2, yu0: number, yw0: number, yu1: number, yw1: number, c: Color, tp: number) => {
           if (yu1 <= yu0 + 1e-3 && yw1 <= yw0 + 1e-3) return;
@@ -442,7 +444,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         // La cornisa va solo en el tramo sin casa delante: nunca se mete en la pared del vecino.
         if (anillo === ext && !ruina && al && Math.abs(ux * k.tx + uz * k.tz) < 0.4) for (const { u, w, libre } of bordes[a].t) {
           const l = Math.hypot(w[0] - u[0], w[1] - u[1]);
-          if (libre && l > (L > 1.5 ? 0.4 : 1.5) && Math.abs(alto((u[0] + w[0]) / 2, (u[1] + w[1]) / 2) - ale) < 0.3) cornisa(dm, new Pared(u[0], u[1], ux, uz, l), ale, al, vuelo, sube / k.semi, rnd('c' + a));
+          if (libre && l > (L > 1.5 ? 0.4 : 1.5) && Math.max(Math.abs(alto(...u) - ale), Math.abs(alto(...w) - ale)) < 0.35) cornisa(dm, new Pared(u[0], u[1], ux, uz, l), ale, al, vuelo, sube / k.semi, rnd('c' + a));
         }
       }
     }
@@ -465,7 +467,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         const poli = cortar(tri, (v) => lado * dist(v.x, v.y));
         for (let n = 1; n + 1 < poli.length; n++) {
           const [a, b, c] = [poli[0], poli[n], poli[n + 1]].map((v): V3 => [v.x, alto(v.x, v.y), v.y]);
-          m.con(nave ? MAT.metal : MAT.teja, () => m.tri(a, b, c, cPano, [0, 1, 0]));
+          m.con(nave ? MAT.chapa : MAT.teja, () => m.tri(a, b, c, cPano, [0, 1, 0]));
         }
       }
     }
