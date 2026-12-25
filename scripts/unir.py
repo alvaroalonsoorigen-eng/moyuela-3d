@@ -30,7 +30,7 @@ for f in sorted(glob.glob(R + '/data/raw/sv-*.json'), key=lambda f: (num(f) == 7
     cort |= {k[:7] for k, v in fs.items() if isinstance(v, dict) and (v.get('kc') or 'cortina' in (v.get('n') or '').lower())}
     fund.update(fs.pop('fundir', {})); fund.update(j.get('fundir', {}))
     if num(f) == 33: fs.pop('4652102XL7545B_part3', None)  # manda sv-2: ventana ancha con reja, vista en 2025
-    sv.update(fs); muros += [m for m in j.get('muros', []) if m['p'] != [-105.5, -123, -98, -117]]; mob += [q for q in j.get('mobiliario', []) if (q['x'], q['z']) not in ((105.7, -45.4), (88.7, 164.6))]; arbs += j.get('arboles', [])
+    sv.update(fs); muros += [m for m in j.get('muros', []) if m['p'] not in ([-105.5, -123, -98, -117], [111, -36.6, 111.7, -31.8])]; mob += [q for q in j.get('mobiliario', []) if (q['x'], q['z']) not in ((105.7, -45.4), (88.7, 164.6))]; arbs += j.get('arboles', [])
     for k in via: via[k] += j.get(k, []) if (k, num(f)) != ('senales', 7) else []  # las de sv-7 van colocadas a mano más abajo
 if fund: sv['fundir'] = fund
 if isinstance(sv.get('4454805XL7545C_part3'), dict): sv['4454805XL7545C_part3'].setdefault('otras', [{'frente': [45.5, -81.4, 48.2, -82.2], 'h': 'P@1.1:1.0/V@1.1:0.8/v@1.1:0.5'}])

@@ -537,25 +537,6 @@
  },
  {
   "p": [
-   111,
-   -36.6,
-   111.7,
-   -31.8
-  ],
-  "tipo": "encalada",
-  "alto": 2.5,
-  "color": "#b3aaa0",
-  "remate": "nada",
-  "porton": "granate",
-  "porton_en": [
-   111.3,
-   -34.4
-  ],
-  "porton_w": 2.5,
-  "n": "cierre de patio de Horno Bajo 1: portón de chapa granate con barrotes arriba, pilar izquierdo de ladrillo visto y derecho revocado"
- },
- {
-  "p": [
    74.6,
    -49.1,
    71,
@@ -1532,26 +1513,6 @@
  },
  {
   "p": [
-   111.8,
-   213.5,
-   117.1,
-   207.1
-  ],
-  "tipo": "encalada",
-  "alto": 2.6,
-  "color": "#d8ccb8",
-  "remate": "teja",
-  "porton": "azul",
-  "porton_en": [
-   115.6,
-   208.9
-  ],
-  "porton_w": 3,
-  "porton_h": 2.3,
-  "n": "Toril 12: tapia del patio con teja y porton de chapa azul (el motor no tiene azul)"
- },
- {
-  "p": [
    89.7,
    81.1,
    96.4,
@@ -1614,6 +1575,87 @@
   "remate": "nada",
   "porton": "no",
   "n": "Ferial 40: tapia del lado del callejón; material y alto estimados"
+ },
+ {
+  "p": [
+   111.8,
+   213.5,
+   117.1,
+   207.1
+  ],
+  "tipo": "encalada",
+  "alto": 2.85,
+  "color": "#a89d8f",
+  "remate": "teja",
+  "porton": "azul",
+  "porton_en": [
+   115.53,
+   209.0
+  ],
+  "porton_w": 3.3,
+  "porton_h": 2.5,
+  "n": "Toril 12: tapia del patio enfoscada parda y gris, con teja y portón azul de chapa; pilares de ladrillo en detalles.ts"
+ },
+ {
+  "p": [
+   111.49,
+   -33.3,
+   111.7,
+   -31.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.2,
+  "color": "#b3aaa0",
+  "remate": "nada",
+  "porton": "no",
+  "n": "cierre de patio de Horno Bajo 1, al sur del portón granate"
+ },
+ {
+  "p": [
+   104.6,
+   -25.6,
+   106.95,
+   -28.2
+  ],
+  "tipo": "encalada",
+  "alto": 3.0,
+  "color": "#a3917c",
+  "remate": "teja",
+  "porton": "verde",
+  "porton_en": [
+   105.8,
+   -26.9
+  ],
+  "porton_w": 2.4,
+  "porton_h": 2.5,
+  "n": "paso a la iglesia: portón verde de chapa entre jambas enfoscadas, con tejadillo de teja"
+ },
+ {
+  "p": [
+   103.4,
+   -25.3,
+   104.6,
+   -25.6
+  ],
+  "tipo": "encalada",
+  "alto": 2.2,
+  "color": "#a3917c",
+  "remate": "nada",
+  "porton": "no",
+  "n": "paso a la iglesia: tapia enfoscada baja entre la jamba y Cementerio Viejo 2"
+ },
+ {
+  "p": [
+   106.95,
+   -28.2,
+   106.4,
+   -34.2
+  ],
+  "tipo": "piedra",
+  "alto": 1.85,
+  "remate": "piedras",
+  "porton": "no",
+  "n": "paso a la iglesia: tapia de mampostería vista"
  },
  {
   "p": [

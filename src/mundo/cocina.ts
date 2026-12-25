@@ -8,7 +8,7 @@ import { mallaMobiliario } from './mobiliario';
 import { mallaRio } from './rio';
 import { suelosPropios } from './propio';
 import { mallaTapias } from './tapias';
-import { enPista, mallaCasco, mallaEntorno } from './terreno';
+import { mallaCasco, mallaEntorno } from './terreno';
 import { pisable } from './pisos';
 import { mallaUrbano } from './urbano';
 import { puestos } from './Matas';
@@ -120,7 +120,7 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   });
   // Ninguna mata a menos de 1,1 m de un muro: sus hojas lo atravesaban.
   const pegada = (x: number, z: number) => { for (let k = 0; k < segs.length; k += 4) { const ax = segs[k], az = segs[k + 1], ex = segs[k + 2] - ax, ez = segs[k + 3] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(ax + ex * t - x, az + ez * t - z) < 1.1) return true; } return false; };
-  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z) && !enPista(x, z)).flatMap(([x, z, v]) => [Math.round(x * 32) / 32, Math.round(suelo(x, z) * 64) / 64, Math.round(z * 32) / 32, v]));
+  const matas = new Float32Array(puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75 && !pegada(x, z)).flatMap(([x, z, v]) => [Math.round(x * 32) / 32, Math.round(suelo(x, z) * 64) / 64, Math.round(z * 32) / 32, v]));
   const celdas: Record<string, { nombre: string; datos: Uint8Array }> = {};
   let tri = 0;
   for (const [k, s] of finos) { const P = new Paquete(), h = envasar(s, P, false); tri += s.p.length / 9; celdas[k] = { nombre: `c_${k.replace(',', '_')}.letux`, datos: P.cerrar({ mallas: [h] }) }; }

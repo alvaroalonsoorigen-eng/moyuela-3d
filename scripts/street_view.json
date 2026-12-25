@@ -1,5 +1,8 @@
 {
  "4353722XL7545C_part1": {
+  "m": "r",
+  "c": "#ecebec",
+  "k": "#6b3f2c",
   "frente": [
    -58.7,
    -45.4,
@@ -7,16 +10,26 @@
    -51.9
   ],
   "h": "R@1.9:1.7 P@4.1:0.8 R@5.9:1.3",
-  "m": "r",
-  "c": "#ecebec",
-  "k": "#6b3f2c",
   "zc": "piedra",
   "zh": 0.9,
   "rc": "#7f8794",
   "pt": 3,
   "kc": "#cfc8bf",
   "rj": 1,
-  "z": 1
+  "no": 53,
+  "z": 1,
+  "otras": [
+   {
+    "h": "R@2.3:1.4 R@5.0:1.4",
+    "frente": [
+     -62.6,
+     -51.9,
+     -71.7,
+     -47
+    ]
+   }
+  ],
+  "n": "Street View de enero de 2025. Se añade el costado a Capitán Godoy: dos ventanas con reja y recercado gris, zócalo de piedra."
  },
  "4353723XL7545C_part1": {
   "frente": [
@@ -5821,11 +5834,11 @@
    170.6,
    141.4
   ],
-  "h": "_/V@4.6:0.7 V@11.6:0.8 V@16.9:1.1/V@4.6:0.7 V@11.5:0.7 v@16.9:0.6 v@19.7:0.6",
+  "h": "_/V@4.6:0.7 V@11.6:0.8/V@4.6:0.7 V@11.5:0.7 v@16.9:0.6 v@19.7:0.6",
   "m": "m",
-  "c": "#b19477",
+  "c": "#b1977d",
   "m2": "r",
-  "c2": "#b9947a",
+  "c2": "#b99982",
   "k": "#6b2a25",
   "e": "mal",
   "al": "ladrillo",
@@ -5842,7 +5855,8 @@
   ],
   "po": "madera",
   "gw": 3.4,
-  "gh": 3.0
+  "gh": 3.0,
+  "n": "el hueco del centro a 16,9 m es una puerta roja de chapa en alto, entre los contrafuertes 3 y 4 (foto Catastro 2015 y Street View 2025): se levanta en detalles.ts"
  },
  "4552811XL7545B_part2": {
   "frente": [
@@ -9737,8 +9751,18 @@
  },
  "4254701XL7545C_part2": {
   "m": "r",
-  "c": "#dad4c8",
-  "k": "#6a5a48"
+  "c": "#b9b4aa",
+  "k": "#6a5a48",
+  "frente": [
+   -135.4,
+   -98.2,
+   -138.2,
+   -95
+  ],
+  "h": "v@1.6:0.4::1.8:2.2 v@2.8:0.4::1.8:2.2 v@1.6:0.4::2.9:3.3 v@2.8:0.4::2.9:3.3",
+  "n": "Street View de enero de 2025. Pared a la carretera en gris, sin puerta, con cuatro ventanas pequeñas en dos filas muy juntas (a unos 2,0 y 3,1 m). El modelo le da 0 plantas y sótano: la fila baja es la del semisótano. La pared blanca grande con dos ventanas verdes y un ventanuco es la del vecino, 4254707, parte 2.",
+  "pl": 1,
+  "at": 3.7
  },
  "4354409XL7545C_part1": {
   "m": "r",
@@ -9821,9 +9845,17 @@
  },
  "4550322XL7545B_part1": {
   "m": "m",
-  "c": "#a99176",
+  "c": "#a19382",
   "k": "#6a5a48",
-  "e": "mal"
+  "e": "mal",
+  "frente": [
+   123.4,
+   230.3,
+   109.4,
+   233
+  ],
+  "h": "_",
+  "n": "Street View de enero de 2025. Construcción baja de mampostería con teja vieja, sin huecos en el lado que mira a Toril."
  },
  "4550322XL7545B_part2": {
   "m": "m",
@@ -9852,9 +9884,17 @@
   "k": "#6a5a48"
  },
  "4550326XL7545B_part1": {
-  "m": "r",
-  "c": "#bfa889",
-  "k": "#6a5a48"
+  "m": "b",
+  "c": "#a9a8a3",
+  "k": "#6a5a48",
+  "frente": [
+   182.6,
+   237.3,
+   176.8,
+   243.9
+  ],
+  "h": "_",
+  "n": "Street View de enero de 2025. Nave de bloque gris de una planta. El lado que mira a Toril es ciego; los otros lados no se ven. Vista a 30 m."
  },
  "002500200XL75E_part1": {
   "m": "r",
@@ -11199,46 +11239,19 @@
   "h": "G@1.5:2.6"
  },
  "4254707XL7545C_part2": {
-  "e": "",
-  "c2": "",
-  "m2": "",
-  "zc": "",
-  "zh": "",
-  "z": "",
-  "rc": "",
-  "q": "",
-  "bc": "",
-  "kp": "",
-  "kc": "",
-  "po": "",
-  "gw": "",
-  "gh": "",
-  "pt": 2,
-  "rj": "",
-  "ch": "",
-  "al": "",
-  "vu": "",
-  "pd": "",
-  "at": "",
-  "pl": "",
-  "no": "",
-  "otras": "",
-  "arco": "",
-  "b": "",
-  "mi": "",
-  "te": "",
-  "mp": "",
   "m": "r",
-  "c": "#d8cfc0",
+  "c": "#e9e6e0",
   "k": "#5b4a40",
-  "n": "La foto del Catastro es la del número 5 de la calle; la trasera no se ve.",
+  "n": "Street View de enero de 2025. La trasera a la carretera sí se ve: pared blanca grande con dos ventanas de persiana verde y un ventanuco, todo en alto y sin puertas; la parte baja es ciega. Medidas estimadas.",
   "frente": [
    -130.4,
    -95.8,
    -137.5,
    -88.7
   ],
-  "h": "_"
+  "h": "_/V@3.1:0.9 V@6.2:0.9 v@8.0:0.3",
+  "pt": 2,
+  "kp": "#4f7a5c"
  },
  "4254707XL7545C_part1": {
   "e": "",
@@ -11896,46 +11909,17 @@
   "h": "G@2.35:3.6"
  },
  "4254203XL7545C_part1": {
-  "e": "",
-  "c2": "",
-  "m2": "",
-  "zc": "",
-  "zh": "",
-  "z": "",
-  "rc": "",
-  "q": "",
-  "bc": "",
-  "kp": "",
-  "kc": "",
-  "po": "",
-  "gw": "",
-  "gh": "",
-  "pt": "",
-  "rj": "",
-  "ch": "",
-  "al": "",
-  "vu": "",
-  "pd": "",
-  "at": "",
-  "pl": "",
-  "no": "",
-  "otras": "",
-  "arco": "",
-  "b": "",
-  "mi": "",
-  "te": "",
-  "mp": "",
   "m": "m",
-  "c": "#ad9879",
+  "c": "#a69986",
   "k": "#8397a3",
-  "n": "Foto del Catastro de 2015 y planta del Catastro. ",
+  "n": "Foto del Catastro de 2015 y planta del Catastro. Street View de enero de 2025. Dos ventanucos bajos en el lado de San Clemente, sin puertas.",
   "frente": [
    -216.6,
    -125.9,
    -229.7,
    -113.9
   ],
-  "h": "_"
+  "h": "v@5.1:0.7 v@11.5:0.7"
  },
  "4254802XL7545C_part1": {
   "e": "",
@@ -18971,7 +18955,7 @@
   "h": "_/V@3.8:0.9 V@7.1:1.3",
   "po": "metal",
   "gw": 3.2,
-  "gh": 3.1,
+  "gh": 3.5,
   "frente": [
    114.4,
    216,
@@ -18980,7 +18964,7 @@
   ],
   "otras": [
    {
-    "h": "G@2.1:3.2",
+    "h": "G@1.95:2.7",
     "frente": [
      102.8,
      205,
@@ -18990,7 +18974,7 @@
    }
   ],
   "no": 16,
-  "n": "dos ventanas altas hacia Toril y cochera roja de chapa en el costado norte"
+  "n": "dos ventanas altas hacia Toril; cochera roja de chapa junto a la esquina de Toril, con fila de 16 cristales arriba (Street View, 2025). Ancho 2,7 m: la lectura daba 3,8, pero la tapia del patio arranca a 3,6 m de la esquina"
  },
  "4550321XL7545B_part2": {
   "m": "r",

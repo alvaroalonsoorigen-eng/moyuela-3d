@@ -1,7 +1,6 @@
 import { Color, SRGBColorSpace } from 'three';
 import { SALTO_ENTORNO, alturaRejilla, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
-import PISTAS from './pistas.json';
 
 const SUELO: Record<string, string> = {
   tierra: '#b59a72',
@@ -123,30 +122,7 @@ export function mallaCasco(d: Datos): Malla {
       m.tri(p0, p1, p2, colorCampo(p0, p1, p2), ARRIBA); m.tri(p0, p2, p3, colorCampo(p0, p2, p3), ARRIBA);
     }
   }
-  pistas(m, d);
   return m;
-}
-
-/** ¿Cae el punto en una pista de tierra? Ahí no crecen matas. */
-export function enPista(x: number, z: number, holgura = 0.3): boolean {
-  const R = PISTAS.ancho / 2 + holgura;
-  return PISTAS.pistas.some((p) => { for (let k = 0; k < p.length; k += 2) if (Math.abs(p[k] - x) < R + 0.6 && Math.abs(p[k + 1] - z) < R + 0.6 && Math.hypot(p[k] - x, p[k + 1] - z) < R + 0.4) return true; return false; });
-}
-
-/** Pistas de tierra (scripts/pistas.py): dos rodadas claras y pisadas con el lomo más oscuro en medio, pegadas al terreno. */
-function pistas(m: Malla, d: Datos) {
-  const y = (x: number, z: number) => alturaRejilla(d.casco, x, z) ?? 0;
-  for (const p of PISTAS.pistas) {
-    const n = p.length / 2, F: V3[][] = [];
-    for (let k = 0; k < n; k++) {
-      const a = Math.max(0, k - 1) * 2, b = Math.min(n - 1, k + 1) * 2, l = Math.hypot(p[b] - p[a], p[b + 1] - p[a + 1]) || 1, ux = (p[b] - p[a]) / l, uz = (p[b + 1] - p[a + 1]) / l, w = PISTAS.ancho * (0.92 + 0.16 * azar(k * 7.3 + p[0]));
-      F.push([-0.5, -0.16, 0.16, 0.5].map((t): V3 => { const x = p[k * 2] - uz * t * w, z = p[k * 2 + 1] + ux * t * w; return [x, y(x, z) + (Math.abs(t) > 0.4 ? 0.02 : 0.05), z]; }));
-    }
-    for (let k = 0; k + 1 < n; k++) for (let j = 0; j < 3; j++) {
-      const c = matiz(j === 1 ? '#b39c74' : '#dccbab', azar(k * 1.7 + j + p[1]), 0.05, tmp);
-      m.tri(F[k][j], F[k + 1][j], F[k + 1][j + 1], c, ARRIBA); m.tri(F[k][j], F[k + 1][j + 1], F[k][j + 1], c, ARRIBA);
-    }
-  }
 }
 
 export function mallaEntorno(d: Datos): Malla {

@@ -248,8 +248,41 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
         for (const [z, g] of [[zn, -1], [zs, 1]]) m.quad([en(k, z), y, z], [en(k + 1, z), yb, z], [en(k + 1, z), Math.min(yb - 0.01, suelo(en(k + 1, z), z)), z], [en(k, z), Math.min(y - 0.01, suelo(en(k, z), z)), z], '#7f7a71', [0, 0, g]); } });
     tramo(110.7, 112.9, 5, -43.45, -41.5, 0.35); tramo(118.6, 127, 6, -43.05, -41.45, 0, true); } // las seis de arriba, de huella larga y tendida, con 16 cm de contrahuella
 
+  // ==================== portones de Toril y del paso a la iglesia (Street View, enero de 2025) ====================
+  { const y = (p: P2) => suelo(...p), lad = (P: Pared, a: number, b: number, y0: number, y1: number, d1: number) => { m.marco = { ox: P.x, oz: P.z, ux: P.ux, uz: P.uz, tipo: 8, L: P.L }; P.caja(m, a, b, y0, y1, 0, d1, '#b98a68'); m.marco = null; };
+    // Toril 12: pilares de ladrillo claro a los lados del portón azul, por fuera de la tapia, y hoja pequeña recortada
+    const A: P2 = [111.8, 213.5], B: P2 = [117.1, 207.1];
+    for (const [P, dir] of [[frente(A, B), 1], [frente(B, A), -1]] as const) { const S = (s: number) => (dir > 0 ? s : P.L - s), pil = (a: number, b: number) => { const [s0, s1] = [Math.min(S(a), S(b)), Math.max(S(a), S(b))], g = y([A[0] + 0.638 * a, A[1] - 0.77 * a]); lad(P, s0, s1, g - 0.4, g + 2.72, 0.32); };
+      pil(3.62, 4.17); pil(7.5, P.L);
+      const g = y([115.53, 209]), c = '#2e4b68'; m.con(MAT.metal, () => { for (const [a, b, h0, h1] of [[6.0, 6.03, 0.1, 2], [6.85, 6.88, 0.1, 2], [6.0, 6.88, 1.97, 2]]) P.caja(m, Math.min(S(a), S(b)), Math.max(S(a), S(b)), g + h0, g + h1, 0.28, 0.292, c); }); }
+    // Portón rojo: fila de 16 cristales en cuatro grupos y alero corto de placa
+    { const P = frente([114.4, 216], [102.8, 205]), g = suelo(...([P.en(1.95, 0, 0.5)[0], P.en(1.95, 0, 0.5)[2]] as P2)), a = 0.64, w = 2.62 / 4;
+      for (let k = 0; k < 4; k++) { const s = a + k * w; caja(P, s, s + w, g + 2.82, g + 3.46, -0.19, -0.14, '#8c2026', MAT.metal); for (let i = 0; i < 4; i++) { const q = (w - 0.1) / 4; caja(P, s + 0.05 + i * q + 0.015, s + 0.05 + (i + 1) * q - 0.015, g + 2.88, g + 3.4, -0.14, -0.13, '#8fa3ab', MAT.vidrio); } }
+      caja(P, 0.45, 3.4, g + 3.52, g + 3.6, 0, 0.45, '#8f8b83', MAT.hormigon); }
+    // Paso a la iglesia: machón de ladrillo, portón granate de dos hojas con barrotes arriba y pilar enfoscado de tapa inclinada
+    const M0: P2 = [111.17, -35.5], M1: P2 = [111.49, -33.3], GR = '#7a2f36', g = Math.max(y(M0), y(M1)), b = Math.min(y(M0), y(M1)) - 0.3;
+    for (const [P, dir] of [[frente(M1, M0), -1], [frente(M0, M1), 1]] as const) { const S = (a: number, c: number): [number, number] => (dir > 0 ? [a, c] : [P.L - c, P.L - a]);
+      lad(P, ...S(-0.5, 0), b, g + 2.2, 0.29); caja(P, ...S(-1.1, -0.5), b, g + 2.2, 0, 0.25, '#b3aaa0', MAT.enfoscado); caja(P, ...S(P.L, P.L + 0.65), b, g + 2.3, 0, 0.29, '#b3aaa0', MAT.enfoscado);
+      m.con(MAT.metal, () => { P.caja(m, 0, P.L, g + 0.05, g + 1.5, 0, 0.02, GR); for (let s = 0.1; s < P.L; s += 0.11) P.caja(m, s - 0.012, s + 0.012, g + 0.06, g + 1.49, 0.02, 0.03, '#64262d'); for (const h of [1.5, 1.91]) P.caja(m, 0, P.L, g + h, g + h + 0.04, 0, 0.03, GR); for (let s = 0.06; s < P.L; s += 0.12) P.caja(m, s - 0.01, s + 0.01, g + 1.5, g + 1.93, 0, 0.012, GR); for (const s of [0, P.L / 2 - 0.03, P.L - 0.05]) P.caja(m, s, s + 0.05, g + 0.03, g + 1.95, 0, 0.036, '#64262d'); }); }
+    { const P = frente(M1, M0), h = g + 2.3, v = (s: number, d: number, e: number): V3 => P.en(-s, h + e, d); m.con(MAT.enfoscado, () => { m.quad(v(0, 0.33, 0), v(0.69, 0.33, 0), v(0.69, -0.33, 0.14), v(0, -0.33, 0.14), '#a59d92', ARRIBA); m.quad(v(0, -0.33, 0), v(0.69, -0.33, 0), v(0.69, -0.33, 0.14), v(0, -0.33, 0.14), '#a59d92', [-P.nx, 0, -P.nz]); for (const s of [0, 0.69]) m.tri(v(s, 0.33, 0), v(s, -0.33, 0), v(s, -0.33, 0.14), '#a59d92', [s ? -P.ux : P.ux, 0, s ? -P.uz : P.uz]); }); }
+    segs.push([111, -36.6, ...M1]);
+    // Portón verde: puerta pequeña recortada en la hoja izquierda, por la cara del paso
+    { const P = frente([104.6, -25.6], [106.95, -28.2]), Q = P.nx > 0 ? P : frente([106.95, -28.2], [104.6, -25.6]), h = y([105.8, -26.9]), i = Q.L / 2 - 1; m.con(MAT.metal, () => { for (const [a, c, h0, h1] of [[i, i + 0.03, 0.1, 1.95], [i + 0.75, i + 0.78, 0.1, 1.95], [i, i + 0.78, 1.92, 1.95], [Q.L / 2 - 0.09, Q.L / 2 + 0.09, 1.1, 1.18]]) Q.caja(m, a, c, h + h0, h + h1, 0.28, 0.295, '#2f5a33'); }); } }
+
+  // Rector 17: puerta de chapa roja en alto, entre el tercer y el cuarto contrafuerte (foto del Catastro de 2015 y Street View de 2025)
+  { const P = frente([170.6, 141.4], [186.7, 122.8]), Q = P.nx * -1 + P.nz * -1 > 0 ? P : frente([186.7, 122.8], [170.6, 141.4]), s = Q === P ? P.L - 16.9 : 16.9, e = Q.en(s, 0, 0.6), y = suelo(e[0], e[2]) + 2.1;
+    m.con(MAT.metal, () => { Q.caja(m, s - 0.45, s + 0.45, y, y + 1.9, 0, 0.03, '#6b2a25'); for (const d of [-0.45, 0.4]) Q.caja(m, s + d, s + d + 0.05, y, y + 1.95, 0, 0.05, '#54201d'); for (const h of [0, 0.95, 1.9]) Q.caja(m, s - 0.45, s + 0.45, y + h, y + h + 0.05, 0, 0.05, '#54201d'); }); }
+
+  // ==================== orillas de hierba de la calle Rector (Street View, enero de 2025): sin bordillo, el asfalto llega a la hierba ====================
+  { const N: P2[] = [[304.3, 46.45], [314.4, 46.45], [318, 47.2], [318, 47.75], [313, 47.05], [304.3, 46.95]], S: P2[] = [[303.3, 50.45], [307.4, 49.85], [313, 50.25], [318, 51.1], [318, 52.6], [314.2, 52], [307.4, 51.1], [303.3, 52.3]], T = ['#7d8a4a', '#6f7d44', '#8e8f5a', '#9a9468'];
+    for (const r of [N, S]) firme(r, 0.145, MAT.hierba, '#6f6a52', 1);
+    for (let k = 0; k < 46; k++) { const x = 304.5 + azar(k * 3) * 13.3, z = x < 314.4 ? 46.6 + azar(k * 7) * 0.3 : 47.1 + (x - 314.4) * 0.15 + azar(k * 7) * 0.3; junco(x, z, 0.22, T[k % 4], suelo(x, z) + 0.13); }
+    for (let k = 0; k < 90; k++) { const x = 303.6 + azar(k * 5 + 1) * 14.2, z = x < 307.4 ? 50.4 + azar(k * 11) * 0.7 : 50.2 + (x - 307.4) * 0.09 + azar(k * 11) * 0.8; junco(x, z, 0.2, T[k % 4], suelo(x, z) + 0.13); }
+    // matas secas de medio metro a uno: al pie del muro y donde la orilla sur se ensancha
+    for (const [x, z, h] of [[306.6, 46.75, 0.6], [308.3, 46.7, 0.8], [310.1, 46.75, 0.55], [312.4, 46.75, 0.9], [313.7, 46.8, 0.65], [314.3, 51.4, 0.7], [315.6, 51.8, 0.9], [317.1, 52, 0.6]]) for (let k = 0; k < 6; k++) junco(x + (azar(k + x) - 0.5) * 0.45, z + (azar(k * 3 + x) - 0.5) * 0.2, h, ['#a59a6c', '#8e8f5a', '#9a9468'][k % 3], suelo(x, z) + 0.13); }
+
   // ==================== paso de peatones de la A-2306 ante el bar ====================
   cebra([15.3, 88.9], [19.1, 84.3], 4, 0.145); // pegada al asfalto (0,13), no 7 cm por encima
-  void mata; void roca; void junco; void trazos; void direccion; void patas; void arbusto; return { hacia, texto, disco, poli, palo, cable, frente, caja, figura };
+  void mata; void roca; void trazos; void direccion; void patas; void arbusto; return { hacia, texto, disco, poli, palo, cable, frente, caja, figura };
 }
 export type Piezas = ReturnType<typeof detalles>;
