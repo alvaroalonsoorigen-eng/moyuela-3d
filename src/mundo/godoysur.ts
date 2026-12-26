@@ -3,12 +3,15 @@
  *  `s` va de izquierda a derecha mirando la fachada; las alturas, desde la acera al pie de cada casa.
  *  ESTIMADO: fondos y vuelos, lo que tapan los árboles (ventana baja derecha del 18, puerta del 11, ventana baja del costado del 5) y las alturas de los impares, donde dos vistas difieren hasta un 8 %.
  *  El linde real del 5 con el 7 va 1,6 m más al norte que el del Catastro: aquí se conserva la planta y los huecos se reparten en proporción. */
+import { mataRala } from './godoyverde';
+import { hojas } from './piezas';
+import { Color } from 'three';
 import { azar } from '../datos';
 import type { Hueco } from './carpinteria';
 import { abanico, aire, balc, caja, casaGodoy, chapa, hilo, libres, lienzo, losas, mazo, placa, plaquetas, portal, pta, pz, rombos, roto, sardinel, tubería, vana, type Casa, type Cuatro, type Pz } from './godoydetalle';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import { CORRO, PALMERA } from './remates';
-import { CEPAS, YUCAS, juntoABanco } from './isleta';
+import { CEPAS, YUCAS, juntoABanco, ruido } from './isleta';
 import { tubo, type P2 } from './obra';
 import type { Pared } from './pared';
 import { antepecho, letras, rejilla as reja } from './plazapiedad';
@@ -170,6 +173,7 @@ const ISLETA: P2[][] = [
 const BORDILLO: P2[] = [[75.4, 83.4], [78.3, 86.5], [85.3, 93.5], [90.9, 98], [98, 106.5], [100.6, 113], [103.8, 122], [104.5, 129.5]];
 /** Pasos que la cortan, vistos en las fotos: [punto del bordillo, ancho, con peldaño]. */
 const PASOS: [P2, number, boolean][] = [[[82.9, 91.1], 2.0, true], [[95.9, 104.0], 2.1, true], [[102.2, 117.4], 3.3, false]];
+const LIMO = new Color('#5c5148'), HUMEDA = new Color('#483f36');
 export function franja(m: Malla, suelo: (x: number, z: number) => number, bordillo: P2[] = BORDILLO, pasos: [P2, number, boolean][] = PASOS) {
   const T: { p: P2; n: P2; s: number }[] = []; let s = 0;
   bordillo.forEach((a, k) => { const b = bordillo[k + 1]; if (!b) return; const L = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], N = Math.ceil(L / 0.35); for (let i = 0; i < N + (k === bordillo.length - 2 ? 1 : 0); i++) { const t = i / N; T.push({ p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], n: [-u[1], u[0]], s: s + L * t }); } s += L; });
@@ -177,11 +181,29 @@ export function franja(m: Malla, suelo: (x: number, z: number) => number, bordil
   const R = T.map((q, i) => { let x = 0, z = 0; for (let j = Math.max(0, i - 4); j <= Math.min(T.length - 1, i + 4); j++) { x += T[j].n[0]; z += T[j].n[1]; } const l = Math.hypot(x, z); return { ...q, n: [x / l, z / l] as P2 }; });
   const C = pasos.map(([q, w, e]) => { const k = R.reduce((b, r, i) => (Math.hypot(r.p[0] - q[0], r.p[1] - q[1]) < Math.hypot(R[b].p[0] - q[0], R[b].p[1] - q[1]) ? i : b), 0); return { s: R[k].s, w, e }; });
   const D = [0.02, 0.7, 1.4, 2.1], en = (r: (typeof R)[0], d: number, h: number): V3 => { const x = r.p[0] + r.n[0] * d, z = r.p[1] + r.n[1] * d; return [x, suelo(x, z) + ACERA + h, z]; };
+  // arbustos ralos arrimados a la acera, como los de las fotos de enero de 2025
+  for (const t of [0.28, 0.47, 0.66]) { const q = R[Math.round(t * (R.length - 1))]; if (!C.some((k) => Math.abs(k.s - q.s) < k.w / 2 + 0.7)) mataRala(m, en(q, 1.6, 0.1), 0.62 + 0.2 * azar(q.s)); }
   for (let i = 0; i + 1 < R.length; i++) { const a = R[i], b = R[i + 1], c = C.find((q) => Math.abs((a.s + b.s) / 2 - q.s) < q.w / 2);
-    for (let k = 0; k + 1 < D.length; k++) m.con(c ? MAT.hormigon : MAT.barro, () => m.quad(en(a, D[k], k ? 0.1 : 0.04), en(b, D[k], k ? 0.1 : 0.04), en(b, D[k + 1], 0.1), en(a, D[k + 1], 0.1), matiz(c ? '#7d766e' : '#5f5344', azar(i * 3 + k), 0.025), [0, 1, 0]));
+    // tierra parda casi desnuda: terrones, piedrecillas, hojarasca y alguna mata de hierba suelta, como en las fotos de enero de 2025
+    if (!c) { const M = 7, un = (q: (typeof R)[0], r: (typeof R)[0], t: number) => ({ ...q, p: [q.p[0] + (r.p[0] - q.p[0]) * t, q.p[1] + (r.p[1] - q.p[1]) * t] as P2, n: [q.n[0] + (r.n[0] - q.n[0]) * t, q.n[1] + (r.n[1] - q.n[1]) * t] as P2 });
+      const alto = (x: number, z: number, u: number) => 0.045 + 0.045 * ruido(x, z, 0.28) + 0.05 * u, z0 = (k: number) => azar('fr' + a.s.toFixed(2) + '-' + k);
+      const f = (t: number, k: number) => { const q = un(a, b, t), o = 0.02 + (2.08 * k) / M + (k === M ? 0.11 * ruido(q.p[0] + 9, q.p[1], 0.45) - 0.02 : 0), x = q.p[0] + q.n[0] * o, z = q.p[1] + q.n[1] * o; return { v: en(q, o, k === 0 ? 0.035 : k === M ? 0.122 : alto(x, z, k / M)), c: LIMO.clone().lerp(HUMEDA, (k >= M - 1 ? 0.5 : 0) + 0.35 * ruido(x + 40, z, 0.4)) }; }, w: V3 = [0, 1, 0];
+      m.con(MAT.suelo, () => { for (const t of [0, 0.5]) for (let k = 0; k < M; k++) { const A = f(t, k), B = f(t + 0.5, k), E = f(t + 0.5, k + 1), F = f(t, k + 1); m.triS(A.v, B.v, E.v, w, w, w, A.c, B.c, E.c); m.triS(A.v, E.v, F.v, w, w, w, A.c, E.c, F.c); }
+        // terrones: bultos bajos de cinco lados, del mismo color que la tierra
+        for (let k = 0; k < 11; k++) { const u = z0(k + 100), o = 0.08 + 1.96 * z0(k + 200), q = un(a, b, u), t = 0.01 + 0.032 * z0(k + 300) ** 3, y = alto(q.p[0] + q.n[0] * o, q.p[1] + q.n[1] * o, o / 2.1) - 0.006, p0 = en(q, o, y), g = z0(k + 400) * 6.283, l = z0(k + 600), p = (n: number): V3 => { const e = t * (0.75 + 0.5 * z0(k * 5 + (n % 5) + 500)); return [p0[0] + Math.cos(g + n * 1.2566) * e, p0[1], p0[2] + Math.sin(g + n * 1.2566) * e]; }, T: V3 = [p0[0] + t * 0.15, p0[1] + t * 0.55 + 0.006, p0[2]], cT = l > 0.94 ? new Color('#8d857a') : LIMO.clone().multiplyScalar(1.02 + 0.3 * l), cP = cT.clone().multiplyScalar(0.78);
+          for (let n = 0; n < 5; n++) { const v = p(n), e = p(n + 1), N = (h: V3): V3 => [(h[0] - p0[0]) * 0.5, t, (h[2] - p0[2]) * 0.5]; m.triS(v, e, T, N(v), N(e), w, cP, cP, cT); } } });
+      m.con(MAT.hoja, () => {
+        hojas(m, 3 + Math.round(5 * z0(1)), a.s * 13, 0.042, ['#5e4a34', '#7a6446', '#4d3e2e', '#8c795a'], (r, t) => { const q = un(a, b, r), o = 0.1 + 1.95 * Math.sqrt(t); return { p: en(q, o, alto(q.p[0] + q.n[0] * o, q.p[1] + q.n[1] * o, o / 2.1) + 0.004), n: [0.2 * (r - 0.5), 1, 0.2 * (t - 0.5)] }; });
+        // matas de hierba: solo en los bordes y salteadas
+        for (let k = 0; k < 2; k++) { if (z0(k + 10) > 0.34) continue; const q = un(a, b, z0(k + 12)), o = k ? 1.98 - 0.3 * z0(14) : 0.1 + 0.3 * z0(15) ** 2, r = 0.05 + 0.06 * z0(k + 16), p = en(q, o, alto(q.p[0] + q.n[0] * o, q.p[1] + q.n[1] * o, o / 2.1) - 0.01);
+          for (let j = 0; j < 16; j++) { const g = j * 2.4, d = r * Math.sqrt((j + 0.5) / 16), h = 0.05 + 0.07 * z0(j + 30 + k * 20), x = p[0] + Math.cos(g) * d, z = p[2] + Math.sin(g) * d, l = 0.004, i = g + 1.57 + z0(j + 70); m.tri([x - Math.cos(i) * l, p[1], z - Math.sin(i) * l], [x + Math.cos(i) * l, p[1], z + Math.sin(i) * l], [x + Math.cos(g) * h * 0.6, p[1] + h, z + Math.sin(g) * h * 0.6], ['#4f5a35', '#5d6640', '#6f6c48', '#465030'][j % 4], [Math.cos(g) * 0.3, 1, Math.sin(g) * 0.3]); } } }); }
+    for (let k = 0; c && k + 1 < D.length; k++) m.con(c ? MAT.hormigon : MAT.barro, () => m.quad(en(a, D[k], k ? 0.1 : 0.04), en(b, D[k], k ? 0.1 : 0.04), en(b, D[k + 1], 0.1), en(a, D[k + 1], 0.1), matiz(c ? '#7d766e' : '#5f5344', azar(i * 3 + k), 0.025), [0, 1, 0]));
     if (c?.e) m.con(MAT.piedra, () => { const p = (r: (typeof R)[0], d: number, h: number) => en(r, d, h); m.quad(p(a, 1.2, 0.14), p(b, 1.2, 0.14), p(b, 1.36, 0.14), p(a, 1.36, 0.14), '#aaa397', [0, 1, 0]); m.quad(p(a, 1.2, 0), p(b, 1.2, 0), p(b, 1.2, 0.14), p(a, 1.2, 0.14), '#99928a', [-a.n[0], 0, -a.n[1]]); });
     // cantos de piedra a los lados de cada paso y encintado contra la acera
-    if (!c) m.con(MAT.piedra, () => { m.quad(en(a, 2.1, 0.12), en(b, 2.1, 0.12), en(b, 2.22, 0.12), en(a, 2.22, 0.12), '#a8a196', [0, 1, 0]); m.quad(en(a, 2.1, 0), en(b, 2.1, 0), en(b, 2.1, 0.12), en(a, 2.1, 0.12), '#989187', [-a.n[0], 0, -a.n[1]]); });
+    const z = i ? C.find((q) => Math.abs((R[i - 1].s + a.s) / 2 - q.s) < q.w / 2) : c;
+    if (!z !== !c) m.con(MAT.piedra, () => { const l = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1]), P = (d: number, h: number, o: number): V3 => { const v = en(a, d, h); return [v[0] + ((b.p[0] - a.p[0]) / l) * o, v[1], v[2] + ((b.p[1] - a.p[1]) / l) * o]; }, t: V3 = [(b.p[0] - a.p[0]) / l, 0, (b.p[1] - a.p[1]) / l], g = matiz('#a09888', azar(i + 0.7), 0.05);
+      m.quad(P(0.02, 0.17, -0.06), P(0.02, 0.17, 0.06), P(2.1, 0.17, 0.06), P(2.1, 0.17, -0.06), g, [0, 1, 0]); m.quad(P(0.02, 0, 0.06), P(2.1, 0, 0.06), P(2.1, 0.17, 0.06), P(0.02, 0.17, 0.06), '#8d867b', t); m.quad(P(0.02, 0, -0.06), P(2.1, 0, -0.06), P(2.1, 0.17, -0.06), P(0.02, 0.17, -0.06), '#8d867b', [-t[0], 0, -t[2]]); m.quad(P(0.02, 0, -0.06), P(0.02, 0, 0.06), P(0.02, 0.17, 0.06), P(0.02, 0.17, -0.06), '#8d867b', [-a.n[0], 0, -a.n[1]]); });
+    if (!c) m.con(MAT.piedra, () => { m.quad(en(a, 2.1, 0.12), en(b, 2.1, 0.12), en(b, 2.22, 0.12), en(a, 2.22, 0.12), ruido(...a.p, 0.9) > 0.56 ? '#7b7660' : matiz('#a09888', azar(i + 0.5), 0.05), [0, 1, 0]); m.quad(en(a, 2.1, 0), en(b, 2.1, 0), en(b, 2.1, 0.12), en(a, 2.1, 0.12), '#989187', [-a.n[0], 0, -a.n[1]]); });
   }
 }
 const ACERA = 0.305;

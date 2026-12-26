@@ -153,7 +153,7 @@ export function plantas(): number[][] {
 
 /** Prado suelto en el campo: la hierba se funde con la tierra en un borde irregular, sin canto ni línea recta. */
 function prado(m: Malla, suelo: Suelo, r: P2[], sobre: number, c: string) {
-  const T = '#6f6b54', C = 0.8, xs = r.map((p) => p[0]), zs = r.map((p) => p[1]);
+  const T = '#a89c80', C = 0.8, xs = r.map((p) => p[0]), zs = r.map((p) => p[1]);
   const orilla = (x: number, z: number) => { let o = 1e9; r.forEach((a, k) => { const b = r[(k + 1) % r.length], ex = b[0] - a[0], ez = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / (ex * ex + ez * ez || 1))); o = Math.min(o, Math.hypot(a[0] + ex * t - x, a[1] + ez * t - z)); }); return dentro(x, z, r.flat()) ? o : -o; };
   // De 0 (tierra, hundido) a 1 (hierba): el ancho del borde cambia con ondas cortas.
   const f = (x: number, z: number) => { const q = (orilla(x, z) + 0.55 * Math.sin(x * 1.9 + Math.sin(z * 1.3) * 1.7) + 0.4 * Math.sin(z * 2.7 + x * 0.8)) / 1.5, t = Math.max(0, Math.min(1, q)); return t * t * (3 - 2 * t); };

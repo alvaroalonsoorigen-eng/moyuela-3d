@@ -32,10 +32,10 @@ export type Poi = { nombre: string; tipo: string; x: number; y: number; z: numbe
 type MetaRejilla = { x0: number; z0: number; paso: number; nx: number; nz: number; offset: number };
 export type Rejilla = MetaRejilla & { v: Int16Array; salto?: Salto };
 /** Muro de contención que parte el terreno: línea y, en los nodos cercanos, la cota del lado alto y la del bajo (dm). El lado alto queda a la derecha de la línea, vista desde arriba con el norte arriba. */
-type Salto = { p: number[]; nodos: Map<number, [number, number]>; b: { x0: number; x1: number; z0: number; z1: number } };
+type Salto = { hueco?: number; p: number[]; nodos: Map<number, [number, number]>; b: { x0: number; x1: number; z0: number; z1: number } };
 type Json = {
   origen: { lat: number; lon: number; alt: number };
-  terreno: { casco: MetaRejilla; entorno: MetaRejilla; colorCasco?: number; muro?: { p: number[]; nodos: [number, number, number][] } };
+  terreno: { casco: MetaRejilla; entorno: MetaRejilla; colorCasco?: number; muro?: { hueco?: number; p: number[]; nodos: [number, number, number][] } };
   edificios: Edificio[]; calles: Calle[]; cauces: Calle[]; zonas: Zona[]; pois: Poi[];
   arboles?: number[][];
   /** Contornos de solares con hierba vista en la foto aérea (scripts/entorno.py). */
@@ -85,7 +85,7 @@ export async function cargarDatos(): Promise<Datos> {
   ]);
   const rejilla = (m: MetaRejilla): Rejilla => ({ ...m, v: new Int16Array(bin, m.offset, m.nx * m.nz) });
   const c = json.terreno.casco, oc = json.terreno.colorCasco, mu = json.terreno.muro, casco = rejilla(c);
-  if (mu) { const q = caja(mu.p); casco.salto = { p: mu.p, nodos: new Map(mu.nodos.map(([k, a, b]) => [k, [a, b]])), b: { x0: q.x0 - 15, x1: q.x1 + 15, z0: q.z0 - 15, z1: q.z1 + 15 } }; }
+  if (mu) { const q = caja(mu.p); casco.salto = { hueco: mu.hueco, p: mu.p, nodos: new Map(mu.nodos.map(([k, a, b]) => [k, [a, b]])), b: { x0: q.x0 - 15, x1: q.x1 + 15, z0: q.z0 - 15, z1: q.z1 + 15 } }; }
   return {
     ...json, casco, entorno: rejilla(json.terreno.entorno),
     colorCasco: oc !== undefined ? new Uint8Array(bin, oc, c.nx * c.nz * 3) : undefined,
@@ -109,6 +109,7 @@ export function parteMuro(d: Datos, l: [number, number][]): [number, number][][]
   const S = d.casco.salto; if (!S || l.every((q) => q[0] < S.b.x0 || q[0] > S.b.x1 || q[1] < S.b.z0 || q[1] > S.b.z1)) return [l];
   let out = [l];
   for (let k = 0; k + 3 < S.p.length; k += 2) {
+    if (k / 2 === S.hueco) continue; // entre un muro y otro el suelo no se parte
     const ax = S.p[k], az = S.p[k + 1], dx = S.p[k + 2] - ax, dz = S.p[k + 3] - az, L = Math.hypot(dx, dz), f = (q: [number, number]) => ((q[0] - ax) * -dz + (q[1] - az) * dx) / L, g = (q: [number, number]) => ((q[0] - ax) * dx + (q[1] - az) * dz) / L;
     out = out.flatMap((c) => {
       const s = c.map(f); if (Math.max(...s) < 1e-3 || Math.min(...s) > -1e-3) return [c];
@@ -135,10 +136,15 @@ export function alturaRejilla(r: Rejilla, x: number, z: number, salto = 1): numb
   return fx + fz <= 1 ? a + (b - a) * fx + (c - a) * fz : d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
 }
 
+/** Entre los dos muros no hay salto: de 0 en el extremo de cada muro a 1 a dos metros de él, para juntar las cotas de los dos lados. */
+function enHueco(p: number[], h: number, x: number, z: number): number {
+  const k = h * 2, dx = p[k + 2] - p[k], dz = p[k + 3] - p[k + 1], L = Math.hypot(dx, dz), s = ((x - p[k]) * dx + (z - p[k + 1]) * dz) / L;
+  return s <= 0 || s >= L || Math.abs((x - p[k]) * dz - (z - p[k + 1]) * dx) / L > 12 ? 0 : Math.min(1, s / 2, (L - s) / 2);
+}
 /** Altura junto al muro, con las cotas de uno de sus dos lados. */
 export function alturaPartida(r: Rejilla, s: Salto, x: number, z: number, alto: boolean): number {
-  const u = (x - r.x0) / r.paso, w = (z - r.z0) / r.paso, i = Math.floor(u), j = Math.floor(w), fx = u - i, fz = w - j;
-  const q = (n: number, m: number) => { const k = m * r.nx + n, e = s.nodos.get(k); return (e ? e[alto ? 0 : 1] : r.v[k]) / 10; };
+  const u = (x - r.x0) / r.paso, w = (z - r.z0) / r.paso, i = Math.floor(u), j = Math.floor(w), fx = u - i, fz = w - j, me = s.hueco === undefined ? 0 : enHueco(s.p, s.hueco, x, z);
+  const q = (n: number, m: number) => { const k = m * r.nx + n, e = s.nodos.get(k); return (e ? e[alto ? 0 : 1] * (1 - me) + ((e[0] + e[1]) / 2) * me : r.v[k]) / 10; };
   const a = q(i, j), b = q(i + 1, j), c = q(i, j + 1), d = q(i + 1, j + 1);
   return fx + fz <= 1 ? a + (b - a) * fx + (c - a) * fz : d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
 }

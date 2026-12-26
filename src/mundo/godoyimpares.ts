@@ -3,6 +3,7 @@
  *  `s` va de izquierda a derecha mirando la fachada y las alturas se miden desde la acera al pie de cada casa.
  *  ESTIMADO: fondos de huecos y vuelos de balcones; reparto y alturas del 33 y del 35 (se ven por encima de la tapia, hasta 0,5 m de error); costado del 25 hacia la calle estrecha (hasta 0,4 m);
  *  reparto horizontal del 17 (tres vistas difieren hasta 0,6 m); altura del bloque de cuatro plantas del 29. El rótulo de la oficina del 39 va liso: aquí no se copian marcas. */
+import { franja } from './godoysur';
 import { Color } from 'three';
 import { azar } from '../datos';
 import { barra, caja_, type Hueco } from './carpinteria';
@@ -164,25 +165,10 @@ export const casaGodoyImpar = (id: string, W: Pared, m: Malla, d: Malla, cortes:
 const ACERA = 0.305;
 /** Bordillo de la franja de tierra, del recodo del 23 hasta donde sigue godoysur.ts, y pasos de hormigón que la cortan: [punto, ancho]. */
 const BORDILLO: P2[] = [[57.7, 66.15], [58.9, 67.05], [69.85, 77.5], [75.4, 83.4]], PASOS: [P2, number, boolean][] = [[[65.85, 73.7], 1.9, false]];
-/** Copia de la franja de godoysur.ts, para que cada parche entre por su cuenta. */
-function franja(m: Malla, suelo: (x: number, z: number) => number, bordillo: P2[] = BORDILLO, pasos: [P2, number, boolean][] = PASOS) {
-  const T: { p: P2; n: P2; s: number }[] = []; let s = 0;
-  bordillo.forEach((a, k) => { const b = bordillo[k + 1]; if (!b) return; const L = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], N = Math.ceil(L / 0.35); for (let i = 0; i < N + (k === bordillo.length - 2 ? 1 : 0); i++) { const t = i / N; T.push({ p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], n: [-u[1], u[0]], s: s + L * t }); } s += L; });
-  // la normal se suaviza en los quiebros para que la franja no se pise
-  const R = T.map((q, i) => { let x = 0, z = 0; for (let j = Math.max(0, i - 4); j <= Math.min(T.length - 1, i + 4); j++) { x += T[j].n[0]; z += T[j].n[1]; } const l = Math.hypot(x, z); return { ...q, n: [x / l, z / l] as P2 }; });
-  const C = pasos.map(([q, w, e]) => { const k = R.reduce((b, r, i) => (Math.hypot(r.p[0] - q[0], r.p[1] - q[1]) < Math.hypot(R[b].p[0] - q[0], R[b].p[1] - q[1]) ? i : b), 0); return { s: R[k].s, w, e }; });
-  const D = [0.02, 0.7, 1.4, 2.1], en = (r: (typeof R)[0], d: number, h: number): V3 => { const x = r.p[0] + r.n[0] * d, z = r.p[1] + r.n[1] * d; return [x, suelo(x, z) + ACERA + h, z]; };
-  for (let i = 0; i + 1 < R.length; i++) { const a = R[i], b = R[i + 1], c = C.find((q) => Math.abs((a.s + b.s) / 2 - q.s) < q.w / 2);
-    for (let k = 0; k + 1 < D.length; k++) m.con(c ? MAT.hormigon : MAT.barro, () => m.quad(en(a, D[k], k ? 0.1 : 0.04), en(b, D[k], k ? 0.1 : 0.04), en(b, D[k + 1], 0.1), en(a, D[k + 1], 0.1), matiz(c ? '#7d766e' : '#5f5344', azar(i * 3 + k), 0.025), [0, 1, 0]));
-    if (c?.e) m.con(MAT.piedra, () => { const p = (r: (typeof R)[0], d: number, h: number) => en(r, d, h); m.quad(p(a, 1.2, 0.14), p(b, 1.2, 0.14), p(b, 1.36, 0.14), p(a, 1.36, 0.14), '#aaa397', [0, 1, 0]); m.quad(p(a, 1.2, 0), p(b, 1.2, 0), p(b, 1.2, 0.14), p(a, 1.2, 0.14), '#99928a', [-a.n[0], 0, -a.n[1]]); });
-    // cantos de piedra a los lados de cada paso y encintado contra la acera
-    if (!c) m.con(MAT.piedra, () => { m.quad(en(a, 2.1, 0.12), en(b, 2.1, 0.12), en(b, 2.22, 0.12), en(a, 2.22, 0.12), '#a8a196', [0, 1, 0]); m.quad(en(a, 2.1, 0), en(b, 2.1, 0), en(b, 2.1, 0.12), en(a, 2.1, 0.12), '#989187', [-a.n[0], 0, -a.n[1]]); });
-  }
-}
 /** Lo llama monumentos.ts. */
 export function mallaGodoyImpar(m: Malla, d: Malla, suelo: Suelo): [] {
   // franja de tierra bajo los árboles, encintada contra la acera, con el paso de hormigón delante del 19
-  franja(m, suelo);
+  franja(m, suelo, BORDILLO, PASOS);
   // puerta azul del patio, de chapa plegada, arrimada al 37; el muro del abrevadero tapa su lado izquierdo
   { const a: P2 = [18.4, 41.5], b: P2 = [15.09, 44.05], y = Math.max(suelo(16.2, 42.6), suelo(17.6, 41.6)) + ACERA, P = new Plano(a, b, y, y), L = P.L; m.con(MAT.enfoscado, () => P.caja(m, L - 0.6, L + 0.05, -0.6, 2.5, -0.28, 0.28, '#efece6')); m.con(MAT.metal, () => { P.caja(m, 0.3, L - 0.6, -0.28, 1.66, -0.26, 0.26, '#4a78b8'); });
     d.con(MAT.metal, () => { const n = Math.round((L - 0.9) / 0.11); for (let k = 0; k < n; k++) { const s = 0.3 + ((L - 0.9) * (k + 0.25)) / n; P.caja(d, s, s + 0.045, 0.02, 1.63, 0.26, 0.278, '#3d69a6'); } P.caja(d, 0.3, L - 0.6, 1.62, 1.68, 0.26, 0.285, '#5584c2'); }); }

@@ -22,10 +22,10 @@ export function copaPodada(m: Malla, x: number, y: number, z: number, h: number)
 
 /** Arbusto bajo y ralo: varas que se abren desde el pie y hoja menuda, más junta arriba. */
 export function mataRala(m: Malla, o: V3, R: number) {
-  const id = o[0] * 3.1 + o[2] * 7.7, r = (k: number) => azar('mr' + id.toFixed(1) + '-' + k), N = 11;
+  const id = o[0] * 3.1 + o[2] * 7.7, r = (k: number) => azar('mr' + id.toFixed(1) + '-' + k), N = 19;
   const punta = (k: number, t: number): V3 => { const a = k * 2.4 + r(k), l = R * (0.35 + 0.65 * r(k + 20)) * t, h = R * (1.25 - 0.5 * r(k + 20)) * t * (1.25 - 0.25 * t); return [o[0] + Math.cos(a) * l, o[1] - 0.03 + h, o[2] + Math.sin(a) * l]; };
   m.con(MAT.hoja, () => {
     for (let k = 0; k < N; k++) tubo(m, [punta(k, 0), punta(k, 0.5), punta(k, 1)], 0.007, '#5b4d3c', 3);
-    hojas(m, Math.round(330 * R), id, 0.05, VERDES, (a, b) => { const k = Math.floor(a * N * 0.999), p = punta(k, 0.35 + 0.7 * Math.sqrt(b)), e = (q: number) => (azar(a * 91 + b * 37 + q) - 0.5) * 0.26 * R; return { p: [p[0] + e(1), p[1] + e(2), p[2] + e(3)], n: [p[0] - o[0], 0.4 * R + p[1] - o[1], p[2] - o[2]] }; });
+    hojas(m, Math.round(900 * R), id, 0.045, VERDES, (a, b) => { const k = Math.floor(a * N * 0.999), p = punta(k, 0.35 + 0.7 * Math.sqrt(b)), e = (q: number) => (azar(a * 91 + b * 37 + q) - 0.5) * 0.26 * R; return { p: [p[0] + e(1), p[1] + e(2), p[2] + e(3)], n: [p[0] - o[0], 0.4 * R + p[1] - o[1], p[2] - o[2]] }; });
   });
 }

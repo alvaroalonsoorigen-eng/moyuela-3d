@@ -20,7 +20,8 @@ const SOBRE = [0.13, 0.13, 0.05], COLOR = ['#6f6d6a', '#8c8377', '#bfa780'], ARC
 const grupoDe = (c: Calle) => { const f = estiloFirme(c).mat; return f === MAT.asfalto ? ASFALTO : f === MAT.tierra ? TIERRA : HORMIGON; };
 
 /** Explanadas pavimentadas que se ven en la foto aérea y que ningún eje de calle cubre: la de delante del bar y el pie de la nave 4652608. */
-export const RELLENOS = [[-79, 14, -71, 12.5, -60, 21, -50, 31, -55, 39.6, -77, 17.4],
+export const RELLENOS = [[27.4, 220, 25.9, 226, 23.2, 233, 21.6, 239, 20.9, 246, 20.9, 252.5, 21.1, 257, 21.5, 263, 22, 268, 22.4, 271.4, 20.5, 271.4, 20, 268, 19.5, 264, 19, 259.5, 18.5, 255, 18.15, 251, 18.1, 247, 18.2, 242.5, 18.6, 239, 19.4, 235.7, 20.5, 232.5, 21.8, 229.7, 21.9, 228.5, 22.5, 226.6, 24.5, 221.2], // cuneta al pie del segundo muro de la travesía
+  [-79, 14, -71, 12.5, -60, 21, -50, 31, -55, 39.6, -77, 17.4],
   [255.4, 50.2, 258, 49.4, 259.6, 55, 256.6, 55],
   // rincón ante la puerta verde de 0015021: quedaba un triángulo de tierra más bajo que el umbral
   [0.2, 202, 2.1, 199, 5.9, 201.6, 4.4, 203.2],

@@ -172,12 +172,12 @@ Sup mampuesto(vec3 c, vec4 a, vec3 w) {
   // Tonos leídos de la foto: beige rosado, pardo arena, una de cada cinco casi crema y una de cada siete más teja; hacia el norte (u menor), más teja.
   float teja = 0.14 + 0.12 * smoothstep(125., 100., w.z);
   vec3 to = mix(vec3(0.84, 0.82, 0.8), vec3(1.04, 1.03, 1.02), r1); to = mix(to, vec3(1.16, 1.17, 1.18), step(0.8, r2)); to = mix(to, vec3(0.93, 0.76, 0.66), step(r2, teja)); to = mix(to, vec3(0.86, 0.9, 0.95), step(0.965, r3));
-  vec3 cl = c * to * mix(vec3(1.), g, 0.8) * (0.82 + 0.36 * ruido(q * 5. + r2 * 30.)), mo = mix(c, vec3(0.258, 0.202, 0.159), 0.75) * (0.74 + 0.36 * ruido(q * 9.)) * mix(vec3(1.), g, 0.3);
-  s.c = mix(mix(c * vec3(0.82, 0.77, 0.72), mo, 0.25), mix(mo, cl * (0.86 + 0.14 * smoothstep(0., 0.09, dj)), pz), nit) * (0.78 + 0.44 * zona);
+  vec3 cl = c * to * mix(vec3(1.), g, 0.8) * (0.82 + 0.36 * ruido(q * 5. + r2 * 30.)), mo = mix(c, vec3(0.258, 0.202, 0.159), 0.52) * (0.74 + 0.36 * ruido(q * 9.)) * mix(vec3(1.), g, 0.3);
+  s.c = mix(mix(c * vec3(0.82, 0.77, 0.72), mo, 0.25), mix(mo, cl * (0.93 + 0.07 * smoothstep(0., 0.09, dj)), pz), nit) * (0.78 + 0.44 * zona);
   // Liquen negro en juntas y caras, marcado en el tramo de la escalera y sobre todo en la mitad alta; el tramo sur sale casi limpio. En la foto no hay chorretones ni franja húmeda.
   float zl = 0.12 + 0.88 * smoothstep(150., 128., w.z), li = smoothstep(0.42, 0.62, nubes(q * 0.9 + 21.) * 0.75 + 0.25 * ruido(q * 7. + 4.)) * mix(0.45, 1., smoothstep(1.2, 3.6, h)) * zl;
   s.c *= mix(vec3(1.), vec3(0.42, 0.4, 0.39), li * (0.5 + 0.45 * ruido(q * 23.))); s.c *= 1. - 0.18 * smoothstep(0.35, 0., h);
-  s.rel = vec3(0.5 - 0.32 * normalize(mr + 1e-4) * (1. - smoothstep(0.01, 0.07, dj)) * nit * vec2(-1.) * pz, 0.7 + 0.25 * pz); s.fuerza = 1.1;
+  s.rel = vec3(0.5 - 0.17 * normalize(mr + 1e-4) * (1. - smoothstep(0.01, 0.06, dj)) * nit * vec2(-1.) * pz, 0.7 + 0.25 * pz); s.fuerza = 1.1;
   return s;
 }
 Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
@@ -445,7 +445,12 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     s.rel = mix(texture(tRelieve, vec3(s.uv, 11.)).rgb, texture(tRelieve, vec3(s.uv, 12.)).rgb, verde);
     s.fuerza = 0.9 * lej; s.rug = 0.95; return s;
   }
-  else if (m == 10) { capa = 12.; t = 1.7; f = 0.95; rel = 0.9; s.c *= 0.82 + 0.34 * nubes(w.xz * 0.35); }
+  else if (m == 10) {
+    // Hierba: la foto da la hebra y casi nada de color (su tierra naranja la hacía parecer una alfombra); el tono lo pone cada paño.
+    s.uv = plano / 1.7; vec3 g = granoVario(s.uv, 12., 0.95); g = mix(dot(g, vec3(0.3, 0.59, 0.11)) * vec3(1.04, 1.02, 0.72), g, 0.3);
+    s.c *= g * (0.9 + 0.2 * nubes(w.xz * 0.35)) * mix(vec3(1.), vec3(1.1, 1.03, 0.9), smoothstep(0.4, 0.75, nubes(w.xz * 0.6 + 5.)) * 0.6);
+    s.rel = relie(s.uv, 12.).rgb; s.fuerza = 0.9; s.rug = s.rel.b; return s;
+  }
   else if (m == 15) { s.rug = 0.8; s.c *= 0.75 + 0.5 * nubes(w.xz * 3. + w.y * 2.); return s; }
   else if (m == 11) { capa = 8.; t = 1.3; f = 0.6; rel = 0.4; }
   else if (m == 12) { s.rug = 0.5; s.c *= 0.96 + 0.06 * ruido(w.xz * 3. + w.y); return s; }
@@ -456,6 +461,17 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     s.c *= mix(0.9, (0.55 + 0.5 * smoothstep(0.02, 0.22, f1)) * (0.94 + 0.1 * f1), nit);
     s.c *= 0.95 + 0.07 * ruido(vec2(plano.x * 0.7, floor(y)));
     s.uv = vec2(plano.x, y); s.rel = vec3(0.5, 0.5 + 0.38 * (f1 - 0.45) * 1.4, 0.5); s.fuerza = nit; s.rug = 0.5; return s;
+  }
+  else if (m == 24) {
+    // Tierra suelta: foto de tierra con piedrecillas y, de cerca, migas de uno a tres centímetros.
+    s.uv = w.xz / 0.9; s.c *= granoVario(s.uv, 11., 0.9) * (0.93 + 0.14 * ruido(w.xz * 5.));
+    float ce = smoothstep(11., 2.5, distance(w, cameraPosition));
+#ifdef LIGERO
+    s.c *= mix(1., 0.66 + 0.68 * ruido(w.xz * 52.), ce);
+#else
+    s.c *= mix(1., 0.5 + 0.62 * ruido(w.xz * 34.) + 0.38 * ruido(w.zx * 83. + 5.), ce);
+#endif
+    s.rel = relie(s.uv, 11.).rgb; s.fuerza = 1.1; s.rug = 0.97; return s;
   }
   else if (m == 14) { capa = 8.; t = 0.9; f = 0.75; rel = 0.5; }
   s.uv = plano / t;

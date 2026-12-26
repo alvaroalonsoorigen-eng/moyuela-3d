@@ -60,7 +60,7 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
       }
       case 'farola_pie':
       case 'farola_pie_muro': {
-        const P = marco(p.x, p.z, r, 0), alto = p.t === 'farola_pie' ? 7 : 6, lado = p.t === 'farola_pie' && !p.c ? ladoGodoy(p.x, p.z) : 0;
+        const P = marco(p.x, p.z, r, 0), alto = p.t === 'farola_pie' ? 7 : 6, lado = (p as { galva?: number }).galva ? 2 : p.t === 'farola_pie' && !p.c ? ladoGodoy(p.x, p.z) : 0;
         if (lado) { farolaGodoy(m, p.x, g, p.z, [P.nx, P.nz], lado); segmentos.push([p.x - 0.1, p.z, p.x + 0.1, p.z], [p.x, p.z - 0.1, p.x, p.z + 0.1]); break; }
         poste(m, p.x, p.z, g - 0.3, g + alto, 0.14, (p.c ?? GRIS));
         P.caja(m, -0.04, 0.04, g + alto - 0.1, g + alto, 0, 1.4, (p.c ?? GRIS));

@@ -333,7 +333,7 @@ for x_, z_, c_ in t.get('cotas', []): VT[round((z_ - CT['z0']) / CT['paso']) * C
 # Muro de contención que parte el terreno (scripts/retoques.json, "muro": puntos [x, z, desnivel, ancho llano por detrás si no son 5 m], con el lado alto a la derecha). La malla de 5 m convierte el salto en una ladera que se come
 # la calle de arriba y la carretera. Las cotas buenas son las de los dos bordes de esa ladera: la del pie de las casas (ARR_ m por detrás) y la del borde lejano de la carretera (ABA_ m por delante).
 d['terreno'].pop('muro', None)
-def parte_muro(MU):
+def parte_muro(MU, INI_=3.):
     ARR_, ABA_, FIN_, LLANO_ = 9., 8., 3., 5.; V1 = list(VT); LM = [math.dist(a[:2], b[:2]) for a, b in zip(MU, MU[1:])]
     def alt1(x, z):
         u, w = (x - CT['x0']) / CT['paso'], (z - CT['z0']) / CT['paso']; i, j = int(u), int(w); fx, fz = u - i, w - j; q = lambda i, j: V1[j * CT['nx'] + i]
@@ -361,15 +361,19 @@ def parte_muro(MU):
             fuera = (k == 0 and f < 0) or (k == len(LM) - 1 and f > 1); s_ = sum(LM[:k]) + g_ * LM[k]; n = norm(k)
             # Dirección general del muro, de 7 m antes a 7 m después: en los quiebros cortos la de cada tramo apunta a otro sitio.
             u_, v_ = en_(s_ - 7), en_(s_ + 7); h_ = math.dist(u_, v_); n = (-(v_[1] - u_[1]) / h_, (v_[0] - u_[0]) / h_)
-            de = MU[k][2] + g_ * (MU[k + 1][2] - MU[k][2]); w_ = 0 if fuera else min(1, s_ / FIN_, (sum(LM) - s_) / FIN_)
+            de = MU[k][2] + g_ * (MU[k + 1][2] - MU[k][2]); w_ = 0 if fuera else min(1, s_ / INI_, (sum(LM) - s_) / FIN_)
             L_ = alt1(c[0] - n[0] * ABA_, c[1] - n[1] * ABA_); H_ = alt1(c[0] + n[0] * ARR_, c[1] + n[1] * ARR_); b0 = V1[j * CT['nx'] + i]; p0 = min(H_, L_ + de * 10)
             arr = p0 + ((b0 - p0) * max(0, (o - ll_) / 4) if alto_ else 0); aba = L_  # calle llana de lado a lado y, detrás, la ladera de siempre
             arr, aba = b0 + (arr - b0) * w_, b0 + (aba - b0) * w_
             if not alto_ and o > ABA_: continue
             VT[j * CT['nx'] + i] = round(arr if alto_ else aba)
             if o < 7.2: nodos_.append([j * CT['nx'] + i, round(arr), round(aba)])
-    d['terreno']['muro'] = {'p': [round(v, 2) for q in MU for v in q[:2]], 'nodos': nodos_}
+    # Un segundo muro ("muro2") sigue en la misma línea; "hueco" es el tramo que los une, sin muro (el cruce de Las Costeras).
+    M0 = d['terreno'].get('muro'); p_ = [round(v, 2) for q in MU for v in q[:2]]
+    if not M0: d['terreno']['muro'] = {'p': p_, 'nodos': nodos_}; return
+    nuevos = {n[0] for n in nodos_}; d['terreno']['muro'] = {'p': M0['p'] + p_, 'nodos': [n for n in M0['nodos'] if n[0] not in nuevos] + nodos_, 'hueco': len(M0['p']) // 2 - 1}
 if t.get('muro'): parte_muro(t['muro'])
+if t.get('muro2'): parte_muro(t['muro2'], 8.)  # arranca casi a ras del cruce
 struct.pack_into('<%dh' % len(VT), crudo, CT['offset'], *VT); open(BIN, 'wb').write(crudo)
 def terr(x, z, VT=VT):
     u, w = (x - CT['x0']) / CT['paso'], (z - CT['z0']) / CT['paso']
