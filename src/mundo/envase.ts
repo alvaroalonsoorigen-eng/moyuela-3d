@@ -1,9 +1,10 @@
 // Reparte lo que levanta cocina.ts en archivos: uno de inicio, con lo justo para entrar, y el resto por cuadros que bajan por cercanía.
+import { comunes, siluetaFirme, siluetaMuros } from './silueta';
 import { Escribe, cifra, guarda, numeros, rejilla, type Traza } from './codec';
 import type { Cabecera, Ficha, Rejas, Tierra, Zona } from './abre';
 import type { Datos } from '../datos';
 
-export type Saco = { capa: string; i: number; j: number; p: number[]; n: number[]; c: number[]; t: number[]; g: number[]; m: number[]; muro: boolean };
+export type Saco = { capa: string; i: number; j: number; p: number[]; n: number[]; c: number[]; t: number[]; g: number[]; m: number[]; muro: boolean; /** Metros por paso, si no es el de su capa. */ paso?: number };
 type Punto = { x: number; z: number; yaw?: number };
 type Todo = {
   d: Datos; suelo: (x: number, z: number) => number; sacos: Iterable<Saco>; finos: Map<string, Saco>; suelos: (Rejas & { v: Int16Array })[]; segs: Float32Array; cables: ArrayLike<number>; matas: Float32Array;
@@ -37,7 +38,7 @@ class Archivo {
     const tanda = (k: number) => (area[k] > 0.03 ? 0 : area[k] > 0.004 ? 1 : 2);
     if (s.capa === 'fino') orden.sort((a, b) => tanda(a) - tanda(b) || a - b);
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < s.p.length; k++) { lo[k % 3] = Math.min(lo[k % 3], s.p[k]); hi[k % 3] = Math.max(hi[k % 3], s.p[k]); }
-    let paso = PASO[s.capa] ?? 1 / 400; while (Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2 / paso > 32600) paso *= 2;
+    let paso = s.paso ?? PASO[s.capa] ?? 1 / 400; while (Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2 / paso > 32600) paso *= 2;
     const q: number[] = [], tipo: number[] = [], n: number[] = [], giro: number[] = [], c: number[] = [], m: number[] = [], x: number[] = [], vistos = new Map<string, number>(), tono = (TONO[s.capa] ?? 1) * (this.apretado && TONO[s.capa] && moteado(s) ? 2 : 1);
     let grande = 0, medio = 0;
     for (const k of orden) {
@@ -59,24 +60,6 @@ class Archivo {
     const { largos, datos } = this.e.cierra(), t = new TextEncoder().encode(JSON.stringify({ ...cab, largos, mallas: this.mallas })), r = new Uint8Array(4 + t.length + datos.length);
     new DataView(r.buffer).setUint32(0, t.length, true); r.set(t, 4); r.set(datos, 4 + t.length); return r;
   }
-}
-
-/** Lo que se ve de un cuadro mientras llega: sus mismos muros, tejados y firmes con los vértices juntados de dos en dos metros. */
-function silueta(s: Saco): Saco {
-  const D = s.capa === 'calle' ? 3 : 1.8, H = s.capa === 'calle' ? 1e3 : 1.8, G = new Map<string, number[]>(), r: Saco = { capa: s.capa, i: s.i, j: s.j, p: [], n: [], c: [], t: [], g: [], m: [], muro: false };
-  const de = (k: number) => { const x = s.p[k * 3], y = s.p[k * 3 + 1], z = s.p[k * 3 + 2], q = `${Math.floor(x / D)},${Math.floor(y / H)},${Math.floor(z / D)}`; let g = G.get(q); if (!g) G.set(q, g = [0, 0, 0, 0]); return { g, x, y, z }; };
-  const nv = s.p.length / 3, grupo = Array.from({ length: nv }, (_, k) => { const { g, x, y, z } = de(k); g[0] += x; g[1] += y; g[2] += z; g[3]++; return g; }), vistas = new Map<string, number>(), num = new Map<number[], number>();
-  for (let t = 0; t < nv; t += 3) {
-    const [a, b, c] = [grupo[t], grupo[t + 1], grupo[t + 2]]; if (a === b || b === c || a === c) continue;
-    const id = [a, b, c].map((g) => { let v = num.get(g); if (v === undefined) num.set(g, v = num.size); return v; }).sort((p, q) => p - q).join(); if (vistas.has(id)) continue; vistas.set(id, 1);
-    const P = [a, b, c].map((g) => [g[0] / g[3], g[1] / g[3], g[2] / g[3]]), u = P[1].map((v, k) => v - P[0][k]), w = P[2].map((v, k) => v - P[0][k]);
-    let N = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const l = Math.hypot(...N); if (l < 0.3) continue;
-    // Al juntar vértices una cara puede quedar del revés: manda hacia dónde miraba.
-    const rev = N[0] * s.n[t * 3] + N[1] * s.n[t * 3 + 1] + N[2] * s.n[t * 3 + 2] < 0; if (rev) { N = N.map((v) => -v); [P[1], P[2]] = [P[2], P[1]]; }
-    const tp = s.t[t] > 0 ? -5 : s.t[t], co = [0, 1, 2].map((k) => Math.round(s.c[t * 3 + k] / 6) * 6);
-    for (const v of P) { r.p.push(...v); r.n.push(...N.map((q) => Math.trunc((q / l) * 127))); r.c.push(...co.map((q) => Math.min(255, q))); r.t.push(tp); r.g.push(0); r.m.push(0, 0, 0); }
-  }
-  return r;
 }
 
 /** Triángulos de detalle que caben en un archivo: más, tardan en llegar y dan un tirón al subirlos a la tarjeta gráfica. */
@@ -134,10 +117,10 @@ export function empaqueta(q: Todo, web: Record<string, unknown>, escribe: (nombr
     const lejano = s.capa === 'calle' && sitios.every((p) => lejos(p, s.i, s.j) > LEJOS), k = lejano ? `l_${Math.floor(s.i / GRUPO)}_${Math.floor(s.j / GRUPO)}` : `z_${s.i}_${s.j}`;
     const l = cuadros.get(k); if (l) l.push(s); else cuadros.set(k, [s]);
   }
-  const propias = I.mallas.length, zonas: Zona[] = [];
+  const fijos = comunes([...q.sacos].filter((s) => s.capa === 'calle')), propias = I.mallas.length, zonas: Zona[] = [];
   for (const [k, l] of cuadros) {
     const A = new Archivo(), r = [...new Set(l.map((s) => `${s.i},${s.j}`))].map((t) => t.split(',').map(Number) as [number, number]); l.forEach((s) => A.mete(s)); if (!A.mallas.length) continue;
-    const antes = I.mallas.length; if (k[0] === 'z') for (const s of l) if (s.capa !== 'urbano') I.mete(silueta(s));
+    const antes = I.mallas.length; if (k[0] === 'z') for (const s of l) { const cerca = lejos(q.inicio, s.i, s.j) < 200; if (s.capa === 'calle') I.mete(siluetaFirme(s, fijos, cerca ? 0.25 : 1, cerca ? 0.05 : 0.12)); else if (cerca || s.capa === 'muros') I.mete(siluetaMuros(s)); }
     zonas.push({ n: escribe(k, A.cierra()), r, s: I.mallas.length - antes });
   }
   for (const [k, l] of tierras) {
