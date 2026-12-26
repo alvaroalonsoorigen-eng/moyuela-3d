@@ -9,6 +9,7 @@ import { macetas } from './macetas';
 import { casaGodoyImpar } from './godoyimpares';
 import { casaGodoy } from './godoydetalle';
 import { casaGodoySur } from './godoysur';
+import { casaNaves } from './navesalto';
 import { esMonumento, mallaMonumentos } from './monumentos';
 import { mallaCementerio } from './cementerio';
 import { antena, baranda, pintarForja, elegirCochera, balconR, cables, contador, placa, portonR, puertaR, recercado, teja, ventanaR, type Hueco } from './carpinteria';
@@ -166,7 +167,7 @@ function fichas(eds: Edificio[]): Fachada[] {
   });
 }
 
-const TIPO: Record<string, number> = { s: 1, m: 2, r: 3, l: 8, L: 4, b: 5, x: 3, p: 48 };
+const TIPO: Record<string, number> = { s: 1, m: 2, r: 3, l: 8, L: 4, b: 5, x: 3, p: 48, H: 9 };
 
 type Ctx = {
   e: Edificio; f: Fachada; ale: number; vuelo: number; rnd: (k: string) => number;
@@ -448,7 +449,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
               banda(u, w, pu, pw, au, aw, la.cFach, 3 + qq);
             }
           } else if (la.f.c2 || la.f.m2) {
-            const pu = Math.min(Math.max(yPiso, lu), au), pw = Math.min(Math.max(yPiso, lw), aw);
+            const ya = la.f.ya, yh = la.f.yh ? e.h1 + la.f.yh : yPiso, pu = Math.min(Math.max(ya ? gz(u[0], u[1]) + ya : yh, lu), au), pw = Math.min(Math.max(ya ? gz(w[0], w[1]) + ya : yh, lw), aw);
             banda(u, w, lu, lw, pu, pw, la.cFach, la.tipo);
             banda(u, w, pu, pw, au, aw, la.cAlta, la.tipo2);
           } else banda(u, w, lu, lw, au, aw, la.cFach, la.tipo === 1 || la.tipo === 4 || la.tipo === 5 || la.tipo >= 7 ? la.tipo : la.tipo + qq);
@@ -621,6 +622,7 @@ function fachada(m: Malla, P: Pared, c: Ctx, principal: boolean) {
   if (casaGodoyImpar(c.e.id, P, c.mm, m, c.cortes, g)) return;
   if (casaGodoy(c.e.id, P, c.mm, m, c.cortes, g)) return;
   if (casaGodoySur(c.e.id, P, c.mm, m, c.cortes, g)) return;
+  if (casaNaves(c.e.id, P, c.mm, m, c.cortes, g)) return;
   if (f.pu === 'ciega') return;
   if (principal && f.h) { compuesta(m, P, c, f.h, g); return; }
   for (const o of f.otras ?? []) {
@@ -647,7 +649,7 @@ function compuesta(m: Malla, P: Pared, c: Ctx, h: string, g: (s: number) => numb
     if (t === 'P') puertaCasa(m, P, q.s, gs, c, false, false, q.w, true, b);
     else if (t === 'G') porton(m, P, q.s, gs, q.w, b, f.kg ? new Color(f.kg) : c.carp, f.po === 'metal' || f.m === 'b', c);
     else if (t !== '_') {
-      const alta = t === 'B' || t === 'F', v = ventana(m, P, q.s, y0, y1, q.w, c, { reja: t === 'R', persiana: t !== 'v', alfeizar: !alta && t !== 'v', medida: true });
+      const alta = t === 'B' || t === 'F', v = ventana(m, P, q.s, y0, y1, q.w, c, { reja: t === 'R', persiana: t !== 'v' && !f.np, alfeizar: !alta && t !== 'v', medida: true });
       if (v && t === 'B') { const h = q.b ? q.b / 2 - 0.28 : 0.5; balcon(m, P, q.s - h, q.s + h, v.y0, c.mm); }
       if (v && t === 'F') baranda(m, P, v.a, v.b, v.y0, Math.min(0.95, (v.y1 - v.y0) * 0.5));
     }

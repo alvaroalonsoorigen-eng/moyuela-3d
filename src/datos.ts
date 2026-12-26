@@ -19,6 +19,8 @@ export type Fachada = {
   /** tu: nave de arco (túnel de chapa); el valor es el color del zócalo. */
   tu?: string;
   /** c2, m2: color y aparejo de la planta alta. pt: tipo de puerta (0 a 3). pv: 1 si la carpintería es metálica. */
+  /** ya, yh: altura a la que cambia el material si no es la del primer piso, sobre la calle o sobre la cota alta de la casa. np: ventanas sin persiana. */
+  ya?: number; yh?: number; np?: number;
   c2?: string; m2?: string; pt?: number; pv?: number; zh?: number; kp?: string;
   /** at: altura del alero sobre la rasante; vu: vuelo; pd: pendiente del tejado. */
   /** un: punto del lado alto cuando el tejado es a un agua. */
