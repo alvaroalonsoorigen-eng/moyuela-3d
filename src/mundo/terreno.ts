@@ -1,5 +1,5 @@
 import { Color, SRGBColorSpace } from 'three';
-import { SALTO_ENTORNO, alturaPartida, alturaRejilla, ladoAlto, parteMuro, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
+import { ANCHO_BORDE, SALTO_ENTORNO, alturaPartida, alturaTerreno, ladoAlto, parteMuro, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
 const SUELO: Record<string, string> = {
@@ -114,46 +114,36 @@ export function mallaCasco(d: Datos): Malla {
       m.tri(b, e, c, color(b, e, c, [k(i + 1, j), k(i + 1, j + 1), k(i, j + 1)]), ARRIBA);
     }
   }
-  const borde: V3[] = [];
-  for (let i = 0; i < r.nx; i++) borde.push(v(i, 0));
-  for (let j = 1; j < r.nz; j++) borde.push(v(r.nx - 1, j));
-  for (let i = r.nx - 2; i >= 0; i--) borde.push(v(i, r.nz - 1));
-  for (let j = r.nz - 2; j > 0; j--) borde.push(v(0, j));
-  // Falda que une el borde del casco con el terreno lejano, que ahí va hundido: sin ella quedaba un escalón a la vista en todo el contorno.
-  const xf = r.x0 + (r.nx - 1) * r.paso, zf = r.z0 + (r.nz - 1) * r.paso, ANILLOS = [0, 8, 20, 36, 58];
-  const anillo = (p: V3, o: number): V3 => {
-    if (!o) return p;
-    const x = p[0] + (p[0] <= r.x0 ? -o : p[0] >= xf ? o : 0), z = p[2] + (p[2] <= r.z0 ? -o : p[2] >= zf ? o : 0), lejos = alturaRejilla(d.entorno, x, z, SALTO_ENTORNO) ?? p[1], f = Math.min(1, o / 20);
-    return [x, p[1] + (lejos - p[1]) * f + (o === 58 ? -0.4 : 0.04), z];
-  };
-  for (let k = 0; k < borde.length; k++) {
-    const a = borde[k], b = borde[(k + 1) % borde.length];
-    for (let q = 0; q + 1 < ANILLOS.length; q++) {
-      const [p0, p1, p2, p3] = [anillo(a, ANILLOS[q]), anillo(b, ANILLOS[q]), anillo(b, ANILLOS[q + 1]), anillo(a, ANILLOS[q + 1])];
-      m.tri(p0, p1, p2, colorCampo(p0, p1, p2), ARRIBA); m.tri(p0, p2, p3, colorCampo(p0, p2, p3), ARRIBA);
-    }
-  }
+  // Sin falda en el borde: la franja de unión de mallaEntorno sale de los mismos puntos y sigue la misma altura que se pisa.
   return m;
 }
 
 export function mallaEntorno(d: Datos): Malla {
   const r: Rejilla = d.entorno, c = d.casco, s = SALTO_ENTORNO, m = new Malla();
   m.mat = MAT.tierra;
-  const cx0 = c.x0 + 2, cx1 = c.x0 + (c.nx - 1) * c.paso - 2, cz0 = c.z0 + 2, cz1 = c.z0 + (c.nz - 1) * c.paso - 2;
-  const enCasco = (p: V3) => p[0] > cx0 && p[0] < cx1 && p[2] > cz0 && p[2] < cz1;
-  const v = (i: number, j: number): V3 => {
-    const p: V3 = [r.x0 + i * r.paso, cota(r, i, j), r.z0 + j * r.paso];
-    if (enCasco(p)) p[1] -= 4;
-    return p;
-  };
+  // Hueco para el terreno fino y su franja de unión, ajustado a las líneas de la rejilla lejana.
+  const L = r.paso * s, x0 = c.x0, x1 = c.x0 + (c.nx - 1) * c.paso, z0 = c.z0, z1 = c.z0 + (c.nz - 1) * c.paso;
+  const abajo = (v: number, o: number) => o + Math.floor((v - ANCHO_BORDE - o) / L) * L, arriba = (v: number, o: number) => o + Math.ceil((v + ANCHO_BORDE - o) / L) * L;
+  const X0 = abajo(x0, r.x0), X1 = arriba(x1, r.x0), Z0 = abajo(z0, r.z0), Z1 = arriba(z1, r.z0);
+  const v = (i: number, j: number): V3 => [r.x0 + i * r.paso, cota(r, i, j), r.z0 + j * r.paso];
   const ni = Math.floor((r.nx - 1) / s), nj = Math.floor((r.nz - 1) / s);
   for (let j = 0; j < nj; j++) {
     for (let i = 0; i < ni; i++) {
       const a = v(i * s, j * s), b = v((i + 1) * s, j * s), e = v(i * s, (j + 1) * s), f = v((i + 1) * s, (j + 1) * s);
-      if (enCasco(a) && enCasco(b) && enCasco(e) && enCasco(f)) continue;
+      if (a[0] >= X0 && f[0] <= X1 && a[2] >= Z0 && f[2] <= Z1) continue;
       m.tri(a, b, e, colorCampo(a, b, e), ARRIBA);
       m.tri(b, f, e, colorCampo(b, f, e), ARRIBA);
     }
+  }
+  // Franja de unión: en el borde, los mismos puntos que el terreno fino; en el otro extremo, los del lejano.
+  const PASOS = [0.1, 0.24, 0.4, 0.58, 0.78, 1], corta = (n0: number, a: number, b: number, n1: number, n: number) => [...PASOS.map((t) => a + (n0 - a) * t).reverse(), ...Array.from({ length: n }, (_, k) => a + k * c.paso), ...PASOS.map((t) => b + (n1 - b) * t)];
+  const X = corta(X0, x0, x1, X1, c.nx), Z = corta(Z0, z0, z1, Z1, c.nz), ya = new Float64Array(X.length * Z.length).fill(NaN);
+  // Cada altura se calcula una vez y cada cuadro lleva un color: esto se levanta al abrir la página y en el móvil cuenta.
+  const q = (i: number, j: number): V3 => { const k = j * X.length + i; if (Number.isNaN(ya[k])) ya[k] = alturaTerreno(d, X[i], Z[j]); return [X[i], ya[k], Z[j]]; };
+  for (let j = 0; j + 1 < Z.length; j++) for (let i = 0; i + 1 < X.length; i++) {
+    if (X[i] >= x0 && X[i + 1] <= x1 && Z[j] >= z0 && Z[j + 1] <= z1) { i = PASOS.length + c.nx - 2; continue; }
+    const a = q(i, j), b = q(i + 1, j), e = q(i, j + 1), f = q(i + 1, j + 1), t = colorCampo(a, b, f);
+    m.tri(a, b, e, t, ARRIBA); m.tri(b, f, e, t, ARRIBA);
   }
   return m;
 }
