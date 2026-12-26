@@ -154,7 +154,8 @@ export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c
 
 /** Cochera de la ficha: persiana enrollable de lamas o basculante de chapa con nervios verticales. */
 let COCHERA = '';
-export const elegirCochera = (v?: string) => { COCHERA = v ?? ''; };
+let MALTA = false;
+export const elegirCochera = (v?: string, malta = MALTA) => { COCHERA = v ?? ''; MALTA = malta; };
 
 export function portonR(mm: Malla, m: Malla, P: Pared, h: Hueco, c: C, metal: boolean, pared: C, sem: number) {
   const D = 0.2, { a, b, y0, y1 } = h, w = b - a, osc = tono(c, 0.7);
@@ -168,7 +169,7 @@ export function portonR(mm: Malla, m: Malla, P: Pared, h: Hueco, c: C, metal: bo
     });
     return;
   }
-  if (COCHERA === 'persiana' || (metal && azar(sem) < 0.6)) {
+  if (COCHERA === 'persiana' || (MALTA && metal && azar(sem) < 0.6)) {
     lamas(m, P, a + 0.03, b - 0.03, y0, y1, -D + 0.01, c, 0.09);
     m.con(MAT.metal, () => { for (const s of [a, b - 0.05]) P.caja(m, s, s + 0.05, y0, y1, -D, -D + 0.06, osc); });
     return;
@@ -176,9 +177,9 @@ export function portonR(mm: Malla, m: Malla, P: Pared, h: Hueco, c: C, metal: bo
   const hojas = w > 3.2 && metal ? 3 : 2, hw = w / hojas;
   m.con(metal ? MAT.metal : MAT.madera, () => {
     for (let k = 0; k < hojas; k++) {
-      const q = a + k * hw + 0.008, r = a + (k + 1) * hw - 0.008, n = Math.max(3, Math.round(hw / (metal ? 0.2 : 0.15)));
+      const q = a + k * hw + 0.008, r = a + (k + 1) * hw - 0.008, n = Math.max(3, Math.round(hw / (metal ? (MALTA ? 0.2 : 0.13) : 0.15)));
       for (let i = 0; i < n; i++) P.caja(m, q + ((r - q) * i) / n + 0.004, q + ((r - q) * (i + 1)) / n - 0.004, y0 + 0.03, y1 - 0.02, -D + 0.004, -D + 0.028, metal ? c : matiz('#' + (typeof c === 'string' ? new Color(c) : c).getHexString(), azar(sem + i * 3 + k), 0.12));
-      for (const f of metal ? [0.5] : [0.1, 0.5, 0.88]) P.caja(m, q + 0.02, r - 0.02, y0 + (y1 - y0) * f, y0 + (y1 - y0) * f + 0.09, -D + 0.028, -D + 0.055, osc);
+      for (const f of metal ? (MALTA ? [0.5] : []) : [0.1, 0.5, 0.88]) P.caja(m, q + 0.02, r - 0.02, y0 + (y1 - y0) * f, y0 + (y1 - y0) * f + 0.09, -D + 0.028, -D + 0.055, osc);
     }
     P.caja(m, a, b, y1 - 0.07, y1, -D + 0.004, -D + 0.07, osc);
   });

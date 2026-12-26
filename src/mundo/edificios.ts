@@ -23,16 +23,16 @@ const VUELO = 0.45, CANTO = 0.18;
 const TEJA = '#a8664c';
 
 const hsl = { h: 0, s: 0, l: 0 };
-function tejado(foto: string | null, t: number, nave: boolean, out: Color) {
+function tejado(foto: string | null, t: number, nave: boolean, out: Color, malta = false) {
   out.set(foto ?? TEJA);
   out.getHSL(hsl);
   if (nave && hsl.s < 0.1) return matiz(foto!, t, 0.05, out);
   // La foto aérea del IGN sale lavada: dice qué tejado es más claro o más rojo. Los tonos, pardos rosados y apagados, son los del IGN y las fotos libres de Commons. Nave leída en sombra: pardo medio del pueblo.
   out.getHSL(hsl, SRGBColorSpace);
   const frio = hsl.h > 70 / 360 && hsl.h < 330 / 360, en = (x: number, a: number, b: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
-  if (nave && foto) return hsl.l < 0.42 ? out.setHSL(21 / 360, 0.16, 0.54 + t * 0.06, SRGBColorSpace) : frio ? matiz(foto, t, 0.05, out) : out.setHSL(hsl.h > 0.9 && hsl.s < 0.15 ? 12 / 360 : hsl.h, Math.min(0.4, hsl.s * 1.05), Math.max(0.46, hsl.l * (0.76 + t * 0.06)), SRGBColorSpace);
+  if (nave && foto) return hsl.l < 0.42 ? out.setHSL(21 / 360, 0.16, 0.54 + t * 0.06, SRGBColorSpace) : frio ? matiz(foto, t, 0.05, out) : out.setHSL(hsl.h > 0.9 && hsl.s < 0.15 ? (malta ? 12 : 22) / 360 : hsl.h, Math.min(0.4, hsl.s * 1.05), Math.max(0.46, hsl.l * (0.76 + t * 0.06)), SRGBColorSpace);
   const lejos = !foto || frio, rojo = lejos ? 0.2 : en(hsl.s, 0.15, 0.42), claro = lejos || hsl.l < 0.42 ? 0.5 : en(hsl.l, 0.48, 0.76);
-  out.setHSL((22 - 9 * rojo + (t - 0.5) * 8) / 360, 0.13 + 0.22 * rojo * rojo + (t - 0.5) * 0.05, 0.45 + 0.14 * claro + (t - 0.5) * 0.05, SRGBColorSpace);
+  out.setHSL(((malta ? 22 : 27) - 9 * rojo + (t - 0.5) * 8) / 360, (malta ? 0.13 + 0.22 * rojo * rojo : 0.15 + 0.2 * rojo * rojo) + (t - 0.5) * 0.05, 0.45 + 0.14 * claro + (t - 0.5) * 0.05, SRGBColorSpace);
   return out;
 }
 
@@ -255,7 +255,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     for (const h of huecos) if (area(h) > 0) h.reverse();
 
     const f = fs[idx];
-    pintarForja(f.fj); elegirCochera(f.po);
+    pintarForja(f.fj); elegirCochera(f.po, !!e.ma);
     const t = azar(e.id);
     const rnd = (k: string) => azar(e.id + k);
     const nave = esNave(e);
@@ -298,14 +298,14 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const alto = (x: number, z: number) => { const y = ale + sube * (1 - Math.abs(dist(x, z)) / k.semi); return ag ? Math.min(y, ale + (ag(x, z) * sube) / k.semi) : y; };
 
     if (f.tu && ext.length === 4) { tunel(m, dm, ext, suelo, ale, f, segmentos); return; }
-    tejado(e.color, t, nave, cTeja);
+    tejado(e.color, t, nave, cTeja, !!e.ma);
     // La textura de teja tira a naranja: el paño lo compensa; bocas y caballetes no la llevan.
     cPano.copy(cTeja); if (!nave) cPano.setRGB(cTeja.r * 0.84, cTeja.g * 0.98, cTeja.b * 1.62);
     matiz(f.c, rnd('f'), 0.03, cFach);
     if (ruina) cFach.lerp(new Color('#7a6a56'), 0.35);
     else if (f.e === 'mal') cFach.multiplyScalar(0.95);
     if (f.c2) matiz(f.c2, rnd('f2'), 0.03, cAlta); else cAlta.copy(cFach);
-    matiz(SILLAR, t, 0.06, cPied);
+    matiz(f.sp ?? (e.ma ? SILLAR : '#bdab90'), t, 0.06, cPied);
     const hz = f.z ? (f.zh ? f.zh : f.zc === 'piedra' ? 1.2 : 0.8 + rnd('z') * 0.35) : 0;
     if (f.z) { if (f.zc === 'piedra') cZoc.copy(cPied); else if (f.zc) { matiz(f.zc === 'ladrillo' ? LADRILLO : f.zc, t, 0.04, cZoc); const g = { h: 0, s: 0, l: 0 }; cZoc.getHSL(g, SRGBColorSpace); cZoc.setHSL(g.h, g.s > 0.3 ? 0.3 + (g.s - 0.3) * 0.62 : g.s, g.l, SRGBColorSpace); } else cZoc.copy(cFach).multiplyScalar(0.8); }
     // Solo se desconcha lo que se ha visto en mal estado: nada de sorteos por antigüedad.

@@ -3,9 +3,11 @@ import { baja } from './baja';
 export type Edificio = {
   id: string; p: number[]; huecos?: number[][]; plantas: number | null; sotanos?: number;
   h0: number; h1: number; color: string | null; uso?: string; estado?: string; ano?: number;
-  fuente?: string; especial?: string; at?: number; eje?: [number, number]; fachada?: Fachada;
+  fuente?: string; especial?: string; at?: number; eje?: [number, number]; fachada?: Fachada; /** ma: casa de calle Malta, que conserva teja, piedra y portones anteriores. */ ma?: 1;
 };
 export type Fachada = {
+  /** sp: color de la piedra de zócalo y esquinas, si no es el corriente. */
+  sp?: string;
   /** kg: color del portón cuando no es el de las ventanas. */
   kg?: string;
   m: string; c: string; k: string; b?: number; arco?: number; z?: number; e?: string; frente?: number[]; h?: string;
