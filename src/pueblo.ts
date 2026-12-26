@@ -28,6 +28,7 @@ export const PUEBLO: {
     { nombre: 'Fuente y abrevadero', que: 'Calle Capitán Godoy', x: 44, z: 50, yaw: 138, pitch: 3 },
     { nombre: 'Piscinas y pista cubierta', que: 'Junto al río Moyuela', x: -48, z: -84, yaw: -20, pitch: 3 },
     { nombre: 'El Gallo', que: 'Mirador de Santa Bárbara', x: 92, z: -100, yaw: -42, pitch: 20 },
+    { nombre: 'Cementerio', que: 'Puerta, nichos y cipreses', x: 60.2, z: 561.5, yaw: 212, pitch: 2 },
   ],
   fino: { calles: /Capit[aá]n Godoy|^Barrio Verde$/, puntos: [[110, 20], [92, 20], [162, 58], [-185, -155], [-203, -200], [-200, -82], [-8, 176], [5, 25], [38, 54], [103, -110]] },
   firmes: [[/Capit[aá]n Godoy/, { color: '#867e74', mat: 'hormigon', sobre: 0.13 }], [/Ferial|Moneva|Apaolaza|Barrio Verde|Cementerio|Costeras|Malta|Rector|San Clemente/, { color: '#8f8579', mat: 'hormigon', sobre: 0.13 }]],

@@ -9,6 +9,7 @@ import { casaGodoyImpar } from './godoyimpares';
 import { casaGodoy } from './godoydetalle';
 import { casaGodoySur } from './godoysur';
 import { esMonumento, mallaMonumentos } from './monumentos';
+import { mallaCementerio } from './cementerio';
 import { antena, baranda, pintarForja, elegirCochera, balconR, cables, contador, placa, portonR, puertaR, recercado, teja, ventanaR, type Hueco } from './carpinteria';
 
 /** Casas hechas a mano: levantan ellas mismas su fachada principal. */
@@ -542,7 +543,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
   // Los detalles de los monumentos van en la malla general para que la torre se vea desde lejos.
   // Lo más menudo de la iglesia (clavos, forja, tejas) va aparte y solo se carga al acercarse.
   const fino = new Malla(); segmentos.push(...mallaMonumentos(m, m, suelo, fino));
-  return { malla: m, segmentos, detalles: [...trozos.values(), { x: 100, z: 10, malla: fino }] };
+  const cem = new Malla(); segmentos.push(...mallaCementerio(m, cem, suelo));
+  return { malla: m, segmentos, detalles: [...trozos.values(), { x: 100, z: 10, malla: fino }, { x: 80, z: 612, malla: cem }] };
 }
 
 /** Nave de arco: zócalo de obra, bóveda de chapa nervada y testeros ciegos; el portón, si se ha visto, va en su sitio. */
