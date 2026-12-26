@@ -129,7 +129,7 @@ export function mallaCalle(d: Datos, suelo: (x: number, z: number) => number, m:
   }
 
   // ---- piezas sueltas ----
-  for (const r of C.rotulos) { const w = libre(r.x, r.z, r.y, 0.3, 1.5, r.w + 0.1, !!(r as { sobre?: number }).sobre); if (!w) { console.warn('rótulo sin pared', r.ref); continue; } const P = mira(w.x, w.z, w.n); caja(P, -r.w, r.w, w.y - r.h, w.y + r.h, 0, 0.03, BLANCO, MAT.plastico); r.l.forEach((t, i) => texto(P, t, 0, w.y + 0.05 - i * 0.2, 0.13, 0.034, FORJA, true, r.w * 1.7)); }
+  for (const r of C.rotulos) { const w = libre(r.x, r.z, r.y, 0.3, 1.5, r.w + 0.1, !!(r as { sobre?: number }).sobre); if (!w) { console.warn('rótulo sin pared', r.ref); continue; } const P = mira(w.x, w.z, w.n); caja(P, -r.w, r.w, w.y - r.h, w.y + r.h, -0.12, 0.03, BLANCO, MAT.plastico); r.l.forEach((t, i) => texto(P, t, 0, w.y + 0.05 - i * 0.2, 0.13, 0.034, FORJA, true, r.w * 1.7)); }
   // Escuadras de hierro de los tendidos, buzones de casa, el foco de la nave blanca y el poste con flecha de ruta.
   const muroEn = (x: number, z: number, h: number) => { const w = libre(x, z, h, 0.3, 1); return w && Math.abs(w.y - suelo(w.x + w.n[0] * 0.4, w.z + w.n[1] * 0.4) - h) < 1.2 ? { P: mira(w.x, w.z, w.n), y: w.y } : (console.warn('sin pared libre', x, z), null); };
   for (const [x, z, h] of C.escuadras) { const w = muroEn(x, z, h); if (w) { caja(w.P, -0.025, 0.025, w.y - 0.45, w.y, 0, 0.04, '#55585a', MAT.metal); caja(w.P, -0.025, 0.025, w.y - 0.05, w.y, 0.04, 0.34, '#55585a', MAT.metal); caja(w.P, -0.04, 0.04, w.y, w.y + 0.08, 0.26, 0.34, '#7a4a35', MAT.metal); } }

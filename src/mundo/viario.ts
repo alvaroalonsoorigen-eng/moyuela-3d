@@ -61,7 +61,7 @@ export function mallaViario(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[], 
     const g = suelo(s.x, s.z), e = marcha(s.x, s.z), cam: P2 = s.mira ? [s.x + s.mira[0], s.z + s.mira[1]] : [s.x - e.u[0], s.z - e.u[1]];
     if (s.tipo === 'R-308') {
       // Pegada a la pared o al portón que tiene detrás.
-      const pab = s.soporte?.includes('pabell'), w = pared(s.x, s.z), P = pab ? hacia(-15.5, -81.37, [-15.5 - 0.77, -81.37 - 0.64]) : hacia(w.p[0], w.p[1], [w.p[0] + w.n[0], w.p[1] + w.n[1]]), y = suelo(P.x + P.nx, P.z + P.nz) + (s.alto ?? 2) - 0.2, v = pab ? 0.13 : 0.1, r = 0.2;
+      const pab = s.soporte?.includes('pabell'), w = pared(s.x, s.z), P = pab ? hacia(-15.5, -81.37, [-15.5 - 0.77, -81.37 - 0.64]) : hacia(w.p[0], w.p[1], [w.p[0] + w.n[0], w.p[1] + w.n[1]]), y = suelo(P.x + P.nx, P.z + P.nz) + (s.alto ?? 2) - 0.2, v = pab ? 0.13 : Math.hypot(s.x - 117.6, s.z - 21.8) < 1 ? 0.02 : 0.1, r = 0.2;
       redondo(P, y, r, v, ROJO, AZUL, false); m.con(MAT.plastico, () => { const t = 0.105, k = 0.019, R = r * 0.84; void t; poli(P, [[-R * 0.707 - k, y + R * 0.707 - k], [-R * 0.707 + k, y + R * 0.707 + k], [R * 0.707 + k, y - R * 0.707 + k], [R * 0.707 - k, y - R * 0.707 - k]], v + 0.008, ROJO); }); continue;
     }
     let P: Pared, v = 0.05;

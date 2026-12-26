@@ -1,5 +1,6 @@
 /** Plaza de la iglesia, Capitán Godoy, fuente, abrevadero y mirador del Gallo de Moyuela.
  *  Situado con Street View (enero de 2025), fotos libres de Wikimedia Commons y ortofoto del IGN. Las medidas son estimadas sobre esas imágenes. */
+import { arbolito } from './macetas';
 import { anotaCable, faldonCerrado } from './bordes';
 import { ShapeUtils, Vector2 } from 'three';
 import { azar } from '../datos';
@@ -243,7 +244,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[], enCalle: (x: 
     // gallo de forja: silueta plana vista por las dos caras
     m.con(MAT.metal, () => { const G: P2[] = [[-0.36, 0.7], [-0.33, 0.52], [-0.2, 0.34], [-0.06, 0.24], [0.1, 0.24], [0.2, 0.36], [0.25, 0.56], [0.27, 0.66], [0.38, 0.69], [0.28, 0.74], [0.3, 0.82], [0.25, 0.79], [0.23, 0.87], [0.18, 0.81], [0.13, 0.85], [0.12, 0.74], [0.07, 0.56], [-0.08, 0.5], [-0.14, 0.62], [-0.16, 0.8], [-0.25, 0.9], [-0.38, 0.88], [-0.44, 0.76]], R = hacia(cx, cz, [cx * 2 - 106, cz * 2 - 104]); poli(P, G.map(([a, b]): P2 => [a, y + 1.9 + b]), 0.01, NEGRO); poli(R, G.map(([a, b]): P2 => [-a, y + 1.9 + b]), 0.01, NEGRO); for (const s of [-0.03, 0.07]) { P.caja(m, s - 0.012, s + 0.012, y + 1.92, y + 2.17, -0.01, 0.01, NEGRO); P.caja(m, s - 0.02, s + 0.09, y + 1.92, y + 1.94, -0.012, 0.012, NEGRO); } });
     // plantas vistas: arbusto en la jardinera, yuca en el parterre norte y palmera en la acera
-    m.con(MAT.hoja, () => { arbusto(m, 110, y + 0.42, 107.55, 0.62, ['#46592f', '#5a6f3b', '#6d8347']); });
+    arbolito(m, y);
     { const [px, pz] = PALMERA; palmera(m, px, suelo(px, pz) + 0.34, pz); choca(px, pz, 0.45); matasPalmera(m, suelo); } }
 
   // ==================== peldaños de Horno Bajo hacia el cerro (Street View, enero de 2025) ====================

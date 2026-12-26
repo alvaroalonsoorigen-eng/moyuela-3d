@@ -4,6 +4,7 @@ import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
 import { anotaHueco } from './bordes';
 import { casaPiedad } from './plazapiedad';
+import { macetas } from './macetas';
 import { casaGodoyImpar } from './godoyimpares';
 import { casaGodoy } from './godoydetalle';
 import { casaGodoySur } from './godoysur';
@@ -348,6 +349,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         if (aMedida) aMedida.fachada(m, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale });
         else if (conFachada && a === principal && decorada) decorada(m, dm, P, suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6), ale, ctx.cortes, f.c);
         else if (conFachada) fachada(dm, P, ctx, a === principal);
+        if (conFachada) macetas(e.id, P, m, dm, ctx.cortes, suelo, segmentos);
         if (conFachada && !aMedida && !(decorada && a === principal) && L > 2.2 && !nave) {
           // Placas solares vistas en la foto aérea, apoyadas en el faldón.
     for (const [x0, z0, x1, z1] of f.sol ?? []) dm.con(MAT.placa, () => {
@@ -463,7 +465,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     if (!nave && !ruina && f.ch && (e.plantas ?? 0) >= 1) {
       const rx = -k.tz, rz = k.tx, sh = (rnd('chs') - 0.5) * 3;
       const px = cx - k.tx * dist(cx, cz) + rx * sh, pz = cz - k.tz * dist(cx, cz) + rz * sh;
-      if (dentro(px, pz, e.p)) chimenea(dm, px + k.tx * 0.6, pz + k.tz * 0.6, alto(px + k.tx * 0.6, pz + k.tz * 0.6), rnd('chc') < 0.6 ? ENCALADO : SILLAR_CLARO);
+      const s = dentro(px, pz, e.p) && enTejado(e.p, px, pz, k.tx, k.tz, 0.6, 0.45); if (s) chimenea(dm, s[0], s[1], alto(s[0], s[1]), rnd('chc') < 0.6 ? ENCALADO : SILLAR_CLARO);
     }
 
     const { ancho, dentroDe, clase, lado: ladoDe } = contornoTejado(bordes);
@@ -534,7 +536,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         dm.con(MAT.barro, () => { for (const v of [1, -1]) { const s1 = (-a0 - at * v * k.semi) / ar, C: P2 = [px + rx * s1 + k.tx * v * k.semi, pz + rz * s1 + k.tz * v * k.semi], l = Math.hypot(C[0] - R[0], C[1] - R[1]), n = Math.ceil((l * 1.12) / 0.38);
           for (let i = 0; i < n; i++) { const q = (t: number): V3 => { const x = R[0] + ((C[0] - R[0]) * t) / l, z = R[1] + ((C[1] - R[1]) * t) / l; return [x, alto(x, z) + 0.02, z]; }, A = q(i * 0.38 + 0.44), B = q(i * 0.38); if (!dentro(A[0], A[2], anc) || !dentro(B[0], B[2], anc)) continue; teja(dm, A, B, 0.13, tj.copy(cTeja).multiplyScalar(0.85 + azar(e.id + 'lim' + v + i) * 0.35), 5); } } });
       }
-      if (!ruina && rnd('ant') < 0.4) antena(dm, px + k.tx * 0.5, ale + sube, pz + k.tz * 0.5, rnd('an'));
+      if (!ruina && rnd('ant') < 0.4) { const s = enTejado(e.p, px, pz, k.tx, k.tz, 0.5, 0.05); if (s) { const y = alto(s[0], s[1]); antena(dm, s[0], y < ale + sube - 0.35 ? y : ale + sube, s[1], rnd('an')); } }
     }
   });
   // Los detalles de los monumentos van en la malla general para que la torre se vea desde lejos.
@@ -1048,6 +1050,17 @@ function aire(m: Malla, P: Pared, y: number) {
     for (const o of [-0.3, 0.3]) P.caja(m, s + o - 0.02, s + o + 0.02, y - 0.05, y, 0, 0.4, '#8d8f90');
     for (let k = 0; k < 7; k++) P.caja(m, s - 0.3, s + 0.18, y + 0.08 + k * 0.065, y + 0.1 + k * 0.065, 0.38, 0.39, '#4b4d4f');
   });
+}
+
+/** Sitio para una chimenea o antena junto a la cumbre con toda la base (semilado `r`) sobre la planta: el de siempre si vale, y si no el más próximo a lo largo de la cumbre. */
+function enTejado(planta: Edificio['p'], x: number, z: number, tx: number, tz: number, sep: number, r: number): P2 | null {
+  const cabe = (a: number, b: number, r: number) => [[r, r], [-r, r], [r, -r], [-r, -r]].every(([i, j]) => dentro(a + i, b + j, planta));
+  for (const q of [r, r * 0.6, 0.05]) {
+    let mejor: P2 | null = null, dm = 1e9;
+    for (let s = -14; s <= 14; s += 0.25) for (let w = -5; w <= 5; w += 0.25) { const d = Math.hypot(s, w > 0 ? w : w - 0.1) + Math.abs(w) * 0.5; if (d >= dm) continue; const a = x + tx * (sep + w) - tz * s, b = z + tz * (sep + w) + tx * s; if (cabe(a, b, q)) { dm = d; mejor = [a, b]; } }
+    if (mejor) return mejor;
+  }
+  return null;
 }
 
 function chimenea(m: Malla, x: number, z: number, y: number, col: string) {

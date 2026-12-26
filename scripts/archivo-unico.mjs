@@ -11,8 +11,8 @@ await build({ logLevel: 'error', build: { outDir: tmp, emptyOutDir: true, copyPu
 const activos = readdirSync(new URL('assets/', T));
 const js = lee(new URL('assets/', T).href + activos.find((f) => /^index.*\.js$/.test(f)), 'utf8').replaceAll('</script', '<\\/script');
 const css = lee(new URL('assets/', T).href + activos.find((f) => f.endsWith('.css')), 'utf8');
-const datos = lee('public/cocido/pueblo.json', 'utf8').replaceAll('<', '\\u003c');
-const terreno = lee('public/data/terreno.bin').toString('base64');
+// Los datos van dentro del archivo de inicio; esta marca dice a la página que es el archivo de doble clic.
+const datos = '{}', terreno = '';
 const b64 = (r, t) => `data:${t};base64,${lee(r).toString('base64')}`;
 // Materiales en su versión ligera: los nombres de id son los que busca aparejo.ts.
 const mats = readdirSync(new URL('public/mat/512/', raiz)).map((f) => {

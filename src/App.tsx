@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { cargarDatos, type Datos } from './datos';
+import type { Datos } from './datos';
 import { avance } from './baja';
 import { LUGARES, type Lugar, SENS_RATON, TACTIL, URL_, abrirAyuda, abrirMenu, arrastrar, capturarRaton, entrada, getUi, girar, invertirGiro, irA, setUi, useUi, ventanaAbierta } from './entrada';
 import type { Pueblo } from './mundo/cocido';
@@ -11,7 +11,8 @@ import escudo from './escudo.webp?inline';
 
 // El motor 3D va en un archivo aparte: la portada se pinta sin esperar a que baje.
 type Motor = typeof import('./mundo/Escena');
-const motor: Promise<Motor> = insiste(() => import('./mundo/Escena'));
+// Una descarga muda no da error: al minuto se da por perdida y la portada ofrece reintentar.
+const motor: Promise<Motor> = Promise.race([insiste(() => import('./mundo/Escena')), new Promise<never>((_, mal) => setTimeout(() => mal(new Error('El motor no llega')), 60000))]);
 let motorListo = false;
 
 // Va dentro del código: así no puede aparecer roto si falla una descarga.
@@ -26,8 +27,7 @@ export default function App() {
   // Si lo que falló fue el motor, hay navegadores que recuerdan el fallo: ahí se recarga la página.
   const reintentar = () => { if (!motorListo) { location.reload(); return; } setUi({ error: null }); setIntento((n) => n + 1); };
   useEffect(() => {
-    const datosYa = cargarDatos();
-    motor.then(({ Escena: E, cargarPueblo, cargarMateriales }) => { motorListo = true; setEscena(() => E); return Promise.all([datosYa, cargarPueblo(datosYa), cargarMateriales(TACTIL)]); }).then(([d, p, mt]) => { setMats(mt); setPueblo(p); setDatos(d); setUi({ cargado: true }); }, (e) => setUi({ error: String(e) }));
+    motor.then(({ Escena: E, cargarPueblo, cargarMateriales }) => { motorListo = true; setEscena(() => E); return Promise.all([cargarPueblo(), cargarMateriales(TACTIL)]); }).then(([p, mt]) => { setMats(mt); setPueblo(p); setDatos(p.datos); setUi({ cargado: true }); }, (e) => setUi({ error: String(e) }));
   }, [intento]);
   return (
     <>

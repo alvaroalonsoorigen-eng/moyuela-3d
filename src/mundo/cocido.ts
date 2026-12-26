@@ -1,29 +1,43 @@
-// Carga los trozos precocinados por scripts/cocer.mjs.
+// Carga los trozos precocinados por scripts/cocer.mjs. El nombre de cada archivo lleva la huella de su contenido: una página nunca puede mezclar trozos de dos versiones.
 import { BufferGeometry, BufferAttribute, InterleavedBuffer, InterleavedBufferAttribute, Mesh, Sphere, Vector3, type Material } from 'three';
-import { registrarSuelo, type Datos } from '../datos';
-import { expande, type Tramo } from './codec';
+import { alturaSuelo, registrarSuelo, type Datos } from '../datos';
+import type { Listas } from './codec';
+import { abre, type Abierto, type Ficha, type Rejas, type Zona } from './abre';
 import { avance, baja } from '../baja';
+import SELLO from './sello.json';
+import { monte, tierraLejana } from './monte';
 import Trabajador from './celda.worker?worker&inline';
+import { siHayVersionNueva } from '../version';
 
-type Ficha = { capa: string; i: number; j: number; o: number[]; esc: number; r: number; grande: number; medio: number; p: Tramo; n: Tramo; c: Tramo; m: Tramo | null; x: Tramo };
-type Cabecera = { mallas: Ficha[]; suelos: { x0: number; z0: number; paso: number; nx: number; nz: number; v: Tramo }[]; segs: [number, number]; cables: [number, number]; matas: [number, number]; celdas: string[] };
 export type Pieza = { capa: string; g: BufferGeometry; o: number[]; esc: number; r: number; grande: number; medio: number; total: number };
-export type Pueblo = { mallas: Pieza[]; segs: Float32Array; cables: Float32Array; matas: Float32Array; celdas: Set<string>; /** Carreteras y caminos alejados: bajan cuando ya se puede entrar. Cada pieza se abre al colocarla. */ lejana: () => Promise<(() => Pieza)[]> };
+/** Trozo que baja cuando ya se puede entrar. `r` son sus cuadros de LADO metros; `silueta`, lo que se ve mientras llega. */
+export type Lejania = { n: string; r: [number, number][]; silueta: Pieza[]; /** Solo afina un suelo que ya se ve: no retiene la llegada y va detrás de las casas. */ leve: boolean };
+export type Pueblo = { datos: Datos; mallas: Pieza[]; segs: Float32Array; cables: Float32Array; matas: Float32Array; celdas: Map<string, string>; zonas: Lejania[]; /** Matas alejadas del comienzo: llegan justo después de entrar. */ yerba: (() => Promise<Float32Array>) | null };
 
-async function lee(n: string, avisa?: (parte: number) => void, luego = false): Promise<{ cab: Cabecera; b: Uint8Array }> {
-  const id = 'coc-' + n.replace(/\W/g, '-'), dentro = document.getElementById(id)?.textContent;
-  const z = await baja(dentro ? 'data:application/octet-stream;base64,' + dentro : `${import.meta.env.BASE_URL}cocido/${n}${import.meta.env.MARCA}`, dentro ? undefined : avisa, luego && !dentro);
-  const a = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), L = new DataView(a).getUint32(0, true);
-  return { cab: JSON.parse(new TextDecoder().decode(new Uint8Array(a, 4, L))) as Cabecera, b: new Uint8Array(a, 4 + L) };
+let hilo: Worker | null = null, sinHilo = false;
+const esperan = new Map<string, { ok: (q: Abierto) => void; mal: (e: Error) => void; avisa?: (parte: number) => void }>();
+const pide = (n: string, avisa?: (parte: number) => void) => trae(n, avisa).catch((e) => { void siHayVersionNueva(e); throw e; });
+async function trae(n: string, avisa?: (parte: number) => void): Promise<Abierto> {
+  const dentro = document.getElementById('coc-' + n.replace(/\W/g, '-'))?.textContent, url = new URL(`${import.meta.env.BASE_URL}cocido/${n}`, location.href).href;
+  // En el archivo de doble clic los trozos van dentro de la página y se leen aquí mismo; también si el navegador no deja abrir el hilo.
+  if (dentro) return abre(await baja('data:application/octet-stream;base64,' + dentro));
+  const aqui = async () => abre(await baja(url, avisa));
+  if (!hilo && !sinHilo) {
+    try {
+      hilo = new Trabajador();
+      hilo.onerror = () => { sinHilo = true; hilo = null; for (const q of esperan.values()) q.mal(new Error('Sin hilo de carga')); esperan.clear(); };
+      hilo.onmessage = ({ data }: MessageEvent<{ k: string; q?: Abierto; parte?: number; error?: string }>) => {
+        const e = esperan.get(data.k); if (data.parte !== undefined) return e?.avisa?.(data.parte);
+        esperan.delete(data.k); if (data.q) e?.ok(data.q); else e?.mal(new Error(data.error));
+      };
+    } catch { sinHilo = true; }
+  }
+  if (!hilo) return aqui();
+  return new Promise<Abierto>((ok, mal) => { esperan.set(n, { ok, mal, avisa }); hilo!.postMessage({ k: n, url, cuenta: !!avisa }); }).catch((e) => { if (sinHilo) return aqui(); throw e; });
 }
 
-type Listas = { p: Int16Array; n: Int8Array; c: Uint8Array; m: Int16Array | null; x: Uint16Array | Uint32Array };
-function pieza(f: Ficha, b: Uint8Array): Pieza {
-  const v = <T,>(t: Tramo) => expande(b.subarray(t[0]), t) as unknown as T;
-  return monta(f, { p: v(f.p), n: v(f.n), c: v(f.c), m: f.m && v(f.m), x: v(f.x) });
-}
-function monta(f: Ficha, l: Listas): Pieza {
-  const g = new BufferGeometry(), p = new InterleavedBuffer(l.p, 4), n = new InterleavedBuffer(l.n, 4);
+function monta({ f, l }: { f: Ficha; l: Listas }): Pieza {
+  const g = new BufferGeometry(), p = new InterleavedBuffer(l.p, 4), n = new InterleavedBuffer(l.n, 4), esc = f.z.paso;
   g.setAttribute('position', new InterleavedBufferAttribute(p, 3, 0)); g.setAttribute('tipo', new InterleavedBufferAttribute(p, 1, 3));
   g.setAttribute('normal', new InterleavedBufferAttribute(n, 3, 0, true)); g.setAttribute('giro', new InterleavedBufferAttribute(n, 1, 3));
   g.setAttribute('color', new BufferAttribute(l.c, 4, true));
@@ -32,40 +46,33 @@ function monta(f: Ficha, l: Listas): Pieza {
   // Una vez en la tarjeta gráfica, la copia en memoria sobra: en el móvil es la diferencia entre aguantar o recargarse la página.
   const suelta = function (this: { array: unknown }) { this.array = null; } as unknown as () => void;
   p.onUpload(suelta); n.onUpload(suelta); (g.attributes.color as BufferAttribute).onUpload(suelta); (g.attributes.muro as BufferAttribute | undefined)?.onUpload(suelta); g.index!.onUpload(suelta);
-  g.boundingSphere = new Sphere(new Vector3(), f.r / f.esc);
-  return { capa: f.capa, g, o: f.o, esc: f.esc, r: f.r, grande: f.grande, medio: f.medio, total: f.x[1] };
+  g.boundingSphere = new Sphere(new Vector3(), f.r / esc);
+  return { capa: f.capa, g, o: f.z.o.map((v) => v * esc), esc, r: f.r, grande: f.grande, medio: f.medio, total: f.z.t };
 }
 
-/** `d` puede llegar más tarde: lo grande empieza a bajar ya, sin esperar a los datos. */
-export async function cargarPueblo(datos: Datos | Promise<Datos>): Promise<Pueblo> {
-  const [{ cab, b }, d] = await Promise.all([lee('base.letux', avance.pon), datos]), f32 = ([o, n]: [number, number]) => new Float32Array(b.slice(o, o + n * 4).buffer);
-  for (const s of cab.suelos) {
-    const v = expande(b.subarray(s.v[0]), s.v), en = (x: number, z: number) => v[Math.round((z - s.z0) / s.paso) * s.nx + Math.round((x - s.x0) / s.paso)];
-    registrarSuelo(d, { x0: s.x0, z0: s.z0, x1: s.x0 + (s.nx - 1) * s.paso, z1: s.z0 + (s.nz - 1) * s.paso, dentro: (x, z) => en(x, z) > -32768, y: (x, z) => en(x, z) / 200 });
+const conSalto = (r: Rejas, v: Int16Array) => ({ ...r, v, ...(r.salto && { salto: { ...r.salto, nodos: new Map(r.salto.nodos) } }) });
+let nombres: Map<string, string> = new Map();
+export async function cargarPueblo(): Promise<Pueblo> {
+  const q = await pide(SELLO.inicio, avance.pon), i = q.inicio!;
+  const datos = { ...(i.datos as Datos), casco: conSalto(i.rejas[0], i.terreno[0]), entorno: conSalto(i.rejas[1], i.terreno[1]) } as unknown as Datos;
+  for (const { r, v } of i.suelos) {
+    const en = (x: number, z: number) => v[Math.round((z - r.z0) / r.paso) * r.nx + Math.round((x - r.x0) / r.paso)];
+    registrarSuelo(datos, { x0: r.x0, z0: r.z0, x1: r.x0 + (r.nx - 1) * r.paso, z1: r.z0 + (r.nz - 1) * r.paso, dentro: (x, z) => en(x, z) > -32768, y: (x, z) => en(x, z) / 200 });
   }
-  return { mallas: cab.mallas.map((f) => pieza(f, b)), segs: f32(cab.segs), cables: f32(cab.cables), matas: f32(cab.matas), celdas: new Set(cab.celdas),
-    lejana: () => lee('lejana.letux', undefined, true).then(({ cab: c, b: q }) => c.mallas.map((f) => () => pieza(f, q))) };
+  // Cada mata guarda cuánto se levanta del suelo; su cota se calcula aquí con el mismo suelo que se pisa.
+  const enSuelo = (m: Float32Array) => { for (let k = 0; k < m.length; k += 4) { m[k + 1] = m[k + 1] / 2 + alturaSuelo(datos, m[k], m[k + 2]); m[k + 3] /= 20; } return m; }, matas = enSuelo(i.matas);
+  const piezas = q.mallas.map(monta); let s = piezas.length - i.zonas.reduce((a, z) => a + z.s, 0); const mallas = [...piezas.slice(0, s), ...monte(datos)];
+  const zonas = i.zonas.map((z: Zona) => ({ n: z.n, r: z.r, leve: !!z.t, silueta: [...piezas.slice(s, s += z.s), ...(z.t && i.tierra ? tierraLejana(datos, i.tierra, z.t) : [])] }));
+  return { datos, mallas, segs: i.segs, cables: i.cables, matas, celdas: nombres = new Map(Object.entries(i.celdas)), zonas, yerba: i.yerba ? () => pide(i.yerba).then((y) => enSuelo(y.matas!)) : null };
 }
-
-let hilo: Worker | null = null, sinHilo = false;
-const esperan = new Map<string, { ok: (p: Pieza) => void; mal: (e: Error) => void }>();
-export function cargarCelda(k: string): Promise<Pieza> {
-  const n = `c_${k.replace(',', '_')}.letux`, aqui = () => lee(n).then(({ cab, b }) => pieza(cab.mallas[0], b));
-  // En el archivo de doble clic los trozos van dentro de la página y se leen aquí mismo; también si el navegador no deja abrir el hilo.
-  if (sinHilo || document.getElementById('datos-pueblo')) return aqui();
-  if (!hilo) {
-    try { hilo = new Trabajador(); } catch { sinHilo = true; return aqui(); }
-    hilo.onerror = () => { sinHilo = true; for (const q of esperan.values()) q.mal(new Error('Sin hilo de carga')); esperan.clear(); };
-    hilo.onmessage = ({ data }: MessageEvent<{ k: string; f: Ficha; l: Listas; error?: string }>) => { const q = esperan.get(data.k); esperan.delete(data.k); if (data.error) q?.mal(new Error(data.error)); else q?.ok(monta(data.f, data.l)); };
-  }
-  return new Promise((ok, mal) => { esperan.set(k, { ok, mal }); hilo!.postMessage({ k, url: new URL(`${import.meta.env.BASE_URL}cocido/${n}${import.meta.env.MARCA}`, location.href).href }); });
-}
+export const cargarCelda = (k: string): Promise<Pieza> => pide(nombres.get(k)!).then((q) => monta(q.mallas[0]));
+export const cargarZona = (z: Lejania): Promise<Pieza[]> => pide(z.n).then((q) => q.mallas.map(monta));
 
 export function malla(p: Pieza, mat: Material, sombra: boolean): Mesh {
   const m = new Mesh(p.g, mat);
   m.position.set(p.o[0], p.o[1], p.o[2]); m.scale.setScalar(p.esc); m.updateMatrix(); m.matrixAutoUpdate = false;
+  // Nada de esto se mueve: su sitio se calcula una vez y no en cada imagen.
+  m.matrixWorld.copy(m.matrix); m.updateMatrixWorld = () => {};
   m.castShadow = sombra; m.receiveShadow = true; m.name = p.capa;
-  // Nada de esto se mueve: su sitio se calcula una vez y no en cada imagen (en el móvil es de lo que más procesador gasta).
-  m.matrixAutoUpdate = false; m.updateMatrix(); m.matrixWorld.copy(m.matrix); m.updateMatrixWorld = () => {};
   return m;
 }

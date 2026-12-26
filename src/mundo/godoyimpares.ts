@@ -55,7 +55,7 @@ const casas = (): Casa[] => (CASAS ??= [
   { ids: ['4353731XL7545C_part1'], a: [-20.4, 1.7], b: [-23.1, -1.6], extra: 1, p: [azotea(0.1, 4.14, 4.62, 0.62, 1.6), mazo(0.2, 4.2, 4.36, 4.42, 3), hilo([[0.2, 4.4], [0.1, 4.1], [0.08, 3.4]], 0.02), caja(2.1, 3.9, 0.14, 0.08, 0.05, '#e4e2dc')] },
   // isleta de la calle Moyuela: cochera de dos hojas de chapa gris y bajo de la terraza, de ladrillo hueco con cercos y faja de mortero
   { ids: ['4453220XL7545C_part2'], a: [45.3, 35.1], b: [47.5, 37.1], p: [
-    pano(0, 2.97, -0.3, 2.42, '#efece6', 0.012), chapa([0.26, 2.4, 0.03, 2.08], '#8d989b', '#d9d4ca', { hojas: [1.33], paso: [9, 9.1, 0, 0.1], greca: 0.09, prof: 0.08, marco: '#7f898c' }), mancha(2.68, 1.0, 0.27, 0.9, '#c9beac', '#efece6', 3, 0.018), mancha(2.66, 0.2, 0.3, 0.35, '#a99c8a', '#efece6', 6, 0.024) ] },
+    pano(0, 2.97, -0.3, 2.42, '#efece6', 0.012), chapa([0.26, 2.4, 0.03, 2.08], '#8d989b', '#d9d4ca', { hojas: [1.33], greca: 0.09, prof: 0.08, marco: '#7f898c' }), mancha(2.68, 1.0, 0.27, 0.9, '#c9beac', '#efece6', 3, 0.018), mancha(2.66, 0.2, 0.3, 0.35, '#a99c8a', '#efece6', 6, 0.024) ] },
   { ids: ['4453221XL7545C_part2'], a: [47.5, 37.1], b: [49.8, 39.2], p: [
     pano(0, 0.34, -0.3, 2.62, '#c3a995', 0.014), pano(0.34, 3.11, 2.2, 2.62, '#d3cabb', 0.014), pano(0.5, 2.8, 0.62, 2.2, '#b8ab99', 0.012), mancha(1.7, 2.4, 1.2, 0.18, '#efe9dd', '#d3cabb', 5, 0.02), mancha(2.4, 0.95, 0.38, 0.3, '#a2968a', '#b8ab99', 2, 0.018),
     vana([0.86, 2.44, 0.95, 1.9], { jamba: '#cfc5b4', carp: '#e9e6e0', per: 0.99, cPer: '#f3f1ec', prof: 0.1, alf: '#d6cdbd' }), placa(0.8, 2.5, 1.94, 2.02, 0.05, '#cfc5b4', MAT.piedra) ] },
