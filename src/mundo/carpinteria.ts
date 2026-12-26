@@ -1,6 +1,9 @@
+import { ESTILO, type Estilo, type Sitio } from './numeros';
 import { Color } from 'three';
 import { azar } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
+import LETRAS from './letras.json';
+import { ShapeUtils, Vector2 } from 'three';
 import type { Pared } from './pared';
 
 /** Piezas con relieve de las fachadas. `mm` es la malla general (se ve siempre); `m`, la de detalles (solo de cerca). */
@@ -250,24 +253,37 @@ export function antena(m: Malla, x: number, y: number, z: number, t: number) {
   });
 }
 
-// Siete segmentos por cifra: arriba, medio, abajo, izq. alta, der. alta, izq. baja, der. baja (vistos desde la calle).
-const CIFRAS = ['1011111', '0000101', '1110110', '1110101', '0101101', '1111001', '1111011', '1000101', '1111111', '1111101'];
-/** Placa esmaltada con el número de portal, junto a la puerta. */
-export function placa(m: Malla, P: Pared, cortes: Hueco[], n: number, g: number, yCable?: number) {
-  const pu = cortes.filter((h) => h.y0 < g + 0.5).sort((x, y) => (y.y1 - y.y0) - (x.y1 - x.y0))[0];
-  if (!pu) return;
-  const s = (pu.a + pu.b) / 2, y0 = Math.min(pu.y1 + 0.26, g + 2.72), t = String(n), w = 0.065 * t.length + 0.05;
-  // Si el mazo de cables pasa por delante, la placa sube justo por encima.
-  const y = yCable !== undefined && Math.abs(y0 - yCable) < 0.19 ? yCable + 0.19 : y0;
-  if (cortes.some((h) => h.a < s + w && h.b > s - w && h.y0 < y + 0.09 && h.y1 > y - 0.09)) return;
+// Cifras de verdad, con el contorno de la letra de las señales. El hueco del 0, el 4, el 6, el 8 y el 9 va aparte.
+const HECHAS: Record<string, { an: number; tr: [number, number][][] }> = {};
+function CIFRA(c: string) {
+  if (HECHAS[c]) return HECHAS[c];
+  const [an, ls] = (LETRAS as unknown as Record<string, [number, number[][]]>)[c], v = ls.map((l) => Array.from({ length: l.length / 2 }, (_, k) => new Vector2(l[k * 2], l[k * 2 + 1]))), A = v.map((q) => ShapeUtils.area(q)), sg = Math.sign(A.reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a)));
+  const huecos = v.filter((_, k) => Math.sign(A[k]) !== sg), dentro = (h: Vector2[], q: Vector2[]) => { const p = h[0]; let s = false; for (let a = 0, b = q.length - 1; a < q.length; b = a++) if (q[a].y > p.y !== q[b].y > p.y && p.x < ((q[b].x - q[a].x) * (p.y - q[a].y)) / (q[b].y - q[a].y) + q[a].x) s = !s; return s; };
+  const tr = v.filter((_, k) => Math.sign(A[k]) === sg).flatMap((q) => { const h = huecos.filter((w) => dentro(w, q)), todo = [q, ...h].flat(); return ShapeUtils.triangulateShape(q, h).map((f) => f.map((k): [number, number] => [todo[k].x, todo[k].y])); });
+  return (HECHAS[c] = { an, tr });
+}
+const PLACAS = { b: ['#23315c', '#edeae2', '#1f2d58'], n: ['#17181b', '#17181b', '#f0eee8'], a: ['#e6e8ea', '#26409a', '#f2f0ea'], h: ['', '', '#1c1c1e'], v: ['#23324f', '#23324f', '#f2f0ea'] };
+/** Número de portal: donde diga `sitio` o, sin él, sobre la puerta. El estilo es el que se ve en las fotos del pueblo. */
+export function placa(m: Malla, P: Pared, cortes: Hueco[], n: number, g: number, yCable?: number, sitio?: Sitio, est: Estilo = sitio?.est ?? ESTILO, rec = false) {
+  // El umbral se levanta hasta el firme de delante: en cuesta puede quedar a más de medio metro.
+  const fijo = sitio?.a !== undefined, puertas = cortes.filter((h) => h.y0 < g + 0.75), pu = sitio?.cual !== undefined ? puertas.sort((x, y) => y.b - x.b)[sitio.cual] : puertas.sort((x, y) => (y.y1 - y.y0) - (x.y1 - x.y0))[0];
+  const t = String(n), w = 0.065 * t.length + 0.05, sale = sitio?.sale ?? 0; let s: number, y: number;
+  if (fijo && sitio!.en === 'pared') { s = P.L - sitio!.a!; y = g + sitio!.b!; }
+  else if (!pu) return;
+  else if (fijo) { const { en = 'sobre', a = 0, b = 0 } = sitio!; s = en === 'sobre' ? (pu.a + pu.b) / 2 - b : en === 'izq' ? pu.b + a : pu.a - a; y = pu.y1 + (en === 'sobre' ? a : b); if (rec && en === 'sobre' && !sale) y = Math.max(y, pu.y1 + 0.26); }
+  else {
+    // Siempre por encima de la puerta y de su recercado.
+    const y0 = pu.y1 + 0.26; s = (pu.a + pu.b) / 2;
+    // Si el mazo de cables pasa por delante, la placa sube justo por encima.
+    y = yCable !== undefined && Math.abs(y0 - yCable) < 0.19 ? yCable + 0.19 : y0;
+    if (cortes.some((h) => h.a < s + w && h.b > s - w && h.y0 < y + 0.09 && h.y1 > y - 0.09)) return;
+  }
+  const [marco, fondo, tinta] = PLACAS[est], filo = est === 'n' ? 0.004 : 0.007;
   m.con(MAT.plastico, () => {
-    P.caja(m, s - w / 2, s + w / 2, y - 0.075, y + 0.075, 0, 0.012, '#23324f');
-    [...t].forEach((c, i) => {
-      const x = s + ((t.length - 1) / 2 - i) * 0.065, q = CIFRAS[+c], a = 0.02, h = 0.045, r = 0.005, bl = '#f2f0ea';
-      const f = (s0: number, s1: number, y0: number, y1: number) => P.plano(m, s0, s1, y0, y1, 0.016, bl);
-      [y + h, y, y - h].forEach((yy, k) => { if (q[k] === '1') f(x - a - r, x + a + r, yy - r, yy + r); });
-      if (q[3] === '1') f(x + a - r, x + a + r, y, y + h); if (q[4] === '1') f(x - a - r, x - a + r, y, y + h);
-      if (q[5] === '1') f(x + a - r, x + a + r, y - h, y); if (q[6] === '1') f(x - a - r, x - a + r, y - h, y);
-    });
+    if (marco) P.caja(m, s - w / 2, s + w / 2, y - 0.075, y + 0.075, 0, sale + 0.012, marco);
+    if (est === 'n') P.plano(m, s - w / 2 + 0.01, s + w / 2 - 0.01, y - 0.065, y + 0.065, sale + 0.0135, tinta);
+    if (marco && est !== 'v') P.plano(m, s - w / 2 + filo + (est === 'n' ? 0.01 : 0), s + w / 2 - filo - (est === 'n' ? 0.01 : 0), y - 0.075 + filo + (est === 'n' ? 0.01 : 0), y + 0.075 - filo - (est === 'n' ? 0.01 : 0), sale + 0.015, fondo);
+    const alto = est === 'n' ? 0.082 : 0.094, xs = [...t].map((c) => CIFRA(c).an * alto * 0.92), W = xs.reduce((a, b) => a + b, 0); let x = s + W / 2;
+    [...t].forEach((c, i) => { for (const f of CIFRA(c).tr) m.tri(...(f.map(([p, q]) => P.en(x - p * alto * 0.92, y + (q - 0.5) * alto, sale + 0.0175)) as [V3, V3, V3]), tinta, [P.nx, 0, P.nz]); x -= xs[i]; });
   });
 }

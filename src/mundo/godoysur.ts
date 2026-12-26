@@ -30,7 +30,7 @@ const barrotes = (c: string, paso = 0.12, cuadros = false) => (P: Pared, d: Mall
 /** Tubos cruzados delante de una ventana. */
 const tubos = (hs: number[]) => (P: Pared, d: Malla, q: Hueco) => d.con(MAT.metal, () => { for (const h of hs) P.caja(d, q.a, q.b, q.y0 + h, q.y0 + h + 0.024, -0.02, 0.01, HIERRO); });
 /** Número en azulejo blanco. */
-const num = (s: number, h: number, t: string): Pz => pz(s, ({ P, d }, y) => { d.con(MAT.plastico, () => P.caja(d, s - 0.08, s + 0.08, y + h - 0.08, y + h + 0.08, 0, 0.012, '#e9e7df')); letras(d, P, t, s, y + h - 0.045, 0.09, 0.06 * t.length, 0.0145, '#2c2f38'); });
+const num = (s: number, h: number, t: string, sale = 0): Pz => pz(s, ({ P, d }, y) => { d.con(MAT.plastico, () => P.caja(d, s - 0.08, s + 0.08, y + h - 0.08, y + h + 0.08, 0, sale + 0.012, '#e9e7df')); letras(d, P, t, s, y + h - 0.045, 0.09, 0.06 * t.length, sale + 0.0145, '#2c2f38'); });
 /** Palomilla de hierro del tendido viejo. */
 const palomilla = (s: number, h: number, g: number): Pz => pz(s, ({ P, d }, y) => d.con(MAT.metal, () => { tubo(d, [P.en(s, y + h, 0.03), P.en(s, y + h + 0.8, 0.03)], 0.02, '#4a3f38', 5); for (const q of [0.15, 0.68]) tubo(d, [P.en(s, y + h + q, 0.03), P.en(s + g * 0.18, y + h + q + 0.04, 0.6)], 0.016, '#4a3f38', 5); }));
 /** Juntas del aplacado: hiladas de 0,3 m con piezas desiguales. */
@@ -64,7 +64,7 @@ const casas = (): Casa[] => (CASAS ??= [
     pano(0, 5.56, -0.3, 1.16, '#999488', 0.018, 7), pano(5.34, 5.56, 1.16, 9.1, '#a3a096', 0.018, 7),
     ...([[0.62, 1.38], [4.4, 5.1]] as P2[]).flatMap(([a, b]): Pz[] => [...cerco([a, b, 1.25, 2.5], 0.11, LADR, false), sardinel(a - 0.13, b + 0.13, 2.52, 0.3, LADR, 0.03), vana([a, b, 1.25, 2.5], { jamba: LADR, carp: '#5a463a', per: 0.99, cPer: '#7b6555', alf: '#e2dccf', prof: 0.14 }, barrotes('#5b4a3e', 0.1))]),
     ...([[1.73, 2.53, 0], [3.02, 3.98, 1]] as V3[]).flatMap(([a, b, k]): Pz[] => [...cerco([a, b, 0.32, 2.55], 0.12, LADR, false), sardinel(a - 0.14, b + 0.14, 2.6, 0.3, LADR, 0.03), pta(a, b, 2.55, 0, '#4f3a2c', LADR, { y0: 0.32, cortina: k ? '#8b8266' : '#9a8468' }), pz((a + b) / 2, ({ P, m }, y) => m.con(MAT.piedra, () => P.caja(m, a - 0.1, b + 0.1, y - 0.12, y + 0.32, 0, 0.05, '#a89c8a')))]),
-    portal(3.47, 2.98, '20'), pz(2.76, ({ P, d }, y) => d.con(MAT.metal, () => P.caja(d, 2.63, 2.89, y + 1.72, y + 2.03, 0.02, 0.13, '#33343a'))), caja(5.3, 1.95, 0.24, 0.3, 0.02, '#b9b6ad'), caja(0.12, 1.88, 0.24, 0.36, 0.02, '#b9b6ad'),
+    portal(3.47, 2.98, '20', 0.02), pz(2.76, ({ P, d }, y) => d.con(MAT.metal, () => P.caja(d, 2.63, 2.89, y + 1.72, y + 2.03, 0.02, 0.13, '#33343a'))), caja(5.3, 1.95, 0.24, 0.3, 0.02, '#b9b6ad'), caja(0.12, 1.88, 0.24, 0.36, 0.02, '#b9b6ad'),
     ...([[0.93, 1.72], [4.0, 4.82]] as P2[]).flatMap(([a, b]): Pz[] => [...cerco([a, b, 3.86, 5.9], 0.11, LADR, false), sardinel(a - 0.13, b + 0.13, 5.95, 0.26, LADR, 0.03), vana([a, b, 3.86, 5.9], { jamba: LADR, carp: ALU, per: 0.72, cPer: '#a98a78', prof: 0.16 }, baranda(0.98))]),
     pz(1.32, ({ P, m, d }, y) => { m.con(MAT.plastico, () => P.caja(m, 1.0, 1.66, y + 3.9, y + 4.42, -0.08, 0.2, '#dcdad3')); d.con(MAT.plastico, () => { for (let k = 0; k < 9; k++) P.plano(d, 1.05 + k * 0.066, 1.075 + k * 0.066, y + 3.95, y + 4.37, 0.204, '#6c6d6b'); }); }),
     ...([[0.93, 1.84], [3.83, 4.76]] as P2[]).flatMap(([a, b]): Pz[] => [...cerco([a, b, 7.96, 8.92], 0.12, LADR), vana([a, b, 7.96, 8.92], { jamba: LADR, carp: ALU, per: a < 1 ? 0.99 : 0.1, cPer: '#b79c8c', prof: 0.14 }, baranda(0.42))]),
@@ -139,7 +139,7 @@ const casas = (): Casa[] => (CASAS ??= [
   // 9: aplacado, cornisa en hiladas y machón a la derecha
   { ids: ['4452709XL7545A_part3'], a: [89.7, 103.8], b: [86.2, 100.5], p: [
     juntas(0, 4.36, 0.86, 7.5, '#a8946e'), pano(0, 4.81, -0.3, 0.84, '#a5665b', 0.018), pz(4.58, ({ P, m }, y) => m.con(MAT.enfoscado, () => { P.caja(m, 4.36, 4.81, y - 0.2, y + 0.84, 0, 0.14, '#a5665b'); P.caja(m, 4.36, 4.81, y + 0.84, y + 4.9, 0, 0.12, '#d0bb98'); })), ...[0, 1, 2].map((k) => sardinel(0, 4.81, 7.5 + k * 0.15, 0.09, '#c1b184', 0.07 + k * 0.08)),
-    ...cerco([0.42, 1.38, 0.16, 2.5], 0.08, OLIVA, false), pta(0.42, 1.38, 2.5, 0, '#3a332e', '#cdbf97', { y0: 0.16 }), num(0.86, 2.76, '9'), ...cerco([2.86, 4.02, 1.0, 2.32], 0.1, OLIVA), vana([2.86, 4.02, 1.0, 2.32], { jamba: '#cdbf97', carp: '#8d8a84', per: 0.99, cPer: '#7f7b74', prof: 0.14 }, rombos('#b9bcc2')),
+    ...cerco([0.42, 1.38, 0.16, 2.5], 0.08, OLIVA, false), pta(0.42, 1.38, 2.5, 0, '#3a332e', '#cdbf97', { y0: 0.16 }), num(0.86, 2.76, '9', 0.03), ...cerco([2.86, 4.02, 1.0, 2.32], 0.1, OLIVA), vana([2.86, 4.02, 1.0, 2.32], { jamba: '#cdbf97', carp: '#8d8a84', per: 0.99, cPer: '#7f7b74', prof: 0.14 }, rombos('#b9bcc2')),
     ...cerco([1.82, 2.98, 3.74, 5.8], 0.09, OLIVA, false), vana([1.82, 2.98, 3.74, 5.8], { jamba: '#cdbf97', carp: '#8f8878', per: 0.82, cPer: '#9a9184', prof: 0.26 }, baranda(1.02, '#b9bcc2')), placa(1.5, 3.25, 3.62, 3.73, 0.12, '#ddd8ca', MAT.piedra), ...cerco([2.02, 2.58, 6.86, 7.4], 0.07, OLIVA), vana([2.02, 2.58, 6.86, 7.4], { jamba: '#cdbf97', carp: '#6b5a48', per: 0, prof: 0.24, metal: false, sem: 9 }),
     palomilla(0.55, 6.62, -1), pz(4.1, ({ P, d }, y) => d.con(MAT.metal, () => tubo(d, [P.en(4.1, y + 7.0, 0), P.en(4.0, y + 6.85, 0.4)], 0.04, '#a9a69c', 8))), mazo(0, 4.81, 6.0, 5.95, 3), mazo(0, 4.81, 3.36, 3.3, 3) ] },
   // 11: ladrillo claro sobre dos parcelas
@@ -152,7 +152,7 @@ const casas = (): Casa[] => (CASAS ??= [
     mazo(0, 12.0, 6.18, 6.2, 3), mazo(0, 12.0, 3.36, 3.38, 3), hilo([[7.84, 3.38], [7.82, 5.0], [7.84, 6.18]], 0.024), hilo([[8.2, 3.5], [8.2, 3.1], [8.02, 3.06]], 0.018), hilo([[11.95, 6.18], [12.02, 5.4]], 0.03) ] },
   // 13: crema arriba y cal rugosa abajo
   { ids: ['4452707XL7545A_part2'], a: [77.2, 92.5], b: [74.7, 89.7], p: [
-    pano(0, 3.74, -0.3, 2.96, '#ece9e2', 0.016, 7), pta(0.6, 1.5, 2.12, 0, '#3f302b', '#dcd8cf'), num(1.05, 2.42, '13'), vana([1.22, 2.16, 3.32, 4.78], { jamba: '#efeae0', carp: '#4a3f3a', per: 0.9, cPer: '#5b4d46', prof: 0.18 }, tubos([0.12, 0.34])), vana([1.32, 2.08, 5.72, 6.7], { jamba: '#e4d9c6', carp: '#b0aca2', per: 0, alf: '#ece9e2', prof: 0.16 }),
+    pano(0, 3.74, -0.3, 2.96, '#ece9e2', 0.016, 7), pta(0.6, 1.5, 2.12, 0, '#3f302b', '#dcd8cf'), num(1.05, 2.42, '13', 0.016), vana([1.22, 2.16, 3.32, 4.78], { jamba: '#efeae0', carp: '#4a3f3a', per: 0.9, cPer: '#5b4d46', prof: 0.18 }, tubos([0.12, 0.34])), vana([1.32, 2.08, 5.72, 6.7], { jamba: '#e4d9c6', carp: '#b0aca2', per: 0, alf: '#ece9e2', prof: 0.16 }),
     roto(2.6, 0.35, 0.9, 0.3, '#cfc4b1', 2), roto(0.3, 0.3, 0.26, 0.3, '#cbbfab', 6), mazo(0.2, 3.74, 5.25, 5.22, 3), mazo(0.1, 3.74, 3.06, 3.02, 3), hilo([[0.02, 6.2], [0.1, 5.4], [0.3, 5.26]], 0.028), hilo([[2.3, 4.95], [2.36, 3.9], [2.2, 3.1]], 0.008) ] },
   // 15: cemento visto
   { ids: ['4452706XL7545A_part1'], a: [74.7, 89.7], b: [72, 86.7], p: [

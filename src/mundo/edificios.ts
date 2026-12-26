@@ -1,3 +1,4 @@
+import { SITIOS } from './numeros';
 import { Color, ShapeUtils, Vector2, SRGBColorSpace } from 'three';
 import { azar, caja, dentro, registrarSuelo, type Datos, type Edificio, type Fachada } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
@@ -373,7 +374,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
             contador(dm, P, sv, y, rnd('ct')); break;
           }
           if (a === principal && f.ac) aire(dm, P, gm + (f.ac === 2 ? ale - gm - 1.95 : (f.cb ?? 3.05) + 0.45));
-          if (a === principal && f.no) placa(dm, P, ctx.cortes, f.no, gm, f.cb ? gm + f.cb : undefined);
+          { const st = SITIOS[e.id], l = st?.lado, no = fs[idx].no, junto = (u: P2, x: number, z: number) => Math.hypot(u[0] - x, u[1] - z) < 0.6;
+            if (no && st !== null && anillo === ext && (l ? (junto(p, l[0], l[1]) && junto(q, l[2], l[3])) || (junto(p, l[2], l[3]) && junto(q, l[0], l[1])) : a === principal)) placa(dm, P, ctx.cortes, no, gm, f.cb ? gm + f.cb : undefined, st, undefined, !!f.rc || ctx.piedra); }
         }
         const hq = (ctx.hueco ?? (anillo === ext ? paso(p, q) : null)) as { s0: number; s1: number; y: number; y0?: number } | null;
         if (hq) {

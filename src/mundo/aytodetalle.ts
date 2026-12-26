@@ -44,7 +44,7 @@ export const PASTEL: Record<string, string> = { '#e0b50c': '#d9c07a', '#0c6cb4':
 
 /** Placa de la glorieta: azulejo blanco con cenefa azul, escudete a la izquierda y dos líneas. La tercera línea, pequeña, no se lee en las fotos y no se pone. */
 export function placaGlorieta(m: Malla, d: Malla, Q: Plano) {
-  const AZ = '#2e4f9c', z = 0.0215; d.con(MAT.plastico, () => { for (const [a, b, h, k] of [[0.41, 0.99, 2.71, 2.722], [0.41, 0.99, 2.978, 2.99], [0.41, 0.422, 2.71, 2.99], [0.978, 0.99, 2.71, 2.99]]) Q.rect(d, a, b, h, k, z, AZ); for (const s of [0.6, 0.8]) Q.rect(d, s - 0.0015, s + 0.0015, 2.7, 3, 0.0207, '#b9b8b2'); });
+  const AZ = '#2e4f9c', z = 0.0215, v = 0.025; d.con(MAT.plastico, () => { for (const [a, b, h, k] of [[0.41, 0.99, 2.71, 2.722], [0.41, 0.99, 2.978, 2.99], [0.41, 0.422, 2.71, 2.99], [0.978, 0.99, 2.71, 2.99]]) Q.rect(d, a, b, h, k, z, AZ); for (const s of [0.6, 0.8]) Q.rect(d, s - 0.0015, s + 0.0015, 2.7, 3, 0.0207, '#b9b8b2'); });
   m.con(MAT.plastico, () => escudo((q, capa, col) => Q.fondo(m, q.map(([a, b]): P2 => [0.49 + a * 0.085, 2.79 + b * 0.085]), z + capa * 0.0006, PASTEL[col] ?? col)));
-  letra(m, Q, 'GLORIETA', 0.76, 2.875, 0.06, 0.32, z, AZ); letra(m, Q, 'LÁZARO IBARRA', 0.76, 2.785, 0.055, 0.4, z, AZ);
+  letra(m, Q, 'GLORIETA', 0.76, 2.89, 0.06, 0.32, v, AZ); letra(m, Q, 'LÁZARO IBARRA', 0.76, 2.81, 0.055, 0.4, v, AZ); letra(m, Q, 'D. JUAN JOSÉ', 0.76, 2.745, 0.036, 0.26, v, AZ); // tercera línea, Street View de enero de 2025
 }
