@@ -16,7 +16,8 @@
    "t": [
     "Es de origen mudéjar y del siglo XVI. Hacia 1640 el arzobispo Pedro Apaolaza, nacido en Moyuela, mandó ampliarla, y por eso mezcla elementos mudéjares y barrocos. En su interior está el sepulcro del arzobispo.",
     "La torre, de finales del siglo XVI, tiene la base de piedra y el resto de ladrillo, con cruces que forman rombos y un arco de medio punto en cada lado del campanario. Es Bien de Interés Cultural desde 2001."
-   ]
+   ],
+   "corto": "La Piedad"
   },
   {
    "id": "ayuntamiento",
@@ -26,7 +27,8 @@
    "tipo": "CityHall",
    "t": [
     "La casa consistorial está en la calle Ferial. El teléfono del Ayuntamiento es el 976 833 019."
-   ]
+   ],
+   "corto": "Ayuntamiento"
   },
   {
    "id": "ermita-de-san-clemente",
@@ -37,7 +39,8 @@
    "t": [
     "Consagrada en 1758 y dedicada al patrón del pueblo, es una ermita barroca con planta de cruz griega y cuatro cúpulas alrededor de la central. La comarca la presenta como la más compleja y la mayor de su grupo en el sur de la provincia de Zaragoza.",
     "La fachada principal es de piedra, con decoración floral en los arcos y una hornacina entre pilastras."
-   ]
+   ],
+   "corto": "San Clemente"
   },
   {
    "id": "santa-maria-de-allende",
@@ -48,7 +51,8 @@
    "t": [
     "Está al otro lado del río y se cree que fue la primera iglesia del pueblo, de los siglos XII o XIII. Es de estilo románico de transición, con una sola nave, ábside semicircular, pórtico de columnas octogonales y espadaña de dos huecos.",
     "Se rehabilitó por fuera entre 1992 y 1993. Según la comarca, abre los días de celebración."
-   ]
+   ],
+   "corto": "Santa María"
   },
   {
    "id": "san-jorge-y-el-castillo",
@@ -58,7 +62,8 @@
    "tipo": "LandmarksOrHistoricalBuildings",
    "t": [
     "La ermita, del siglo XVII, se levanta sobre los restos de un antiguo castillo, en uno de los dos cerros que flanquean el pueblo."
-   ]
+   ],
+   "corto": "San Jorge"
   },
   {
    "id": "fuente-y-lavadero",
@@ -68,7 +73,8 @@
    "tipo": "TouristAttraction",
    "t": [
     "Una de las calles principales ocupa el antiguo barranco que organiza el pueblo. En ella está el lavadero, que sigue en uso y reúne paneles sobre la vida y la historia de Moyuela."
-   ]
+   ],
+   "corto": "Capitán Godoy"
   },
   {
    "id": "casas-cueva",
@@ -88,7 +94,8 @@
    "tipo": "TouristAttraction",
    "t": [
     "En lo alto de un cerro, por encima de las casas, está la escultura de un gran gallo, «El Gallico». Está dedicada a los deportistas célebres que ha dado el pueblo."
-   ]
+   ],
+   "corto": "El Gallo"
   },
   {
    "id": "rutas-del-aguasvivas",
@@ -204,5 +211,24 @@
   "https://es.wikipedia.org/wiki/Moyuela",
   "https://www.wikidata.org/wiki/Q1640188",
   "https://www.aytomoyuela.es/"
- ]
+ ],
+ "datos": [
+  [
+   "Habitantes",
+   "213"
+  ],
+  [
+   "Altitud",
+   "725 m"
+  ],
+  [
+   "Fiestas",
+   "Hacia el 15 de agosto"
+  ],
+  [
+   "Desde Zaragoza",
+   "80 km"
+  ]
+ ],
+ "comarca": "Campo de Belchite, Zaragoza"
 }
