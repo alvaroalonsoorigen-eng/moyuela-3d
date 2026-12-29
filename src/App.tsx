@@ -73,9 +73,9 @@ function Entrada({ reintentar }: { reintentar: () => void }) {
     <main className="entrada">
       <div className="tarjeta">
         <img className="escudo" src={ESCUDO} width="62" height="79" alt={PUEBLO.escudo} />
-        <h1>{PUEBLO.nombre} 3D</h1>
+        <h1>{PUEBLO.nombre} en 3D</h1>
         <p className="sub">{PUEBLO.sub}</p>
-        <p className="intro">Pasea por las calles de {PUEBLO.nombre} desde el navegador, sin instalar nada.</p>
+        <p className="intro">Paseo virtual a pie por las calles de {PUEBLO.nombre}, desde el navegador y sin instalar nada.</p>
         <button className="principal" disabled={!cargado && !error} onClick={() => (error ? reintentar() : entrar())} aria-live="polite">
           {error ? 'Reintentar' : !cargado ? <>Preparando el pueblo…{parte > 0 && <span aria-hidden="true"> {parte} %</span>}</> : yaEntro ? 'Seguir paseando' : 'Entrar en el pueblo'}
         </button>

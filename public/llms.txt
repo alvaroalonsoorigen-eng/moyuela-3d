@@ -1,0 +1,42 @@
+# Moyuela 3D (Moyuela en 3D)
+
+> Paseo virtual gratuito en 3D por Moyuela, pueblo de la comarca Campo de Belchite, en Zaragoza (Aragón, España). Se recorre a pie o se ve desde el aire, en el navegador del móvil o del ordenador, sin instalar nada.
+
+- Autor: Álvaro Alonso Candial. Proyecto personal, no oficial.
+- Publicado: 24 de diciembre de 2026. Última revisión: 29 de diciembre de 2026.
+- Datos: Catastro, Instituto Geográfico Nacional y OpenStreetMap. Fachadas orientativas, leídas en fotos del Catastro y en vistas de calle de enero de 2025.
+
+## Páginas
+- [Paseo en 3D](https://alvaroalonsoorigen-eng.github.io/moyuela-3d/): entrada al pueblo
+- [Qué ver en Moyuela](https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/): guía con plano, fichas, preguntas y fuentes
+
+## Lugares
+- Iglesia de Nuestra Señora de la Piedad y su torre mudéjar: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#iglesia-de-la-piedad
+- Ayuntamiento: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#ayuntamiento
+- Ermita de San Clemente: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#ermita-de-san-clemente
+- Ermita de Santa María de Allende: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#santa-maria-de-allende
+- Ermita de San Jorge y restos del castillo: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#san-jorge-y-el-castillo
+- Calle Capitán Godoy: fuente, abrevadero y lavadero: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#fuente-y-lavadero
+- Casas cueva del cabezo Toril: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#casas-cueva
+- El Gallo y el mirador de Santa Bárbara: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#mirador-del-gallo
+- Rutas a pie y en bicicleta: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#rutas-del-aguasvivas
+- Cómo llegar a Moyuela: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#como-llegar
+
+## Preguntas frecuentes
+### ¿Dónde está Moyuela?
+En la provincia de Zaragoza (Aragón), en la comarca Campo de Belchite, a orillas del río Moyuela y a unos 80 km de Zaragoza por carretera. El código postal es 50143.
+
+### ¿Cuántos habitantes tiene Moyuela?
+213 habitantes a 1 de enero de 2026, según el INE (Instituto Nacional de Estadística).
+
+### ¿Cuándo son las fiestas de Moyuela?
+Las fiestas mayores son en torno al 15 de agosto. San Clemente, el patrón, es el 23 de noviembre. También se celebran San Antón, el 17 de enero; San Jorge, el 23 de abril; y la romería a la ermita de La Malena, el primer sábado de mayo, según el Ayuntamiento. La comarca añade San Isidro, el 15 de mayo.
+
+### ¿Cómo se ve Moyuela en 3D?
+Entra en Moyuela 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes andar por las calles, mirar alrededor, ver el pueblo desde el aire y elegir dónde bajar. Es gratis y no hay que instalar nada.
+
+### ¿Qué se puede visitar en el paseo virtual?
+La iglesia de Nuestra Señora de la Piedad y su torre mudéjar, las ermitas de San Clemente, Santa María de Allende y San Jorge, los restos del castillo, el Ayuntamiento, la fuente y el abrevadero de la calle Capitán Godoy y el mirador del Gallo.
+
+### ¿Es una web oficial?
+No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento o con la web de turismo de la comarca.

@@ -132,8 +132,12 @@
    "Las fiestas mayores son en torno al 15 de agosto. San Clemente, el patrón, es el 23 de noviembre. También se celebran San Antón, el 17 de enero; San Jorge, el 23 de abril; y la romería a la ermita de La Malena, el primer sábado de mayo, según el Ayuntamiento. La comarca añade San Isidro, el 15 de mayo."
   ],
   [
-   "¿Se puede visitar Moyuela por internet?",
-   "Sí. Moyuela 3D permite recorrer sus calles a pie y verlas desde el aire, gratis y sin instalar nada."
+   "¿Cómo se ve Moyuela en 3D?",
+   "Entra en Moyuela 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes andar por las calles, mirar alrededor, ver el pueblo desde el aire y elegir dónde bajar. Es gratis y no hay que instalar nada."
+  ],
+  [
+   "¿Qué se puede visitar en el paseo virtual?",
+   "La iglesia de Nuestra Señora de la Piedad y su torre mudéjar, las ermitas de San Clemente, Santa María de Allende y San Jorge, los restos del castillo, el Ayuntamiento, la fuente y el abrevadero de la calle Capitán Godoy y el mirador del Gallo."
   ],
   [
    "¿Es una web oficial?",
@@ -230,5 +234,45 @@
    "80 km"
   ]
  ],
- "comarca": "Campo de Belchite, Zaragoza"
+ "comarca": "Campo de Belchite, Zaragoza",
+ "autor": {
+  "@type": "Person",
+  "@id": "https://alvaroalonsoorigen-eng.github.io/moyuela-3d/#autor",
+  "name": "Álvaro Alonso Candial",
+  "url": "https://www.linkedin.com/in/alvaroalonso227"
+ },
+ "proyecto": {
+  "id": "moyuela-en-3d",
+  "h": "Moyuela en 3D: así es el paseo virtual",
+  "t": [
+   "Moyuela 3D es un paseo virtual gratuito por Moyuela (Zaragoza). Se recorre a pie, a la altura de los ojos, o se ve desde el aire, en el navegador del móvil o del ordenador y sin instalar nada.",
+   "Las plantas de los edificios son las del Catastro, y las alturas y el relieve salen del Instituto Geográfico Nacional. Los materiales, colores, puertas y ventanas se han leído casa a casa en fotos del Catastro y en vistas de calle de enero de 2025. Los lados que no salen en ninguna imagen se dejan sin huecos."
+  ],
+  "ficha": [
+   [
+    "Qué es",
+    "Recreación en 3D del pueblo, para recorrer a pie"
+   ],
+   [
+    "Precio",
+    "Gratis, sin registro"
+   ],
+   [
+    "Funciona en",
+    "Navegador de móvil, tableta y ordenador"
+   ],
+   [
+    "Publicado",
+    "24 de diciembre de 2026"
+   ],
+   [
+    "Autor",
+    "Álvaro Alonso Candial"
+   ],
+   [
+    "Datos",
+    "Catastro, Instituto Geográfico Nacional y OpenStreetMap"
+   ]
+  ]
+ }
 }

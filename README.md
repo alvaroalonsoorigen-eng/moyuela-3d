@@ -1,8 +1,10 @@
-# Moyuela 3D
+# Moyuela en 3D (Moyuela 3D)
 
 Paseo virtual en 3D por Moyuela (Campo de Belchite, Zaragoza), desde el navegador del móvil o del ordenador.
 
 **Pruébalo:** https://alvaroalonsoorigen-eng.github.io/moyuela-3d/
+
+**Guía:** [qué ver en Moyuela](https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/)
 
 ![Iglesia de la Piedad de Moyuela en 3D](public/og.jpg)
 
