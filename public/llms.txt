@@ -1,10 +1,10 @@
 # Moyuela 3D (Moyuela en 3D)
 
-> Paseo virtual gratuito en 3D por Moyuela, pueblo de la comarca Campo de Belchite, en Zaragoza (Aragón, España). Se recorre a pie o se ve desde el aire, en el navegador del móvil o del ordenador, sin instalar nada.
+> Paseo virtual gratuito en 3D por Moyuela (Campo de Belchite, Zaragoza, España). Se recorre a pie o se ve desde el aire, en el navegador del móvil o del ordenador, sin instalar nada.
 
 - Autor: Álvaro Alonso Candial. Proyecto personal, no oficial.
 - Publicado: 24 de diciembre de 2026. Última revisión: 29 de diciembre de 2026.
-- Datos: Catastro, Instituto Geográfico Nacional y OpenStreetMap. Fachadas orientativas, leídas en fotos del Catastro y en vistas de calle de enero de 2025.
+- Datos: Catastro, Instituto Geográfico Nacional y OpenStreetMap. Las fachadas son orientativas.
 
 ## Páginas
 - [Paseo en 3D](https://alvaroalonsoorigen-eng.github.io/moyuela-3d/): entrada al pueblo

@@ -237,9 +237,13 @@
  "comarca": "Campo de Belchite, Zaragoza",
  "autor": {
   "@type": "Person",
-  "@id": "https://alvaroalonsoorigen-eng.github.io/moyuela-3d/#autor",
+  "@id": "https://alvaroalonsoorigen-eng.github.io/#alvaro-alonso",
   "name": "Álvaro Alonso Candial",
-  "url": "https://www.linkedin.com/in/alvaroalonso227"
+  "url": "https://www.linkedin.com/in/alvaroalonso227",
+  "sameAs": [
+   "https://www.linkedin.com/in/alvaroalonso227",
+   "https://github.com/alvaroalonsoorigen-eng"
+  ]
  },
  "proyecto": {
   "id": "moyuela-en-3d",
@@ -274,5 +278,11 @@
     "Catastro, Instituto Geográfico Nacional y OpenStreetMap"
    ]
   ]
+ },
+ "seo": {
+  "titulo": "Moyuela en 3D: paseo virtual por el pueblo (Zaragoza)",
+  "h1": "Moyuela en 3D: un paseo virtual por el pueblo, en Zaragoza",
+  "descripcion": "Moyuela en 3D: pasea a pie por sus calles desde el móvil o el ordenador y visita la torre mudéjar, San Clemente y el castillo. Gratis y sin instalar.",
+  "publicado": "2026-12-24"
  }
 }

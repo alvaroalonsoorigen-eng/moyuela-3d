@@ -142,6 +142,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:'';flex:none
 details[open]>summary::after{transform:translateY(3px) rotate(225deg)}details p{margin:0 0 20px}
 .pueblos{display:grid;gap:24px;margin-top:28px}.pueblos a{color:var(--tinta);text-decoration:none;display:block}.pueblos img{border-radius:10px;aspect-ratio:1200/630;object-fit:cover;background:var(--plano)}
 .pueblos b{display:block;font:700 24px/1.2 Sansita,'Avenir Next',sans-serif;margin-top:12px}.pueblos span{color:var(--suave)}.pueblos a:hover b{color:var(--c);text-decoration:underline}
+.autor{display:inline-flex;align-items:center;gap:12px;min-height:52px;margin:36px 0 4px;color:var(--tinta);font-weight:600;text-decoration:none}.autor svg{flex:none;width:26px;height:26px}.autor span{text-decoration:underline;text-underline-offset:3px}
 footer{padding-top:56px;padding-bottom:56px}footer ul{margin:0 0 24px;padding-left:20px}footer li{margin:9px 0;overflow-wrap:anywhere}.nota{color:var(--suave);font-size:16px}
 @media(max-width:639px){.panel .boton{display:flex;justify-content:center;padding:0 12px;font-size:17px}}
 @media(min-width:640px){.datos{grid-template-columns:repeat(4,auto);justify-content:space-between}.pueblos{grid-template-columns:repeat(3,1fr)}.mas .rejilla{grid-template-columns:1fr 1fr}
@@ -211,7 +212,9 @@ pag = f'''<!doctype html>
 </main>
 <footer class="ancho">
 <h2>Otros pueblos en 3D</h2><div class="pueblos">{''.join(f'<a href="{W}{s}/que-ver-en-{s[:-3]}/"><img src="{W}{s}/og.jpg" width="1200" height="630" alt="" loading="lazy"><b>{a}</b><span>{b}</span></a>' for a, s, b in OTROS if s != G['clave'])}</div>
+<p>También puedes pasear por {', '.join(f'<a href="{W}{s}/">{a} en 3D</a>' for a, s, b in OTROS if s != G['clave'])}.</p>
 <details style="margin-top:48px"><summary>Fuentes de esta guía</summary><ul>{''.join(f'<li><a href="{e(b)}">{e(a)}</a></li>' for a, b in G['fuentes'])}</ul></details>
+<a class="autor" href="https://www.linkedin.com/in/alvaroalonso227" target="_blank" rel="noopener author"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M5 9.5h3V19H5zM6.5 5a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4M10 9.5h2.9v1.3c.5-.9 1.5-1.6 3-1.6 2.6 0 3.6 1.6 3.6 4.3V19h-3v-5c0-1.3-.4-2.2-1.6-2.2-1.3 0-1.900.9-1.9 2.3V19h-3z"/></svg><span>Descubre más proyectos de Álvaro Alonso en LinkedIn</span></a>
 <p class="nota">Las imágenes son capturas del paseo en 3D, no fotografías. Datos del modelo y del plano: Catastro, Instituto Geográfico Nacional y OpenStreetMap.</p>
 </footer>
 <script>{JS}</script><script src="../c.js" defer></script></body></html>
@@ -225,3 +228,4 @@ open(R + '/public/sitemap.xml', 'w').write(f'''<?xml version="1.0" encoding="UTF
 </urlset>
 ''')
 print(f"guía {len(pag.encode()) // 1024} KB, plano {len(plano) // 1024} KB, {len(sitios)} lugares, título {len(G['titulo'])}, descripción {len(G['descripcion'])}")
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True; import seo; seo.aplica(R, G, U, P)
