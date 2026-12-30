@@ -1,4 +1,4 @@
-import{_ as e,p as t}from"./index-Dg6CDCC4.js";import{A as n,C as r,D as i,E as a,F as o,M as s,N as c,O as l,P as u,S as d,_ as f,a as p,b as m,c as ee,d as h,f as te,g,h as _,i as v,j as y,k as b,l as ne,m as re,n as ie,o as x,p as ae,r as oe,s as se,u as ce,v as le,w as S,x as C,y as w}from"./Escena-BTLMoJc8.js";var T=e(t(),1),ue={name:`CopyShader`,uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
+import{_ as e,p as t}from"./index-CLOIOaSr.js";import{A as n,C as r,D as i,E as a,F as o,M as s,N as c,O as l,P as u,S as d,_ as f,a as p,b as m,c as ee,d as h,f as te,g,h as _,i as v,j as y,k as b,l as ne,m as re,n as ie,o as x,p as ae,r as oe,s as se,u as ce,v as le,w as S,x as C,y as w}from"./Escena-CtWanXWs.js";var T=e(t(),1),ue={name:`CopyShader`,uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
 
 		varying vec2 vUv;
 
