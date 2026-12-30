@@ -116,6 +116,47 @@
    "t": [
     "En coche, desde Zaragoza: por la A-222 hasta Belchite, después la A-1506 por Letux hacia Azuara y, desde allí, la A-2306 hasta Moyuela."
    ]
+  },
+  {
+   "h": "Escudo y bandera de Moyuela",
+   "corto": "Escudo",
+   "t": [
+    "Moyuela tiene escudo y bandera oficiales desde julio de 1986. La Real Academia de la Historia aconsejó simplificar el escudo y el Ayuntamiento quitó algunas piezas de su primera propuesta."
+   ],
+   "notas": [
+    [
+     "El escudo",
+     "Una torre dorada sobre roca, una cruz de procesión con cuatro cruces, los cuatro palos rojos sobre oro y unas montañas de plata con un gallo negro. Encima, la corona real."
+    ],
+    [
+     "La bandera",
+     "Tres franjas, azul, blanca y azul. La blanca es el triple de ancha y lleva la Cruz de San Jorge. El decreto no fija el grosor de la cruz ni su sitio exacto."
+    ],
+    [
+     "Sin sello antiguo",
+     "En 1876 los ayuntamientos enviaron muestras de sus sellos a Madrid, pero en el Archivo Histórico Nacional falta toda la provincia de Zaragoza. No hemos encontrado ninguno de Moyuela, así que no lo hemos inventado."
+    ]
+   ],
+   "id": "escudo-y-bandera",
+   "pos": "",
+   "alt": "",
+   "tipo": "",
+   "figuras": [
+    [
+     "escudo-de-moyuela",
+     900,
+     "Escudo de Moyuela",
+     "El escudo",
+     "Oficial desde 1986"
+    ],
+    [
+     "bandera-de-moyuela",
+     600,
+     "Bandera de Moyuela",
+     "La bandera",
+     "Oficial desde 1986"
+    ]
+   ]
   }
  ],
  "preguntas": [
@@ -138,6 +179,10 @@
   [
    "¿Qué se puede visitar en el paseo virtual?",
    "La iglesia de Nuestra Señora de la Piedad y su torre mudéjar, las ermitas de San Clemente, Santa María de Allende y San Jorge, los restos del castillo, el Ayuntamiento, la fuente y el abrevadero de la calle Capitán Godoy y el mirador del Gallo."
+  ],
+  [
+   "¿Tiene Moyuela escudo y bandera?",
+   "Sí, los dos son oficiales desde 1986 (Decreto 76/1986). La bandera tiene tres franjas, azul, blanca y azul, con la Cruz de San Jorge sobre la blanca."
   ],
   [
    "¿Es una web oficial?",
@@ -204,6 +249,22 @@
   [
    "Foto de referencia para el modelo: «Ermita de San Jorge, municipio de Moyuela, provincia Zaragoza, España», de Juan Emilio Prades Bel, Wikimedia Commons, CC BY 4.0",
    "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Jorge,_municipio_de_Moyuela,_provincia_Zaragoza,_Espa%C3%B1a.jpg"
+  ],
+  [
+   "Boletín Oficial de Aragón n.º 75, 23 de julio de 1986: escudo y bandera de Moyuela, Decreto 76/1986",
+   "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VERDOC&BASE=BOLE&PIECE=BOLE&DOCR=1&SEC=BUSQUEDA_AVANZADA&RNG=10&SORT=&SEPARADOR=&&TEXT-C=MOYUELA+ESCUDO"
+  ],
+  [
+   "Dibujo del escudo de Moyuela, de Anenja, Wikimedia Commons, CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Escudo_de_Moyuela.svg"
+  ],
+  [
+   "Dibujo de la bandera de Moyuela, de Ecelan, Wikimedia Commons, CC BY-SA 3.0",
+   "https://commons.wikimedia.org/wiki/File:Bandera_de_Moyuela.svg"
+  ],
+  [
+   "Archivo Histórico Nacional: colección de sellos municipales de 1876, sin la provincia de Zaragoza",
+   "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/description/2591077"
   ]
  ],
  "geo": [

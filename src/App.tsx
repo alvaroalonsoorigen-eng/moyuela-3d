@@ -8,6 +8,8 @@ import { Mapa } from './ui/Mapa';
 import { PUEBLO } from './pueblo';
 import { insiste } from './baja';
 import escudo from './escudo.webp?inline';
+import simboloA from './simbolo-a.webp?inline';
+import simboloB from './simbolo-b.webp?inline';
 
 // El motor 3D va en un archivo aparte: la portada se pinta sin esperar a que baje.
 type Motor = typeof import('./mundo/Escena');
@@ -85,6 +87,10 @@ function Entrada({ reintentar }: { reintentar: () => void }) {
         </>}
         <button className="como" onClick={() => abrirAyuda(true)}>Cómo jugar</button>
         {PUEBLO.guia && <a className="como" href={PUEBLO.guia}>Qué ver en {PUEBLO.nombre}</a>}
+        {PUEBLO.guia && <a className="sellos" href={PUEBLO.guia + '#escudo-y-bandera'}>
+          <img src={simboloA} alt="" /><img src={simboloB} alt="" className="tela" />
+          <span><b>Escudo y bandera de Moyuela</b>Qué significan y de dónde salen</span>
+        </a>}
         <p className="nota">{tactil
           ? 'Mando de la derecha para andar. Arrastra el resto de la pantalla para mirar.'
           : <><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para andar, arrastra para mirar, <kbd>Mayús</kbd> para correr y <kbd>Esc</kbd> para salir.</>}</p>
