@@ -3,7 +3,7 @@
 > Paseo virtual gratuito en 3D por Moyuela (Campo de Belchite, Zaragoza, España). Se recorre a pie o se ve desde el aire, en el navegador del móvil o del ordenador, sin instalar nada.
 
 - Autor: Álvaro Alonso Candial. Proyecto personal, no oficial.
-- Publicado: 24 de diciembre de 2026. Última revisión: 29 de diciembre de 2026.
+- Publicado: 24 de diciembre de 2026. Última revisión: 30 de diciembre de 2026.
 - Datos: Catastro, Instituto Geográfico Nacional y OpenStreetMap. Las fachadas son orientativas.
 
 ## Páginas
@@ -21,6 +21,7 @@
 - El Gallo y el mirador de Santa Bárbara: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#mirador-del-gallo
 - Rutas a pie y en bicicleta: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#rutas-del-aguasvivas
 - Cómo llegar a Moyuela: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#como-llegar
+- Escudo y bandera de Moyuela: https://alvaroalonsoorigen-eng.github.io/moyuela-3d/que-ver-en-moyuela/#escudo-y-bandera
 
 ## Preguntas frecuentes
 ### ¿Dónde está Moyuela?
@@ -37,6 +38,9 @@ Entra en Moyuela 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes a
 
 ### ¿Qué se puede visitar en el paseo virtual?
 La iglesia de Nuestra Señora de la Piedad y su torre mudéjar, las ermitas de San Clemente, Santa María de Allende y San Jorge, los restos del castillo, el Ayuntamiento, la fuente y el abrevadero de la calle Capitán Godoy y el mirador del Gallo.
+
+### ¿Tiene Moyuela escudo y bandera?
+Sí, los dos son oficiales desde 1986 (Decreto 76/1986). La bandera tiene tres franjas, azul, blanca y azul, con la Cruz de San Jorge sobre la blanca.
 
 ### ¿Es una web oficial?
 No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento o con la web de turismo de la comarca.
